@@ -25,5 +25,8 @@ Implementation baseline: 0%. Documentation only; no plugin code, tests, deployme
 4. Responsive floating widget, shortcuts and WhatsApp handover.
 5. Knowledge Base and basic WooCommerce read-only integration.
 
-## Widget UX benchmark — 2026-12-02
-Owner-approved reference: [Aksita floating widget UX benchmark](docs/benchmarks/aksita-widget-v1.md). Apply during the existing admin settings and responsive widget tasks. Documentation only; implementation baseline remains 0%. Integration branch `develop` initialized; no merge or deployment.
+## Current checkpoint — 2026-12-02
+- Pre-development UI/UX PoC: **OWNER ACCEPTED / LOCKED** — Aksita AI + Click to Chat, temporary integration reference V1.3 (benchmark revision 3).
+- [Locked UX and integration benchmark](docs/benchmarks/aksita-widget-v1.md): One Widget, Two Services, Own AI Resources. Apply during existing admin settings and responsive widget tasks; neither reference application is a SANRO runtime dependency.
+- Native plugin implementation: **0%**, pending. Next: first development cycle above, starting with native skeleton and checkpoint ledger. The `develop` integration branch already exists.
+- Owner evidence and limitations are documented in the benchmark; native staging acceptance and final release remain pending. Documentation only; no merge or deployment.
