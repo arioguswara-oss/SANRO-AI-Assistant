@@ -47,3 +47,7 @@ Kaoscetak preset: left-bottom AI launcher, right-bottom existing WhatsApp launch
 ## Checkpoint
 
 Documentation benchmark added for the existing admin settings / responsive floating widget development tasks. Implementation baseline in README: 0%; no plugin code, runtime test, production deployment or release performed in this cycle. Owner's visual acceptance applies to the Aksita example only. SANRO must pass its own staging acceptance. No merge or production action authorized by this benchmark decision.
+
+## Owner clarification — independent AI resources
+
+Aksita is strictly a UX benchmark, not a runtime provider or dependency. SANRO must use the owner's/user's own configured AI resources via its native multi-provider router and BYOK credentials (server-side). No Aksita account, subscription, agent ID, API, hosted widget or embed.js is required. Provider usage costs may still apply under the user's own account; this is not a promise of free inference. FAQ, deterministic WooCommerce actions, verified order lookup and WhatsApp fallback remain independent of AI availability. No Hermes or other SANRO plugin dependency is introduced.
