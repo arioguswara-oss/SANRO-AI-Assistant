@@ -75,3 +75,22 @@ Owner decision, 2026-12-02 WIB: lock the current reference and use this interact
 - Native SANRO implementation remains pending. Test the single-launcher flow, verified WhatsApp destination, fallback under script/widget and provider failures, mobile upload controls, responsive layouts and caching on staging before release.
 
 This lock is an approved UX reference and configuration decision, not a claim of SANRO feature completion, a freeze of a third-party service, or a release authorization. Do not continue modifying the temporary live integration unless requested.
+
+
+## LOCK — UX benchmark revision 3 / Aksita WhatsApp Bridge V1.3
+
+Owner approval: 2026-12-02 WIB. V1.3 supersedes V1.2 as the locked temporary integration reference; all prior approved UX and standalone SANRO architecture requirements remain in force.
+
+### Mobile viewport acceptance
+
+- Problem: on actual Android Chrome, the original chat panel extended above the visible viewport, clipping the agent header and leaving WhatsApp outside the panel.
+- V1.3 reference design constrains the mobile panel to the available dynamic viewport (target maximum 75% of viewport height, safe top margin 12 CSS px), preserving the desktop behavior, launcher settings, native WhatsApp destination, bridge and fallback design.
+- Owner supplied an actual Chrome Android screenshot showing the corrected panel with its custom logo, complete Sandra name, WhatsApp action in the header, close control, message input and footer all visible. Owner expressed visual acceptance and explicitly authorized baseline LOCK.
+- Status: PASS for the observed Chrome Android visual acceptance. This is owner-provided evidence, not independently executed live testing.
+- Earlier V1.1 evidence remains valid for that version: WhatsApp handover and embed-load visual fallback. Keyboard-open behavior, orientation changes, V1.3 fallback regression, API outage behavior, mobile editor clearance regression and PageSpeed are not newly verified by this screenshot.
+
+### Native SANRO development requirement
+
+Use responsive native chat layout with dynamic viewport sizing, safe margins, keyboard-aware behavior, accessible header controls and no obstruction of primary store/editor actions. Preserve one launcher, native WhatsApp handover, direct fallback and independent BYOK provider routing. Implement and verify this natively on staging; the temporary Aksita iframe workaround is reference-only and must not become a SANRO runtime dependency.
+
+Checkpoint: V1.3 reference LOCKED; SANRO plugin implementation remains 0% on the documented baseline. No live modification, merge, release or production deployment performed by this documentation update.
