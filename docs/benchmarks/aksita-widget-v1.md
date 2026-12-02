@@ -51,3 +51,27 @@ Documentation benchmark added for the existing admin settings / responsive float
 ## Owner clarification — independent AI resources
 
 Aksita is strictly a UX benchmark, not a runtime provider or dependency. SANRO must use the owner's/user's own configured AI resources via its native multi-provider router and BYOK credentials (server-side). No Aksita account, subscription, agent ID, API, hosted widget or embed.js is required. Provider usage costs may still apply under the user's own account; this is not a promise of free inference. FAQ, deterministic WooCommerce actions, verified order lookup and WhatsApp fallback remain independent of AI availability. No Hermes or other SANRO plugin dependency is introduced.
+
+
+## LOCK — UX benchmark revision 2 / Aksita WhatsApp Bridge V1.2
+
+Owner decision, 2026-12-02 WIB: lock the current reference and use this interaction model for SANRO AI Assistant. Revision 2 supersedes the earlier two-separate-launcher Kaoscetak preset in this document.
+
+### Locked reference experience
+
+- One floating launcher, AI assistant and human customer service in one chat interface.
+- Kaoscetak preset: left bottom, 50 × 50 CSS px, 14 px corner radius, 15 px side/bottom offset, dark background and custom yellow/white apparel-support icon. Configurable logo, colors, position and dimensions; no new mandatory global defaults.
+- Open panel: WhatsApp action in the header before the close control; the external standalone WhatsApp launcher is normally hidden. In the temporary Aksita reference, the original Click to Chat button was overlaid at 36 × 36 CSS px and retained its existing destination/configuration.
+- Automatic fallback: if the AI widget cannot load, expose direct WhatsApp customer service. In the native SANRO version, implement a fallback independent of AI-provider availability and ensure human handover remains reachable when AI responses fail. Do not rely on the third-party iframe or copy the temporary bridge implementation.
+- Mobile editor: avoid covering upload/design toolbar and other primary controls. The V1.2 reference uses an 85 px bottom offset for both the launcher and standalone WhatsApp fallback on the SANRO Studio editor URL (sanro_studio_editor=1) at widths up to 767 px; regular pages retain 15 px. For SANRO use configurable responsive offsets/page rules, not a mandatory SANRO Studio dependency.
+- Own AI resources (BYOK), standalone native WordPress/WooCommerce integration. No Aksita subscription, embed, or separate WhatsApp plugin required for SANRO. Native WhatsApp action via configured wa.me link.
+- Footer branding concept: Powered by Sanrotech.com for SANRO's own widget, not a modification of Aksita attribution. No commercial white-label policy is established by this benchmark.
+
+### Evidence and limitations
+
+- Owner reported V1.1 worked in Incognito and clicking the header WhatsApp icon opened admin WhatsApp.
+- Owner supplied screenshot of Firefox request blocking for aksita.ai/embed.js: AI launcher absent, standalone WhatsApp visible. This demonstrates visual fallback for embed-load failure, not AI API outage handling or a separately confirmed fallback click test.
+- Owner supplied screenshot of mobile toolbar overlap. V1.2 full replacement code was provided to preserve the existing bridge logic and add conditional offsets. Owner subsequently explicitly requested LOCK. No independently captured V1.2 runtime regression result, mobile clearance measurement or PageSpeed result is available.
+- Native SANRO implementation remains pending. Test the single-launcher flow, verified WhatsApp destination, fallback under script/widget and provider failures, mobile upload controls, responsive layouts and caching on staging before release.
+
+This lock is an approved UX reference and configuration decision, not a claim of SANRO feature completion, a freeze of a third-party service, or a release authorization. Do not continue modifying the temporary live integration unless requested.
