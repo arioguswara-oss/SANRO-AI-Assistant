@@ -24,3 +24,6 @@ Implementation baseline: 0%. Documentation only; no plugin code, tests, deployme
 3. Admin settings and identity/language.
 4. Responsive floating widget, shortcuts and WhatsApp handover.
 5. Knowledge Base and basic WooCommerce read-only integration.
+
+## Widget UX benchmark — 2026-12-02
+Owner-approved reference: [Aksita floating widget UX benchmark](docs/benchmarks/aksita-widget-v1.md). Apply during the existing admin settings and responsive widget tasks. Documentation only; implementation baseline remains 0%. Integration branch `develop` initialized; no merge or deployment.
