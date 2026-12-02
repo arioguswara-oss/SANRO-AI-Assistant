@@ -94,3 +94,13 @@ Owner approval: 2026-12-02 WIB. V1.3 supersedes V1.2 as the locked temporary int
 Use responsive native chat layout with dynamic viewport sizing, safe margins, keyboard-aware behavior, accessible header controls and no obstruction of primary store/editor actions. Preserve one launcher, native WhatsApp handover, direct fallback and independent BYOK provider routing. Implement and verify this natively on staging; the temporary Aksita iframe workaround is reference-only and must not become a SANRO runtime dependency.
 
 Checkpoint: V1.3 reference LOCKED; SANRO plugin implementation remains 0% on the documented baseline. No live modification, merge, release or production deployment performed by this documentation update.
+
+## LOCK — PoC integration milestone (Owner acceptance)
+
+Decision: 2026-12-02 WIB. The Owner explicitly accepts the successful integration of two independent applications, Aksita AI and Click to Chat (WhatsApp), as the pre-development Proof of Concept for SANRO AI Assistant. The locked reference remains SANRO Aksita WhatsApp Bridge V1.3 / UX benchmark revision 3. No further changes to the temporary live integration are authorized by this lock.
+
+Milestone sequence: Proof of Concept (accepted for observed UX and integration) → Owner Acceptance (approved) → Baseline Lock (locked) → Native Development (pending) → Final Release (pending).
+
+The PoC combines AI customer service and human WhatsApp handover in one visual interface via CSS/JavaScript in Flatsome Body Scripts - Bottom, without modifying either application's source. V1.1 evidence includes successful admin WhatsApp handover and visible standalone WhatsApp fallback when embed.js is blocked; V1.3 evidence includes Owner-approved actual Android Chrome panel appearance with full header, WhatsApp action and input visible. This demonstrates the interaction concept, not complete V1.3 runtime regression or native SANRO functionality. Keyboard, orientation, fallback regression, mobile editor clearance regression, AI outage and PageSpeed remain unverified as recorded above.
+
+Native SANRO must implement the same interaction model in one standalone WordPress ZIP with configurable admin settings, native wa.me handover and fallback, responsive viewport handling, WooCommerce First / AI Second, and independent BYOK provider resources. Aksita and Click to Chat are temporary reference applications, not runtime dependencies. Scope freeze, security and staging gates remain unchanged. Native implementation baseline: 0%. No merge, production deployment or release authorized.
