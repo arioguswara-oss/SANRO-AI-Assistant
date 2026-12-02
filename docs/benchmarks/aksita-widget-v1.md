@@ -1,0 +1,49 @@
+# SANRO AI Assistant V1 — Floating Widget UX Benchmark
+
+- Date: 2026-12-02 (WIB)
+- Reference: [Aksita AI](https://aksita.ai/) on Kaoscetak.id
+- Decision: Owner approved recording the benchmark for SANRO AI Assistant development.
+- Status: documentation only; no SANRO runtime implementation or acceptance test yet.
+
+## Observed reference and lessons
+
+Aksita was embedded using a script in Flatsome Body Scripts - Bottom. Its native bottom-left/bottom-right option allowed moving the launcher away from the existing WhatsApp widget. Initially the launchers overlapped; after relocation the Aksita launcher was larger and vertically misaligned. Owner supplied the rendered launcher HTML (fixed position, original 60 × 60 CSS px, circular shape, image icon). A targeted CSS override set 50 × 50 CSS px, 14 px radius, 15 px bottom and side offsets, fixed positioning and neutralized launcher transforms/animation. Owner confirmed the resulting appearance was good after the final adjustment.
+
+This is an observed UX reference, not a claim about Aksita internals, service capabilities, or measured compatibility. Do not copy its source, identifiers, assets, branding, or third-party embed into SANRO. Do not store the live agent ID.
+
+## Development target
+
+Implement a native, standalone SANRO floating widget. Configure appearance from WordPress admin without requiring custom CSS, theme editing, or external scripts. The existing README V1 business/security scope remains authoritative.
+
+| Setting | Benchmark/preset |
+| --- | --- |
+| Launcher position | Bottom-left or bottom-right; retain existing V1 default bottom-right |
+| Launcher size | 50 × 50 CSS px reference |
+| Corner radius | 14 CSS px reference; configurable |
+| Bottom and side offsets | 15 CSS px reference; configurable |
+| Color and avatar/icon | Configurable; black (#1a1a1a) is a Kaoscetak reference, not a global brand default |
+| Responsive layout | Desktop/mobile settings and preview |
+| Scroll behavior | Fixed to viewport; no unintended displacement or size changes |
+| Popup behavior | Automatic popup OFF by default; expand/minimize without losing session |
+
+Kaoscetak preset: left-bottom AI launcher, right-bottom existing WhatsApp launcher. Exact matching depends on the other widget's actual dimensions and offsets. No changes to third-party WhatsApp widgets, theme or SANRO Studio. Reference values are a preset, not new mandatory global defaults.
+
+## Admin UX and chat
+
+- Appearance controls: left/right placement, size, corner radius, bottom/side spacing, color, icon/avatar and existing identity/greeting settings.
+- Live preview for desktop and mobile; show expected placement before saving. Use safe numeric ranges and validated colors, escaping and admin capability/nonce checks.
+- Responsive chat panel anchored to the selected side; safe viewport boundaries and mobile safe areas. Minimize/expand retains the session; keyboard-accessible launcher, visible focus, accessible name and controls.
+- Configurable quick actions for product/price information, ordering FAQ, verified order lookup, tracking and WhatsApp handover. These are examples, not hardcoded store-specific flows.
+- Keep WooCommerce First, AI Second. Read-only native WooCommerce, guest ownership verification, strict business context and bounded provider fallback remain unchanged.
+
+## Targeted acceptance criteria (pending implementation)
+
+- Compare launcher before/after scroll in desktop and mobile; verify actual computed size and viewport offsets.
+- With a separate WhatsApp launcher on the opposite side, verify matching dimensions and alignment for the Kaoscetak preset, no overlap, no blocked primary controls, and no modifications to the other widget.
+- Verify both placement options, preview/save/reload consistency, keyboard operation, resize/orientation changes, safe-area handling and chat opening/minimizing with session preserved.
+- Test representative WordPress pages and SANRO Studio buyer editor on staging; page visibility controls and automatic popup default OFF.
+- Validate sanitized settings, cache compatibility and no extra AI requests caused by preview/scroll/minimize.
+
+## Checkpoint
+
+Documentation benchmark added for the existing admin settings / responsive floating widget development tasks. Implementation baseline in README: 0%; no plugin code, runtime test, production deployment or release performed in this cycle. Owner's visual acceptance applies to the Aksita example only. SANRO must pass its own staging acceptance. No merge or production action authorized by this benchmark decision.
