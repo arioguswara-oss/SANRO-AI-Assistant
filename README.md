@@ -48,3 +48,6 @@ V0.5.0-dev: modular admin, native same-site URL approval, synthetic grounding te
 
 ## Current checkpoint — native cycle 06
 V0.6.0-dev adds conservative lexical retrieval, source-selection response interface, gated Gemini synthetic QA adapter, admin-curated review and site license foundation. [Cycle 06](docs/checkpoints/native-cycle-06.md). Public inference and license activation remain OFF.
+
+## Current checkpoint — native cycle 09
+V0.7.0-dev: default-OFF grounded public AI QA, verified-order shipment mapping QA and widget history clearing. [Cycle 09](docs/checkpoints/native-cycle-09.md). 77/77 isolated tests PASS; no production readiness.

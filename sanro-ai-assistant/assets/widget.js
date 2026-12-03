@@ -12,7 +12,7 @@
   close.addEventListener('click',()=>toggle(false));
   root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)toggle(false);});
   // Store only indexes and exact approved FAQ text fingerprints, never chat/order inputs or price snapshots.
-  const storageKey='sanro-ai-faq-v1:'+location.pathname.split('/').slice(0,1).join('/');
+  const storageKey='sanro-ai-faq-v1:'+String(cfg.site||location.origin);
   let history=[];
   const fingerprint=f=>JSON.stringify([f.q,f.a]);
   try {
@@ -24,7 +24,7 @@
   }catch(_){}
   const remember=(i)=>{const f=cfg.faqs[i];if(!f)return;say(f.q);say(f.a);history.push({i,f:fingerprint(f)});history=history.slice(-10);try{sessionStorage.setItem(storageKey,JSON.stringify({time:Date.now(),items:history}));}catch(_){}};
   root.querySelectorAll('[data-faq]').forEach(b=>b.addEventListener('click',()=>remember(Number(b.dataset.faq))));
-  root.querySelector('.sa-forget').addEventListener('click',()=>{history=[];try{sessionStorage.removeItem(storageKey);}catch(_){}say('Riwayat FAQ tersimpan telah dihapus.');});
+  root.querySelector('.sa-forget').addEventListener('click',()=>{history=[];try{sessionStorage.removeItem(storageKey);}catch(_){}log.replaceChildren();say('Riwayat tampilan dan FAQ tersimpan telah dihapus.');});
   root.querySelector('.sa-search').addEventListener('click',()=>{searching=true;say('Masukkan nama produk. Jangan masukkan data pribadi.');input.focus();});
   const orderButton=root.querySelector('.sa-order');
   if(orderButton&&cfg.orderStart&&cfg.orderVerify){
@@ -37,7 +37,7 @@
     orderButton.addEventListener('click',()=>{if(pending)return;box.hidden=!box.hidden;reset();if(!box.hidden)id.focus();});
     box.addEventListener('submit',async e=>{e.preventDefault();if(pending)return;pending=true;go.disabled=true;
       try{if(!challenge){const data=await post(cfg.orderStart,{order_id:id.value.trim(),identifier:identifier.value.trim()});challenge=data.challenge;if(typeof challenge!=='string'||!(/^[a-f0-9]{64}$/).test(challenge)){reset();throw Error('invalid');}id.value=identifier.value='';id.hidden=identifier.hidden=id.disabled=identifier.disabled=true;otp.hidden=otp.disabled=false;go.textContent='Verifikasi';say('Jika data sesuai, kode dikirim ke email pembelian.');otp.focus();}
-      else {const data=await post(cfg.orderVerify,{challenge,otp:otp.value.trim()});if(!data.order_status||!data.payment_status)throw Error('invalid');const status={pending:'Menunggu pembayaran','on-hold':'Ditahan / menunggu konfirmasi',processing:'Diproses',completed:'Pesanan selesai (pengiriman belum terverifikasi)',cancelled:'Dibatalkan',failed:'Gagal',refunded:'Dikembalikan'};const payment={payment_recorded:'Pembayaran tercatat',paid_status_only:'Status WooCommerce menunjukkan dibayar',not_marked_paid:'Belum ditandai dibayar',refunded:'Dikembalikan'};say('Status pesanan: '+(status[data.order_status]||'Tidak diketahui')+'\nPembayaran: '+(payment[data.payment_status]||'Tidak diketahui')+'\nResi belum tersedia.');reset();box.hidden=true;}}
+      else {const data=await post(cfg.orderVerify,{challenge,otp:otp.value.trim()});if(!data.order_status||!data.payment_status)throw Error('invalid');const status={pending:'Menunggu pembayaran','on-hold':'Ditahan / menunggu konfirmasi',processing:'Diproses',completed:'Pesanan selesai (pengiriman belum terverifikasi)',cancelled:'Dibatalkan',failed:'Gagal',refunded:'Dikembalikan'};const payment={payment_recorded:'Pembayaran tercatat',paid_status_only:'Status WooCommerce menunjukkan dibayar',not_marked_paid:'Belum ditandai dibayar',refunded:'Dikembalikan'};say('Status pesanan: '+(status[data.order_status]||'Tidak diketahui')+'\nPembayaran: '+(payment[data.payment_status]||'Tidak diketahui')+(data.shipment&&data.shipment.awb&&data.shipment.carrier?'\nKurir: '+String(data.shipment.carrier)+'\nResi: '+String(data.shipment.awb)+'\nStatus kurir belum terverifikasi.':'\nResi belum tersedia.'));reset();box.hidden=true;}}
       catch(_){say('Verifikasi tidak berhasil. Periksa kode atau hubungi WhatsApp CS.');}finally{otp.value='';pending=false;go.disabled=false;}
     });
   }

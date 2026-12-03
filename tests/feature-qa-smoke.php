@@ -1,0 +1,16 @@
+<?php
+define('ABSPATH',__DIR__);
+class SANRO_AI_Settings {static function get(){return $GLOBALS['settings'];}}
+class SANRO_AI_Usage {static function models($s){return ['test/a:free','test/b:free'];}static function circuit($m){return $m;}static function reserve($s){$GLOBALS['reserved']++;return $GLOBALS['budget'];}}
+class OrderFixture {function get_meta($k,$single){return $GLOBALS['meta'][$k]??null;}}
+function is_ssl(){return true;}function get_transient($k){return false;}function set_transient($k,$v,$ttl){}function wp_json_encode($v){return json_encode($v);}function is_wp_error($v){return false;}function wp_remote_retrieve_response_code($v){return $v['status'];}function wp_remote_retrieve_body($v){return $v['body'];}function wp_safe_remote_post($url,$args){$GLOBALS['calls'][]=json_decode($args['body'],true);return array_shift($GLOBALS['responses']);}
+require __DIR__.'/../sanro-ai-assistant/includes/feature-qa.php';
+function check($x,$s){if(!$x)throw new Exception($s);echo "PASS $s\n";}
+$s=['enabled'=>true,'ai_public_qa'=>true,'shipment_verified'=>true,'shipment_awb'=>'_test_awb','shipment_carrier'=>'_test_courier'];$settings=$s;$meta=['_test_awb'=>'ABC123456','_test_courier'=>'Synthetic Courier'];$order=new OrderFixture();$calls=[];$reserved=0;$budget=true;$responses=[];
+check(SANRO_AI_Feature_QA::shipment($order)===null,'shipping default off');check(SANRO_AI_Feature_QA::ranker($s)===null,'AI default off');
+check(SANRO_AI_Feature_QA::meta_key('_billing_phone','awb')==='','billing key rejected');check(SANRO_AI_Feature_QA::meta_key('_tracking_email','awb')==='','sensitive tracking key rejected');
+define('SANRO_AI_SHIPMENT_QA',true);define('SANRO_AI_PUBLIC_AI_QA',true);define('SANRO_AI_OPENROUTER_KEY','synthetic');
+check(SANRO_AI_Feature_QA::shipment($order)===['awb'=>'ABC123456','carrier'=>'Synthetic Courier','status'=>null],'mapped shipment no inferred status');$settings['shipment_verified']=false;check(SANRO_AI_Feature_QA::shipment($order)===null,'unverified mapping denied');$settings=$s;$meta['_test_awb']=['unexpected'];check(SANRO_AI_Feature_QA::shipment($order)===null,'non scalar rejected');$meta['_test_awb']='ABC123456';
+$rank=SANRO_AI_Feature_QA::ranker($s);check(is_callable($rank),'double opt-in gate');check($rank(['ukuran','123456'],['Panduan Ukuran Kaos','Panduan Ukuran Hoodie'])===null&&count($calls)===0,'numeric term denied');check($rank(['panduan','ukuran'],['Email buyer@example.test','Panduan Ukuran Hoodie'])===null&&count($calls)===0,'unsafe title denied');
+$ok=fn($v)=>['status'=>200,'body'=>json_encode(['choices'=>[['message'=>['content'=>$v]]]])];$responses=[$ok('0')];check($rank(['panduan','ukuran'],['Panduan Ukuran Kaos','Panduan Ukuran Hoodie'])===null&&count($calls)===1,'abstention no retry');check($calls[0]['provider']['max_price']['prompt']===0&&$calls[0]['provider']['zdr']===true&&$calls[0]['provider']['data_collection']==='deny','privacy and zero price request guard');
+$responses=[['status'=>503,'body'=>''],$ok('2')];check($rank(['panduan','ukuran'],['Panduan Ukuran Kaos','Panduan Ukuran Hoodie'])==='2'&&count($calls)===3,'bounded free fallback');$budget=false;check($rank(['panduan','ukuran'],['Panduan Ukuran Kaos','Panduan Ukuran Hoodie'])===null&&count($calls)===3,'budget denies request');

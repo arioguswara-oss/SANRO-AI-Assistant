@@ -85,7 +85,7 @@ final class SANRO_AI_Actions {
     static function snapshot($order): array {
         $status=(string)$order->get_status();
         $payment=$status==='refunded'?'refunded':($order->get_date_paid()?'payment_recorded':($order->is_paid()?'paid_status_only':'not_marked_paid'));
-        return ['order_id'=>(int)$order->get_id(),'order_status'=>$status,'payment_status'=>$payment,'shipment'=>null,'production_status'=>null];
+        return ['order_id'=>(int)$order->get_id(),'order_status'=>$status,'payment_status'=>$payment,'shipment'=>class_exists('SANRO_AI_Feature_QA')?SANRO_AI_Feature_QA::shipment($order):null,'production_status'=>null];
     }
     static function no_cache($response,$server,$request) {
         if (strpos($request->get_route(),'/'.self::NS.'/')===0 && method_exists($response,'header')) $response->header('Cache-Control','private, no-store, max-age=0');
