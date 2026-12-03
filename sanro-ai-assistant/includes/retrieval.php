@@ -14,7 +14,8 @@ final class SANRO_AI_Retrieval {
     static function matches_source(string $q,array $source): bool {
         $query=self::tokens($q);
         if (count($query)<2||count($query)>12||!is_string($source['title']??null)||!is_string($source['answer']??null)||trim($source['answer'])==='') return false;
-        $vocabulary=array_unique(array_merge(self::tokens($source['title']),self::tokens($source['answer'])));
+        $text=is_string($source['search_text']??null)?$source['search_text']:$source['answer'];
+        $vocabulary=array_unique(array_merge(self::tokens($source['title']),self::tokens($text)));
         return count(array_diff($query,$vocabulary))===0;
     }
     static function title_score(string $q,array $source): int {
@@ -25,7 +26,8 @@ final class SANRO_AI_Retrieval {
         $out=[];
         foreach ($sources as $s) {
             if (!is_array($s)||!self::matches_source($q,$s)) continue;
-            $out[]=['source'=>$s,'score'=>self::title_score($q,$s)];
+            $public=array_intersect_key($s,array_flip(['answer','source','title']));
+            $out[]=['source'=>$public,'score'=>self::title_score($q,$s)];
         }
         // Prefer title-relevant approved pages over earlier pages in WordPress order.
         // Stable ties remain ambiguous and are handled conservatively downstream.

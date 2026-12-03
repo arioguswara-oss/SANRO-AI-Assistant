@@ -20,6 +20,11 @@ final class SANRO_AI_Knowledge {
         $q=self::normalize($query); $t=self::normalize($title);
         return strlen($q)>=4 && ($q===$t || (strlen($q)>=8 && strpos($t,$q)!==false));
     }
+    static function prefix(string $text,int $limit=12000): string {
+        $text=substr($text,0,max(0,$limit));
+        while ($text!==''&&preg_match('//u',$text)!==1) $text=substr($text,0,-1);
+        return $text;
+    }
     static function routes(): void {
         register_rest_route(SANRO_AI_Actions::NS,'/knowledge',['methods'=>'POST','permission_callback'=>[SANRO_AI_Actions::class,'catalog_gate'],'callback'=>[self::class,'lookup']]);
     }
@@ -31,25 +36,43 @@ final class SANRO_AI_Knowledge {
         if (($body['review_consent']??false)===true) $result['review_saved']=SANRO_AI_Conversation::record($q,$result,true);
         return $result;
     }
-    static function sources(): array {
+    static function excerpt(string $plain,string $query): string {
+        $plain=self::prefix(trim($plain));
+        $normalized=preg_replace('/\s+/u',' ',$plain);
+        if (!is_string($normalized)) $normalized=preg_replace('/\s+/',' ',$plain)?:$plain;
+        $plain=trim($normalized);
+        if ($plain==='') return '';
+        $parts=preg_split('/(?<=[.!?])\s+/u',$plain,-1,PREG_SPLIT_NO_EMPTY);
+        if (!is_array($parts)) $parts=preg_split('/(?<=[.!?])\s+/',$plain,-1,PREG_SPLIT_NO_EMPTY)?:[$plain];
+        $parts=array_values(array_filter(array_map('trim',$parts)));
+        $tokens=SANRO_AI_Retrieval::tokens($query); $best=''; $best_score=0;
+        foreach (array_slice($parts,0,100) as $part) {
+            $score=count(array_intersect($tokens,SANRO_AI_Retrieval::tokens($part)));
+            if ($score>$best_score) { $best=$part; $best_score=$score; }
+        }
+        return wp_trim_words($best!==''?$best:$plain,100,'…');
+    }
+    static function sources(string $query=''): array {
         $ids=self::configured_ids();
         if (!$ids) return [];
         $posts=get_posts(['post_type'=>'page','post_status'=>'publish','post__in'=>$ids,'posts_per_page'=>count($ids),'orderby'=>'post__in','has_password'=>false,'no_found_rows'=>true,'suppress_filters'=>true,'update_post_meta_cache'=>false,'update_post_term_cache'=>false]);
         $sources=[];
         foreach ((array)$posts as $p) {
             if (!$p||!isset($p->ID)||($p->post_type??null)!=='page'||($p->post_status??null)!=='publish'||($p->post_password??'')!=='') continue;
-            $id=(int)$p->ID;$plain=trim(wp_strip_all_tags(strip_shortcodes((string)$p->post_content),true));
+            $id=(int)$p->ID;$plain=trim(wp_strip_all_tags(strip_shortcodes((string)$p->post_content),false));
             if ($plain==='') continue;
-            $sources[]=['answer'=>wp_trim_words($plain,100,'…'),'source'=>get_permalink($id),'title'=>(string)$p->post_title];
+            $bounded=self::prefix($plain);
+            $sources[]=['answer'=>self::excerpt($plain,$query),'source'=>get_permalink($id),'title'=>(string)$p->post_title,'search_text'=>$bounded];
         }
         return $sources;
     }
+    static function public_source(array $source): array { unset($source['search_text']); return $source; }
     static function answer(string $q,bool $ai_consent=false): array {
         foreach (SANRO_AI_Settings::faqs() as $f) {
             if (self::normalize($f['q'])===self::normalize($q)) { SANRO_AI_Metrics::record('faq_hit'); return ['answer'=>$f['a'],'source'=>null]; }
         }
-        $sources=self::sources();
-        foreach ($sources as $source) if (self::normalize($q)===self::normalize($source['title'])) { SANRO_AI_Metrics::record('page_hit'); return $source; }
+        $sources=self::sources($q);
+        foreach ($sources as $source) if (self::normalize($q)===self::normalize($source['title'])) { SANRO_AI_Metrics::record('page_hit'); return self::public_source($source); }
         $answer=SANRO_AI_Response::resolve($q,$sources);
         if ($answer!==null) { SANRO_AI_Metrics::record('page_hit'); return $answer; }
         $ranker=$ai_consent?SANRO_AI_Feature_QA::ranker(SANRO_AI_Settings::get()):null;

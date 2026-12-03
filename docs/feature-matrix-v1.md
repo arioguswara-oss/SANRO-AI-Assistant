@@ -1,6 +1,6 @@
 # SANRO AI Assistant V1 feature matrix
 
-Status as of Cycle 43 (2026-12-03). This is an evidence-based implementation estimate, not release acceptance.
+Status as of Cycle 44 (2026-12-03). This is an evidence-based implementation estimate, not release acceptance.
 
 ## Weighting method
 
@@ -10,7 +10,7 @@ Weights express the relative V1 implementation scope and sum to 100. Each row ha
 |---|---:|---:|---:|---|---|---|
 | Responsive floating widget, launcher, settings and UX | 12 | 85% | 10.2 | Partial | Blocked | `widget.php`, `assets/widget.js`, contrast-aware foreground for accent-colored controls, optional local browser-language detection for Indonesian/English labels, localized accessibility names and targeted DOM fixtures. Desktop/mobile browser rendering and Aksita benchmark acceptance are pending. |
 | Admin settings, FAQ/quick actions, WhatsApp handover | 8 | 92.5% | 7.4 | Partial | Blocked | Sanitized settings, verified phone formatting, same-origin links, local FAQ quick action, setup readiness, OpenAI and Gemini gate readiness displays without requests, and contrast-aware live preview. WordPress admin/form UX is unverified. |
-| Knowledge Base, FAQs, approved page sources and review queue | 10 | 75% | 7.5 | Partial | Blocked | Bounded approved-page query, lexical matching, title-relevance ranking before top-three limiting, deterministic clear-winner selection and conservative abstention; consented review. Dashboard separates configured IDs from currently published/unprotected page IDs. Real WP content/query behavior remains untested. |
+| Knowledge Base, FAQs, approved page sources and review queue | 10 | 82.5% | 8.25 | Partial | Blocked | Bounded approved-page query; up to 12,000 characters per source are searched internally and the query-relevant sentence is returned as the bounded excerpt. Internal search context is removed from responses and provider inputs. Lexical matching, title ranking, deterministic clear-winner selection, abstention, consented review and configured-vs-published readiness are covered synthetically. Real WP content/query behavior remains untested. |
 | Strict business context, AI Router, BYOK, fallback and cost gates | 12 | 45% | 5.4 | Partial | Blocked | OpenRouter/Gemini adapters, bounded fallback/caps/circuits and gated plan exist. OpenAI-compatible adapter is admin-only synthetic QA behind explicit gates. Gemini now also requires explicit `GEMINI_NO_COST_VERIFIED` because its API has no hard price cap. Public KB title ranking requires separate privacy/no-cost verification constants, public-QA opt-in, free model, valid key, widget enabled and HTTPS; all verification constants remain unset. Public answers remain limited/grounded and runtime/provider eligibility is unverified. |
 | WooCommerce catalog, variations, stock, price and Studio estimate | 10 | 87.5% | 8.75 | Partial | Blocked | Native search includes visible/search-only products and excludes only exclude-from-search; bounded product/variation queries, plain-text bounded labels/attributes, normalized stock codes, and storefront-origin-only product permalinks. Studio estimate remains read-only. Live catalog, Woo versions, cache behavior and integration acceptance are pending. |
 | Guest OTP, logged-in ownership, payment/order status | 12 | 75% | 9.0 | Partial | Blocked | Gated OTP and own-order snapshot plus bounded five-order discovery using `wc_get_orders` and customer ID, strict order/customer rechecks, and ID/status-only list response. Widget suggests recent IDs while retaining manual lookup. Synthetic ownership/query fixtures pass; real email delivery, sessions, ordering, ownership and HPOS behavior require runtime acceptance. |
@@ -20,7 +20,7 @@ Weights express the relative V1 implementation scope and sum to 100. Each row ha
 | Install, schema upgrade and HPOS compatibility | 6 | 50% | 3.0 | Partial | Blocked | Activation/admin schema setup and schema readiness gates exist. Install/upgrade, DB driver, HPOS on/off and rollback behavior have no runtime evidence. |
 | Security, privacy, performance and API abuse controls | 6 | 80% | 4.8 | Partial | Blocked | Capability/nonce gates, bounded input/queries, rate and budget caps, atomic tracking deduplication, source grounding, no-store responses, exact-host tracking links, WhatsApp URL/message validation, and capped variation queries. Comprehensive security/performance audit remains due. |
 | Standalone ZIP, installation docs, changelog and release evidence | 4 | 80% | 3.2 | Partial | Blocked | Current standalone plugin readme stable tag, QA gate warnings and recent changelog now match the versioned ZIP; SHA-256, install guide and limits are documented. Final RC package, full audit, runtime report and rollback evidence remain outstanding. |
-| **Total** | **100** |  | **72.45 / 100** | **Partial** | **Blocked** | Weighted implementation estimate: **72%** rounded (72.45 exact). |
+| **Total** | **100** |  | **73.20 / 100** | **Partial** | **Blocked** | Weighted implementation estimate: **73%** rounded (73.20 exact). |
 
 ## Deliverable status inventory
 
@@ -44,7 +44,7 @@ The weighted rows above are intentionally marked partial when any material part 
 
 ## Acceptance status
 
-- **Implementation completion: 72.45% (72% rounded).** This value comes only from the fixed weights and row estimates above; it is not based on version number or cycle completion.
+- **Implementation completion: 73.20% (73% rounded).** This value comes only from the fixed weights and row estimates above; it is not based on version number or cycle completion.
 - **Runtime acceptance: BLOCKED, 0 runtime gates verified in this environment.** This does not mean every source feature is absent; the runtime-dependent acceptance evidence is unavailable.
 - Public customer AI remains OFF until provider eligibility, privacy and spending protections are verified. No paid fallback, real provider request, external courier request, real customer data, merge or LIVE deployment is authorized.
 - Public KB AI source ranking additionally requires explicit per-question consent. Existing conversation-review consent is not reused as provider-sharing consent; targeted synthetic tests verify denial without consent and consent reset after the request.

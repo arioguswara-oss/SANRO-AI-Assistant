@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.19-dev — Cycle 44
+- Search up to 12,000 characters from each approved page so relevant content beyond the opening excerpt can match.
+- Return a bounded, query-relevant sentence as the grounded excerpt; strip internal search context from the REST result and provider ranking payload.
+
 ## 0.10.18-dev — Cycle 43
 - Add a same-origin, nonce-protected list of up to five recent logged-in customer orders through WooCommerce CRUD queries, with customer ownership rechecked and only order ID/status fields returned.
 - Add accessible datalist suggestions while preserving manual order-number lookup when the list is empty or unavailable.

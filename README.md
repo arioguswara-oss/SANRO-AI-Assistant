@@ -153,4 +153,7 @@ Development QA build **V0.10.16-dev** synchronizes the standalone plugin readme 
 Development QA build **V0.10.17-dev** requires per-question consent before the gated AI ranker processes matched keywords and public page titles. Weighted implementation completion was **71.85%** (72% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 42 checkpoint](docs/checkpoints/native-cycle-42.md).
 
 ## Current checkpoint — native cycle 43
-Development QA build **V0.10.18-dev** offers signed-in customers a bounded list of their five latest orders, with WooCommerce customer ownership checked server-side and manual order lookup preserved. Weighted implementation completion is **72.45%** (72% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 43 checkpoint](docs/checkpoints/native-cycle-43.md).
+Development QA build **V0.10.18-dev** offers signed-in customers a bounded list of their five latest orders, with WooCommerce customer ownership checked server-side and manual order lookup preserved. Weighted implementation completion was **72.45%** (72% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 43 checkpoint](docs/checkpoints/native-cycle-43.md).
+
+## Current checkpoint — native cycle 44
+Development QA build **V0.10.19-dev** searches bounded approved-page context beyond the first excerpt and returns a relevant source passage without exposing its internal search text. Weighted implementation completion is **73.20%** (73% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 44 checkpoint](docs/checkpoints/native-cycle-44.md).
