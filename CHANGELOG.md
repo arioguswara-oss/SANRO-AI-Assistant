@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.38-dev — Cycle 63
+- Localize displayed cached tracking event timestamps to the selected widget language and visitor locale.
+
 ## 0.10.37-dev — Cycle 62
 - Normalize the local license-foundation site identity and reject credential/query-bearing home URLs; issuance and commercial terms remain pending.
 
