@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.8-dev — Cycle 22
+- Added optional local browser language detection for Indonesian/English widget interface labels.
+
 ## 0.9.7-dev — Cycle 21
 - Clearing local FAQ history also withdraws WhatsApp summary consent and restores the original handover URL.
 

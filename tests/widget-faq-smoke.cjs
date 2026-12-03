@@ -14,21 +14,24 @@ const element = id => ({
 const root=element('root'),launch=element('launch'),panel=element('panel'),close=element('close'),log=element('log'),form=element('form'),input=element('input'),submit=element('submit'),consent=element('consent'),forget=element('forget'),search=element('search');
 const quickFaq=element('quick-faq');quickFaq.dataset={faqQuestion:'Jam operasional?'};
 const handover=element('handover');handover.checked=false;
+const handoverCopy=element('handover-copy');handoverCopy.dataset={i18n:'handover'};
 const whatsapp=element('whatsapp');whatsapp.href='https://wa.me/6281234567890?text=Halo%20CS';whatsapp.dataset={};
+search.dataset={i18n:'search'};forget.dataset={i18n:'forget'};submit.dataset={i18n:'send'};
 log.scrollHeight=0;form.querySelector=selector=>selector==='input'?input:submit;
 root.querySelector=selector=>({'.sa-launch':launch,'section':panel,'.sa-close':close,'.sa-messages':log,'form':form,'.sa-review-consent':consent,'.sa-handover-consent input':handover,'.sa-forget':forget,'.sa-search':search,'.sa-owned':null,'.sa-order':null}[selector]??null);
-root.querySelectorAll=selector=>selector==='[data-faq-question]'?[quickFaq]:selector==='.sa-whatsapp'?[whatsapp]:[];
+root.querySelectorAll=selector=>selector==='[data-faq-question]'?[quickFaq]:selector==='.sa-whatsapp'?[whatsapp]:selector==='[data-i18n]'?[search,forget,submit,handoverCopy]:[];
 const document={getElementById:id=>id==='sanro-ai-widget'?root:null,createElement:tag=>element(tag)};
 const faq={q:'Jam operasional?',a:'Toko buka pukul sembilan.'};
-const window={SANRO_AI_PUBLIC:{site:'https://shop.example/',faqs:[faq],refusal:'Tidak tersedia.'}};
+const window={SANRO_AI_PUBLIC:{site:'https://shop.example/',faqs:[faq],refusal:'Tidak tersedia.',refusal_custom:false,language:'auto',reviewDays:0}};
 let stored='';
 const sessionStorage={getItem:()=>null,setItem:(key,value)=>{stored=value;},removeItem(){stored='';}};
 let fetchResult={ok:false};
 let fetchCalls=0;
 const fetch=async()=>{fetchCalls++;return fetchResult;};
 const source=fs.readFileSync(require.resolve('../sanro-ai-assistant/assets/widget.js'),'utf8');
-vm.runInNewContext(source,{document,window,sessionStorage,fetch,AbortController,setTimeout,clearTimeout,URL,location:{href:'https://shop.example/',origin:'https://shop.example'}});
+vm.runInNewContext(source,{document,window,sessionStorage,fetch,AbortController,setTimeout,clearTimeout,URL,navigator:{language:'en-US'},location:{href:'https://shop.example/',origin:'https://shop.example'}});
 async function main(){
+  assert.equal(root.attributes.lang,'en');assert.equal(search.textContent,'Find products');assert.equal(submit.textContent,'Send');assert.equal(input.placeholder,'Ask a question…');assert.match(handoverCopy.textContent,/no free chat or order data/);
   input.value=faq.q;
   await handlers.get('form:submit')({preventDefault(){}});
   assert.deepEqual(log.children.map(item=>item.textContent),[faq.q,faq.a]);assert.equal(fetchCalls,0);
@@ -40,14 +43,14 @@ async function main(){
   log.replaceChildren();consent.checked=true;input.value=faq.q;
   await handlers.get('form:submit')({preventDefault(){}});
   const messages=log.children.map(item=>item.textContent);
-  assert.deepEqual(messages,['Toko buka pukul sembilan.','Catatan evaluasi tidak disimpan.']);
+  assert.deepEqual(messages,['Toko buka pukul sembilan.','Review note was not saved.']);
   assert.equal(submit.disabled,false);
   log.replaceChildren();consent.checked=true;input.value=faq.q;fetchResult={ok:true,json:async()=>({answer:null,review_saved:false})};
   await handlers.get('form:submit')({preventDefault(){}});
-  assert.deepEqual(log.children.map(item=>item.textContent),['Toko buka pukul sembilan.','Catatan evaluasi tidak disimpan.']);
+  assert.deepEqual(log.children.map(item=>item.textContent),['Toko buka pukul sembilan.','Review note was not saved.']);
   log.replaceChildren();input.value='Pertanyaan umum';consent.checked=false;fetchResult={ok:false};
   await handlers.get('form:submit')({preventDefault(){}});
-  assert.deepEqual(log.children.map(item=>item.textContent),['Informasi sementara tidak tersedia. Hubungi WhatsApp CS.']);
+  assert.deepEqual(log.children.map(item=>item.textContent),['Information is temporarily unavailable. Contact WhatsApp support.']);
   handover.checked=true;handlers.get('whatsapp:click')();handlers.get('forget:click')();assert.equal(handover.checked,false);assert.equal(whatsapp.href,'https://wa.me/6281234567890?text=Halo%20CS');assert.equal(stored,'');
   console.log('PASS matched local FAQ remains available when review storage fails or returns no answer');
 }

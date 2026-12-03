@@ -11,4 +11,4 @@ $s['quick_actions']="FAQ | faq | jam operasional?\nUnknown FAQ | faq | Kebijakan
 $q=SANRO_AI_Experience::quick($s);check(count($q)===3,'only approved FAQ, question, and same-origin link actions');check($q[0]['type']==='faq'&&$q[0]['value']==='Jam operasional?'&&$q[1]['type']==='question'&&$q[2]['type']==='link','quick action schema and FAQ canonicalization');
 $s['quick_actions']=implode("\n",array_fill(0,12,'Q | question | Panduan ukuran'));check(count(SANRO_AI_Experience::quick($s))===8,'quick action cap');
 $r=[['created'=>100],['created'=>100000]];check(SANRO_AI_Experience::review_active($r,0,100000)===$r,'manual retention');check(SANRO_AI_Experience::review_active($r,1,100000)===[$r[1]],'expired row removed');
-check(SANRO_AI_Experience::clean(['language'=>'other','tone'=>'other','visibility'=>'other'])['language']==='id','invalid locale rejected');
+check(SANRO_AI_Experience::clean(['language'=>'other','tone'=>'other','visibility'=>'other'])['language']==='id','invalid locale rejected');check(SANRO_AI_Experience::clean(['language'=>'auto'])['language']==='auto','browser language detection option accepted');

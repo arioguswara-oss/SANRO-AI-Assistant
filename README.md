@@ -88,3 +88,6 @@ Development QA build **V0.9.6-dev** supports an unchecked-by-default, FAQ-only s
 
 ## Current checkpoint — native cycle 21
 Development QA build **V0.9.7-dev** now clears WhatsApp summary consent and restores the original URL when local FAQ history is erased. Weighted implementation completion is **63.8%** (64% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 21 checkpoint](docs/checkpoints/native-cycle-21.md).
+
+## Current checkpoint — native cycle 22
+Development QA build **V0.9.8-dev** adds optional client-side browser-language detection for Indonesian/English interface labels. It does not send locale data to a service. Weighted implementation completion is **64.4%** (64% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 22 checkpoint](docs/checkpoints/native-cycle-22.md).

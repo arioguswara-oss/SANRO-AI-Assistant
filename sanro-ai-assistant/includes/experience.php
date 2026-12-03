@@ -6,7 +6,7 @@ final class SANRO_AI_Experience {
     }
     static function clean(array $v): array {
         $d=self::defaults();
-        foreach (['visibility'=>['all','selected'],'language'=>['id','en'],'tone'=>['neutral','friendly','formal']] as $k=>$allowed) $d[$k]=in_array($v[$k]??null,$allowed,true)?$v[$k]:$d[$k];
+        foreach (['visibility'=>['all','selected'],'language'=>['id','en','auto'],'tone'=>['neutral','friendly','formal']] as $k=>$allowed) $d[$k]=in_array($v[$k]??null,$allowed,true)?$v[$k]:$d[$k];
         $d['visible_pages']=implode(',',SANRO_AI_Knowledge::ids($v['visible_pages']??''));
         $d['refusal']=is_string($v['refusal']??null)?sanitize_text_field(substr($v['refusal'],0,500)):'';
         $d['quick_actions']=is_string($v['quick_actions']??null)?sanitize_textarea_field(substr($v['quick_actions'],0,4000)):'';
@@ -47,7 +47,7 @@ final class SANRO_AI_Experience {
     }
     static function fields(array $s,string $o): void {
         echo '<h2>Widget experience</h2><p>Strict Business Context: ON (fixed). Language applies to core widget labels and fallback, not source text.</p>';
-        foreach (['visibility'=>['all'=>'Semua halaman aman','selected'=>'Hanya ID halaman yang dipilih'],'language'=>['id'=>'Indonesia','en'=>'English'],'tone'=>['neutral'=>'Netral','friendly'=>'Ramah','formal'=>'Formal']] as $k=>$choices) {
+        foreach (['visibility'=>['all'=>'Semua halaman aman','selected'=>'Hanya ID halaman yang dipilih'],'language'=>['id'=>'Indonesia','en'=>'English','auto'=>'Deteksi bahasa browser (Indonesia/English)'],'tone'=>['neutral'=>'Netral','friendly'=>'Ramah','formal'=>'Formal']] as $k=>$choices) {
             echo '<p><label>'.esc_html($k).' <select name="'.esc_attr($o.'['.$k.']').'">';foreach($choices as $v=>$label) echo '<option value="'.esc_attr($v).'" '.selected($s[$k],$v,false).'>'.esc_html($label).'</option>';echo '</select></label></p>';
         }
         foreach (['visible_pages'=>'ID halaman yang diizinkan (koma)','refusal'=>'Pesan jika sumber tidak tersedia (opsional)','review_days'=>'Retensi review manual (0 = hapus manual, 1–90 hari)'] as $k=>$label) echo '<p><label>'.esc_html($label).'<br><input id="sa-setting-'.esc_attr($k).'" class="regular-text" name="'.esc_attr($o.'['.$k.']').'" value="'.esc_attr((string)$s[$k]).'"></label></p>';
