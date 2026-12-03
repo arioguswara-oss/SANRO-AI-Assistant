@@ -11,7 +11,7 @@ final class SANRO_AI_Widget {
         if (!self::visible()) return;
         wp_enqueue_style('sanro-ai-widget',plugins_url('assets/widget.css',SANRO_AI_FILE),[],SANRO_AI_VERSION);
         wp_enqueue_script('sanro-ai-widget',plugins_url('assets/widget.js',SANRO_AI_FILE),[],SANRO_AI_VERSION,true);
-        wp_localize_script('sanro-ai-widget','SANRO_AI_PUBLIC',['refusal'=>SANRO_AI_Experience::refusal(SANRO_AI_Settings::get()),'site'=>home_url('/'),'catalog'=>rest_url(SANRO_AI_Actions::NS.'/catalog'),'estimate'=>rest_url(SANRO_AI_Actions::NS.'/studio/estimate'),'knowledge'=>rest_url(SANRO_AI_Actions::NS.'/knowledge'),'orderStart'=>SANRO_AI_Customer::enabled()?rest_url(SANRO_AI_Actions::NS.'/order/start'):'','orderVerify'=>SANRO_AI_Customer::enabled()?rest_url(SANRO_AI_Actions::NS.'/order/verify'):'','faqs'=>SANRO_AI_Settings::faqs()]);
+        wp_localize_script('sanro-ai-widget','SANRO_AI_PUBLIC',['refusal'=>SANRO_AI_Experience::refusal(SANRO_AI_Settings::get()),'site'=>home_url('/'),'owned'=>SANRO_AI_Customer_Session::enabled()?rest_url(SANRO_AI_Actions::NS.'/order/owned'):'','session'=>SANRO_AI_Customer_Session::enabled()?admin_url('admin-ajax.php'):'','account'=>function_exists('wc_get_page_permalink')?wc_get_page_permalink('myaccount'):'','reviewConsent'=>SANRO_AI_Conversation::enabled(SANRO_AI_Settings::get()),'catalog'=>rest_url(SANRO_AI_Actions::NS.'/catalog'),'estimate'=>rest_url(SANRO_AI_Actions::NS.'/studio/estimate'),'knowledge'=>rest_url(SANRO_AI_Actions::NS.'/knowledge'),'orderStart'=>SANRO_AI_Customer::enabled()?rest_url(SANRO_AI_Actions::NS.'/order/start'):'','orderVerify'=>SANRO_AI_Customer::enabled()?rest_url(SANRO_AI_Actions::NS.'/order/verify'):'','faqs'=>SANRO_AI_Settings::faqs()]);
     }
     static function render(): void {
         if (!self::visible()) return;
@@ -30,7 +30,10 @@ final class SANRO_AI_Widget {
             if ($action['type']==='link') echo '<a href="'.esc_url($action['value']).'">'.esc_html($action['label']).'</a>';
             else echo '<button type="button" data-question="'.esc_attr($action['value']).'">'.esc_html($action['label']).'</button>';
         }
+        if (SANRO_AI_Customer_Session::enabled()) echo '<button type="button" class="sa-owned">Pesanan akun saya</button>';
         if (SANRO_AI_Customer::enabled()) echo '<button type="button" class="sa-order">'.esc_html(SANRO_AI_Experience::label($s,'Cek pesanan','Check order')).'</button>';
-        echo '<button type="button" class="sa-search">'.esc_html(SANRO_AI_Experience::label($s,'Cari produk','Find products')).'</button><button type="button" class="sa-forget">'.esc_html(SANRO_AI_Experience::label($s,'Hapus riwayat','Clear history')).'</button></div><form class="sa-form"><input type="text" maxlength="160" aria-label="Pertanyaan atau nama produk" placeholder="'.esc_attr(SANRO_AI_Experience::label($s,'Tulis pertanyaan…','Ask a question…')).'" required><button type="submit">'.esc_html(SANRO_AI_Experience::label($s,'Kirim','Send')).'</button></form><small>Powered by Sanrotech.com</small></section></aside>';
+        echo '<button type="button" class="sa-search">'.esc_html(SANRO_AI_Experience::label($s,'Cari produk','Find products')).'</button><button type="button" class="sa-forget">'.esc_html(SANRO_AI_Experience::label($s,'Hapus riwayat','Clear history')).'</button></div><form class="sa-form"><input type="text" maxlength="160" aria-label="Pertanyaan atau nama produk" placeholder="'.esc_attr(SANRO_AI_Experience::label($s,'Tulis pertanyaan…','Ask a question…')).'" required><button type="submit">'.esc_html(SANRO_AI_Experience::label($s,'Kirim','Send')).'</button></form>';
+        if (SANRO_AI_Conversation::enabled($s)) echo '<label class="sa-consent"><input type="checkbox" class="sa-review-consent"> Simpan pertanyaan umum dan jawaban ini untuk evaluasi toko selama maksimal '.esc_html((string)SANRO_AI_Conversation::days($s)).' hari. Jangan masukkan data pribadi. </label>';
+        echo '<small>Powered by Sanrotech.com</small></section></aside>';
     }
 }

@@ -30,12 +30,13 @@ final class SANRO_AI_Review {
     }
     static function page(): void {
         if (!current_user_can('manage_options')) wp_die('Forbidden');
-        echo '<div class="wrap"><h1>Conversation Review — daftar evaluasi manual</h1><p>Belum merekam percakapan pelanggan otomatis. Catat hanya pertanyaan umum yang telah dihapus identitasnya. Tidak ada jawaban otomatis yang dimasukkan ke Knowledge Base. Hapus catatan setelah review. Retensi opsional diproses ketika daftar dibuka atau disimpan; bukan penghapusan terjadwal.</p><form method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="sanro_ai_review">';
+        echo '<div class="wrap"><h1>Conversation Review — daftar evaluasi manual</h1><p>Catatan manual terpisah dari interaksi KB yang disetujui pelanggan. Catat hanya pertanyaan umum yang telah dihapus identitasnya. Tidak ada jawaban otomatis yang dimasukkan ke Knowledge Base. Hapus catatan setelah review. Retensi opsional diproses saat daftar dibuka, disimpan, dan WP-Cron harian.</p><form method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="sanro_ai_review">';
         wp_nonce_field('sanro_ai_review');
         echo '<p><textarea name="question" maxlength="400" rows="3" class="large-text" required></textarea></p><p><label><input type="checkbox" name="confirm_public" required> Tidak mengandung data pribadi atau transaksi.</label></p>';submit_button('Tambah pertanyaan');echo '</form>';
         foreach (self::rows() as $row) {
             echo '<p>'.esc_html($row['question']).'</p><form method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="sanro_ai_review"><input type="hidden" name="delete" value="'.esc_attr($row['id']).'">';wp_nonce_field('sanro_ai_review');submit_button('Hapus setelah review','secondary','submit',false);echo '</form>';
         }
+        SANRO_AI_Conversation::render();
         echo '</div>';
     }
 }

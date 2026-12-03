@@ -4,6 +4,7 @@
   if(!root||!cfg) return;
   const launch=root.querySelector('.sa-launch'), panel=root.querySelector('section'), close=root.querySelector('.sa-close'), log=root.querySelector('.sa-messages'), form=root.querySelector('form'), input=form.querySelector('input'), submit=form.querySelector('button');
   let searching=false, busy=false;
+  const consent=root.querySelector('.sa-review-consent');
   const post=async(url,data)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(url,{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:c.signal});if(!r.ok)throw Error('unavailable');return await r.json();}finally{clearTimeout(t);}};
   const link=(value,title)=>{try{const u=new URL(value,location.href);if(u.origin===location.origin){const a=document.createElement('a');a.href=u.href;a.textContent=title;log.append(a);}}catch(_){}};
   const say=(text)=>{const p=document.createElement('p');p.textContent=text;log.append(p);while(log.children.length>60)log.firstElementChild.remove();log.scrollTop=log.scrollHeight;};
@@ -27,6 +28,22 @@
   root.querySelector('.sa-forget').addEventListener('click',()=>{history=[];try{sessionStorage.removeItem(storageKey);}catch(_){}log.replaceChildren();say('Riwayat tampilan dan FAQ tersimpan telah dihapus.');});
   root.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>{if(busy)return;searching=false;input.value=b.dataset.question;form.requestSubmit();}));
   root.querySelector('.sa-search').addEventListener('click',()=>{searching=true;say('Masukkan nama produk. Jangan masukkan data pribadi.');input.focus();});
+  const showOrder=data=>{const status={pending:'Menunggu pembayaran','on-hold':'Ditahan / menunggu konfirmasi',processing:'Diproses',completed:'Pesanan selesai (pengiriman belum terverifikasi)',cancelled:'Dibatalkan',failed:'Gagal',refunded:'Dikembalikan'};const payment={payment_recorded:'Pembayaran tercatat',paid_status_only:'Status WooCommerce menunjukkan dibayar',not_marked_paid:'Belum ditandai dibayar',refunded:'Dikembalikan'};say('Status pesanan: '+(status[data.order_status]||'Tidak diketahui')+'\nPembayaran: '+(payment[data.payment_status]||'Tidak diketahui')+(data.shipment&&data.shipment.awb&&data.shipment.carrier?'\nKurir: '+String(data.shipment.carrier)+'\nResi: '+String(data.shipment.awb)+'\nStatus kurir belum terverifikasi.':'\nResi belum tersedia.'));};
+  const owned=root.querySelector('.sa-owned');
+  if(owned&&cfg.owned&&cfg.session){
+    const box=document.createElement('form');box.hidden=true;box.className='sa-form';
+    const id=document.createElement('input');id.placeholder='Nomor pesanan';id.setAttribute('aria-label','Nomor pesanan akun');id.inputMode='numeric';id.maxLength=16;id.required=true;id.autocomplete='off';box.append(id);
+    const go=document.createElement('button');go.type='submit';go.textContent='Cek';box.append(go);form.before(box);
+    let pending=false;
+    owned.addEventListener('click',()=>{if(!pending){box.hidden=!box.hidden;id.value='';if(!box.hidden)id.focus();}});
+    box.addEventListener('submit',async e=>{e.preventDefault();if(pending||!(/^[1-9][0-9]{0,15}$/).test(id.value.trim()))return;pending=true;go.disabled=true;
+      const c=new AbortController(),timer=setTimeout(()=>c.abort(),12000),order_id=id.value.trim();id.value='';
+      try{const session=new URL(cfg.session,location.href),endpoint=new URL(cfg.owned,location.href);if(session.origin!==location.origin||endpoint.origin!==location.origin)throw Error('origin');
+        const n=await fetch(session,{method:'POST',credentials:'same-origin',cache:'no-store',body:new URLSearchParams({action:'sanro_ai_session'}),signal:c.signal});if(!n.ok)throw Error('session');const token=await n.json();if(!token.success||typeof token.data?.nonce!=='string')throw Error('session');
+        const r=await fetch(endpoint,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-WP-Nonce':token.data.nonce},body:JSON.stringify({order_id}),signal:c.signal});if(!r.ok)throw Error('order');const data=await r.json();if(!data.order_status||!data.payment_status)throw Error('order');showOrder(data);box.hidden=true;
+      }catch(_){say('Akses pesanan tidak tersedia. Masuk ke akun pembelian atau gunakan verifikasi guest.');if(cfg.account)link(cfg.account,'Akun saya');}finally{clearTimeout(timer);pending=false;go.disabled=false;}
+    });
+  }
   const orderButton=root.querySelector('.sa-order');
   if(orderButton&&cfg.orderStart&&cfg.orderVerify){
     const box=document.createElement('form');box.hidden=true;box.className='sa-form';box.style.flexWrap='wrap';
@@ -38,7 +55,7 @@
     orderButton.addEventListener('click',()=>{if(pending)return;box.hidden=!box.hidden;reset();if(!box.hidden)id.focus();});
     box.addEventListener('submit',async e=>{e.preventDefault();if(pending)return;pending=true;go.disabled=true;
       try{if(!challenge){const data=await post(cfg.orderStart,{order_id:id.value.trim(),identifier:identifier.value.trim()});challenge=data.challenge;if(typeof challenge!=='string'||!(/^[a-f0-9]{64}$/).test(challenge)){reset();throw Error('invalid');}id.value=identifier.value='';id.hidden=identifier.hidden=id.disabled=identifier.disabled=true;otp.hidden=otp.disabled=false;go.textContent='Verifikasi';say('Jika data sesuai, kode dikirim ke email pembelian.');otp.focus();}
-      else {const data=await post(cfg.orderVerify,{challenge,otp:otp.value.trim()});if(!data.order_status||!data.payment_status)throw Error('invalid');const status={pending:'Menunggu pembayaran','on-hold':'Ditahan / menunggu konfirmasi',processing:'Diproses',completed:'Pesanan selesai (pengiriman belum terverifikasi)',cancelled:'Dibatalkan',failed:'Gagal',refunded:'Dikembalikan'};const payment={payment_recorded:'Pembayaran tercatat',paid_status_only:'Status WooCommerce menunjukkan dibayar',not_marked_paid:'Belum ditandai dibayar',refunded:'Dikembalikan'};say('Status pesanan: '+(status[data.order_status]||'Tidak diketahui')+'\nPembayaran: '+(payment[data.payment_status]||'Tidak diketahui')+(data.shipment&&data.shipment.awb&&data.shipment.carrier?'\nKurir: '+String(data.shipment.carrier)+'\nResi: '+String(data.shipment.awb)+'\nStatus kurir belum terverifikasi.':'\nResi belum tersedia.'));reset();box.hidden=true;}}
+      else {const data=await post(cfg.orderVerify,{challenge,otp:otp.value.trim()});if(!data.order_status||!data.payment_status)throw Error('invalid');showOrder(data);reset();box.hidden=true;}}
       catch(_){say('Verifikasi tidak berhasil. Periksa kode atau hubungi WhatsApp CS.');}finally{otp.value='';pending=false;go.disabled=false;}
     });
   }
@@ -65,8 +82,8 @@
     });
   };
   form.addEventListener('submit',async e=>{
-    e.preventDefault();if(busy)return;const q=input.value.trim();if(!q)return;input.value='';
-    if(!searching){const i=cfg.faqs.findIndex(x=>x.q.toLowerCase()===q.toLowerCase());if(i>=0){remember(i);}else {busy=true;submit.disabled=true;try{const data=await post(cfg.knowledge,{query:q});if(data.answer){say(data.answer);if(data.source)link(data.source,data.title||'Sumber informasi');}else say(cfg.refusal||'Informasi belum tersedia. Silakan gunakan FAQ, Cari produk atau WhatsApp CS.');}catch(_){say('Informasi sementara tidak tersedia. Hubungi WhatsApp CS.');}finally{busy=false;submit.disabled=false;}}return;}
+    e.preventDefault();if(busy)return;const q=input.value.trim();if(!q)return;input.value='';const reviewConsent=!!(consent&&consent.checked&&!searching);if(consent)consent.checked=false;
+    if(!searching){const i=cfg.faqs.findIndex(x=>x.q.toLowerCase()===q.toLowerCase());if(i>=0&&!reviewConsent){remember(i);}else {busy=true;submit.disabled=true;try{const data=await post(cfg.knowledge,{query:q,review_consent:reviewConsent});if(data.answer){say(data.answer);if(data.source)link(data.source,data.title||'Sumber informasi');}else say(cfg.refusal||'Informasi belum tersedia. Silakan gunakan FAQ, Cari produk atau WhatsApp CS.');if(reviewConsent)say(data.review_saved?'Catatan evaluasi disimpan.':'Catatan evaluasi tidak disimpan.');}catch(_){say('Informasi sementara tidak tersedia. Hubungi WhatsApp CS.');}finally{busy=false;submit.disabled=false;}}return;}
     searching=false;busy=true;submit.disabled=true;
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
     try{

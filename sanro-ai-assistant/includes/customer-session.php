@@ -1,0 +1,27 @@
+<?php
+defined('ABSPATH') || exit;
+final class SANRO_AI_Customer_Session {
+    static function enabled(): bool {
+        return defined('SANRO_AI_LOGIN_QA')&&SANRO_AI_LOGIN_QA===true&&!empty(SANRO_AI_Settings::get()['enabled'])&&is_ssl();
+    }
+    static function nonce(): void {
+        nocache_headers();
+        if (!self::enabled()||!is_user_logged_in()||($_SERVER['REQUEST_METHOD']??'')!=='POST') wp_send_json_error(['message'=>'Akses tidak tersedia.'],403);
+        $origin=$_SERVER['HTTP_ORIGIN']??'';
+        if ($origin!==''&&(!is_array($parsed=wp_parse_url($origin))||!is_array($home=wp_parse_url(home_url('/')))||SANRO_AI_Knowledge_URL::origin($parsed)!==SANRO_AI_Knowledge_URL::origin($home))) wp_send_json_error(['message'=>'Akses tidak tersedia.'],403);
+        wp_send_json_success(['nonce'=>wp_create_nonce('wp_rest')]);
+    }
+    static function gate($req) {
+        if (!self::enabled()||!is_user_logged_in()||!wp_verify_nonce((string)$req->get_header('X-WP-Nonce'),'wp_rest')) return SANRO_AI_Actions::denied();
+        if (!SANRO_AI_Actions::rate('owned-order',(string)get_current_user_id(),10,60)) return SANRO_AI_Customer::limited();
+        return true;
+    }
+    static function routes(): void {
+        register_rest_route(SANRO_AI_Actions::NS,'/order/owned',['methods'=>'POST','permission_callback'=>[self::class,'gate'],'callback'=>[self::class,'lookup']]);
+    }
+    static function lookup($req) {
+        $b=$req->get_json_params(); $id=is_array($b)?($b['order_id']??null):null;
+        if (!is_string($id)||!preg_match('/\A[1-9][0-9]{0,15}\z/D',$id)) return SANRO_AI_Actions::denied();
+        return SANRO_AI_Actions::owned_order((int)$id);
+    }
+}

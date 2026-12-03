@@ -19,6 +19,11 @@ final class SANRO_AI_Knowledge {
         $body=$req->get_json_params(); $q=is_array($body)?($body['query']??null):null;
         if (!is_string($q)||strlen($q)>160) return new WP_Error('sanro_invalid','Permintaan tidak valid.',['status'=>400]);
         $q=sanitize_text_field($q);
+        $result=self::answer($q);
+        if (($body['review_consent']??false)===true) $result['review_saved']=SANRO_AI_Conversation::record($q,$result,true);
+        return $result;
+    }
+    static function answer(string $q): array {
         foreach (SANRO_AI_Settings::faqs() as $f) {
             if (self::normalize($f['q'])===self::normalize($q)) { SANRO_AI_Metrics::record('faq_hit'); return ['answer'=>$f['a'],'source'=>null]; }
         }

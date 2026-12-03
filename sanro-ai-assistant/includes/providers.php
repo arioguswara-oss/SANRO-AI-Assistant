@@ -30,7 +30,7 @@ final class SANRO_AI_Providers {
         if (!current_user_can('manage_options')) wp_die('Forbidden');
         check_admin_referer('sanro_ai_test');
         $s=SANRO_AI_Settings::get(); $key=defined('SANRO_AI_OPENROUTER_KEY')?(string)SANRO_AI_OPENROUTER_KEY:'';
-        SANRO_AI_Actions::diagnostic(SANRO_AI_Usage::run($s,$key));
+        SANRO_AI_Actions::diagnostic(SANRO_AI_Provider_Plan::run($s,$key));
         wp_safe_redirect(admin_url('admin.php?page=sanro-ai-settings')); exit;
     }
 }

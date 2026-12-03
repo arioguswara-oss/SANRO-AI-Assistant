@@ -54,3 +54,6 @@ V0.7.0-dev: default-OFF grounded public AI QA, verified-order shipment mapping Q
 
 ## Current checkpoint — native cycle 10
 V0.8.0-dev: configurable widget experience, strict scope and optional review retention. [Cycle 10](docs/checkpoints/native-cycle-10.md). 91/91 isolated assertions PASS; production NO-GO.
+
+## Current checkpoint — native cycle 11
+V0.9.0-dev: consented KB review capture, scheduled cleanup, logged-in owned-order QA and synthetic cross-provider plan. [Cycle 11](docs/checkpoints/native-cycle-11.md). 113/113 isolated assertions PASS; production NO-GO.

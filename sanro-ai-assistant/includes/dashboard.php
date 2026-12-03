@@ -14,7 +14,7 @@ final class SANRO_AI_Dashboard {
     static function guard(): void { if (!current_user_can('manage_options')) wp_die('Forbidden'); }
     static function overview(): void {
         self::guard(); $s=SANRO_AI_Settings::get();
-        echo '<div class="wrap"><h1>SANRO AI Assistant '.esc_html(SANRO_AI_VERSION).'</h1><p>Development only. AI pemilih sumber QA: '.(SANRO_AI_Feature_QA::ranker($s)!==null?'ON':'OFF').'.</p><p>Widget: '.($s['enabled']?'ON':'OFF').'</p><p>WooCommerce: '.(function_exists('wc_get_product')?'Terdeteksi':'Tidak terdeteksi').'</p><p>Guest verification: '.(SANRO_AI_Customer::enabled()?'QA ON':'OFF').'</p><p>Tracking: mapping QA configurable; status kurir dan lisensi belum tersedia.</p><p>Riwayat percakapan server belum tersedia; hanya metrik agregat opsional.</p><p><a class="button button-primary" href="'.esc_url(admin_url('admin.php?page=sanro-ai-settings')).'">Pengaturan asisten</a></p></div>';
+        echo '<div class="wrap"><h1>SANRO AI Assistant '.esc_html(SANRO_AI_VERSION).'</h1><p>Development only. AI pemilih sumber QA: '.(SANRO_AI_Feature_QA::ranker($s)!==null?'ON':'OFF').'.</p><p>Widget: '.($s['enabled']?'ON':'OFF').'</p><p>WooCommerce: '.(function_exists('wc_get_product')?'Terdeteksi':'Tidak terdeteksi').'</p><p>Guest verification: '.(SANRO_AI_Customer::enabled()?'QA ON':'OFF').'</p><p>Tracking: mapping QA configurable; status kurir dan lisensi belum tersedia.</p><p>Riwayat KB server QA default OFF, membutuhkan persetujuan per pertanyaan dan retensi aktif.</p><p><a class="button button-primary" href="'.esc_url(admin_url('admin.php?page=sanro-ai-settings')).'">Pengaturan asisten</a></p></div>';
     }
     static function knowledge(): void {
         self::guard();
