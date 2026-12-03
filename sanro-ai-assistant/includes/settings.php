@@ -6,7 +6,7 @@ final class SANRO_AI_Settings {
         return ['enabled'=>false,'name'=>'SANRO Assistant','greeting'=>'Halo! Ada yang bisa kami bantu?',
             'side'=>'right','size'=>50,'radius'=>14,'offset'=>15,'mobile_offset'=>15,'color'=>'#1a1a1a',
             'avatar'=>0,'phone'=>'','wa_message'=>'Halo, saya membutuhkan bantuan.',
-            'faq'=>'','kb_pages'=>'','model'=>','provider_test'=>false];
+            'faq'=>'','kb_pages'=>'','model'=>'','fallback_model'=>'','provider_test'=>false,'ai_daily'=>3,'ai_monthly'=>30];
     }
     static function get(): array { return array_replace(self::defaults(), (array)get_option(self::OPTION,[])); }
     static function phone(string $value): string {
@@ -30,6 +30,9 @@ final class SANRO_AI_Settings {
         $s['faq']=is_string($v['faq']??null)?substr(sanitize_textarea_field($v['faq']),0,12000):'';
         $model=is_string($v['model']??null)?trim($v['model']):'';
         $s['kb_pages']=implode(',',SANRO_AI_Knowledge::ids($v['kb_pages']??''));
+        $s['ai_daily']=max(1,min(20,(int)($v['ai_daily']??3)));
+        $s['ai_monthly']=max(1,min(100,(int)($v['ai_monthly']??30)));
+        $s['fallback_model']=SANRO_AI_Usage::free_model($v['fallback_model']??null)?trim($v['fallback_model']):'';
         $s['model']=preg_match('~\A[a-z0-9._-]+/[a-z0-9._-]+:free\z~D',$model)?$model:'';
         return $s;
     }
@@ -44,13 +47,13 @@ final class SANRO_AI_Settings {
             echo '<p><label><input type="checkbox" name="'.esc_attr($o.'['.$k.']').'" value="1" '.checked($s[$k],true,false).'> '.esc_html($label).'</label></p>';
         }
         echo '<p><label>Posisi <select name="'.esc_attr($o.'[side]').'"><option value="right" '.selected($s['side'],'right',false).'>Kanan</option><option value="left" '.selected($s['side'],'left',false).'>Kiri</option></select></label></p>';
-        foreach (['name'=>'Nama','greeting'=>'Salam','color'=>'Warna HEX','avatar'=>'ID attachment logo','size'=>'Ukuran launcher','radius'=>'Radius','offset'=>'Offset desktop','mobile_offset'=>'Offset mobile','phone'=>'WhatsApp Indonesia','wa_message'=>'Pesan WhatsApp','kb_pages'=>'ID halaman publik Knowledge Base (pisahkan koma)','model'=>'OpenRouter model ID (:free)'] as $k=>$label) {
+        foreach (['name'=>'Nama','greeting'=>'Salam','color'=>'Warna HEX','avatar'=>'ID attachment logo','size'=>'Ukuran launcher','radius'=>'Radius','offset'=>'Offset desktop','mobile_offset'=>'Offset mobile','phone'=>'WhatsApp Indonesia','wa_message'=>'Pesan WhatsApp','kb_pages'=>'ID halaman publik Knowledge Base (pisahkan koma)','model'=>'OpenRouter model utama (:free)','fallback_model'=>'OpenRouter model cadangan (:free)','ai_daily'=>'Batas percobaan AI per hari (UTC)','ai_monthly'=>'Batas percobaan AI per bulan (UTC)'] as $k=>$label) {
             echo '<p><label>'.esc_html($label).'<br><input class="regular-text" name="'.esc_attr($o.'['.$k.']').'" value="'.esc_attr((string)$s[$k]).'"></label></p>';
         }
         echo '<p><label>FAQ publik (satu baris per pertanyaan | jawaban)<br><textarea rows="6" class="large-text" name="'.esc_attr($o.'[faq]').'">'.esc_textarea($s['faq']).'</textarea></label></p>';
-        submit_button(); echo '</form><h2>AI Provider — OpenRouter</h2><p>Key server-side: SANRO_AI_OPENROUTER_KEY di wp-config.php. Model harus berakhiran :free; jangan aktifkan sebelum memeriksa ketentuan model dan privasi. Tes hanya mengirim prompt sintetis.</p>';
+        submit_button(); echo '</form><h2>AI Provider — OpenRouter</h2><p>Key server-side: SANRO_AI_OPENROUTER_KEY di wp-config.php. Model harus berakhiran :free; jangan aktifkan sebelum memeriksa ketentuan model dan privasi. Tes hanya mengirim prompt sintetis. Model utama dahulu, cadangan maksimal satu kali. Paid fallback OFF.</p>';
         echo '<form method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="sanro_ai_test">';
-        wp_nonce_field('sanro_ai_test'); submit_button('Test Connection','secondary'); echo '</form><h2>Diagnostics</h2>';
+        wp_nonce_field('sanro_ai_test'); submit_button('Test Connection','secondary'); echo '</form><h2>Penggunaan AI — reservasi percobaan (UTC)</h2><p>'.esc_html((string)SANRO_AI_Usage::count('day')).' / '.esc_html((string)$s['ai_daily']).' hari ini; '.esc_html((string)SANRO_AI_Usage::count('month')).' / '.esc_html((string)$s['ai_monthly']).' bulan ini. Bukan laporan token aktual atau tagihan provider.</p><h2>Diagnostics</h2>';
         foreach (array_reverse((array)get_option('sanro_ai_diag',[])) as $event) {
             if (is_array($event) && isset($event['time'],$event['event'])) echo '<p>'.esc_html(gmdate('Y-m-d H:i:s',(int)$event['time']).' UTC — '.$event['event']).'</p>';
         }

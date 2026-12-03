@@ -16,3 +16,5 @@
 #sanro-ai-panel .sa-form button{background:var(--sa-color);color:white;border:0;border-radius:8px;margin:0;padding:6px 12px;text-transform:none}
 #sanro-ai-panel small{text-align:center;padding:4px;color:#666}
 @media(max-width:767px){#sanro-ai-widget{bottom:calc(var(--sa-mobile) + env(safe-area-inset-bottom,0px))}#sanro-ai-panel{height:min(75dvh,calc(100dvh - var(--sa-mobile) - env(safe-area-inset-bottom,0px) - var(--sa-size) - 22px));width:min(360px,calc(100vw - 2 * var(--sa-offset)))}}
+
+#sanro-ai-panel .sa-estimate{display:grid;gap:6px;padding:8px;border:1px solid #ddd;border-radius:8px;margin:4px 0}#sanro-ai-panel .sa-estimate label{display:grid;gap:2px}#sanro-ai-panel .sa-estimate select,#sanro-ai-panel .sa-estimate input{width:100%;min-width:0;font-size:16px;margin:0}#sanro-ai-panel .sa-estimate button{padding:8px;background:var(--sa-color);color:#fff;border:0;border-radius:8px;margin:0}#sanro-ai-panel details{margin:6px 0}#sanro-ai-panel summary{cursor:pointer}

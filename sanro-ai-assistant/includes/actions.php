@@ -27,7 +27,7 @@ final class SANRO_AI_Actions {
         return $n!==null && (int)$n<=$max;
     }
     static function diagnostic(string $event): void {
-        if (!in_array($event,['provider_ok','provider_denied','provider_failed','provider_rate'],true)) return;
+        if (!in_array($event,['provider_ok','provider_denied','provider_failed','provider_rate','provider_circuit'],true)) return;
         $items=(array)get_option('sanro_ai_diag',[]);
         $items=array_values(array_filter($items,static fn($e)=>is_array($e)&&isset($e['time'])&&$e['time']>=time()-86400));
         $items[]=['time'=>time(),'event'=>$event];
@@ -67,7 +67,7 @@ final class SANRO_AI_Actions {
             if (!$p||$p->get_status()!=='publish'||$p->get_catalog_visibility()!=='visible'||get_post_field('post_password',$id)!=='') continue;
             $price=SANRO_AI_Catalog::price($p);
             $result[]=['product_id'=>(int)$id,'name'=>$p->get_name(),'stock'=>$p->get_stock_status(),'url'=>$p->get_permalink(),
-                'variations'=>$price['price_type']==='woocommerce'?SANRO_AI_Catalog::variations($p):[]]+$price;
+                'variations'=>$price['price_type']==='woocommerce'?SANRO_AI_Catalog::variations($p):[],'studio_sizes'=>$price['price_type']==='studio_estimate'?array_slice(array_keys((array)(SANRO_AI_Catalog::studio_config((int)$id)['pricing']['table']??[])),0,30):[]]+$price;
         }
         return ['products'=>$result];
     }

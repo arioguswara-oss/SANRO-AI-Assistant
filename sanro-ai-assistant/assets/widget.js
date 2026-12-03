@@ -11,7 +11,20 @@
   launch.addEventListener('click',()=>toggle(panel.hidden));
   close.addEventListener('click',()=>toggle(false));
   root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)toggle(false);});
-  root.querySelectorAll('[data-faq]').forEach(b=>b.addEventListener('click',()=>{const f=cfg.faqs[Number(b.dataset.faq)];if(f){say(f.q);say(f.a);}}));
+  // Store only indexes and exact approved FAQ text fingerprints, never chat/order inputs or price snapshots.
+  const storageKey='sanro-ai-faq-v1:'+location.pathname.split('/').slice(0,1).join('/');
+  let history=[];
+  const fingerprint=f=>JSON.stringify([f.q,f.a]);
+  try {
+    const saved=JSON.parse(sessionStorage.getItem(storageKey)||'null');
+    if(saved&&Number.isFinite(saved.time)&&Date.now()-saved.time>=0&&Date.now()-saved.time<1800000&&Array.isArray(saved.items)){
+      history=saved.items.slice(-10).filter(x=>Number.isInteger(x.i)&&cfg.faqs[x.i]&&x.f===fingerprint(cfg.faqs[x.i]));
+      history.forEach(x=>{const f=cfg.faqs[x.i];say(f.q);say(f.a);});
+    }
+  }catch(_){}
+  const remember=(i)=>{const f=cfg.faqs[i];if(!f)return;say(f.q);say(f.a);history.push({i,f:fingerprint(f)});history=history.slice(-10);try{sessionStorage.setItem(storageKey,JSON.stringify({time:Date.now(),items:history}));}catch(_){}};
+  root.querySelectorAll('[data-faq]').forEach(b=>b.addEventListener('click',()=>remember(Number(b.dataset.faq))));
+  root.querySelector('.sa-forget').addEventListener('click',()=>{history=[];try{sessionStorage.removeItem(storageKey);}catch(_){}say('Riwayat FAQ tersimpan telah dihapus.');});
   root.querySelector('.sa-search').addEventListener('click',()=>{searching=true;say('Masukkan nama produk. Jangan masukkan data pribadi.');input.focus();});
   const orderButton=root.querySelector('.sa-order');
   if(orderButton&&cfg.orderStart&&cfg.orderVerify){
@@ -28,9 +41,31 @@
       catch(_){say('Verifikasi tidak berhasil. Periksa kode atau hubungi WhatsApp CS.');}finally{otp.value='';pending=false;go.disabled=false;}
     });
   }
+  const stockText=s=>({instock:'Tersedia',outofstock:'Stok habis',onbackorder:'Backorder'}[s]||'Stok belum tersedia');
+  const idr=n=>'Rp '+new Intl.NumberFormat('id-ID').format(n);
+  const showProduct=p=>{
+    say(p.name+' — '+(p.price||'Harga belum tersedia')+' — '+stockText(p.stock));link(p.url,'Lihat produk');
+    if(Array.isArray(p.variations)&&p.variations.length){
+      const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Lihat variasi (maks. 20)';details.append(summary);
+      p.variations.slice(0,20).forEach(v=>{const line=document.createElement('p');line.textContent=Object.entries(v.attributes||{}).map(([k,x])=>k.replace(/^attribute_(pa_)?/,'')+': '+(x||'Semua')).join(', ')+' — '+(v.price||'Harga belum tersedia')+' — '+stockText(v.stock);details.append(line);});log.append(details);
+    }
+    if(p.price_type!=='studio_estimate'||!cfg.estimate||!Array.isArray(p.studio_sizes)||!p.studio_sizes.length||!Number.isSafeInteger(p.product_id))return;
+    const details=document.createElement('details'),summary=document.createElement('summary');summary.textContent='Estimasi harga custom';details.append(summary);
+    const f=document.createElement('form');f.className='sa-estimate';
+    const select=(label,values)=>{const l=document.createElement('label');l.textContent=label;const x=document.createElement('select');values.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v||'Tidak dicetak';x.append(o);});l.append(x);f.append(l);return x;};
+    const size=select('Ukuran pakaian',p.studio_sizes.map(String)),front=select('Cetak depan',['','A6','A5','A4','A3','A3+']),back=select('Cetak belakang',['','A6','A5','A4','A3','A3+']);front.value='A5';
+    const label=document.createElement('label');label.textContent='Jumlah';const qty=document.createElement('input');qty.type='number';qty.min='1';qty.max='999';qty.step='1';qty.value='1';qty.required=true;label.append(qty);f.append(label);
+    const button=document.createElement('button');button.type='submit';button.textContent='Hitung estimasi';f.append(button);
+    const result=document.createElement('p');result.setAttribute('role','status');f.append(result);details.append(f);log.append(details);
+    let pending=false;f.addEventListener('submit',async e=>{e.preventDefault();if(pending)return;const quantity=Number(qty.value);if(!Number.isInteger(quantity)||quantity<1||quantity>999||(!front.value&&!back.value)){result.textContent='Pilih sisi cetak dan jumlah yang valid.';return;}
+      pending=true;button.disabled=true;result.textContent='Menghitung…';
+      try{const q=await post(cfg.estimate,{product_id:p.product_id,size:size.value,front:front.value||null,back:back.value||null,quantity});if(q.currency!=='IDR'||q.price_type!=='studio_estimate'||!Number.isSafeInteger(q.unit_price)||!Number.isSafeInteger(q.total)||q.quantity!==quantity)throw Error('invalid');result.textContent=idr(q.unit_price)+' / pcs × '+quantity+' = '+idr(q.total)+'. '+String(q.notice||'Estimasi, bukan harga checkout.');}
+      catch(_){result.textContent='Estimasi tidak tersedia. Gunakan editor desain atau WhatsApp CS.';}finally{pending=false;button.disabled=false;}
+    });
+  };
   form.addEventListener('submit',async e=>{
     e.preventDefault();if(busy)return;const q=input.value.trim();if(!q)return;input.value='';
-    if(!searching){const f=cfg.faqs.find(x=>x.q.toLowerCase()===q.toLowerCase());if(f){say(f.q);say(f.a);}else {busy=true;submit.disabled=true;try{const data=await post(cfg.knowledge,{query:q});if(data.answer){say(data.answer);if(data.source)link(data.source,data.title||'Sumber informasi');}else say('Informasi belum tersedia. Silakan gunakan FAQ, Cari produk atau WhatsApp CS.');}catch(_){say('Informasi sementara tidak tersedia. Hubungi WhatsApp CS.');}finally{busy=false;submit.disabled=false;}}return;}
+    if(!searching){const i=cfg.faqs.findIndex(x=>x.q.toLowerCase()===q.toLowerCase());if(i>=0){remember(i);}else {busy=true;submit.disabled=true;try{const data=await post(cfg.knowledge,{query:q});if(data.answer){say(data.answer);if(data.source)link(data.source,data.title||'Sumber informasi');}else say('Informasi belum tersedia. Silakan gunakan FAQ, Cari produk atau WhatsApp CS.');}catch(_){say('Informasi sementara tidak tersedia. Hubungi WhatsApp CS.');}finally{busy=false;submit.disabled=false;}}return;}
     searching=false;busy=true;submit.disabled=true;
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
     try{
@@ -38,7 +73,7 @@
       if(!res.ok)throw Error('unavailable');
       const data=await res.json();if(!Array.isArray(data.products))throw Error('invalid');
       if(!data.products.length)say('Produk tidak ditemukan.');
-      data.products.forEach(p=>{say(p.name+' — '+(p.price||'Harga belum tersedia')+' — '+({instock:'Tersedia',outofstock:'Stok habis',onbackorder:'Backorder'}[p.stock]||'Stok belum tersedia'));try{const url=new URL(p.url,location.href);if(url.origin===location.origin){const a=document.createElement('a');a.href=url.href;a.textContent='Lihat produk';log.append(a);}}catch(_){}});
+      data.products.forEach(showProduct);
     }catch(_){say('Katalog sementara tidak tersedia. Hubungi WhatsApp CS.');}
     finally{clearTimeout(timer);busy=false;submit.disabled=false;}
   });

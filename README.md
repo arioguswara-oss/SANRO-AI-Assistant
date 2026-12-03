@@ -39,3 +39,6 @@ Development candidate V0.2.0-dev: gated customer OTP flow and approved WordPress
 
 ## Current checkpoint — native cycle 03
 V0.3.0-dev adds Studio-aware catalog prices, bounded regular variation output and native tariff estimate endpoint. See [cycle 03](docs/checkpoints/native-cycle-03.md). No production release.
+
+## Current checkpoint — native cycle 04
+V0.4.0-dev: corrected settings parse defect, widget Studio estimate and regular variations, tab-local approved FAQ persistence, admin-only free-model priority/circuit/usage caps. [Cycle 04](docs/checkpoints/native-cycle-04.md). No production or public AI inference.
