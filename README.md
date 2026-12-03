@@ -51,3 +51,6 @@ V0.6.0-dev adds conservative lexical retrieval, source-selection response interf
 
 ## Current checkpoint — native cycle 09
 V0.7.0-dev: default-OFF grounded public AI QA, verified-order shipment mapping QA and widget history clearing. [Cycle 09](docs/checkpoints/native-cycle-09.md). 77/77 isolated tests PASS; no production readiness.
+
+## Current checkpoint — native cycle 10
+V0.8.0-dev: configurable widget experience, strict scope and optional review retention. [Cycle 10](docs/checkpoints/native-cycle-10.md). 91/91 isolated assertions PASS; production NO-GO.

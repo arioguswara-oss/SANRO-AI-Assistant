@@ -25,6 +25,7 @@
   const remember=(i)=>{const f=cfg.faqs[i];if(!f)return;say(f.q);say(f.a);history.push({i,f:fingerprint(f)});history=history.slice(-10);try{sessionStorage.setItem(storageKey,JSON.stringify({time:Date.now(),items:history}));}catch(_){}};
   root.querySelectorAll('[data-faq]').forEach(b=>b.addEventListener('click',()=>remember(Number(b.dataset.faq))));
   root.querySelector('.sa-forget').addEventListener('click',()=>{history=[];try{sessionStorage.removeItem(storageKey);}catch(_){}log.replaceChildren();say('Riwayat tampilan dan FAQ tersimpan telah dihapus.');});
+  root.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>{if(busy)return;searching=false;input.value=b.dataset.question;form.requestSubmit();}));
   root.querySelector('.sa-search').addEventListener('click',()=>{searching=true;say('Masukkan nama produk. Jangan masukkan data pribadi.');input.focus();});
   const orderButton=root.querySelector('.sa-order');
   if(orderButton&&cfg.orderStart&&cfg.orderVerify){
@@ -65,7 +66,7 @@
   };
   form.addEventListener('submit',async e=>{
     e.preventDefault();if(busy)return;const q=input.value.trim();if(!q)return;input.value='';
-    if(!searching){const i=cfg.faqs.findIndex(x=>x.q.toLowerCase()===q.toLowerCase());if(i>=0){remember(i);}else {busy=true;submit.disabled=true;try{const data=await post(cfg.knowledge,{query:q});if(data.answer){say(data.answer);if(data.source)link(data.source,data.title||'Sumber informasi');}else say('Informasi belum tersedia. Silakan gunakan FAQ, Cari produk atau WhatsApp CS.');}catch(_){say('Informasi sementara tidak tersedia. Hubungi WhatsApp CS.');}finally{busy=false;submit.disabled=false;}}return;}
+    if(!searching){const i=cfg.faqs.findIndex(x=>x.q.toLowerCase()===q.toLowerCase());if(i>=0){remember(i);}else {busy=true;submit.disabled=true;try{const data=await post(cfg.knowledge,{query:q});if(data.answer){say(data.answer);if(data.source)link(data.source,data.title||'Sumber informasi');}else say(cfg.refusal||'Informasi belum tersedia. Silakan gunakan FAQ, Cari produk atau WhatsApp CS.');}catch(_){say('Informasi sementara tidak tersedia. Hubungi WhatsApp CS.');}finally{busy=false;submit.disabled=false;}}return;}
     searching=false;busy=true;submit.disabled=true;
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
     try{

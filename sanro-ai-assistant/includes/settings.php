@@ -6,7 +6,7 @@ final class SANRO_AI_Settings {
         return ['enabled'=>false,'name'=>'SANRO Assistant','greeting'=>'Halo! Ada yang bisa kami bantu?',
             'side'=>'right','size'=>50,'radius'=>14,'offset'=>15,'mobile_offset'=>15,'color'=>'#1a1a1a',
             'avatar'=>0,'phone'=>'','wa_message'=>'Halo, saya membutuhkan bantuan.',
-            'faq'=>'','kb_pages'=>'','model'=>'','fallback_model'=>'','provider_test'=>false,'ai_daily'=>3,'ai_monthly'=>30,'metrics_enabled'=>false,'gemini_model'=>'','ai_public_qa'=>false,'shipment_verified'=>false,'shipment_awb'=>'','shipment_carrier'=>''];
+            'faq'=>'','kb_pages'=>'','model'=>'','fallback_model'=>'','provider_test'=>false,'ai_daily'=>3,'ai_monthly'=>30,'metrics_enabled'=>false,'gemini_model'=>'','ai_public_qa'=>false,'shipment_verified'=>false,'shipment_awb'=>'','shipment_carrier'=>'']+(class_exists('SANRO_AI_Experience')?SANRO_AI_Experience::defaults():[]);
     }
     static function get(): array { return array_replace(self::defaults(), (array)get_option(self::OPTION,[])); }
     static function phone(string $value): string {
@@ -38,7 +38,7 @@ final class SANRO_AI_Settings {
         $s['gemini_model']=SANRO_AI_Gemini::valid_model($gm)?$gm:'';
         $s['shipment_awb']=SANRO_AI_Feature_QA::meta_key($v['shipment_awb']??null,'awb');
         $s['shipment_carrier']=SANRO_AI_Feature_QA::meta_key($v['shipment_carrier']??null,'carrier');
-        return $s;
+        return array_replace($s,SANRO_AI_Experience::clean($v));
     }
     static function register(): void { register_setting('sanro_ai',self::OPTION,['type'=>'array','sanitize_callback'=>[self::class,'clean'],'default'=>self::defaults()]); }
     static function menu(): void { add_menu_page('SANRO AI Assistant','SANRO AI','manage_options','sanro-ai',[self::class,'page'],'dashicons-format-chat'); }
@@ -55,6 +55,7 @@ final class SANRO_AI_Settings {
             echo '<p><label>'.esc_html($label).'<br><input class="regular-text" name="'.esc_attr($o.'['.$k.']').'" value="'.esc_attr((string)$s[$k]).'"></label></p>';
         }
         echo '<p><label>FAQ publik (satu baris per pertanyaan | jawaban)<br><textarea rows="6" class="large-text" name="'.esc_attr($o.'[faq]').'">'.esc_textarea($s['faq']).'</textarea></label></p>';
+        SANRO_AI_Experience::fields($s,$o);
         submit_button(); echo '</form><h2>AI Provider — OpenRouter</h2><p>Key server-side: SANRO_AI_OPENROUTER_KEY di wp-config.php. Model harus berakhiran :free; jangan aktifkan sebelum memeriksa ketentuan model dan privasi. Tes hanya mengirim prompt sintetis. Model utama dahulu, cadangan maksimal satu kali. Paid fallback OFF.</p>';
         echo '<form method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="sanro_ai_test">';
         wp_nonce_field('sanro_ai_test'); submit_button('Test Connection','secondary'); echo '</form><h2>Gemini — synthetic QA</h2><p>OFF kecuali SANRO_AI_GEMINI_FREE_QA=true dan key server-side tersedia. Verifikasi billing dan terms terlebih dahulu. Tidak ada fallback otomatis.</p><form method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="sanro_ai_gemini_test">'; wp_nonce_field('sanro_ai_gemini_test'); submit_button('Test Gemini','secondary'); echo '</form><h2>Penggunaan AI — reservasi percobaan (UTC)</h2><p>'.esc_html((string)SANRO_AI_Usage::count('day')).' / '.esc_html((string)$s['ai_daily']).' hari ini; '.esc_html((string)SANRO_AI_Usage::count('month')).' / '.esc_html((string)$s['ai_monthly']).' bulan ini. Bukan laporan token aktual atau tagihan provider.</p><h2>Diagnostics</h2>';

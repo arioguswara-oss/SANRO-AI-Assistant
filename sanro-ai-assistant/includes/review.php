@@ -5,7 +5,10 @@ final class SANRO_AI_Review {
     const OPTION='sanro_ai_review_v1';
     static function rows(): array {
         $rows=(array)get_option(self::OPTION,[]);
-        return array_values(array_filter($rows,static fn($x)=>is_array($x)&&isset($x['id'],$x['question'],$x['created'])&&is_string($x['question'])));
+        $valid=array_values(array_filter($rows,static fn($x)=>is_array($x)&&isset($x['id'],$x['question'],$x['created'])&&is_string($x['question'])));
+        $active=SANRO_AI_Experience::review_active($valid,(int)(SANRO_AI_Settings::get()['review_days']??0),time());
+        if ($active!==$rows) update_option(self::OPTION,$active,false);
+        return $active;
     }
     static function save(): void {
         if (!current_user_can('manage_options')) wp_die('Forbidden');
@@ -27,7 +30,7 @@ final class SANRO_AI_Review {
     }
     static function page(): void {
         if (!current_user_can('manage_options')) wp_die('Forbidden');
-        echo '<div class="wrap"><h1>Conversation Review — daftar evaluasi manual</h1><p>Belum merekam percakapan pelanggan otomatis. Catat hanya pertanyaan umum yang telah dihapus identitasnya. Tidak ada jawaban otomatis yang dimasukkan ke Knowledge Base. Hapus catatan setelah review.</p><form method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="sanro_ai_review">';
+        echo '<div class="wrap"><h1>Conversation Review — daftar evaluasi manual</h1><p>Belum merekam percakapan pelanggan otomatis. Catat hanya pertanyaan umum yang telah dihapus identitasnya. Tidak ada jawaban otomatis yang dimasukkan ke Knowledge Base. Hapus catatan setelah review. Retensi opsional diproses ketika daftar dibuka atau disimpan; bukan penghapusan terjadwal.</p><form method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="sanro_ai_review">';
         wp_nonce_field('sanro_ai_review');
         echo '<p><textarea name="question" maxlength="400" rows="3" class="large-text" required></textarea></p><p><label><input type="checkbox" name="confirm_public" required> Tidak mengandung data pribadi atau transaksi.</label></p>';submit_button('Tambah pertanyaan');echo '</form>';
         foreach (self::rows() as $row) {

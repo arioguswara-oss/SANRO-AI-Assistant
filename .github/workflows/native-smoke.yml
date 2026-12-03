@@ -26,3 +26,4 @@ jobs:
       - run: php tests/knowledge-grounding-smoke.php
       - run: php tests/retrieval-response-smoke.php
       - run: php tests/feature-qa-smoke.php
+      - run: php tests/experience-smoke.php
