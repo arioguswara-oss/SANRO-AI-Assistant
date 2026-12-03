@@ -36,6 +36,8 @@ $GLOBALS['posts'][0]->post_content=str_repeat('a',11999).'😀 informasi setelah
 check(strlen($boundary[0]['search_text'])<=12000&&preg_match('//u',$boundary[0]['search_text'])===1,'source byte bound does not split a multibyte character');
 $GLOBALS['posts'][0]->ID=10;$GLOBALS['posts'][0]->post_content='Public content.';$GLOBALS['settings']['kb_pages']='10';$GLOBALS['bad_permalink']=true;
 check(SANRO_AI_Knowledge::sources()===[],'filtered permalink outside the storefront origin is rejected as a public source');
+$GLOBALS['bad_permalink']=false;check(SANRO_AI_Knowledge::public_page_ids()===[10],'readiness counts pages with a usable same-origin permalink');
+$GLOBALS['bad_permalink']=true;check(SANRO_AI_Knowledge::public_page_ids()===[],'readiness excludes public pages with a filtered external permalink');
 $GLOBALS['settings']['kb_pages']=implode(',',range(1,80));$GLOBALS['approved']=range(31,60);$GLOBALS['posts']=[];
 SANRO_AI_Knowledge::sources();check(count($GLOBALS['query']['post__in'])===60&&$GLOBALS['query']['posts_per_page']===60,'approved page limit remains 60');
 check(SANRO_AI_Knowledge::public_page_ids()===[]&&$GLOBALS['query']['fields']==='ids'&&$GLOBALS['query']['has_password']===false,'readiness query exposes only published unprotected pages and requests IDs only');

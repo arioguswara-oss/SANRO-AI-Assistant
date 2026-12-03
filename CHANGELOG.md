@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.26-dev — Cycle 51
+- Align Knowledge Base readiness with source serving by requiring a usable same-origin permalink in addition to public/unprotected page status.
+- Add synthetic positive/negative readiness cases for permalink filters.
+
 ## 0.10.25-dev — Cycle 50
 - Localize recognized statuses in the logged-in customer's recent-order suggestions.
 - Render unsupported/custom status values as a generic Unknown label, matching the normalized order snapshot behavior.

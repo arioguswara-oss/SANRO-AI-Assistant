@@ -174,4 +174,7 @@ Development QA build **V0.10.23-dev** disables Conversation Review storage when 
 Development QA build **V0.10.24-dev** deduplicates and sorts normalized cached tracking history, retaining its ten newest validated events. Weighted implementation completion was **75.00%** (75% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 49 checkpoint](docs/checkpoints/native-cycle-49.md).
 
 ## Current checkpoint — native cycle 50
-Development QA build **V0.10.25-dev** localizes known statuses in recent-order suggestions and hides unknown/custom values behind a generic label. Weighted implementation completion is **75.30%** (75% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 50 checkpoint](docs/checkpoints/native-cycle-50.md).
+Development QA build **V0.10.25-dev** localizes known statuses in recent-order suggestions and hides unknown/custom values behind a generic label. Weighted implementation completion was **75.30%** (75% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 50 checkpoint](docs/checkpoints/native-cycle-50.md).
+
+## Current checkpoint — native cycle 51
+Development QA build **V0.10.26-dev** counts only published Knowledge Base pages with a same-origin permalink as source-ready. Weighted implementation completion is **75.65%** (76% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 51 checkpoint](docs/checkpoints/native-cycle-51.md).

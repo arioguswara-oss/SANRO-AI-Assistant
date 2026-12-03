@@ -11,7 +11,9 @@ final class SANRO_AI_Knowledge {
     static function public_page_ids(): array {
         $ids=self::configured_ids(); if (!$ids) return [];
         $found=get_posts(['post_type'=>'page','post_status'=>'publish','post__in'=>$ids,'posts_per_page'=>count($ids),'fields'=>'ids','orderby'=>'post__in','has_password'=>false,'no_found_rows'=>true,'suppress_filters'=>true,'update_post_meta_cache'=>false,'update_post_term_cache'=>false]);
-        return array_values(array_intersect($ids,array_map('absint',(array)$found)));
+        $public=array_values(array_intersect($ids,array_map('absint',(array)$found)));
+        if (!class_exists('SANRO_AI_Catalog')) return [];
+        return array_values(array_filter($public,static fn($id)=>SANRO_AI_Catalog::public_url(get_permalink($id))!==''));
     }
     static function normalize(string $value): string {
         return strtolower(trim(preg_replace('/\s+/',' ',$value)));
