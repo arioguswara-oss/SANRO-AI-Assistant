@@ -1,0 +1,296 @@
+{
+  "branch": "develop",
+  "baseline": "887daa2da64c79667972add23b3b838be28f85ca",
+  "source_commit": "36f9f53b68db883d0a588e690cbeadebd2975887",
+  "tree": "1287ac7bd44c4d8cc35afdca1aee452ca5cc2da6",
+  "uploaded_files_verified": 57,
+  "historical_archives_restored": 14,
+  "non_force_update": true,
+  "checks": [
+    {
+      "path": "CHANGELOG.md",
+      "git_blob_sha": "9d3aa2ef775e4ace51b7c4417fd89dcd473545fb",
+      "remote_matches": true
+    },
+    {
+      "path": "README.md",
+      "git_blob_sha": "397447d1a1e7320e4ea8671bf29137c69c27948c",
+      "remote_matches": true
+    },
+    {
+      "path": "dist/SHA256SUMS",
+      "git_blob_sha": "f2f651c6ec8807d9debe6cc141e2952861b70467",
+      "remote_matches": true
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.11.0-dev-qa.zip",
+      "git_blob_sha": "eab2b685395ff3be612fd4177aaa78c8e555435f",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/acceptance-cycle-83.md",
+      "git_blob_sha": "8dd2c0b0f9f2c750c5f6612e743749eef7ebb049",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/audit-cycle-83.md",
+      "git_blob_sha": "dccfd6a9b0350ce6dc2af088b79713e7e2ca056a",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-83-baseline-integrity.json",
+      "git_blob_sha": "fdcad5bef0a40a2752ad2667fdbdb02cfdf566e2",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-83-package.json",
+      "git_blob_sha": "69e2b96bf025171e778cea67ec3e94ff0bb4cf07",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-83-static.json",
+      "git_blob_sha": "cb4a6d91033c0ae2c999bc5730f171e9937c9395",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/feature-matrix-v1.md",
+      "git_blob_sha": "5962ebde560fc77e889f4cbb916285077f09b628",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/install-qa.md",
+      "git_blob_sha": "41d64b1efab63f7048815a95a71b5346ef01bbf6",
+      "remote_matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/includes/actions.php",
+      "git_blob_sha": "7c182a5d7febbc7b3d43c286f5d7e0a2a3a6dd5e",
+      "remote_matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/includes/customer-session.php",
+      "git_blob_sha": "c718637bbd52627b68d2f98607f5233272e9982d",
+      "remote_matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/includes/feature-qa.php",
+      "git_blob_sha": "21abe97d09b68d8cb6bf890ebfeca4cedc3d15fb",
+      "remote_matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/includes/gemini.php",
+      "git_blob_sha": "1a1577c92c15db10ef683094addec959e618f7f7",
+      "remote_matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/includes/knowledge.php",
+      "git_blob_sha": "5114883c1b822e507886b6e01514bcf4d30f590d",
+      "remote_matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/includes/license.php",
+      "git_blob_sha": "12a8963ab8b426ed79b0785097ba18f25fda512d",
+      "remote_matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/includes/provider-plan.php",
+      "git_blob_sha": "9927372dc826afb6807a3b9d57fdd319bf3496d3",
+      "remote_matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/includes/providers.php",
+      "git_blob_sha": "5dbd9bb9dc09de93c0f9382e8806bfa1d85ba9da",
+      "remote_matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/includes/response.php",
+      "git_blob_sha": "93ec8e3052f5070b6c4439d25656445d89221891",
+      "remote_matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/includes/router.php",
+      "git_blob_sha": "8dca4e9730eb44331b2027e88a6ee25d752df8c7",
+      "remote_matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/includes/schema.php",
+      "git_blob_sha": "ccb1005700ad18411c2d7bb958906b52fbf12d41",
+      "remote_matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/includes/settings.php",
+      "git_blob_sha": "bd8406748e5b6bf911f2c4d84f454ec0cd55f291",
+      "remote_matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/includes/tracking-cache.php",
+      "git_blob_sha": "60faff6ae62f22ff14fdad71331c6a1edb5b0a85",
+      "remote_matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/includes/tracking-engine.php",
+      "git_blob_sha": "d17ffc76b539bf3cf01af93f7c67d9bae9ce2770",
+      "remote_matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/readme.txt",
+      "git_blob_sha": "2b9d4e624d99c293e84f6d88921139a8c54145b7",
+      "remote_matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/sanro-ai-assistant.php",
+      "git_blob_sha": "5b45dd76a48026cfab78d06b2dd7193d07fe1819",
+      "remote_matches": true
+    },
+    {
+      "path": "scripts/build-dev.sh",
+      "git_blob_sha": "200ef51d80917d69e3ff6de0fb3c527489b7aa3f",
+      "remote_matches": true
+    },
+    {
+      "path": "scripts/build-qa.py",
+      "git_blob_sha": "84470aeeda00f1e195818dd136b7b957c2246782",
+      "remote_matches": true
+    },
+    {
+      "path": "scripts/qa-static.py",
+      "git_blob_sha": "b7572b536d1c6239f6a336d364670fe994f6d84a",
+      "remote_matches": true
+    },
+    {
+      "path": "tests/admin-assets-smoke.php",
+      "git_blob_sha": "ba9a50a367cc496d835e84bce7bca8f2f2b5b5c1",
+      "remote_matches": true
+    },
+    {
+      "path": "tests/conversation-session-router-smoke.php",
+      "git_blob_sha": "69805119c453addcd1458e690eb579f96b4cd687",
+      "remote_matches": true
+    },
+    {
+      "path": "tests/feature-qa-smoke.php",
+      "git_blob_sha": "0b43783a715980003bf08460e1eb92f5466e7aa0",
+      "remote_matches": true
+    },
+    {
+      "path": "tests/functional-router-e2e-smoke.php",
+      "git_blob_sha": "6fa063d4d9cf63153a9b615d33c6802844da9ff7",
+      "remote_matches": true
+    },
+    {
+      "path": "tests/functional-tracking-e2e-smoke.php",
+      "git_blob_sha": "9d1e3bb0e518afb3b0fa29fd935c40cb102912c9",
+      "remote_matches": true
+    },
+    {
+      "path": "tests/gemini-provider-synthetic-smoke.php",
+      "git_blob_sha": "d94195436a72000dd49223f5f76fa84568c7f00b",
+      "remote_matches": true
+    },
+    {
+      "path": "tests/license-identity-smoke.php",
+      "git_blob_sha": "0336f869902717be5fee9d65bd2c2c629f9b98a9",
+      "remote_matches": true
+    },
+    {
+      "path": "tests/openai-compatible-smoke.php",
+      "git_blob_sha": "92126bf5ef5450d971547773bb311541453e0138",
+      "remote_matches": true
+    },
+    {
+      "path": "tests/provider-default-gates-smoke.php",
+      "git_blob_sha": "2ae8495cc0d64ece3b5f8ea8027b16ce544f9841",
+      "remote_matches": true
+    },
+    {
+      "path": "tests/provider-plan-smoke.php",
+      "git_blob_sha": "5d6167912f931fe11d9306ed67d5b8920fecd52d",
+      "remote_matches": true
+    },
+    {
+      "path": "tests/provider-router-smoke.php",
+      "git_blob_sha": "aaee9d87ae6b8b151e46db8b968e6973745dd8dc",
+      "remote_matches": true
+    },
+    {
+      "path": "tests/schema-tracking-smoke.php",
+      "git_blob_sha": "b1c5b3649c118a560ce6d72b99387ff737882875",
+      "remote_matches": true
+    },
+    {
+      "path": "tests/tracking-cache-smoke.php",
+      "git_blob_sha": "3813439e01276d7df2ba47f25ca6a4a65a71248e",
+      "remote_matches": true
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.27-dev-qa.zip",
+      "git_blob_sha": "ccc4be76a29d6c34fd3e02a68b755b47e2601ec9",
+      "remote_matches": true
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.28-dev-qa.zip",
+      "git_blob_sha": "278e7133c8e3c9c5a5758bd956c3394befcf0504",
+      "remote_matches": true
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.29-dev-qa.zip",
+      "git_blob_sha": "029e307bcbabe24adbdbbe1bdca92b5c19c8a683",
+      "remote_matches": true
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.30-dev-qa.zip",
+      "git_blob_sha": "1246f19606a2a54e813187890d170a1291f52595",
+      "remote_matches": true
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.31-dev-qa.zip",
+      "git_blob_sha": "1c6fca95c8756d27d6c43ea4c003f35785bd9703",
+      "remote_matches": true
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.32-dev-qa.zip",
+      "git_blob_sha": "fa98403339e86d483e308b96e69979dd34e9ea43",
+      "remote_matches": true
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.33-dev-qa.zip",
+      "git_blob_sha": "c825fe586d1472753b62d8bf01f88e069a25577e",
+      "remote_matches": true
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.34-dev-qa.zip",
+      "git_blob_sha": "235960f462818b00b04d5a53d9b72ddfcbf98b51",
+      "remote_matches": true
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.35-dev-qa.zip",
+      "git_blob_sha": "08b49a12af8d39ec2f2154a6922620f22f5fd148",
+      "remote_matches": true
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.36-dev-qa.zip",
+      "git_blob_sha": "868ea28426fb0f353beaa445c8e15032e40edf14",
+      "remote_matches": true
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.37-dev-qa.zip",
+      "git_blob_sha": "9e23520bd31a74937737e809b82e67db44881c7c",
+      "remote_matches": true
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.38-dev-qa.zip",
+      "git_blob_sha": "a5b70eec14c00e0a4b7f90b819688d2a1dad4621",
+      "remote_matches": true
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.39-dev-qa.zip",
+      "git_blob_sha": "99421bd487c8b562dda778a7b59a1c8b62e36a9b",
+      "remote_matches": true
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.40-dev-qa.zip",
+      "git_blob_sha": "a83760605bb0d2c43a624dd1cfc71b3e4ea2011d",
+      "remote_matches": true
+    }
+  ]
+}
