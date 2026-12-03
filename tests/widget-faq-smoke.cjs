@@ -31,7 +31,7 @@ const fetch=async()=>{fetchCalls++;return fetchResult;};
 const source=fs.readFileSync(require.resolve('../sanro-ai-assistant/assets/widget.js'),'utf8');
 vm.runInNewContext(source,{document,window,sessionStorage,fetch,AbortController,setTimeout,clearTimeout,URL,navigator:{language:'en-US'},location:{href:'https://shop.example/',origin:'https://shop.example'}});
 async function main(){
-  assert.equal(root.attributes.lang,'en');assert.equal(search.textContent,'Find products');assert.equal(submit.textContent,'Send');assert.equal(input.placeholder,'Ask a question…');assert.match(handoverCopy.textContent,/no free chat or order data/);
+  assert.equal(root.attributes.lang,'en');assert.equal(root.attributes['aria-label'],'Store support');assert.equal(launch.attributes['aria-label'],'Open help');assert.equal(panel.attributes['aria-label'],'Conversation');assert.equal(close.attributes['aria-label'],'Close help');assert.equal(search.textContent,'Find products');assert.equal(submit.textContent,'Send');assert.equal(input.placeholder,'Ask a question…');assert.match(handoverCopy.textContent,/no free chat or order data/);
   input.value=faq.q;
   await handlers.get('form:submit')({preventDefault(){}});
   assert.deepEqual(log.children.map(item=>item.textContent),[faq.q,faq.a]);assert.equal(fetchCalls,0);

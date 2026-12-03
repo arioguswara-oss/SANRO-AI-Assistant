@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.1-dev — Cycle 25
+- Localizes widget support and close-button accessibility labels with the selected Indonesian/English interface language.
+
 ## 0.10.0-dev — Cycle 24
 - Reads at most 20 published child variations from WordPress instead of loading the entire child ID list first.
 
