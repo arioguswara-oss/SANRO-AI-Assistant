@@ -18,8 +18,9 @@ jobs:
           persist-credentials: false
       - run: php --version && node --version
       - run: find sanro-ai-assistant tests -name '*.php' -print0 | xargs -0 -n1 php -l
-      - run: node --check sanro-ai-assistant/assets/widget.js && node --check sanro-ai-assistant/assets/admin-preview.js && node --check tests/admin-preview-smoke.cjs
+      - run: node --check sanro-ai-assistant/assets/widget.js && node --check sanro-ai-assistant/assets/admin-preview.js && node --check tests/admin-preview-smoke.cjs && node --check tests/widget-faq-smoke.cjs
       - run: node tests/admin-preview-smoke.cjs
+      - run: node tests/widget-faq-smoke.cjs
       - run: php tests/smoke.php
 
       - run: php tests/catalog-smoke.php
@@ -28,7 +29,9 @@ jobs:
       - run: php tests/retrieval-response-smoke.php
       - run: php tests/feature-qa-smoke.php
       - run: php tests/provider-router-smoke.php
+      - run: php tests/provider-plan-smoke.php
       - run: php tests/experience-smoke.php
       - run: php tests/conversation-session-router-smoke.php
       - run: php tests/otp-flow-smoke.php
       - run: php tests/schema-tracking-smoke.php
+      - run: php tests/tracking-metadata-smoke.php

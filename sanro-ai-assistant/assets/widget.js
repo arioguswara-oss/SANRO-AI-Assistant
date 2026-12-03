@@ -12,10 +12,10 @@
   launch.addEventListener('click',()=>toggle(panel.hidden));
   close.addEventListener('click',()=>toggle(false));
   root.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)toggle(false);});
-  // Store only indexes and exact approved FAQ text fingerprints, never chat/order inputs or price snapshots.
+  // Store only indexes and short FAQ fingerprints, never question/order inputs or price snapshots.
   const storageKey='sanro-ai-faq-v1:'+String(cfg.site||location.origin);
   let history=[];
-  const fingerprint=f=>JSON.stringify([f.q,f.a]);
+  const fingerprint=f=>{let h=2166136261;for(const c of `${f.q}\u0000${f.a}`){h^=c.codePointAt(0);h=Math.imul(h,16777619);}return (h>>>0).toString(16).padStart(8,'0');};
   try {
     const saved=JSON.parse(sessionStorage.getItem(storageKey)||'null');
     if(saved&&Number.isFinite(saved.time)&&Date.now()-saved.time>=0&&Date.now()-saved.time<1800000&&Array.isArray(saved.items)){
@@ -83,7 +83,7 @@
   };
   form.addEventListener('submit',async e=>{
     e.preventDefault();if(busy)return;const q=input.value.trim();if(!q)return;input.value='';const reviewConsent=!!(consent&&consent.checked&&!searching);if(consent)consent.checked=false;
-    if(!searching){const i=cfg.faqs.findIndex(x=>x.q.toLowerCase()===q.toLowerCase());if(i>=0&&!reviewConsent){remember(i);}else {busy=true;submit.disabled=true;try{const data=await post(cfg.knowledge,{query:q,review_consent:reviewConsent});if(data.answer){say(data.answer);if(data.source)link(data.source,data.title||'Sumber informasi');}else say(cfg.refusal||'Informasi belum tersedia. Silakan gunakan FAQ, Cari produk atau WhatsApp CS.');if(reviewConsent)say(data.review_saved?'Catatan evaluasi disimpan.':'Catatan evaluasi tidak disimpan.');}catch(_){say('Informasi sementara tidak tersedia. Hubungi WhatsApp CS.');}finally{busy=false;submit.disabled=false;}}return;}
+    if(!searching){const i=cfg.faqs.findIndex(x=>x.q.toLowerCase()===q.toLowerCase());if(i>=0&&!reviewConsent){remember(i);}else {busy=true;submit.disabled=true;try{const data=await post(cfg.knowledge,{query:q,review_consent:reviewConsent});if(data.answer){say(data.answer);if(data.source)link(data.source,data.title||'Sumber informasi');}else if(i>=0)say(cfg.faqs[i].a);else say(cfg.refusal||'Informasi belum tersedia. Silakan gunakan FAQ, Cari produk atau WhatsApp CS.');if(reviewConsent)say(data.review_saved?'Catatan evaluasi disimpan.':'Catatan evaluasi tidak disimpan.');}catch(_){if(i>=0){say(cfg.faqs[i].a);if(reviewConsent)say('Catatan evaluasi tidak disimpan.');}else say('Informasi sementara tidak tersedia. Hubungi WhatsApp CS.');}finally{busy=false;submit.disabled=false;}}return;}
     searching=false;busy=true;submit.disabled=true;
     const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
     try{

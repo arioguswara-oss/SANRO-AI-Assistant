@@ -66,3 +66,6 @@ Cycle 13 Task 1 runtime inventory is complete; runtime readiness for integration
 
 ## Current checkpoint — native cycle 14
 Development candidate **V0.9.2-dev** adds privacy-constrained OpenRouter synthetic QA requests, approved-page excerpt keyword retrieval, and a local desktop/mobile widget settings preview. Targeted PHP, Node, and synthetic smoke checks pass. Browser rendering and WordPress/WooCommerce runtime acceptance remain BLOCKED; see [Cycle 14 checkpoint](docs/checkpoints/native-cycle-14.md). This is not a release candidate or production approval.
+
+## Current checkpoint — native cycle 15
+Widget FAQ answers remain available when consent/review storage fails, and browser session history stores short fingerprints instead of FAQ text. Added synthetic AI router budget/fallback and tracking metadata smoke tests. Targeted tests pass; no provider, customer or WooCommerce runtime request was made. Runtime acceptance remains BLOCKED; see [Cycle 15 checkpoint](docs/checkpoints/native-cycle-15.md).

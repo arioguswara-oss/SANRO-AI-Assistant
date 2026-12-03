@@ -1,0 +1,43 @@
+<?php
+// Synthetic router plan test; provider adapters are stubs and never use network.
+define('ABSPATH',__DIR__);
+define('SANRO_AI_GEMINI_FREE_QA',true);
+define('SANRO_AI_CROSS_PROVIDER_QA',true);
+define('SANRO_AI_GEMINI_KEY','synthetic-gemini-key');
+$GLOBALS['admin']=false;$GLOBALS['budget']=true;$GLOBALS['outcomes']=[];$GLOBALS['calls']=[];$GLOBALS['transients']=[];$GLOBALS['reserved']=0;
+function current_user_can($cap){return $GLOBALS['admin'];}
+function get_transient($key){return $GLOBALS['transients'][$key]??false;}
+function set_transient($key,$value,$ttl){$GLOBALS['transients'][$key]=$value;}
+function delete_transient($key){unset($GLOBALS['transients'][$key]);}
+final class SANRO_AI_Usage {
+    static function free_model($m): bool {return is_string($m)&&preg_match('~\A[a-z0-9._-]+/[a-z0-9._-]+:free\z~D',$m)===1;}
+    static function models(array $s): array {$out=[];foreach(['model','fallback_model'] as $k)if(self::free_model($s[$k]??null))$out[]=$s[$k];return array_values(array_unique($out));}
+    static function circuit(string $m): string {return 'circuit:'.$m;}
+    static function reserve(array $s): bool {$GLOBALS['reserved']++;return $GLOBALS['budget'];}
+}
+final class SANRO_AI_OpenRouter {
+    function __construct(private string $model,private string $key){}
+    function test_connection(): bool {$GLOBALS['calls'][]='openrouter:'.$this->model;return (bool)array_shift($GLOBALS['outcomes']);}
+}
+final class SANRO_AI_Gemini {
+    function __construct(private string $model,private string $key){}
+    static function valid_model(string $m): bool {return preg_match('/\Agemini-[a-z0-9][a-z0-9.-]{1,80}\z/D',$m)===1;}
+    function test_connection(): bool {$GLOBALS['calls'][]='gemini:'.$this->model;return (bool)array_shift($GLOBALS['outcomes']);}
+}
+require __DIR__.'/../sanro-ai-assistant/includes/provider-plan.php';
+function check($ok,$label){if(!$ok)throw new Exception($label);echo "PASS $label\n";}
+$settings=['provider_test'=>false,'model'=>'vendor/main:free','fallback_model'=>'vendor/backup:free','gemini_model'=>'gemini-test','qa_provider_order'=>'openrouter','ai_daily'=>3,'ai_monthly'=>10];
+check(SANRO_AI_Provider_Plan::run($settings,'synthetic-key')==='provider_denied'&&$GLOBALS['calls']===[],'provider test gate denies requests');
+$settings['provider_test']=true;
+check(SANRO_AI_Provider_Plan::run($settings,'')==='provider_denied'&&$GLOBALS['calls']===[],'missing key denies requests');
+$GLOBALS['outcomes']=[false,true];
+check(SANRO_AI_Provider_Plan::run($settings,'synthetic-key')==='provider_ok','primary failure uses one configured free fallback');
+check($GLOBALS['calls']===['openrouter:vendor/main:free','openrouter:vendor/backup:free']&&$GLOBALS['reserved']===2,'bounded two calls and two reservations');
+$GLOBALS['calls']=[];$GLOBALS['outcomes']=[true];
+check(SANRO_AI_Provider_Plan::run($settings,'synthetic-key')==='provider_ok'&&$GLOBALS['calls']===['openrouter:vendor/backup:free'],'open circuit skipped on next run');
+$GLOBALS['transients']=[];$GLOBALS['calls']=[];$GLOBALS['budget']=false;$GLOBALS['outcomes']=[true,true];$reservations_before=$GLOBALS['reserved'];$budget_result=SANRO_AI_Provider_Plan::run($settings,'synthetic-key');
+check($budget_result==='provider_rate'&&$GLOBALS['calls']===[]&&$GLOBALS['reserved']===$reservations_before+1,'budget denial stops before provider and fallback');
+$GLOBALS['budget']=true;$GLOBALS['admin']=false;$settings['qa_provider_order']='openrouter_gemini';$GLOBALS['outcomes']=[true,true];$GLOBALS['calls']=[];
+check(SANRO_AI_Provider_Plan::run($settings,'synthetic-key')==='provider_ok'&&$GLOBALS['calls']===['openrouter:vendor/main:free'],'Gemini excluded without admin authorization');
+$GLOBALS['admin']=true;$GLOBALS['outcomes']=[false,true];$GLOBALS['calls']=[];
+check(SANRO_AI_Provider_Plan::run($settings,'synthetic-key')==='gemini_ok'&&$GLOBALS['calls']===['openrouter:vendor/main:free','gemini:gemini-test'],'cross-provider fallback is explicit and bounded');
