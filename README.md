@@ -240,3 +240,7 @@ Development QA build **V0.10.41-dev** places the Conversation Review retention c
 
 ## Current checkpoint — native cycle 67
 Development QA build **V0.10.42-dev** presents bounded WooCommerce variation labels and public term names in catalog responses. Weighted implementation completion is **79.35%** (79% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 67 checkpoint](docs/checkpoints/native-cycle-67.md).
+
+
+## Current checkpoint — native cycle 68
+Development QA build **V0.10.43-dev** shares fail-closed Chat Completions response validation across OpenRouter and OpenAI-compatible adapters. Weighted implementation completion is **79.65%** (80% rounded); runtime acceptance remains **BLOCKED**, and public inference remains gated OFF. See [Cycle 68 checkpoint](docs/checkpoints/native-cycle-68.md).

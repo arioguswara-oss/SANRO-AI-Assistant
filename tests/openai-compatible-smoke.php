@@ -29,6 +29,8 @@ $responseBody=json_encode(['choices'=>[['message'=>['role'=>'assistant','content
 check(!$adapter->test_connection(),'provider refusal rejected');
 $responseBody=json_encode(['choices'=>[['message'=>['role'=>'assistant','content'=>'2'],'finish_reason'=>'length']]]);
 check(!$adapter->test_connection(),'truncated provider result rejected');
+$responseBody=json_encode(['choices'=>[['message'=>['role'=>'assistant','content'=>'2','tool_calls'=>[['id'=>'synthetic']]],'finish_reason'=>'stop']]]);
+check(!$adapter->test_connection(),'tool-call response rejected by the same strict parser');
 $responseBody=json_encode(['choices'=>[['message'=>['role'=>'user','content'=>'2'],'finish_reason'=>'stop']]]);
 check(!$adapter->test_connection(),'non-assistant provider result rejected');
 $responseBody=json_encode(['choices'=>[['message'=>['role'=>'assistant','content'=>str_repeat('2',129)],'finish_reason'=>'stop']]]);

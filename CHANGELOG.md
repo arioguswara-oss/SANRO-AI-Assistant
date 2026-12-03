@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.43-dev — Cycle 68
+- Share strict OpenAI Chat Completions-compatible response parsing; reject tool calls and unknown response fields.
+
 ## 0.10.42-dev — Cycle 67
 - Return bounded WooCommerce variation labels and public taxonomy term names instead of internal attribute keys and term slugs.
 
