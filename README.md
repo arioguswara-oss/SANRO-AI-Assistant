@@ -292,3 +292,7 @@ Development QA build **V0.10.54-dev** routes consent-gated KB source selection t
 
 ## Current checkpoint — native cycle 80
 Development QA build **V0.10.55-dev** makes ambiguous duplicate KB titles abstain before consuming provider budget. Weighted implementation completion is **82.90%** (83% rounded); public inference remains OFF and runtime acceptance remains **BLOCKED**. See [Cycle 80 checkpoint](docs/checkpoints/native-cycle-80.md).
+
+
+## Current checkpoint — native cycle 81
+Development QA build **V0.10.56-dev** also treats case and repeated whitespace variants as duplicate KB titles. Weighted implementation completion is **83.00%** (83% rounded); public inference remains OFF and runtime acceptance remains **BLOCKED**. See [Cycle 81 checkpoint](docs/checkpoints/native-cycle-81.md).

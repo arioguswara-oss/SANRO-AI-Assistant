@@ -35,7 +35,11 @@ final class SANRO_AI_OpenRouter implements SANRO_AI_Provider {
         $seen=[];
         foreach ($labels as $label) {
             if (!is_string($label)||strlen($label)>160||!preg_match('/\A[\p{L} \-]{2,160}\z/uD',$label)||isset($seen[$label])) return false;
-            $seen[$label]=true;
+            $normalized=preg_replace('/\s+/u',' ',trim($label));
+            if (!is_string($normalized)) return false;
+            $identity=function_exists('mb_strtolower')?mb_strtolower($normalized,'UTF-8'):strtolower($normalized);
+            if (isset($seen[$identity])) return false;
+            $seen[$identity]=true;
         }
         return true;
     }

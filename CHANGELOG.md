@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.56-dev — Cycle 81
+- Normalize case and whitespace when comparing candidate Knowledge Base titles so visually equivalent labels abstain before provider reservation.
+
 ## 0.10.55-dev — Cycle 80
 - Abstain locally when candidate Knowledge Base titles are duplicated, before reserving provider budget; the shared adapter revalidates the input.
 
