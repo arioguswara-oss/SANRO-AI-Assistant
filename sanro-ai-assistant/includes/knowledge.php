@@ -20,15 +20,17 @@ final class SANRO_AI_Knowledge {
         if (!is_string($q)||strlen($q)>160) return new WP_Error('sanro_invalid','Permintaan tidak valid.',['status'=>400]);
         $q=sanitize_text_field($q);
         foreach (SANRO_AI_Settings::faqs() as $f) {
-            if (self::normalize($f['q'])===self::normalize($q)) return ['answer'=>$f['a'],'source'=>null];
+            if (self::normalize($f['q'])===self::normalize($q)) { SANRO_AI_Metrics::record('faq_hit'); return ['answer'=>$f['a'],'source'=>null]; }
         }
-        foreach (self::ids(SANRO_AI_Settings::get()['kb_pages']) as $id) {
+        foreach (array_slice(array_unique(array_merge(self::ids(SANRO_AI_Settings::get()['kb_pages']),SANRO_AI_Knowledge_URL::approved())),0,60) as $id) {
             $p=get_post($id);
             if (!$p||$p->post_type!=='page'||$p->post_status!=='publish'||$p->post_password!==''||!self::matches($q,$p->post_title)) continue;
             $plain=trim(wp_strip_all_tags(strip_shortcodes($p->post_content),true));
             if ($plain==='') continue;
+            SANRO_AI_Metrics::record('page_hit');
             return ['answer'=>wp_trim_words($plain,100,'…'),'source'=>get_permalink($id),'title'=>$p->post_title];
         }
+        SANRO_AI_Metrics::record('no_match');
         return ['answer'=>null,'source'=>null];
     }
 }

@@ -6,7 +6,7 @@ final class SANRO_AI_Settings {
         return ['enabled'=>false,'name'=>'SANRO Assistant','greeting'=>'Halo! Ada yang bisa kami bantu?',
             'side'=>'right','size'=>50,'radius'=>14,'offset'=>15,'mobile_offset'=>15,'color'=>'#1a1a1a',
             'avatar'=>0,'phone'=>'','wa_message'=>'Halo, saya membutuhkan bantuan.',
-            'faq'=>'','kb_pages'=>'','model'=>'','fallback_model'=>'','provider_test'=>false,'ai_daily'=>3,'ai_monthly'=>30];
+            'faq'=>'','kb_pages'=>'','model'=>'','fallback_model'=>'','provider_test'=>false,'ai_daily'=>3,'ai_monthly'=>30,'metrics_enabled'=>false];
     }
     static function get(): array { return array_replace(self::defaults(), (array)get_option(self::OPTION,[])); }
     static function phone(string $value): string {
@@ -18,7 +18,7 @@ final class SANRO_AI_Settings {
         $v=is_array($input)?$input:[];
         $d=self::defaults();
         $s=$d;
-        foreach (['enabled','provider_test'] as $k) $s[$k]=!empty($v[$k]);
+        foreach (['enabled','provider_test','metrics_enabled'] as $k) $s[$k]=!empty($v[$k]);
         foreach (['name','greeting','wa_message'] as $k) $s[$k]=is_string($v[$k]??null)?substr(sanitize_text_field($v[$k]),0,500):$d[$k];
         $s['side']=($v['side']??'')==='left'?'left':'right';
         foreach (['size'=>[40,72],'radius'=>[0,36],'offset'=>[8,80],'mobile_offset'=>[8,150]] as $k=>$range) {
@@ -43,7 +43,7 @@ final class SANRO_AI_Settings {
         $s=self::get(); $o=self::OPTION;
         echo '<div class="wrap"><h1>SANRO AI Assistant — Development</h1><p>Widget OFF secara default. AI pelanggan OFF. Guest order hanya untuk QA HTTPS dengan konstanta SANRO_AI_GUEST_QA.</p><form method="post" action="options.php">';
         settings_fields('sanro_ai');
-        foreach (['enabled'=>'Aktifkan widget','provider_test'=>'Izinkan uji model gratis (admin saja)'] as $k=>$label) {
+        foreach (['enabled'=>'Aktifkan widget','provider_test'=>'Izinkan uji model gratis (admin saja)','metrics_enabled'=>'Aktifkan metrik agregat tanpa isi percakapan'] as $k=>$label) {
             echo '<p><label><input type="checkbox" name="'.esc_attr($o.'['.$k.']').'" value="1" '.checked($s[$k],true,false).'> '.esc_html($label).'</label></p>';
         }
         echo '<p><label>Posisi <select name="'.esc_attr($o.'[side]').'"><option value="right" '.selected($s['side'],'right',false).'>Kanan</option><option value="left" '.selected($s['side'],'left',false).'>Kiri</option></select></label></p>';

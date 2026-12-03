@@ -42,3 +42,6 @@ V0.3.0-dev adds Studio-aware catalog prices, bounded regular variation output an
 
 ## Current checkpoint — native cycle 04
 V0.4.0-dev: corrected settings parse defect, widget Studio estimate and regular variations, tab-local approved FAQ persistence, admin-only free-model priority/circuit/usage caps. [Cycle 04](docs/checkpoints/native-cycle-04.md). No production or public AI inference.
+
+## Current checkpoint — native cycle 05
+V0.5.0-dev: modular admin, native same-site URL approval, synthetic grounding test, opt-in aggregate analytics, gated ZIP build script. [Cycle 05](docs/checkpoints/native-cycle-05.md). No public AI, release or deployment.

@@ -1,0 +1,41 @@
+<?php
+defined('ABSPATH') || exit;
+final class SANRO_AI_Dashboard {
+    static function menu(): void {
+        add_menu_page('SANRO AI Assistant','SANRO AI','manage_options','sanro-ai',[self::class,'overview'],'dashicons-format-chat');
+        add_submenu_page('sanro-ai','Dashboard','Dashboard','manage_options','sanro-ai',[self::class,'overview']);
+        add_submenu_page('sanro-ai','Agent / Widget / Providers','Pengaturan','manage_options','sanro-ai-settings',[SANRO_AI_Settings::class,'page']);
+        add_submenu_page('sanro-ai','Knowledge Base','Knowledge Base','manage_options','sanro-ai-knowledge',[self::class,'knowledge']);
+        add_submenu_page('sanro-ai','Actions','Actions','manage_options','sanro-ai-actions',[self::class,'actions']);
+        add_submenu_page('sanro-ai','Analytics','Analytics','manage_options','sanro-ai-analytics',[self::class,'analytics']);
+    }
+    static function guard(): void { if (!current_user_can('manage_options')) wp_die('Forbidden'); }
+    static function overview(): void {
+        self::guard(); $s=SANRO_AI_Settings::get();
+        echo '<div class="wrap"><h1>SANRO AI Assistant '.esc_html(SANRO_AI_VERSION).'</h1><p>Development only. AI pelanggan OFF.</p><p>Widget: '.($s['enabled']?'ON':'OFF').'</p><p>WooCommerce: '.(function_exists('wc_get_product')?'Terdeteksi':'Tidak terdeteksi').'</p><p>Guest verification: '.(SANRO_AI_Customer::enabled()?'QA ON':'OFF').'</p><p>Tracking dan lisensi: belum tersedia.</p><p>Riwayat percakapan server belum tersedia; hanya metrik agregat opsional.</p><p><a class="button button-primary" href="'.esc_url(admin_url('admin.php?page=sanro-ai-settings')).'">Pengaturan asisten</a></p></div>';
+    }
+    static function knowledge(): void {
+        self::guard();
+        echo '<div class="wrap"><h1>Knowledge Base — Import URL</h1><p>Masukkan permalink halaman publik website ini, satu URL per baris, maksimal 30. Menyimpan daftar ini berarti menyetujui halaman sebagai sumber. Daftar lama diganti. Konten dibaca langsung dari WordPress tanpa request HTTP.</p>';
+        if (isset($_GET['imported'],$_GET['rejected'])) echo '<p>Disetujui: '.esc_html((string)absint($_GET['imported'])).'; ditolak: '.esc_html((string)absint($_GET['rejected'])).'.</p>';
+        echo '<form action="'.esc_url(admin_url('admin-post.php')).'" method="post"><input type="hidden" name="action" value="sanro_ai_import_urls">';wp_nonce_field('sanro_ai_import_urls');
+        $urls=[];foreach (SANRO_AI_Knowledge_URL::approved() as $id) { $url=get_permalink($id); if (is_string($url)&&SANRO_AI_Knowledge_URL::resolve($url)===$id) $urls[]=$url; }
+        echo '<textarea name="urls" rows="10" class="large-text">'.esc_textarea(implode("\n",$urls)).'</textarea>';submit_button('Simpan sumber URL');echo '</form><p>FAQ manual dan ID halaman juga dapat dikelola di Pengaturan.</p></div>';
+    }
+    static function import_urls(): void {
+        self::guard();check_admin_referer('sanro_ai_import_urls');
+        $v=$_POST['urls']??null;if (!is_string($v)||strlen($v)>16384) wp_die('Input tidak valid.');
+        $r=SANRO_AI_Knowledge_URL::parse(wp_unslash($v));update_option(SANRO_AI_Knowledge_URL::OPTION,$r['ids'],false);
+        wp_safe_redirect(add_query_arg(['page'=>'sanro-ai-knowledge','imported'=>count($r['ids']),'rejected'=>$r['rejected']],admin_url('admin.php')));exit;
+    }
+    static function actions(): void {
+        self::guard();echo '<div class="wrap"><h1>Native Actions</h1>';
+        foreach (SANRO_AI_Actions::registry() as $name=>$action) echo '<p><strong>'.esc_html($name).'</strong> — '.esc_html($action['description']).' ('.($action['public']?'public':'internal').')</p>';
+        echo '<p>HTTP Actions eksternal dan mapping resi belum aktif.</p></div>';
+    }
+    static function analytics(): void {
+        self::guard();echo '<div class="wrap"><h1>Analytics — UTC hari ini</h1><p>Metrik agregat server, bukan jumlah pelanggan unik. FAQ lokal pada widget tidak dihitung. Tidak menyimpan pertanyaan, identitas, OTP atau isi percakapan.</p>';
+        foreach (SANRO_AI_Metrics::report() as $name=>$count) echo '<p>'.esc_html($name).': '.esc_html((string)$count).'</p>';
+        echo '<p>Reservasi percobaan AI hari ini: '.esc_html((string)SANRO_AI_Usage::count('day')).'</p></div>';
+    }
+}

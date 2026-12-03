@@ -69,6 +69,7 @@ final class SANRO_AI_Actions {
             $result[]=['product_id'=>(int)$id,'name'=>$p->get_name(),'stock'=>$p->get_stock_status(),'url'=>$p->get_permalink(),
                 'variations'=>$price['price_type']==='woocommerce'?SANRO_AI_Catalog::variations($p):[],'studio_sizes'=>$price['price_type']==='studio_estimate'?array_slice(array_keys((array)(SANRO_AI_Catalog::studio_config((int)$id)['pricing']['table']??[])),0,30):[]]+$price;
         }
+        SANRO_AI_Metrics::record($result?'catalog_hit':'catalog_empty');
         return ['products'=>$result];
     }
     // Internal only. Never register an order endpoint until guest verification is implemented.

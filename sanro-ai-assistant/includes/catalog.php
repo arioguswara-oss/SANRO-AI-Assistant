@@ -41,6 +41,7 @@ final class SANRO_AI_Catalog {
         if (!is_array($b)||!is_int($b['product_id']??null)||!is_string($b['size']??null)||!is_int($b['quantity']??null)) return new WP_Error('sanro_invalid','Estimasi tidak tersedia.',['status'=>400]);
         foreach (['front','back'] as $side) if (isset($b[$side])&&!is_string($b[$side])) return new WP_Error('sanro_invalid','Estimasi tidak tersedia.',['status'=>400]);
         $r=self::estimate($b['product_id'],$b['size'],$b['front']??null,$b['back']??null,$b['quantity']);
+        SANRO_AI_Metrics::record($r?'estimate_ok':'estimate_unavailable');
         return $r??new WP_Error('sanro_unavailable','Estimasi tidak tersedia. Gunakan editor desain atau WhatsApp.',['status'=>422]);
     }
     static function variations($p): array {
