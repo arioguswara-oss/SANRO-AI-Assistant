@@ -264,3 +264,7 @@ Development QA build **V0.10.47-dev** adds a bounded admin page-title picker for
 
 ## Current checkpoint — native cycle 73
 Development QA build **V0.10.48-dev** keeps the mobile widget panel within the observed visual viewport during keyboard resizing and scrolling. Weighted implementation completion is **80.95%** (81% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 73 checkpoint](docs/checkpoints/native-cycle-73.md).
+
+
+## Current checkpoint — native cycle 74
+Development QA build **V0.10.49-dev** explains the guest OTP expiry window and gives visitors a way to restart verification. Weighted implementation completion is **81.25%** (81% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 74 checkpoint](docs/checkpoints/native-cycle-74.md).

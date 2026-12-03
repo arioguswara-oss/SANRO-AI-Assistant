@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.49-dev — Cycle 74
+- Show the five-minute guest OTP expiry and provide a reset path to enter another order after an incorrect or expired attempt.
+
 ## 0.10.48-dev — Cycle 73
 - Keep the mobile widget aligned to the visual viewport when the on-screen keyboard changes its height or offset.
 
