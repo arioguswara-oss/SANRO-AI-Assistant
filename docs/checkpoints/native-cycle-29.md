@@ -1,6 +1,6 @@
 # Native cycle 29 — 2026-12-03
 
-Baseline: verified local tree `3398c346c971b282bde46c1c26d4d3b55a5a9463`, matching GitHub `develop` HEAD `7d3628c63aa42e7cc1106da08b05359ae0fde155` after Cycle 28. Cycle 29 source, CI smoke, admin guidance, matrix and QA ZIP are prepared for `develop`; commit SHA will be recorded after the non-force branch update.
+Baseline: verified local tree `3398c346c971b282bde46c1c26d4d3b55a5a9463`, matching GitHub `develop` HEAD `7d3628c63aa42e7cc1106da08b05359ae0fde155` after Cycle 28. Cycle 29 source, CI smoke, admin guidance, matrix and QA ZIP are committed to GitHub `develop` at `aa972a41c365feb64cbf717bb22bee8fbfea1f13`, tree `3701c201b43cd576a8f40158cea99eebe4565fdf`; local source commit `b821c60efcab90bb8fecd15bc6df50ed0df6a25c` has the same tree.
 
 ## Completed
 
