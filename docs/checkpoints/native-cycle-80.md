@@ -1,0 +1,11 @@
+# Cycle 80 checkpoint — duplicate-title abstention before budget reservation
+
+- Previous implementation estimate: **82.75%** (Cycle 79). Current: **82.90%** (**83% rounded**, +0.15 percentage points). AI Router coverage moves from 62.5% to 63.75% for a concrete ambiguity and budget-consumption guard.
+- Runtime acceptance: **BLOCKED**. Validation used synthetic PHP fixtures only.
+- Feature work: Shared selection-input validation now rejects duplicate candidate page titles before the router reserves an AI request. The adapter repeats the validation immediately before transport. This prevents a model from selecting an indistinguishable title and avoids consuming the bounded provider reservation on input that must abstain.
+- Source changes: shared OpenRouter selection-input validator in `includes/providers.php`, early ranker validation in `includes/feature-qa.php`, duplicate-title/budget smoke assertion, version/changelog, feature matrix, install guide, standalone QA ZIP and SHA manifest.
+- Branch: `develop`; local source commit **f00f303f03e0d15573d1bf32f01944a30a9e6652**; GitHub source commit **6655703efe7d97e7476d9a7ceafe640df08b90fd**. The checkpoint commit follows the source update.
+- QA evidence: PHP lint passed for both changed implementation files and the targeted fixture. `provider-router-smoke.php` and `feature-qa-smoke.php` passed, including duplicate title abstention with zero reservation, consent/privacy/zero-price gates, exact payload bounds, malformed output rejection, fallback and budget denial. `git diff --check` and ZIP integrity passed. No provider API call occurred.
+- QA ZIP: `dist/sanro-ai-assistant-0.10.55-dev-qa.zip`; SHA-256: `47c0f1a2be876c07e18fe682ab564b3c6891e8bd5c229a6f22c1cd425885f733`.
+- Material blockers: Isolated WP/Woo runtime/browser remains unavailable. Provider privacy/no-cost verification remains unset; actual carrier mapping/API is not approved; license server and commercial terms remain pending Owner. No provider/courier API request or additional cost occurred.
+- Next: Continue implementation closure toward 90%; investigate concrete remaining AI Router, tracking, KB/native Woo, or UX gaps. Comprehensive audit follows the 90% threshold. Runtime acceptance remains separately blocked. Owner action: **DIAM**.
