@@ -1,6 +1,6 @@
 # Native cycle 31 — 2026-12-03
 
-Baseline: verified GitHub `develop` at `a507c7512342b3bad11120f51909f988ba30b2e7`, containing Cycle 30 source, QA ZIP and checkpoint. Cycle 31 Knowledge Base source, dashboard, fixtures, matrix and QA package are prepared for `develop`; commit SHA will be recorded after the non-force branch update.
+Baseline: verified GitHub `develop` at `a507c7512342b3bad11120f51909f988ba30b2e7`, containing Cycle 30 source, QA ZIP and checkpoint. Cycle 31 Knowledge Base source, dashboard, fixtures, matrix and QA package are committed to GitHub `develop` at `9dea802263713ea30a8dbe7fb9f68a00f4ad2ee3`, tree `459169d6bba74c83a0f11b5d2e351903aae09cba`; local source commit `17dfc3489f8dc5405507ba46ebe373eaa2650ad6` has the same tree.
 
 ## Completed
 
