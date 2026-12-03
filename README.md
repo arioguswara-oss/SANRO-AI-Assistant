@@ -130,3 +130,6 @@ Development QA build **V0.10.9-dev** limits product permalinks to the storefront
 
 ## Current checkpoint — native cycle 35
 Development QA build **V0.10.10-dev** shows admin readiness for the gated OpenAI-compatible synthetic QA configuration without sending a request and records successful tests in diagnostics. Weighted implementation completion is **70.45%** (70% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 35 checkpoint](docs/checkpoints/native-cycle-35.md).
+
+## Current checkpoint — native cycle 36
+Development QA build **V0.10.11-dev** keeps public Knowledge Base AI ranking locked until explicit provider privacy and zero-cost verification gates are present. Weighted implementation completion remains **70.45%**; runtime acceptance remains **BLOCKED**. See [Cycle 36 checkpoint](docs/checkpoints/native-cycle-36.md).

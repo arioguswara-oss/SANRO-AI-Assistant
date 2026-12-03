@@ -4,6 +4,9 @@ final class SANRO_AI_Feature_QA {
     static function enabled(string $constant): bool {
         return defined($constant) && constant($constant)===true;
     }
+    static function public_ai_ready(array $s): bool {
+        return self::enabled('SANRO_AI_PUBLIC_AI_QA')&&self::enabled('SANRO_AI_OPENROUTER_PRIVACY_VERIFIED')&&self::enabled('SANRO_AI_OPENROUTER_NO_COST_VERIFIED')&&!empty($s['ai_public_qa'])&&!empty($s['enabled'])&&defined('SANRO_AI_OPENROUTER_KEY')&&is_ssl()&&SANRO_AI_Usage::models($s)!==[]&&(string)SANRO_AI_OPENROUTER_KEY!==''&&!preg_match('/[\r\n]/',(string)SANRO_AI_OPENROUTER_KEY);
+    }
     static function meta_key($value,string $kind): string {
         if (!is_string($value)||!preg_match('/\A[a-zA-Z0-9_.-]{1,100}\z/D',$value)) return '';
         $pattern=$kind==='awb'?'/awb|resi|track/i':($kind==='url'?'/track.*(?:url|link)|(?:url|link).*track/i':'/courier|kurir|carrier/i');
@@ -26,9 +29,8 @@ final class SANRO_AI_Feature_QA {
         return $result;
     }
     static function ranker(array $s): ?callable {
-        if (!self::enabled('SANRO_AI_PUBLIC_AI_QA')||empty($s['ai_public_qa'])||empty($s['enabled'])||!defined('SANRO_AI_OPENROUTER_KEY')||!is_ssl()) return null;
+        if (!self::public_ai_ready($s)) return null;
         $key=(string)SANRO_AI_OPENROUTER_KEY;
-        if ($key===''||preg_match('/[\r\n]/',$key)||!SANRO_AI_Usage::models($s)) return null;
         return static function(array $terms,array $labels) use ($s,$key): ?string {
             // Only matched public-title vocabulary and approved titles, never raw question or order data.
             if (count($terms)<2||count($terms)>12||count($labels)<2||count($labels)>3) return null;

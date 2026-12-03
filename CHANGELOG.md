@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.11-dev — Cycle 36
+- Public Knowledge Base AI ranking now requires separate explicit provider privacy and zero-cost verification constants in addition to the existing public-QA opt-in.
+- Admin settings show public-inference gate readiness without making a provider request; public inference remains OFF until all gates are independently verified.
+
 ## 0.10.10-dev — Cycle 35
 - Show whether the OpenAI-compatible admin synthetic QA gate is ready without making a provider request.
 - Record the OpenAI-compatible successful test event in bounded admin diagnostics; readiness and logging are covered by synthetic tests.
