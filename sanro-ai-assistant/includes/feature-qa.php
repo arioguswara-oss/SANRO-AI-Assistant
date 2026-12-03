@@ -21,6 +21,8 @@ final class SANRO_AI_Feature_QA {
         $result=['awb'=>$awb,'carrier'=>$carrier,'status'=>null];
         $url=class_exists('SANRO_AI_Tracking_Link')?SANRO_AI_Tracking_Link::metadata($order,$s):null;
         if ($url!==null) $result['tracking_url']=$url;
+        $cached=class_exists('SANRO_AI_Tracking_Cache')&&method_exists($order,'get_id')?SANRO_AI_Tracking_Cache::for_order((int)$order->get_id(),$result):null;
+        if ($cached!==null) { $result['status']=$cached['status']; $result['history']=$cached['events']; }
         return $result;
     }
     static function ranker(array $s): ?callable {

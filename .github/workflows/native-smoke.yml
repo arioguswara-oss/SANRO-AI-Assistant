@@ -36,6 +36,7 @@ jobs:
       - run: php tests/otp-flow-smoke.php
       - run: php tests/schema-tracking-smoke.php
       - run: php tests/tracking-metadata-smoke.php
+      - run: php tests/tracking-cache-smoke.php
       - run: php tests/admin-assets-smoke.php
       - run: php tests/knowledge-source-smoke.php
       - run: php tests/dashboard-readiness-smoke.php

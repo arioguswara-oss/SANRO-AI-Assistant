@@ -109,3 +109,6 @@ The [V1 feature matrix](docs/feature-matrix-v1.md) now distinguishes implemented
 
 ## Current checkpoint — native cycle 28
 Development QA build **V0.10.3-dev** adds an OpenAI-compatible adapter for synthetic grounded source-selection tests. It has a fixed endpoint, requires injected transport and is not registered for public inference. Weighted implementation completion is **66.5%** (67% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 28 checkpoint](docs/checkpoints/native-cycle-28.md).
+
+## Current checkpoint — native cycle 29
+Development QA build **V0.10.4-dev** adds a default-deny local tracking cache/refresh guard with atomic dedupe, bounded history, rate and budget checks, and 90-day delivered-state protection. The order snapshot can display cached normalized status/history; no carrier API or unverified metadata mapping is enabled. Weighted implementation completion is **68.4%** (68% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 29 checkpoint](docs/checkpoints/native-cycle-29.md).

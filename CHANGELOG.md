@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.4-dev — Cycle 29
+- Added a local normalized tracking cache with bounded history/TTL, atomic expiring refresh lease, per-order rate limit, daily/monthly budget gates and 90-day delivered-state protection.
+- Serves a cached normalized tracking snapshot alongside verified order metadata; no carrier API or metadata mapping is enabled.
+
 ## 0.10.3-dev — Cycle 28
 - Added a fixed-endpoint OpenAI-compatible adapter for synthetic source-selection tests; it requires injected transport and is not registered for public inference.
 

@@ -1,6 +1,6 @@
 # SANRO AI Assistant V1 feature matrix
 
-Status as of Cycle 28 (2026-12-03). This is an evidence-based implementation estimate, not release acceptance.
+Status as of Cycle 29 (2026-12-03). This is an evidence-based implementation estimate, not release acceptance.
 
 ## Weighting method
 
@@ -14,13 +14,13 @@ Weights express the relative V1 implementation scope and sum to 100. Each row ha
 | Strict business context, AI Router, BYOK, fallback and cost gates | 12 | 42.5% | 5.1 | Partial | Blocked | OpenRouter/Gemini adapters, bounded fallback/caps/circuits and gated plan exist. Added a fixed-endpoint OpenAI-compatible synthetic adapter with injected transport only; no default transport, provider-plan registration, public inference or provider eligibility/terms. |
 | WooCommerce catalog, variations, stock, price and Studio estimate | 10 | 80% | 8.0 | Partial | Blocked | Native read-only product lookup; variation reads now use a bounded public child query capped at 20, followed by Woo visibility/parent checks. Live catalog, Woo versions, cache behavior and Studio integration acceptance are pending. |
 | Guest OTP, logged-in ownership, payment/order status | 12 | 65% | 7.8 | Partial | Blocked | Gated OTP and own-order snapshot code plus synthetic lifecycle fixtures. Real email delivery, sessions, ownership and HPOS behavior require runtime acceptance. |
-| Shipment metadata, tracking link/history and external tracking | 8 | 40% | 3.2 | Partial | Blocked | Configurable metadata QA and exact-host HTTPS link validation exist. Actual AgenWebsite keys/host are unknown; courier API/cache/budgets are not implemented and must not be invented. |
+| Shipment metadata, tracking link/history and external tracking | 8 | 60% | 4.8 | Partial | Blocked | Configurable metadata QA and exact-host HTTPS links; added local normalized status/history cache, expiring atomic refresh lease, 90-day delivered-state persistence, and default-deny QA rate/budget guards. No AgenWebsite mapping or courier/API connector is enabled. |
 | Conversation consent, retention, review and analytics | 8 | 90% | 7.2 | Partial | Blocked | Per-turn consent, bounded retention, cleanup, immediate purge when retention is set to zero, review UI, aggregate metrics, no-raw-text metrics, opt-in FAQ-only WhatsApp summary, and withdrawal/reset on history clear are implemented in source. DB/runtime deletion and privacy acceptance are pending. |
 | One-site license foundation | 4 | 25% | 1.0 | Partial | Blocked | Local site identity and admin status only. License server, issuance, migration, outage and commercial policy require Owner decisions. |
 | Install, schema upgrade and HPOS compatibility | 6 | 50% | 3.0 | Partial | Blocked | Activation/admin schema setup and schema readiness gates exist. Install/upgrade, DB driver, HPOS on/off and rollback behavior have no runtime evidence. |
-| Security, privacy, performance and API abuse controls | 6 | 75% | 4.5 | Partial | Blocked | Capability/nonce gates, bounded input/queries, rate and budget caps, source grounding, no-store responses, exact-host tracking links, WhatsApp URL/message validation, and capped variation queries. Comprehensive security/performance audit remains due. |
+| Security, privacy, performance and API abuse controls | 6 | 80% | 4.8 | Partial | Blocked | Capability/nonce gates, bounded input/queries, rate and budget caps, atomic tracking deduplication, source grounding, no-store responses, exact-host tracking links, WhatsApp URL/message validation, and capped variation queries. Comprehensive security/performance audit remains due. |
 | Standalone ZIP, installation docs, changelog and release evidence | 4 | 75% | 3.0 | Partial | Blocked | QA ZIP and SHA-256 are built for Cycle 19; install guide and limitations are documented. Final RC package, full audit, runtime acceptance report and rollback evidence remain outstanding. |
-| **Total** | **100** |  | **66.5 / 100** | **Partial** | **Blocked** | Weighted implementation estimate: **67%** rounded (66.5 exact). |
+| **Total** | **100** |  | **68.4 / 100** | **Partial** | **Blocked** | Weighted implementation estimate: **68%** rounded (68.4 exact). |
 
 ## Deliverable status inventory
 
@@ -36,7 +36,7 @@ The weighted rows above are intentionally marked partial when any material part 
 | Approved WordPress page Knowledge Base and FAQ retrieval | Partial | Blocked | Bounded approved-page lookup, conservative grounded retrieval and abstention exist; admin source workflow, real content and runtime behavior need acceptance. |
 | AI Router, BYOK, fallback and spend protection | Partial | Blocked | OpenRouter/Gemini synthetic adapters plus OpenAI-compatible fixed-endpoint adapter with injected transport; only existing approved providers are in the plan. Public inference remains unwired; provider privacy/eligibility and no-cost guarantees are unverified. |
 | Payment status and minimal order snapshot | Partial | Blocked | Read-only status mapping and ownership gate exist; HPOS and payment lifecycle behavior require runtime acceptance. |
-| Shipment status, history and tracking | Missing | Blocked | No verified AgenWebsite field mapping, carrier status/history source or approved courier integration. Do not guess metadata or make external calls. |
+| Shipment status, history and tracking | Partial | Blocked | Local cache, lock, normalized-state validation, budgets and cached snapshot display exist. Actual carrier/AgenWebsite mapping, live refresh and approved external integration are missing; do not guess metadata or make external calls. |
 | One-site license issuance and migration | Missing | Blocked | Only local site identity/status foundation exists; server, issuance, outage/migration rules and commercial terms are pending Owner decision. |
 | Public AI inference endpoint/provider answer integration | Missing | Blocked | No customer-facing provider request path. Keep OFF until eligibility, privacy and spending protections are verified. |
 | WordPress/WooCommerce isolated runtime, database driver and browser acceptance | Runtime blocked | Blocked | No validated QA runtime evidence available for install/upgrade, schema, HPOS, cache, desktop/mobile or end-to-end flows. |
@@ -44,7 +44,7 @@ The weighted rows above are intentionally marked partial when any material part 
 
 ## Acceptance status
 
-- **Implementation completion: 66.5% (67% rounded).** This value comes only from the fixed weights and row estimates above; it is not based on version number or cycle completion.
+- **Implementation completion: 68.4% (68% rounded).** This value comes only from the fixed weights and row estimates above; it is not based on version number or cycle completion.
 - **Runtime acceptance: BLOCKED, 0 runtime gates verified in this environment.** This does not mean every source feature is absent; the runtime-dependent acceptance evidence is unavailable.
 - Public customer AI remains OFF until provider eligibility, privacy and spending protections are verified. No paid fallback, real provider request, external courier request, real customer data, merge or LIVE deployment is authorized.
 - The matrix must be recalculated when implementation evidence changes. Do not mark a row runtime accepted from source-only or stub evidence.
