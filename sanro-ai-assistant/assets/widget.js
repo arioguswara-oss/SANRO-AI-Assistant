@@ -25,6 +25,7 @@
   }catch(_){}
   const remember=(i)=>{const f=cfg.faqs[i];if(!f)return;say(f.q);say(f.a);history.push({i,f:fingerprint(f)});history=history.slice(-10);try{sessionStorage.setItem(storageKey,JSON.stringify({time:Date.now(),items:history}));}catch(_){}};
   root.querySelectorAll('[data-faq]').forEach(b=>b.addEventListener('click',()=>remember(Number(b.dataset.faq))));
+  root.querySelectorAll('[data-faq-question]').forEach(b=>b.addEventListener('click',()=>{if(busy)return;const i=cfg.faqs.findIndex(f=>f.q.toLowerCase()===b.dataset.faqQuestion.toLowerCase());if(i>=0){searching=false;remember(i);}}));
   root.querySelector('.sa-forget').addEventListener('click',()=>{history=[];try{sessionStorage.removeItem(storageKey);}catch(_){}log.replaceChildren();say('Riwayat tampilan dan FAQ tersimpan telah dihapus.');});
   root.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>{if(busy)return;searching=false;input.value=b.dataset.question;form.requestSubmit();}));
   root.querySelector('.sa-search').addEventListener('click',()=>{searching=true;say('Masukkan nama produk. Jangan masukkan data pribadi.');input.focus();});

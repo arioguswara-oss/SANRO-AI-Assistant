@@ -1,0 +1,29 @@
+# SANRO AI Assistant — isolated QA installation
+
+This procedure is for an isolated test WordPress site with synthetic content. It is not production deployment guidance.
+
+## Package and environment
+
+- Use `dist/sanro-ai-assistant-0.9.4-dev-qa.zip` and verify its SHA-256 against the Cycle 18 checkpoint before upload.
+- The plugin header requires PHP 8.0 or later. WordPress/WooCommerce minimum supported versions have not yet been established by runtime testing.
+- A working PHP MySQL driver (`mysqli` or `pdo_mysql`) and a disposable MariaDB/MySQL database are required for plugin activation/schema setup. Do not use customer or production data.
+- Runtime acceptance is currently BLOCKED. Upload/activation instructions below are for a future isolated QA host when that environment is available.
+
+## Install
+
+1. Back up the disposable QA site and database.
+2. In WordPress Admin, open **Plugins → Add New Plugin → Upload Plugin**, select the verified ZIP, install it, then activate **SANRO AI Assistant**.
+3. Confirm activation completes and the SANRO AI menu appears. The activation hook and admin initialization prepare/check plugin tables; if a schema notice appears, stop QA and record the exact error.
+4. Open **SANRO AI → Settings**. Defaults keep the widget, provider tests, guest order verification, public AI answers, shipment QA, conversation capture, and analytics disabled unless the relevant setting/QA constant is explicitly enabled.
+5. Add only synthetic manual FAQs and public test pages to the approved Knowledge Base. Configure a test WhatsApp number only if the isolated environment is permitted to hand over to that test account.
+6. Verify the dashboard readiness summary and local widget preview. The preview makes no network request.
+7. Deactivate the plugin after testing. Keep the synthetic database backup and test logs separate from production systems.
+
+## QA limits and known blockers
+
+- Do not enable a provider test until billing, model terms, privacy, and hard spending limits are independently verified. Public customer AI remains disabled.
+- Do not configure shipment metadata by guessing. Actual AgenWebsite keys/host, courier API terms, cache policy and budget are pending evidence/Owner decisions.
+- Do not enable guest OTP or logged-in order access until HTTPS, email delivery, schema, ownership, expiry, replay and rate-limit flows pass on synthetic orders.
+- HPOS, install/upgrade, cache compatibility, browser rendering and WooCommerce CRUD behavior are not runtime-accepted yet.
+- License activation is not implemented; commercial terms remain pending Owner approval.
+- See [V1 feature matrix](feature-matrix-v1.md), [Cycle 18 checkpoint](checkpoints/native-cycle-18.md), and repository `README.md` for current status.

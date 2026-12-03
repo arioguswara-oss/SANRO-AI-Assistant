@@ -26,6 +26,7 @@ Implementation baseline: 0%. Documentation only; no plugin code, tests, deployme
 5. Knowledge Base and basic WooCommerce read-only integration.
 
 ## Current checkpoint — 2026-12-02
+- Historical snapshot from this date; later cycle entries below supersede its implementation percentage and runtime status.
 - Pre-development UI/UX PoC: **OWNER ACCEPTED / LOCKED** — Aksita AI + Click to Chat, temporary integration reference V1.3 (benchmark revision 3).
 - [Locked UX and integration benchmark](docs/benchmarks/aksita-widget-v1.md): One Widget, Two Services, Own AI Resources. Apply during existing admin settings and responsive widget tasks; neither reference application is a SANRO runtime dependency.
 - Native plugin implementation: **0%**, pending. Next: first development cycle above, starting with native skeleton and checkpoint ledger. The `develop` integration branch already exists.
@@ -75,3 +76,6 @@ Admin preview assets are capability/page gated, KB approved-page reads use one b
 
 ## Current checkpoint — native cycle 17
 Development candidate **V0.9.3-dev** adds an admin setup-readiness summary for WhatsApp, manual FAQs, and approved KB pages, plus fixture coverage for variable-product filtering and the 20-child scan limit. New targeted PHP/Node checks pass. Runtime acceptance remains **BLOCKED**; no release or production readiness is claimed. See [Cycle 17 checkpoint](docs/checkpoints/native-cycle-17.md).
+
+## Current checkpoint — native cycle 18
+Development QA build **V0.9.4-dev** adds local FAQ quick actions. A transparent weighted matrix estimates implementation completion at 62.4% (62% rounded); runtime acceptance remains BLOCKED with zero runtime gates verified. The [QA install guide](docs/install-qa.md), [feature matrix](docs/feature-matrix-v1.md), package SHA-256 and limitations are recorded in [Cycle 18 checkpoint](docs/checkpoints/native-cycle-18.md). This is not a release candidate or production approval.

@@ -1,0 +1,13 @@
+# Changelog
+
+## 0.9.4-dev — Cycle 18
+- Added configured FAQ quick actions that answer locally without a KB or AI request.
+- Added weighted V1 implementation/runtime acceptance matrix and isolated QA installation guide.
+- Fixed development ZIP naming to derive the package version from the plugin source.
+
+## 0.9.3-dev — Cycle 17
+- Added dashboard setup-readiness summary for WhatsApp, manual FAQs, and approved Knowledge Base pages.
+- Added a WooCommerce variation scan/filtering fixture.
+
+## 0.9.2-dev — Cycles 14–16
+- Added conservative approved-page excerpt retrieval, privacy-constrained synthetic provider QA, admin preview, KB query bounds, and related local fixtures.

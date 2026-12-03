@@ -1,0 +1,22 @@
+=== SANRO AI Assistant ===
+Contributors: sanro
+Requires PHP: 8.0
+Stable tag: 0.9.4-dev
+License: GPLv2 or later
+
+Standalone SANRO storefront assistant for WordPress and WooCommerce.
+
+== Installation ==
+1. Upload the ZIP via Plugins > Add New Plugin > Upload Plugin.
+2. Install and activate on an isolated QA site with a disposable database.
+3. Review the dashboard readiness summary and settings before enabling the widget.
+
+See the repository file docs/install-qa.md for the complete QA procedure and known limitations.
+
+== Important ==
+This is a development QA build, not a production release. Public customer AI remains disabled. Do not configure real provider credentials, customer data, or shipment metadata without the required acceptance evidence and approvals.
+
+== Changelog ==
+= 0.9.4-dev =
+* Configured FAQ quick actions answer locally.
+* QA matrix, installation documentation, and version-derived ZIP naming.

@@ -28,6 +28,7 @@ final class SANRO_AI_Widget {
         if ($s['show_faq_buttons']) foreach (SANRO_AI_Settings::faqs() as $i=>$faq) echo '<button type="button" data-faq="'.esc_attr((string)$i).'">'.esc_html($faq['q']).'</button>';
         foreach (SANRO_AI_Experience::quick($s) as $action) {
             if ($action['type']==='link') echo '<a href="'.esc_url($action['value']).'">'.esc_html($action['label']).'</a>';
+            elseif ($action['type']==='faq') echo '<button type="button" data-faq-question="'.esc_attr($action['value']).'">'.esc_html($action['label']).'</button>';
             else echo '<button type="button" data-question="'.esc_attr($action['value']).'">'.esc_html($action['label']).'</button>';
         }
         if (SANRO_AI_Customer_Session::enabled()) echo '<button type="button" class="sa-owned">Pesanan akun saya</button>';

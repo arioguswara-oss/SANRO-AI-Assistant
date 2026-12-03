@@ -30,6 +30,9 @@ final class SANRO_AI_Experience {
             $p=array_map('trim',explode('|',$line,3));
             if (count($p)!==3||$p[0]===''||strlen($p[0])>80||$p[2]==='') continue;
             if ($p[1]==='question'&&strlen($p[2])<=160) $out[]=['label'=>$p[0],'type'=>'question','value'=>$p[2]];
+            elseif ($p[1]==='faq'&&strlen($p[2])<=160&&class_exists('SANRO_AI_Settings')) {
+                foreach (SANRO_AI_Settings::faqs() as $faq) if (strcasecmp($faq['q'],$p[2])===0) { $out[]=['label'=>$p[0],'type'=>'faq','value'=>$faq['q']]; break; }
+            }
             elseif ($p[1]==='link'&&strlen($p[2])<=500&&!preg_match('/[\x00-\x20\x7f\\\\]/',$p[2])) {
                 $url=wp_parse_url($p[2]);
                 if (is_array($url)&&!isset($url['query'])&&!isset($url['fragment'])&&SANRO_AI_Knowledge_URL::origin($url)!==''&&SANRO_AI_Knowledge_URL::origin($url)===SANRO_AI_Knowledge_URL::origin($home)) $out[]=['label'=>$p[0],'type'=>'link','value'=>$p[2]];
@@ -48,6 +51,6 @@ final class SANRO_AI_Experience {
             echo '<p><label>'.esc_html($k).' <select name="'.esc_attr($o.'['.$k.']').'">';foreach($choices as $v=>$label) echo '<option value="'.esc_attr($v).'" '.selected($s[$k],$v,false).'>'.esc_html($label).'</option>';echo '</select></label></p>';
         }
         foreach (['visible_pages'=>'ID halaman yang diizinkan (koma)','refusal'=>'Pesan jika sumber tidak tersedia (opsional)','review_days'=>'Retensi review manual (0 = hapus manual, 1–90 hari)'] as $k=>$label) echo '<p><label>'.esc_html($label).'<br><input id="sa-setting-'.esc_attr($k).'" class="regular-text" name="'.esc_attr($o.'['.$k.']').'" value="'.esc_attr((string)$s[$k]).'"></label></p>';
-        echo '<p><label><input id="sa-setting-show_faq_buttons" type="checkbox" name="'.esc_attr($o.'[show_faq_buttons]').'" value="1" '.checked($s['show_faq_buttons'],true,false).'> Tampilkan tombol FAQ</label></p><p><label>Quick actions (maks. 8; Label | question | pertanyaan, atau Label | link | URL website sendiri)<br><textarea rows="5" class="large-text" name="'.esc_attr($o.'[quick_actions]').'">'.esc_textarea($s['quick_actions']).'</textarea></label></p>';
+        echo '<p><label><input id="sa-setting-show_faq_buttons" type="checkbox" name="'.esc_attr($o.'[show_faq_buttons]').'" value="1" '.checked($s['show_faq_buttons'],true,false).'> Tampilkan tombol FAQ</label></p><p><label>Quick actions (maks. 8; Label | faq | pertanyaan FAQ persis, Label | question | pertanyaan, atau Label | link | URL website sendiri)<br><textarea rows="5" class="large-text" name="'.esc_attr($o.'[quick_actions]').'">'.esc_textarea($s['quick_actions']).'</textarea></label></p>';
     }
 }
