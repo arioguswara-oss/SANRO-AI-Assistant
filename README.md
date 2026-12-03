@@ -118,3 +118,6 @@ Development QA build **V0.10.5-dev** includes WooCommerce products configured to
 
 ## Current checkpoint — native cycle 31
 Development QA build **V0.10.6-dev** distinguishes configured Knowledge Base IDs from pages currently available to public source lookup. Weighted implementation completion is **69.15%** (69% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 31 checkpoint](docs/checkpoints/native-cycle-31.md).
+
+## Current checkpoint — native cycle 32
+Development QA build **V0.10.7-dev** adds the OpenAI-compatible adapter to an optional admin-only synthetic QA fallback plan, behind an explicit model, injected transport, provider-test, capability, and no-cost verification gate. Public inference remains unwired. Weighted implementation completion is **69.45%** (69% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 32 checkpoint](docs/checkpoints/native-cycle-32.md).

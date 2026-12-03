@@ -4,10 +4,11 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 
 ## Package and environment
 
-- Use `dist/sanro-ai-assistant-0.10.6-dev-qa.zip` and verify its SHA-256 against the Cycle 31 checkpoint before upload.
+- Use `dist/sanro-ai-assistant-0.10.7-dev-qa.zip` and verify its SHA-256 against the Cycle 32 checkpoint before upload.
 - The plugin header requires PHP 8.0 or later. WordPress/WooCommerce minimum supported versions have not yet been established by runtime testing.
 - A working PHP MySQL driver (`mysqli` or `pdo_mysql`) and a disposable MariaDB/MySQL database are required for plugin activation/schema setup. Do not use customer or production data.
 - Runtime acceptance is currently BLOCKED. Upload/activation instructions below are for a future isolated QA host when that environment is available.
+- OpenAI-compatible provider QA remains disabled unless provider terms/privacy and zero-cost eligibility have been verified and all explicit admin gates are set. It requires a callable transport supplied in server configuration and sends only the fixed synthetic grounding fixture. Do not configure a transport that can make paid requests; public inference is not implemented.
 
 ## Install
 

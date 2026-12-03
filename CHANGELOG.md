@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.7-dev — Cycle 32
+- Registered the OpenAI-compatible adapter as an optional, bounded admin synthetic-QA fallback with explicit model, injected transport, capability, provider-test, and no-cost verification gates.
+- Kept customer inference unwired and disabled by default; added admin configuration and router-plan fixtures.
+
 ## 0.10.6-dev — Cycle 31
 - Dashboard readiness now distinguishes configured Knowledge Base IDs from published, unprotected pages available to source lookup.
 - Added a bounded ID-only public-page readiness query.

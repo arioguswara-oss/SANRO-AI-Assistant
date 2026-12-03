@@ -54,7 +54,7 @@ final class SANRO_AI_OpenAI_Compatible implements SANRO_AI_Provider {
         return ['model'=>$model,'messages'=>[['role'=>'user','content'=>$prompt]],'max_tokens'=>16,'temperature'=>0];
     }
     public function test_connection(): bool {
-        if (!defined('SANRO_AI_OPENAI_QA')||SANRO_AI_OPENAI_QA!==true||!function_exists('current_user_can')||!current_user_can('manage_options')||!is_callable($this->transport)||$this->key===''||preg_match('/[\r\n]/',$this->key)) return false;
+        if (!defined('SANRO_AI_OPENAI_QA')||SANRO_AI_OPENAI_QA!==true||!defined('SANRO_AI_OPENAI_NO_COST_VERIFIED')||SANRO_AI_OPENAI_NO_COST_VERIFIED!==true||!function_exists('current_user_can')||!current_user_can('manage_options')||!is_callable($this->transport)||$this->key===''||preg_match('/[\r\n]/',$this->key)) return false;
         $fixture=SANRO_AI_Grounding::fixture(); $body=self::request_body($this->model,$fixture);
         if ($body===null) return false;
         $response=call_user_func($this->transport,self::ENDPOINT,[
