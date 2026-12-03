@@ -32,8 +32,8 @@ final class SANRO_AI_Knowledge {
     }
     static function lookup($req) {
         $body=$req->get_json_params(); $q=is_array($body)?($body['query']??null):null;
-        if (!is_string($q)||strlen($q)>160) return new WP_Error('sanro_invalid','Permintaan tidak valid.',['status'=>400]);
-        $q=sanitize_text_field($q);
+        $q=SANRO_AI_Input::text($q);
+        if (!is_string($q)) return new WP_Error('sanro_invalid','Permintaan tidak valid.',['status'=>400]);
         $result=self::answer($q,($body['ai_consent']??false)===true);
         if (($body['review_consent']??false)===true) $result['review_saved']=SANRO_AI_Conversation::record($q,$result,true);
         return $result;

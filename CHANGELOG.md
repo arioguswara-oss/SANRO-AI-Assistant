@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.52-dev — Cycle 77
+- Enforce the shared 160-character UTF-8 input limit for Knowledge Base and product search while rejecting invalid UTF-8 and oversized byte strings.
+
 ## 0.10.51-dev — Cycle 76
 - Declare WooCommerce HPOS compatibility through FeaturesUtil; order access uses WooCommerce CRUD APIs and runtime HPOS acceptance remains pending.
 

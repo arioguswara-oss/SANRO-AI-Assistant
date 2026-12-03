@@ -276,3 +276,7 @@ Development QA build **V0.10.50-dev** adds independent mobile side spacing and k
 
 ## Current checkpoint — native cycle 76
 Development QA build **V0.10.51-dev** declares WooCommerce HPOS compatibility after a source review of order CRUD access. Weighted implementation completion is **81.70%** (82% rounded); HPOS runtime acceptance remains **BLOCKED**. See [Cycle 76 checkpoint](docs/checkpoints/native-cycle-76.md).
+
+
+## Current checkpoint — native cycle 77
+Development QA build **V0.10.52-dev** aligns KB/product backend limits with the widget's 160-character UTF-8 input bound. Weighted implementation completion is **82.20%** (82% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 77 checkpoint](docs/checkpoints/native-cycle-77.md).

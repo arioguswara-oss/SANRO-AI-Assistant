@@ -25,7 +25,7 @@ class ProductFixture {
     function get_stock_status(){return $GLOBALS['products'][$this->id]['stock'];}function get_permalink(){return $this->id===4?'https://external.example/p/4':'https://shop.example/p/'.$this->id;}
     function get_price_html(){return '<span class="price">&lt;Rp 20.000&gt;</span>';}function is_type($type){return false;}
 }
-require __DIR__.'/../sanro-ai-assistant/includes/catalog.php';require __DIR__.'/../sanro-ai-assistant/includes/actions.php';
+require __DIR__.'/../sanro-ai-assistant/includes/input.php';require __DIR__.'/../sanro-ai-assistant/includes/catalog.php';require __DIR__.'/../sanro-ai-assistant/includes/actions.php';
 function check($ok,$label){if(!$ok)throw new Exception($label);echo "PASS $label\n";}
 $result=SANRO_AI_Actions::products('shirt');
 check(array_column($result['products'],'product_id')===[1,2,4],'search includes visible and search-only products; excludes catalog-only products');
