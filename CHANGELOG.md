@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.33-dev — Cycle 58
+- Apply shortened positive conversation-review retention immediately when settings are saved.
+
 ## 0.10.32-dev — Cycle 57
 - Group admin settings by feature and keep AI/provider/tracking safety states adjacent to their controls.
 

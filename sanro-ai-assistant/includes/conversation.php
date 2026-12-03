@@ -23,8 +23,8 @@ final class SANRO_AI_Conversation {
         if (!wp_next_scheduled(self::CRON)) wp_schedule_event(time()+3600,'daily',self::CRON);
     }
     static function settings_updated($old,$new): void {
-        if (!is_array($new)||self::days($new)>0) return;
-        // A zero-retention setting means existing QA rows must not wait for WP-Cron.
+        if (!is_array($new)||(is_array($old)&&self::days($old)===self::days($new))) return;
+        // Retention reductions and zero-retention changes must apply without waiting for WP-Cron.
         self::cleanup();
     }
     static function enabled(array $s): bool {
