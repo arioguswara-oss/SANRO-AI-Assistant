@@ -124,3 +124,6 @@ Development QA build **V0.10.7-dev** adds the OpenAI-compatible adapter to an op
 
 ## Current checkpoint — native cycle 33
 Development QA build **V0.10.8-dev** ranks approved Knowledge Base matches by title relevance and abstains when the top match is weak or ambiguous. Weighted implementation completion is **69.70%** (70% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 33 checkpoint](docs/checkpoints/native-cycle-33.md).
+
+## Current checkpoint — native cycle 34
+Development QA build **V0.10.9-dev** limits product permalinks to the storefront origin and normalizes order statuses to the WooCommerce core allowlist. Weighted implementation completion is **70.25%** (70% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 34 checkpoint](docs/checkpoints/native-cycle-34.md).

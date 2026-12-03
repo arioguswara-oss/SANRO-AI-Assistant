@@ -9,6 +9,17 @@ final class SANRO_AI_Catalog {
     static function stock($value): string {
         return is_string($value)&&in_array($value,['instock','outofstock','onbackorder'],true)?$value:'unknown';
     }
+    static function origin($url): string {
+        if (!is_string($url)||strlen($url)>2048) return '';
+        $p=wp_parse_url($url);
+        if (!is_array($p)||!in_array(strtolower($p['scheme']??''),['http','https'],true)||empty($p['host'])||isset($p['user'])||isset($p['pass'])) return '';
+        $scheme=strtolower($p['scheme']);
+        return $scheme.'://'.strtolower($p['host']).':'.($p['port']??($scheme==='https'?443:80));
+    }
+    static function public_url($url): string {
+        if (self::origin($url)===''||self::origin($url)!==self::origin(home_url('/'))) return '';
+        return esc_url_raw($url);
+    }
     static function public_product(int $id) {
         if ($id<1 || !function_exists('wc_get_product')) return null;
         $p=wc_get_product($id);

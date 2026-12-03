@@ -68,7 +68,7 @@ final class SANRO_AI_Actions {
             $p=wc_get_product($id);
             if (!$p||$p->get_status()!=='publish'||!in_array($p->get_catalog_visibility(),['visible','search'],true)||get_post_field('post_password',$id)!=='') continue;
             $price=SANRO_AI_Catalog::price($p);
-            $url=esc_url_raw($p->get_permalink());
+            $url=SANRO_AI_Catalog::public_url($p->get_permalink());
             $result[]=['product_id'=>(int)$id,'name'=>SANRO_AI_Catalog::display_text($p->get_name(),30),'stock'=>SANRO_AI_Catalog::stock($p->get_stock_status()),'url'=>$url,
                 'variations'=>$price['price_type']==='woocommerce'?SANRO_AI_Catalog::variations($p):[],'studio_sizes'=>$price['price_type']==='studio_estimate'?SANRO_AI_Catalog::studio_sizes((int)$id):[]]+$price;
         }
@@ -86,9 +86,12 @@ final class SANRO_AI_Actions {
     static function denied() { return new WP_Error('sanro_denied','Akses tidak tersedia.',['status'=>403]); }
     // Minimal snapshot adapted from CAB 0.1.4; no billing data or unverified shipping mapping.
     static function snapshot($order): array {
-        $status=(string)$order->get_status();
-        $payment=$status==='refunded'?'refunded':($order->get_date_paid()?'payment_recorded':($order->is_paid()?'paid_status_only':'not_marked_paid'));
+        $status=self::order_status((string)$order->get_status());
+        $payment=$status==='refunded'?'refunded':($status==='unavailable'?'unavailable':($order->get_date_paid()?'payment_recorded':($order->is_paid()?'paid_status_only':'not_marked_paid')));
         return ['order_id'=>(int)$order->get_id(),'order_status'=>$status,'payment_status'=>$payment,'shipment'=>class_exists('SANRO_AI_Feature_QA')?SANRO_AI_Feature_QA::shipment($order):null,'production_status'=>null];
+    }
+    static function order_status(string $status): string {
+        return in_array($status,['pending','processing','on-hold','completed','cancelled','refunded','failed','checkout-draft'],true)?$status:'unavailable';
     }
     static function no_cache($response,$server,$request) {
         if (strpos($request->get_route(),'/'.self::NS.'/')===0 && method_exists($response,'header')) $response->header('Cache-Control','private, no-store, max-age=0');

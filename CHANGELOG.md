@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.9-dev — Cycle 34
+- Restrict native catalog product links to the storefront origin; filtered external permalinks are omitted.
+- Normalize WooCommerce order status output to the supported core status set and hide unknown/custom status strings as unavailable.
+
 ## 0.10.8-dev — Cycle 33
 - Rank matching approved Knowledge Base pages by title relevance before limiting the candidate set.
 - Deterministically return only a clear title-relevance winner; equal/weak matches continue to abstain or use the existing bounded grounded ranker.

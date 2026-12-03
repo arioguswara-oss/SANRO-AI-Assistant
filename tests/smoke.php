@@ -30,6 +30,7 @@ verify(SANRO_AI_Actions::registry()['order_status']['public']===false,'order int
 verify(SANRO_AI_Actions::owned_order(2) instanceof WP_Error,'foreign order denied');
 $s=SANRO_AI_Actions::owned_order(1);
 verify($s['payment_status']==='payment_recorded'&&$s['shipment']===null,'owned snapshot without invented shipment');
+verify(SANRO_AI_Actions::order_status('processing')==='processing'&&SANRO_AI_Actions::order_status('internal_review')==='unavailable','unknown WooCommerce order statuses are not exposed');
 verify(!(new SANRO_AI_OpenRouter('vendor/paid','synthetic'))->test_connection(),'paid model rejected');
 verify(!SANRO_AI_Customer::enabled(),'guest QA off by default');
 verify(SANRO_AI_Customer::matches('081234567890','buyer@example.test','+6281234567890'),'billing phone normalized');
