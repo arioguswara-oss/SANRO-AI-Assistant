@@ -82,3 +82,6 @@ Development QA build **V0.9.4-dev** adds local FAQ quick actions. A transparent 
 
 ## Current checkpoint — native cycle 19
 Development QA build **V0.9.5-dev** corrects admin preview parity between mobile vertical offset and horizontal placement. Weighted implementation completion is **63.0%**; runtime acceptance remains **BLOCKED**. See [Cycle 19 checkpoint](docs/checkpoints/native-cycle-19.md) for updated QA ZIP, SHA-256, evidence and blockers.
+
+## Current checkpoint — native cycle 20
+Development QA build **V0.9.6-dev** supports an unchecked-by-default, FAQ-only summary for WhatsApp handover after separate consent. Free-text chat and order details are excluded. Weighted implementation completion is **63.4%**; runtime acceptance remains **BLOCKED**. See [Cycle 20 checkpoint](docs/checkpoints/native-cycle-20.md) for evidence, package SHA-256 and remaining blockers.

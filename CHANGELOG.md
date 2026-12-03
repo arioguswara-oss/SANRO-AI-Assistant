@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.9.6-dev — Cycle 20
+- Added opt-in WhatsApp handover summary containing only the public FAQs viewed in the current tab session.
+- Summary requires a separate unchecked-by-default consent; free-text chat and order details are never included.
+
 ## 0.9.5-dev — Cycle 19
 - Corrected admin preview parity: the mobile vertical offset no longer changes the horizontal placement preview.
 

@@ -19,11 +19,11 @@ final class SANRO_AI_Widget {
         $avatar=$s['avatar']?wp_get_attachment_image_url($s['avatar'],'thumbnail'):'';
         $style=sprintf('--sa-color:%s;--sa-size:%dpx;--sa-radius:%dpx;--sa-offset:%dpx;--sa-mobile:%dpx',sanitize_hex_color($s['color'])?:'#1a1a1a',(int)$s['size'],(int)$s['radius'],(int)$s['offset'],(int)$s['mobile_offset']);
         echo '<aside id="sanro-ai-widget" class="sa-'.esc_attr($s['side']).'" style="'.esc_attr($style).'" aria-label="Bantuan toko">';
-        if ($wa) echo '<a class="sa-fallback" href="'.esc_url($wa).'" target="_blank" rel="noopener noreferrer">WhatsApp CS</a>';
+        if ($wa) echo '<a class="sa-fallback sa-whatsapp" href="'.esc_url($wa).'" target="_blank" rel="noopener noreferrer">WhatsApp CS</a>';
         echo '<button class="sa-launch" type="button" hidden aria-expanded="false" aria-controls="sanro-ai-panel" aria-label="Buka bantuan">';
         if ($avatar) echo '<img src="'.esc_url($avatar).'" alt="">'; else echo '💬';
         echo '</button><section id="sanro-ai-panel" hidden aria-label="Percakapan"><header><strong>'.esc_html($s['name']).'</strong>';
-        if ($wa) echo '<a href="'.esc_url($wa).'" target="_blank" rel="noopener noreferrer">WhatsApp</a>';
+        if ($wa) echo '<a class="sa-whatsapp" href="'.esc_url($wa).'" target="_blank" rel="noopener noreferrer">WhatsApp</a>';
         echo '<button type="button" class="sa-close" aria-label="Tutup bantuan">×</button></header><div class="sa-messages" role="log" aria-live="polite"><p>'.esc_html($s['greeting']).'</p></div><div class="sa-quick">';
         if ($s['show_faq_buttons']) foreach (SANRO_AI_Settings::faqs() as $i=>$faq) echo '<button type="button" data-faq="'.esc_attr((string)$i).'">'.esc_html($faq['q']).'</button>';
         foreach (SANRO_AI_Experience::quick($s) as $action) {
@@ -33,7 +33,9 @@ final class SANRO_AI_Widget {
         }
         if (SANRO_AI_Customer_Session::enabled()) echo '<button type="button" class="sa-owned">Pesanan akun saya</button>';
         if (SANRO_AI_Customer::enabled()) echo '<button type="button" class="sa-order">'.esc_html(SANRO_AI_Experience::label($s,'Cek pesanan','Check order')).'</button>';
-        echo '<button type="button" class="sa-search">'.esc_html(SANRO_AI_Experience::label($s,'Cari produk','Find products')).'</button><button type="button" class="sa-forget">'.esc_html(SANRO_AI_Experience::label($s,'Hapus riwayat','Clear history')).'</button></div><form class="sa-form"><input type="text" maxlength="160" aria-label="Pertanyaan atau nama produk" placeholder="'.esc_attr(SANRO_AI_Experience::label($s,'Tulis pertanyaan…','Ask a question…')).'" required><button type="submit">'.esc_html(SANRO_AI_Experience::label($s,'Kirim','Send')).'</button></form>';
+        echo '<button type="button" class="sa-search">'.esc_html(SANRO_AI_Experience::label($s,'Cari produk','Find products')).'</button><button type="button" class="sa-forget">'.esc_html(SANRO_AI_Experience::label($s,'Hapus riwayat','Clear history')).'</button></div>';
+        if ($wa) echo '<label class="sa-handover-consent"><input type="checkbox">'.esc_html(SANRO_AI_Experience::label($s,'Sertakan FAQ yang dibuka pada sesi ini dalam pesan WhatsApp (tanpa chat bebas atau data pesanan).','Include FAQs viewed this session in the WhatsApp message (no free chat or order data).')).'</label>';
+        echo '<form class="sa-form"><input type="text" maxlength="160" aria-label="Pertanyaan atau nama produk" placeholder="'.esc_attr(SANRO_AI_Experience::label($s,'Tulis pertanyaan…','Ask a question…')).'" required><button type="submit">'.esc_html(SANRO_AI_Experience::label($s,'Kirim','Send')).'</button></form>';
         if (SANRO_AI_Conversation::enabled($s)) echo '<label class="sa-consent"><input type="checkbox" class="sa-review-consent"> Simpan pertanyaan umum dan jawaban ini untuk evaluasi toko selama maksimal '.esc_html((string)SANRO_AI_Conversation::days($s)).' hari. Jangan masukkan data pribadi. </label>';
         echo '<small>Powered by Sanrotech.com</small></section></aside>';
     }
