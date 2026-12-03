@@ -15,7 +15,7 @@ function wp_remote_retrieve_response_code($v){return $v['status'];}
 function wp_remote_retrieve_body($v){return $v['body'];}
 require __DIR__.'/../sanro-ai-assistant/includes/providers.php';
 function check($ok,$label){if(!$ok)throw new Exception($label);echo "PASS $label\n";}
-$requests=[];$transport=static function($url,$args)use(&$requests){$requests[]=[$url,$args];return ['status'=>200,'body'=>json_encode(['choices'=>[['message'=>['content'=>'2']]]])];};
+$responseBody=json_encode(['choices'=>[['message'=>['role'=>'assistant','content'=>'2'],'finish_reason'=>'stop']]]);$requests=[];$transport=static function($url,$args)use(&$requests,&$responseBody){$requests[]=[$url,$args];return ['status'=>200,'body'=>$responseBody];};
 $adapter=new SANRO_AI_OpenAI_Compatible('synthetic-model','synthetic-key',$transport);
 check($adapter->test_connection(),'synthetic OpenAI-compatible grounded selection accepted');
 [$url,$args]=$requests[0];$body=json_decode($args['body'],true);
@@ -23,9 +23,19 @@ check($url==='https://api.openai.com/v1/chat/completions','fixed OpenAI endpoint
 check($args['timeout']===8&&$args['redirection']===0&&$args['sslverify']===true&&$args['limit_response_size']===65536,'bounded verified transport options');
 check($body['model']==='synthetic-model'&&$body['max_tokens']===16&&$body['temperature']===0,'bounded compatible request payload');
 check(str_contains($body['messages'][0]['content'],'Synthetic store')&&!str_contains($body['messages'][0]['content'],'customer'),'synthetic fixture only');
+$responseBody=json_encode(['choices'=>[['message'=>['role'=>'assistant','content'=>'2'],'finish_reason'=>'stop'],['message'=>['role'=>'assistant','content'=>'2'],'finish_reason'=>'stop']]]);
+check(!$adapter->test_connection(),'multiple provider choices rejected');
+$responseBody=json_encode(['choices'=>[['message'=>['role'=>'assistant','content'=>'2','refusal'=>'unsafe'],'finish_reason'=>'stop']]]);
+check(!$adapter->test_connection(),'provider refusal rejected');
+$responseBody=json_encode(['choices'=>[['message'=>['role'=>'assistant','content'=>'2'],'finish_reason'=>'length']]]);
+check(!$adapter->test_connection(),'truncated provider result rejected');
+$responseBody=json_encode(['choices'=>[['message'=>['role'=>'user','content'=>'2'],'finish_reason'=>'stop']]]);
+check(!$adapter->test_connection(),'non-assistant provider result rejected');
+$responseBody=json_encode(['choices'=>[['message'=>['role'=>'assistant','content'=>str_repeat('2',129)],'finish_reason'=>'stop']]]);
+check(!$adapter->test_connection(),'oversized provider selection rejected');
 $before=count($requests);$noTransport=new SANRO_AI_OpenAI_Compatible('synthetic-model','synthetic-key');
 check(!$noTransport->test_connection()&&count($requests)===$before,'no default transport and no external request');
-$freeText=static function(){return ['status'=>200,'body'=>json_encode(['choices'=>[['message'=>['content'=>'The answer is pickup']]]])];};
+$freeText=static function(){return ['status'=>200,'body'=>json_encode(['choices'=>[['message'=>['role'=>'assistant','content'=>'The answer is pickup'],'finish_reason'=>'stop']]])];};
 check(!(new SANRO_AI_OpenAI_Compatible('synthetic-model','synthetic-key',$freeText))->test_connection(),'ungrounded free text rejected');
 check(!(new SANRO_AI_OpenAI_Compatible('synthetic-model',"bad\nkey",$transport))->test_connection(),'malformed credential rejected');
 check(SANRO_AI_OpenAI_Compatible::request_body('invalid model',SANRO_AI_Grounding::fixture())===null,'invalid model rejected');

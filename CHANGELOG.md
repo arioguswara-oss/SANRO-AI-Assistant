@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.29-dev — Cycle 54
+- Require one normally completed assistant response with no refusal and a bounded grounded selection in OpenAI-compatible synthetic QA.
+
 ## 0.10.28-dev — Cycle 53
 - Abstain when a query matches content outside the bounded Knowledge Base excerpt scan instead of returning an unrelated opening passage; retain exact-title and no-query previews.
 

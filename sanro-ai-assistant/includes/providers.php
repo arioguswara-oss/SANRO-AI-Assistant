@@ -53,6 +53,16 @@ final class SANRO_AI_OpenAI_Compatible implements SANRO_AI_Provider {
         }
         return ['model'=>$model,'messages'=>[['role'=>'user','content'=>$prompt]],'max_tokens'=>16,'temperature'=>0];
     }
+    static function response_selection(string $raw,array $sources): ?array {
+        if (strlen($raw)>65536||count($sources)<2||count($sources)>3) return null;
+        $data=json_decode($raw,true);
+        if (!is_array($data)||!empty($data['error'])||!is_array($data['choices']??null)||count($data['choices'])!==1) return null;
+        $choice=$data['choices'][0]??null; $message=is_array($choice)?($choice['message']??null):null;
+        if (!is_array($message)||($message['role']??null)!=='assistant'||($choice['finish_reason']??null)!=='stop'||!empty($message['refusal'])) return null;
+        $text=$message['content']??null;
+        if (!is_string($text)||strlen($text)>128) return null;
+        return SANRO_AI_Grounding::select(trim($text),$sources);
+    }
     public function test_connection(): bool {
         if (!defined('SANRO_AI_OPENAI_QA')||SANRO_AI_OPENAI_QA!==true||!defined('SANRO_AI_OPENAI_NO_COST_VERIFIED')||SANRO_AI_OPENAI_NO_COST_VERIFIED!==true||!function_exists('current_user_can')||!current_user_can('manage_options')||!is_callable($this->transport)||$this->key===''||preg_match('/[\r\n]/',$this->key)) return false;
         $fixture=SANRO_AI_Grounding::fixture(); $body=self::request_body($this->model,$fixture);
@@ -63,8 +73,7 @@ final class SANRO_AI_OpenAI_Compatible implements SANRO_AI_Provider {
             'body'=>wp_json_encode($body),
         ]);
         if (is_wp_error($response)||wp_remote_retrieve_response_code($response)!==200) return false;
-        $data=json_decode(wp_remote_retrieve_body($response),true); $text=$data['choices'][0]['message']['content']??null;
-        return is_string($text)&&empty($data['error'])&&SANRO_AI_Grounding::select(trim($text),$fixture['sources'])===$fixture['sources'][1];
+        return self::response_selection((string)wp_remote_retrieve_body($response),$fixture['sources'])===$fixture['sources'][1];
     }
 }
 final class SANRO_AI_Providers {

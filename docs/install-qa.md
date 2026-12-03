@@ -4,7 +4,7 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 
 ## Package and environment
 
-- Use `dist/sanro-ai-assistant-0.10.28-dev-qa.zip` and verify its SHA-256 against the Cycle 53 checkpoint before upload.
+- Use `dist/sanro-ai-assistant-0.10.29-dev-qa.zip` and verify its SHA-256 against the Cycle 54 checkpoint before upload.
 - The plugin header requires PHP 8.0 or later. WordPress/WooCommerce minimum supported versions have not yet been established by runtime testing.
 - A working PHP MySQL driver (`mysqli` or `pdo_mysql`) and a disposable MariaDB/MySQL database are required for plugin activation/schema setup. Do not use customer or production data.
 - Runtime acceptance is currently BLOCKED. Upload/activation instructions below are for a future isolated QA host when that environment is available.
@@ -45,3 +45,5 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 - Product and variation labels are byte-bounded while retaining valid UTF-8; targeted synthetic smoke evidence covers a multibyte boundary.
 
 - Knowledge Base retrieval abstains when no relevant passage is found within the bounded sentence excerpt scan; exact-title requests and no-query local previews retain their page summary.
+
+- OpenAI-compatible synthetic QA accepts only one normally completed assistant response with no refusal and a bounded grounded choice; tests use injected transport and do not send provider requests.
