@@ -79,7 +79,7 @@ final class SANRO_AI_Tracking_Cache {
     }
     static function store(array $lease,array $payload): bool {
         $key=$lease['key']??null; $token=$lease['lease']??null;
-        if (!is_string($key)||!preg_match('/\A[a-f0-9]{64}\z/D',$key)||!is_string($token)||get_option(self::lock_name($key),false)!==$token) return false;
+        if (!is_string($key)||!preg_match('/\A[a-f0-9]{64}\z/D',$key)||!is_string($token)||!preg_match('/\A[a-f0-9]{32}:([0-9]+)\z/D',$token,$m)||(int)$m[1]<time()||get_option(self::lock_name($key),false)!==$token) return false;
         $clean=self::normalize($payload); if ($clean===null) return false;
         if (self::delivered($clean)) {
             $ok=set_transient(self::delivered_name($key),$clean,self::DELIVERED_TTL);

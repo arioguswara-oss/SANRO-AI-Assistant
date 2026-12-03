@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.30-dev — Cycle 55
+- Reject cache and delivered-state writes from a tracking refresh lease after its expiry.
+
 ## 0.10.29-dev — Cycle 54
 - Require one normally completed assistant response with no refusal and a bounded grounded selection in OpenAI-compatible synthetic QA.
 

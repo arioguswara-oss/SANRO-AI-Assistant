@@ -35,7 +35,9 @@ check(SANRO_AI_Tracking_Cache::delivered(['status'=>'in_transit','events'=>[['st
 $GLOBALS['settings']=['shipment_verified'=>true,'shipment_awb'=>'_tracking_awb','shipment_carrier'=>'_shipping_carrier'];$GLOBALS['metadata']=['_tracking_awb'=>$deliveredShipment['awb'],'_shipping_carrier'=>$deliveredShipment['carrier']];
 $snapshot=SANRO_AI_Feature_QA::shipment(new OrderFixture(12));check($snapshot['status']==='delivered'&&count($snapshot['history'])===1,'order snapshot serves the cached normalized delivery history');
 $GLOBALS['budgets']=[];$staleKey=SANRO_AI_Tracking_Cache::key(13,['awb'=>'DEF123456','carrier'=>'Synthetic Carrier']);$staleName=SANRO_AI_Tracking_Cache::lock_name($staleKey);$GLOBALS['options'][$staleName]='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:'.(time()-1);
-check(is_array(SANRO_AI_Tracking_Cache::acquire(13,['awb'=>'DEF123456','carrier'=>'Synthetic Carrier'])),'expired lock is atomically reclaimed');
+$reclaimed=SANRO_AI_Tracking_Cache::acquire(13,['awb'=>'DEF123456','carrier'=>'Synthetic Carrier']);check(is_array($reclaimed),'expired lock is atomically reclaimed');
+$reclaimed['lease']=substr($reclaimed['lease'],0,33).':'.(time()-1);$GLOBALS['options'][SANRO_AI_Tracking_Cache::lock_name($reclaimed['key'])]=$reclaimed['lease'];
+check(!SANRO_AI_Tracking_Cache::store($reclaimed,['status'=>'delivered','events'=>[]])&&!isset($GLOBALS['transients'][SANRO_AI_Tracking_Cache::cache_name($reclaimed['key'])]),'expired lease owner cannot store stale cache or delivered state');
 check(SANRO_AI_Tracking_Cache::normalize(['status'=>'Delivered?','events'=>[]])===null,'unmapped carrier status is rejected');
 $GLOBALS['budgets']=[];
 check(is_array(SANRO_AI_Tracking_Cache::acquire(21,['awb'=>'AAA123456','carrier'=>'Synthetic Carrier'])),'first daily budget reservation allowed');
