@@ -89,7 +89,7 @@
       catch(_){say(t('Verifikasi tidak berhasil. Periksa kode atau hubungi WhatsApp CS.','Verification failed. Check the code or contact WhatsApp support.'));}finally{otp.value='';pending=false;go.disabled=false;}
     });
   }
-  const stockText=s=>({instock:t('Tersedia','In stock'),outofstock:t('Stok habis','Out of stock'),onbackorder:'Backorder'}[s]||t('Stok belum tersedia','Stock unavailable'));
+  const stockText=s=>({instock:t('Tersedia','In stock'),outofstock:t('Stok habis','Out of stock'),onbackorder:t('Pesan di muka','On backorder')}[s]||t('Stok belum tersedia','Stock unavailable'));
   const idr=n=>'Rp '+new Intl.NumberFormat('id-ID').format(n);
   const showProduct=p=>{
     say(p.name+' — '+(p.price||t('Harga belum tersedia','Price unavailable'))+' — '+stockText(p.stock));link(p.url,t('Lihat produk','View product'));
@@ -107,7 +107,7 @@
     const result=document.createElement('p');result.setAttribute('role','status');f.append(result);details.append(f);log.append(details);
     let pending=false;f.addEventListener('submit',async e=>{e.preventDefault();if(pending)return;const quantity=Number(qty.value);if(!Number.isInteger(quantity)||quantity<1||quantity>999||(!front.value&&!back.value)){result.textContent=t('Pilih sisi cetak dan jumlah yang valid.','Choose a print side and a valid quantity.');return;}
       pending=true;button.disabled=true;result.textContent=t('Menghitung…','Calculating…');
-      try{const q=await post(cfg.estimate,{product_id:p.product_id,size:size.value,front:front.value||null,back:back.value||null,quantity});if(q.currency!=='IDR'||q.price_type!=='studio_estimate'||!Number.isSafeInteger(q.unit_price)||!Number.isSafeInteger(q.total)||q.quantity!==quantity)throw Error('invalid');result.textContent=idr(q.unit_price)+' / pcs × '+quantity+' = '+idr(q.total)+'. '+String(q.notice||'Estimasi, bukan harga checkout.');}
+      try{const q=await post(cfg.estimate,{product_id:p.product_id,size:size.value,front:front.value||null,back:back.value||null,quantity});if(q.currency!=='IDR'||q.price_type!=='studio_estimate'||!Number.isSafeInteger(q.unit_price)||!Number.isSafeInteger(q.total)||q.quantity!==quantity)throw Error('invalid');result.textContent=idr(q.unit_price)+' / pcs × '+quantity+' = '+idr(q.total)+'. '+t('Estimasi SANRO Studio, bukan harga checkout; desain, warna, stok, diskon, dan ongkir belum divalidasi.','SANRO Studio estimate, not checkout price; design, color, stock, discounts, and shipping are not validated.');}
       catch(_){result.textContent=t('Estimasi tidak tersedia. Gunakan editor desain atau WhatsApp CS.','Estimate unavailable. Use the design editor or contact WhatsApp support.');}finally{pending=false;button.disabled=false;}
     });
   };

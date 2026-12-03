@@ -24,6 +24,7 @@ jobs:
       - run: php tests/smoke.php
 
       - run: php tests/catalog-smoke.php
+      - run: php tests/catalog-action-smoke.php
       - run: php tests/usage-smoke.php
       - run: php tests/knowledge-grounding-smoke.php
       - run: php tests/retrieval-response-smoke.php

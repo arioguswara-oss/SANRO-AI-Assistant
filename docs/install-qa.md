@@ -4,7 +4,7 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 
 ## Package and environment
 
-- Use `dist/sanro-ai-assistant-0.10.4-dev-qa.zip` and verify its SHA-256 against the Cycle 29 checkpoint before upload.
+- Use `dist/sanro-ai-assistant-0.10.5-dev-qa.zip` and verify its SHA-256 against the Cycle 30 checkpoint before upload.
 - The plugin header requires PHP 8.0 or later. WordPress/WooCommerce minimum supported versions have not yet been established by runtime testing.
 - A working PHP MySQL driver (`mysqli` or `pdo_mysql`) and a disposable MariaDB/MySQL database are required for plugin activation/schema setup. Do not use customer or production data.
 - Runtime acceptance is currently BLOCKED. Upload/activation instructions below are for a future isolated QA host when that environment is available.
@@ -27,4 +27,4 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 - Do not enable guest OTP or logged-in order access until HTTPS, email delivery, schema, ownership, expiry, replay and rate-limit flows pass on synthetic orders.
 - HPOS, install/upgrade, cache compatibility, browser rendering and WooCommerce CRUD behavior are not runtime-accepted yet.
 - License activation is not implemented; commercial terms remain pending Owner approval.
-- See [V1 feature matrix](feature-matrix-v1.md), [Cycle 29 checkpoint](checkpoints/native-cycle-29.md), and repository `README.md` for current status.
+- See [V1 feature matrix](feature-matrix-v1.md), [Cycle 30 checkpoint](checkpoints/native-cycle-30.md), and repository `README.md` for current status.

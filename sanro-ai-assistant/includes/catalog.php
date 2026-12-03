@@ -1,6 +1,14 @@
 <?php
 defined('ABSPATH') || exit;
 final class SANRO_AI_Catalog {
+    static function display_text($value,int $words=30): string {
+        if (!is_string($value)||$value==='') return '';
+        $plain=html_entity_decode(wp_strip_all_tags(substr($value,0,4096)),ENT_QUOTES,'UTF-8');
+        return wp_trim_words(sanitize_text_field($plain),max(1,min(60,$words)),'…');
+    }
+    static function stock($value): string {
+        return is_string($value)&&in_array($value,['instock','outofstock','onbackorder'],true)?$value:'unknown';
+    }
     static function public_product(int $id) {
         if ($id<1 || !function_exists('wc_get_product')) return null;
         $p=wc_get_product($id);
@@ -19,7 +27,7 @@ final class SANRO_AI_Catalog {
             return ['price'=>is_int($min)&&$min>0?'Mulai dari Rp '.number_format($min,0,',','.'):'Harga custom belum tersedia','price_type'=>'studio_estimate'];
         }
         if (function_exists('sanro_studio_catalog_status') && sanro_studio_catalog_status($p->get_id())==='active') return ['price'=>'Harga custom belum tersedia','price_type'=>'studio_unavailable'];
-        return ['price'=>html_entity_decode(wp_strip_all_tags($p->get_price_html()),ENT_QUOTES,'UTF-8'),'price_type'=>'woocommerce'];
+        return ['price'=>self::display_text($p->get_price_html(),30),'price_type'=>'woocommerce'];
     }
     static function estimate(int $id,string $size,?string $front,?string $back,int $quantity): ?array {
         if ($quantity<1||$quantity>999||strlen($size)>40||($front===null&&$back===null)) return null;
@@ -51,8 +59,24 @@ final class SANRO_AI_Catalog {
         foreach (array_slice((array)$ids,0,20) as $id) {
             $v=wc_get_product($id);
             if (!$v||$v->get_status()!=='publish'||(int)$v->get_parent_id()!==(int)$p->get_id()||!$v->variation_is_visible()) continue;
-            $out[]=['attributes'=>$v->get_variation_attributes(),'price'=>html_entity_decode(wp_strip_all_tags($v->get_price_html()),ENT_QUOTES,'UTF-8'),'stock'=>$v->get_stock_status()];
+            $attributes=[];
+            foreach (array_slice((array)$v->get_variation_attributes(),0,12,true) as $key=>$value) {
+                if (!is_string($key)||!preg_match('/\Aattribute_[a-z0-9_-]{1,80}\z/iD',$key)||!is_string($value)) continue;
+                $attributes[$key]=self::display_text($value,8);
+            }
+            $out[]=['attributes'=>$attributes,'price'=>self::display_text($v->get_price_html(),30),'stock'=>self::stock($v->get_stock_status())];
         }
         return $out;
+    }
+    static function studio_sizes(int $product_id): array {
+        $config=self::studio_config($product_id); $table=$config['pricing']['table']??null;
+        if (!is_array($table)) return [];
+        $sizes=[];
+        foreach (array_slice(array_keys($table),0,30) as $size) {
+            if (!is_string($size)) continue;
+            $size=self::display_text($size,5);
+            if ($size!==''&&strlen($size)<=120) $sizes[]=$size;
+        }
+        return array_values(array_unique($sizes));
     }
 }

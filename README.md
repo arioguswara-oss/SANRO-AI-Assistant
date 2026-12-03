@@ -112,3 +112,6 @@ Development QA build **V0.10.3-dev** adds an OpenAI-compatible adapter for synth
 
 ## Current checkpoint — native cycle 29
 Development QA build **V0.10.4-dev** adds a default-deny local tracking cache/refresh guard with atomic dedupe, bounded history, rate and budget checks, and 90-day delivered-state protection. The order snapshot can display cached normalized status/history; no carrier API or unverified metadata mapping is enabled. Weighted implementation completion is **68.4%** (68% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 29 checkpoint](docs/checkpoints/native-cycle-29.md).
+
+## Current checkpoint — native cycle 30
+Development QA build **V0.10.5-dev** includes WooCommerce products configured to appear in search and bounds/sanitizes catalog display data. The Studio estimate limits are localized to Indonesian/English. Weighted implementation completion is **68.9%** (69% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 30 checkpoint](docs/checkpoints/native-cycle-30.md).

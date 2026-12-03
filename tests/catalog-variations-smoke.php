@@ -3,6 +3,7 @@ define('ABSPATH',__DIR__);
 $GLOBALS['variation_products']=[];
 function wc_get_product($id){return $GLOBALS['variation_products'][$id]??null;}
 function wp_strip_all_tags($value){return strip_tags($value);}
+function sanitize_text_field($value){return trim($value);}function wp_trim_words($value,$count,$more){return $value;}
 $GLOBALS['children']=[];$GLOBALS['query_args']=null;
 function get_posts($args){$GLOBALS['query_args']=$args;return array_slice($GLOBALS['children'],0,$args['posts_per_page']);}
 final class VariationProduct {

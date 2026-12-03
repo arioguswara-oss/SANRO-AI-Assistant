@@ -59,16 +59,18 @@ final class SANRO_AI_Actions {
     static function products(string $q) {
         if (!function_exists('wc_get_product')||!function_exists('wc_get_product_visibility_term_ids')) return new WP_Error('sanro_unavailable','Katalog tidak tersedia.',['status'=>503]);
         $visibility=wc_get_product_visibility_term_ids();
-        $ids=array_filter([$visibility['exclude-from-search']??0,$visibility['exclude-from-catalog']??0]);
+        // This endpoint is a search action: omit only products explicitly hidden from search.
+        $ids=array_filter([$visibility['exclude-from-search']??0]);
         $args=['post_type'=>'product','post_status'=>'publish','has_password'=>false,'s'=>$q,'posts_per_page'=>5,'fields'=>'ids','no_found_rows'=>true,'ignore_sticky_posts'=>true];
         if ($ids) $args['tax_query']=[['taxonomy'=>'product_visibility','field'=>'term_taxonomy_id','terms'=>array_values($ids),'operator'=>'NOT IN']];
         $result=[];
         foreach ((new WP_Query($args))->posts as $id) {
             $p=wc_get_product($id);
-            if (!$p||$p->get_status()!=='publish'||$p->get_catalog_visibility()!=='visible'||get_post_field('post_password',$id)!=='') continue;
+            if (!$p||$p->get_status()!=='publish'||!in_array($p->get_catalog_visibility(),['visible','search'],true)||get_post_field('post_password',$id)!=='') continue;
             $price=SANRO_AI_Catalog::price($p);
-            $result[]=['product_id'=>(int)$id,'name'=>$p->get_name(),'stock'=>$p->get_stock_status(),'url'=>$p->get_permalink(),
-                'variations'=>$price['price_type']==='woocommerce'?SANRO_AI_Catalog::variations($p):[],'studio_sizes'=>$price['price_type']==='studio_estimate'?array_slice(array_keys((array)(SANRO_AI_Catalog::studio_config((int)$id)['pricing']['table']??[])),0,30):[]]+$price;
+            $url=esc_url_raw($p->get_permalink());
+            $result[]=['product_id'=>(int)$id,'name'=>SANRO_AI_Catalog::display_text($p->get_name(),30),'stock'=>SANRO_AI_Catalog::stock($p->get_stock_status()),'url'=>$url,
+                'variations'=>$price['price_type']==='woocommerce'?SANRO_AI_Catalog::variations($p):[],'studio_sizes'=>$price['price_type']==='studio_estimate'?SANRO_AI_Catalog::studio_sizes((int)$id):[]]+$price;
         }
         SANRO_AI_Metrics::record($result?'catalog_hit':'catalog_empty');
         return ['products'=>$result];

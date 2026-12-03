@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.5-dev — Cycle 30
+- WooCommerce product search now includes `search` visibility and excludes only `exclude-from-search` products.
+- Bounds and strips markup from product/variation display text, validates stock state, and localizes the Studio estimate limits message.
+
 ## 0.10.4-dev — Cycle 29
 - Added a local normalized tracking cache with bounded history/TTL, atomic expiring refresh lease, per-order rate limit, daily/monthly budget gates and 90-day delivered-state protection.
 - Serves a cached normalized tracking snapshot alongside verified order metadata; no carrier API or metadata mapping is enabled.
