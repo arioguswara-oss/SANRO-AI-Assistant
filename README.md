@@ -288,3 +288,7 @@ Development QA build **V0.10.53-dev** lets admins search published KB titles bey
 
 ## Current checkpoint — native cycle 79
 Development QA build **V0.10.54-dev** routes consent-gated KB source selection through the shared strict OpenRouter adapter. Weighted implementation completion is **82.75%** (83% rounded); public inference remains OFF and runtime acceptance remains **BLOCKED**. See [Cycle 79 checkpoint](docs/checkpoints/native-cycle-79.md).
+
+
+## Current checkpoint — native cycle 80
+Development QA build **V0.10.55-dev** makes ambiguous duplicate KB titles abstain before consuming provider budget. Weighted implementation completion is **82.90%** (83% rounded); public inference remains OFF and runtime acceptance remains **BLOCKED**. See [Cycle 80 checkpoint](docs/checkpoints/native-cycle-80.md).

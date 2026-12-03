@@ -29,11 +29,19 @@ final class SANRO_AI_OpenRouter implements SANRO_AI_Provider {
     static function response_selection(string $raw,array $sources): ?array {
         return SANRO_AI_Chat_Completion::response_selection($raw,$sources);
     }
+    static function valid_selection_input(array $terms,array $labels): bool {
+        if (count($terms)<2||count($terms)>12||count($labels)<2||count($labels)>3) return false;
+        foreach ($terms as $term) if (!is_string($term)||!preg_match('/\A[a-z]{2,40}\z/D',$term)) return false;
+        $seen=[];
+        foreach ($labels as $label) {
+            if (!is_string($label)||strlen($label)>160||!preg_match('/\A[\p{L} \-]{2,160}\z/uD',$label)||isset($seen[$label])) return false;
+            $seen[$label]=true;
+        }
+        return true;
+    }
     /** Consent-gated source ranking. Accepts only matched vocabulary and approved public titles. */
     public function rank_source(array $terms,array $labels): ?string {
-        if (count($terms)<2||count($terms)>12||count($labels)<2||count($labels)>3) return null;
-        foreach ($terms as $term) if (!is_string($term)||!preg_match('/\A[a-z]{2,40}\z/D',$term)) return null;
-        foreach ($labels as $label) if (!is_string($label)||strlen($label)>160||!preg_match('/\A[\p{L} \-]{2,160}\z/uD',$label)) return null;
+        if (!self::valid_selection_input($terms,$labels)) return null;
         if (!preg_match('~\A[a-z0-9._-]+/[a-z0-9._-]+:free\z~D',$this->model)||$this->key===''||preg_match('/[\r\n]/',$this->key)) return null;
         $prompt=wp_json_encode(['matched_terms'=>array_values($terms),'approved_titles'=>array_values($labels)]);
         if (!is_string($prompt)) return null;

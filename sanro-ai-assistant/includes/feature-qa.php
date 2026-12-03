@@ -39,7 +39,7 @@ final class SANRO_AI_Feature_QA {
         $key=(string)SANRO_AI_OPENROUTER_KEY;
         return static function(array $terms,array $labels) use ($s,$key): ?string {
             // Only matched public-title vocabulary and approved titles, never raw question or order data.
-            if (count($terms)<2||count($terms)>12||count($labels)<2||count($labels)>3) return null;
+            if (!SANRO_AI_OpenRouter::valid_selection_input($terms,$labels)) return null;
             foreach (SANRO_AI_Usage::models($s) as $model) {
                 $circuit=SANRO_AI_Usage::circuit($model);
                 if (get_transient($circuit)) continue;

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.55-dev — Cycle 80
+- Abstain locally when candidate Knowledge Base titles are duplicated, before reserving provider budget; the shared adapter revalidates the input.
+
 ## 0.10.54-dev — Cycle 79
 - Route consent-gated Knowledge Base title selection through the shared OpenRouter adapter, retaining bounded input, strict response parsing, privacy/zero-price request options, rate reservations, and circuit handling.
 - Public inference remains OFF until independent provider privacy and no-cost gates are verified.

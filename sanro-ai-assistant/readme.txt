@@ -1,7 +1,7 @@
 === SANRO AI Assistant ===
 Contributors: sanro
 Requires PHP: 8.0
-Stable tag: 0.10.54-dev
+Stable tag: 0.10.55-dev
 License: GPLv2 or later
 
 Standalone SANRO storefront assistant for WordPress and WooCommerce.
@@ -50,6 +50,9 @@ This is a development QA build, not a production release. Runtime acceptance is 
 
 = 0.10.52-dev =
 * Apply the widget's 160-character limit to UTF-8 Knowledge Base and product queries while retaining a bounded byte ceiling.
+
+= 0.10.55-dev =
+* Duplicate approved page titles now abstain before provider budget reservation.
 
 = 0.10.54-dev =
 * Routes consent-gated Knowledge Base title selection through the shared strict OpenRouter adapter.
