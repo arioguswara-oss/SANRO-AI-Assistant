@@ -4,10 +4,11 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 
 ## Package and environment
 
-- Use `dist/sanro-ai-assistant-0.10.50-dev-qa.zip` and verify its SHA-256 against the Cycle 75 checkpoint before upload.
+- Use `dist/sanro-ai-assistant-0.10.51-dev-qa.zip` and verify its SHA-256 against the Cycle 76 checkpoint before upload.
 - The plugin header requires PHP 8.0 or later. WordPress/WooCommerce minimum supported versions have not yet been established by runtime testing.
 - A working PHP MySQL driver (`mysqli` or `pdo_mysql`) and a disposable MariaDB/MySQL database are required for plugin activation/schema setup. Do not use customer or production data.
 - Runtime acceptance is currently BLOCKED. Upload/activation instructions below are for a future isolated QA host when that environment is available.
+- WooCommerce HPOS compatibility is declared through the official feature API after order access was reviewed for CRUD usage; this declaration is not runtime acceptance. Verify order flows with HPOS both enabled and disabled on isolated QA before release.
 - OpenAI-compatible provider QA remains disabled unless provider terms/privacy and zero-cost eligibility have been verified and all explicit admin gates are set. It requires a callable transport supplied in server configuration and sends only the fixed synthetic grounding fixture. Do not configure a transport that can make paid requests; public inference is not implemented.
 - Public Knowledge Base AI title-ranking is locked unless `SANRO_AI_PUBLIC_AI_QA`, `SANRO_AI_OPENROUTER_PRIVACY_VERIFIED`, and `SANRO_AI_OPENROUTER_NO_COST_VERIFIED` are explicitly true, plus the admin setting, valid free model/key, widget enablement and HTTPS. Keep all verification constants unset until independent evidence is available.
 - Approved page retrieval searches up to 12,000 characters per page internally. The answer remains a bounded grounded excerpt; the internal search context is never returned by the REST response or sent as ranker input.

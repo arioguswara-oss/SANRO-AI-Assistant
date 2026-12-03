@@ -1,7 +1,7 @@
 === SANRO AI Assistant ===
 Contributors: sanro
 Requires PHP: 8.0
-Stable tag: 0.10.50-dev
+Stable tag: 0.10.51-dev
 License: GPLv2 or later
 
 Standalone SANRO storefront assistant for WordPress and WooCommerce.
@@ -44,6 +44,9 @@ This is a development QA build, not a production release. Runtime acceptance is 
 
 = 0.10.50-dev =
 * Configure mobile widget side spacing separately from desktop and mobile bottom spacing.
+
+= 0.10.51-dev =
+* Declare HPOS compatibility through WooCommerce FeaturesUtil after reviewing order reads for CRUD API use; runtime acceptance remains pending.
 
 = 0.10.41-dev =
 * Places the Conversation Review retention control in the Privacy settings section, without changing its behavior.

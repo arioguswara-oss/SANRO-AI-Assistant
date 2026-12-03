@@ -272,3 +272,7 @@ Development QA build **V0.10.49-dev** explains the guest OTP expiry window and g
 
 ## Current checkpoint — native cycle 75
 Development QA build **V0.10.50-dev** adds independent mobile side spacing and keeps admin preview values in sync. Weighted implementation completion is **81.55%** (82% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 75 checkpoint](docs/checkpoints/native-cycle-75.md).
+
+
+## Current checkpoint — native cycle 76
+Development QA build **V0.10.51-dev** declares WooCommerce HPOS compatibility after a source review of order CRUD access. Weighted implementation completion is **81.70%** (82% rounded); HPOS runtime acceptance remains **BLOCKED**. See [Cycle 76 checkpoint](docs/checkpoints/native-cycle-76.md).

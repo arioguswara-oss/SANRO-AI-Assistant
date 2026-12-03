@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.51-dev — Cycle 76
+- Declare WooCommerce HPOS compatibility through FeaturesUtil; order access uses WooCommerce CRUD APIs and runtime HPOS acceptance remains pending.
+
 ## 0.10.50-dev — Cycle 75
 - Add a safe, separately configurable mobile side offset and reflect it in the widget and admin preview.
 
