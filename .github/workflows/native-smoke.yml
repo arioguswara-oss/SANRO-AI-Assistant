@@ -20,3 +20,6 @@ jobs:
       - run: find sanro-ai-assistant tests -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: node --check sanro-ai-assistant/assets/widget.js
       - run: php tests/smoke.php
+
+      - run: php tests/catalog-smoke.php
+      - run: php tests/usage-smoke.php
