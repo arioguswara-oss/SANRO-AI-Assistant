@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.21-dev — Cycle 46
+- Run privacy cleanup when the settings option is saved with zero conversation retention, instead of waiting for WP-Cron or the review screen to be opened.
+- Preserve the shared cleanup path for conversation, manual review, expired OTP and expired rate-limit rows.
+
 ## 0.10.20-dev — Cycle 45
 - Show escaped title, storefront link and local excerpt for currently usable approved Knowledge Base pages in the admin source screen, without provider/network calls.
 - Recheck filtered page permalinks at source use and omit any source URL that resolves outside the storefront origin.

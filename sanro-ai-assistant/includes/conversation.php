@@ -22,6 +22,11 @@ final class SANRO_AI_Conversation {
         if ((int)get_option('sanro_ai_conversation_schema',0)!==1) self::install();
         if (!wp_next_scheduled(self::CRON)) wp_schedule_event(time()+3600,'daily',self::CRON);
     }
+    static function settings_updated($old,$new): void {
+        if (!is_array($new)||self::days($new)>0) return;
+        // A zero-retention setting means existing QA rows must not wait for WP-Cron.
+        self::cleanup();
+    }
     static function enabled(array $s): bool {
         return defined('SANRO_AI_CONVERSATION_QA')&&SANRO_AI_CONVERSATION_QA===true&&!empty($s['enabled'])&&!empty($s['conversation_qa'])&&self::days($s)>0&&is_ssl()&&(int)get_option('sanro_ai_conversation_schema',0)===1;
     }
