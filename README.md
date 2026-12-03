@@ -121,3 +121,6 @@ Development QA build **V0.10.6-dev** distinguishes configured Knowledge Base IDs
 
 ## Current checkpoint — native cycle 32
 Development QA build **V0.10.7-dev** adds the OpenAI-compatible adapter to an optional admin-only synthetic QA fallback plan, behind an explicit model, injected transport, provider-test, capability, and no-cost verification gate. Public inference remains unwired. Weighted implementation completion is **69.45%** (69% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 32 checkpoint](docs/checkpoints/native-cycle-32.md).
+
+## Current checkpoint — native cycle 33
+Development QA build **V0.10.8-dev** ranks approved Knowledge Base matches by title relevance and abstains when the top match is weak or ambiguous. Weighted implementation completion is **69.70%** (70% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 33 checkpoint](docs/checkpoints/native-cycle-33.md).

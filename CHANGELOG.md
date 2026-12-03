@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.8-dev — Cycle 33
+- Rank matching approved Knowledge Base pages by title relevance before limiting the candidate set.
+- Deterministically return only a clear title-relevance winner; equal/weak matches continue to abstain or use the existing bounded grounded ranker.
+
 ## 0.10.7-dev — Cycle 32
 - Registered the OpenAI-compatible adapter as an optional, bounded admin synthetic-QA fallback with explicit model, injected transport, capability, provider-test, and no-cost verification gates.
 - Kept customer inference unwired and disabled by default; added admin configuration and router-plan fixtures.

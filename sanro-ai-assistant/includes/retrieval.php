@@ -17,13 +17,19 @@ final class SANRO_AI_Retrieval {
         $vocabulary=array_unique(array_merge(self::tokens($source['title']),self::tokens($source['answer'])));
         return count(array_diff($query,$vocabulary))===0;
     }
+    static function title_score(string $q,array $source): int {
+        if (!is_string($source['title']??null)) return 0;
+        return count(array_intersect(self::tokens($q),self::tokens($source['title'])));
+    }
     static function candidates(string $q,array $sources): array {
         $out=[];
         foreach ($sources as $s) {
             if (!is_array($s)||!self::matches_source($q,$s)) continue;
-            $out[]=$s;
-            if (count($out)>=3) break;
+            $out[]=['source'=>$s,'score'=>self::title_score($q,$s)];
         }
-        return $out;
+        // Prefer title-relevant approved pages over earlier pages in WordPress order.
+        // Stable ties remain ambiguous and are handled conservatively downstream.
+        usort($out,static fn($a,$b)=>$b['score']<=>$a['score']);
+        return array_slice(array_column($out,'source'),0,3);
     }
 }

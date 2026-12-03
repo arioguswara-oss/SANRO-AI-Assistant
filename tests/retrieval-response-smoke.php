@@ -13,3 +13,8 @@ check(SANRO_AI_Response::resolve('panduan ukuran',$sources,static fn($t,$l)=>'2'
 check(SANRO_AI_Response::resolve('panduan ukuran',$sources,static fn($t,$l)=>'2 plus invented answer')===null,'model text rejected');
 check(SANRO_AI_Response::resolve('panduan ukuran',$sources,static fn($t,$l)=>'3')===null,'invalid source rejected');
 check(SANRO_AI_Response::resolve('sumber jawaban',[$a,$b])===null,'ambiguous excerpt matches abstain');
+$early=['title'=>'Catatan umum','answer'=>'Promo pengiriman tersedia untuk pesanan tertentu','source'=>'https://example.test/early'];
+$relevant=['title'=>'Promo pengiriman gratis','answer'=>'Promo pengiriman gratis tersedia untuk pesanan tertentu','source'=>'https://example.test/relevant'];
+check(SANRO_AI_Response::resolve('promo pengiriman',[$early,$relevant])===$relevant,'unique title relevance selects grounded source independent of input order');
+$alsoRelevant=['title'=>'Promo pengiriman reguler','answer'=>'Promo pengiriman reguler tersedia untuk pesanan tertentu','source'=>'https://example.test/also'];
+check(SANRO_AI_Response::resolve('promo pengiriman',[$relevant,$alsoRelevant])===null,'equal title relevance remains ambiguous');
