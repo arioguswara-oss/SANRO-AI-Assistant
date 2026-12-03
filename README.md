@@ -256,3 +256,7 @@ Development QA build **V0.10.45-dev** uses the same strict Chat Completions pars
 
 ## Current checkpoint — native cycle 71
 Development QA build **V0.10.46-dev** preserves Unicode query terms in Knowledge Base retrieval, including accented text. Weighted implementation completion is **80.40%** (80% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 71 checkpoint](docs/checkpoints/native-cycle-71.md).
+
+
+## Current checkpoint — native cycle 72
+Development QA build **V0.10.47-dev** adds a bounded admin page-title picker for approved Knowledge Base sources. Weighted implementation completion is **80.65%** (81% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 72 checkpoint](docs/checkpoints/native-cycle-72.md).

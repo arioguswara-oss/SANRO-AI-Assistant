@@ -2,6 +2,13 @@
 // Rendered admin markup fixture; WordPress runtime and provider transports are not used.
 define('ABSPATH',__DIR__);define('SANRO_AI_FILE',__FILE__);define('SANRO_AI_VERSION','test');
 $GLOBALS['options']=[];$GLOBALS['tracking_limits']=null;
+class SANRO_AI_Knowledge {
+    static function ids($value){
+        if (!is_string($value)) return [];
+        $parts=preg_split('/[\s,]+/',trim($value))?:[];
+        return array_slice(array_values(array_unique(array_filter(array_map('absint',$parts)))),0,30);
+    }
+}
 class SANRO_AI_Experience {static function defaults(){return ['language'=>'id','show_faq_buttons'=>true,'retention_days'=>30,'refusal'=>''];}static function clean($v){return [];}static function fields($s,$o){echo '<input name="'.htmlspecialchars($o.'[strict_context]',ENT_QUOTES).'">';}static function label($s,$id,$en){return $id;}}
 class SANRO_AI_Feature_QA {static function public_ai_ready($s){return false;}}
 class SANRO_AI_Provider_Plan {static function openai_ready($s){return false;}}
@@ -9,6 +16,11 @@ class SANRO_AI_Gemini {static function admin_ready($s){return false;}}
 class SANRO_AI_Usage {static function count($p){return 0;}}
 class SANRO_AI_Tracking_Cache {static function limits(){return $GLOBALS['tracking_limits'];}}
 function current_user_can($cap){return $cap==='manage_options';}
+function absint($value){return abs((int)$value);}
+function get_posts($args){return [10,11];}
+function get_the_title($id){return [10=>'Shipping policy',11=>'Size guide'][$id]??'';}
+function wp_strip_all_tags($value){return strip_tags($value);}
+function sanitize_text_field($value){return trim($value);}
 function get_option($name,$default=false){return $GLOBALS['options'][$name]??$default;}
 function settings_fields($name){echo '<input type="hidden" name="_settings_group" value="'.htmlspecialchars($name,ENT_QUOTES).'">';}
 function esc_attr($value){return htmlspecialchars((string)$value,ENT_QUOTES);}
@@ -27,8 +39,9 @@ ob_start();SANRO_AI_Settings::page();$html=ob_get_clean();
 $groups=['Widget dan tampilan','WhatsApp, FAQ, dan Knowledge Base','AI Router — pelanggan tetap terkunci','Privasi dan pelaporan','Tracking — konfigurasi lokal QA','Business context dan quick actions','Live preview widget'];
 $positions=[];foreach($groups as $group){$positions[]=strpos($html,'<h2'.(str_contains($group,'Live preview')?' id="sa-preview-title"':'').'>'.$group.'</h2>');}
 check(!in_array(false,$positions,true)&&$positions===array_values(array_sort_for_test($positions)),'settings form renders all feature groups in intended order');
-foreach(['enabled','kb_pages','model','ai_daily','metrics_enabled','conversation_qa','review_days','shipment_awb','shipment_url_host','strict_context'] as $field)check(str_contains($html,'name="sanro_ai_settings_v1['.$field.']"'),'field remains rendered: '.$field);
+foreach(['enabled','model','ai_daily','metrics_enabled','conversation_qa','review_days','shipment_awb','shipment_url_host','strict_context'] as $field)check(str_contains($html,'name="sanro_ai_settings_v1['.$field.']"'),'field remains rendered: '.$field);
 check(strpos($html,'<h2>Privasi dan pelaporan</h2>')<strpos($html,'name="sanro_ai_settings_v1[review_days]"')&&strpos($html,'name="sanro_ai_settings_v1[review_days]"')<strpos($html,'<h2>Tracking — konfigurasi lokal QA</h2>'),'retention setting is placed in the privacy group');
+check(str_contains($html,'name="sanro_ai_settings_v1[kb_pages][]"')&&str_contains($html,'Shipping policy')&&str_contains($html,'Size guide')&&str_contains($html,'maks. 30 dipilih'),'Knowledge Base settings offer a bounded titled page picker');
 check(substr_count($html,'name="sanro_ai_settings_v1[review_days]"')===1,'retention field is not duplicated');
 check(str_contains($html,'id="sa-setting-qa-provider-order"')&&str_contains($html,'OFF / verifikasi belum lengkap'),'provider selector and default-deny readiness remain visible');
 check(str_contains($html,'Budget cache tracking: <strong>OFF')&&str_contains($html,'tidak membaca pesanan atau memanggil kurir'),'tracking budget state is visible without order reads or external refresh');

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.47-dev — Cycle 72
+- Add an admin Knowledge Base page picker with published page titles, a bounded list and a 30-page selection cap.
+
 ## 0.10.46-dev — Cycle 71
 - Preserve Unicode letters and numbers in Knowledge Base query and source tokenization, with a safe ASCII fallback for invalid UTF-8.
 

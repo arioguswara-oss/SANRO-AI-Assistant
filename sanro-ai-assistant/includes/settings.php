@@ -40,7 +40,9 @@ final class SANRO_AI_Settings {
         $s['phone']=self::phone(is_string($v['phone']??null)?$v['phone']:'');
         $s['faq']=is_string($v['faq']??null)?substr(sanitize_textarea_field($v['faq']),0,12000):'';
         $model=is_string($v['model']??null)?trim($v['model']):'';
-        $s['kb_pages']=implode(',',SANRO_AI_Knowledge::ids($v['kb_pages']??''));
+        $kb=$v['kb_pages']??'';
+        if (is_array($kb)) $kb=implode(',',array_map('absint',array_slice($kb,0,60)));
+        $s['kb_pages']=implode(',',SANRO_AI_Knowledge::ids(is_string($kb)?$kb:''));
         $s['ai_daily']=max(1,min(20,(int)($v['ai_daily']??3)));
         $s['ai_monthly']=max(1,min(100,(int)($v['ai_monthly']??30)));
         $s['fallback_model']=SANRO_AI_Usage::free_model($v['fallback_model']??null)?trim($v['fallback_model']):'';
@@ -71,6 +73,24 @@ final class SANRO_AI_Settings {
     static function render_fields(string $option,array $settings,array $fields): void {
         foreach ($fields as $key=>$label) echo '<p><label>'.esc_html($label).'<br><input id="sa-setting-'.esc_attr($key).'" class="regular-text" name="'.esc_attr($option.'['.$key.']').'" value="'.esc_attr((string)($settings[$key]??'')).'"></label></p>';
     }
+    static function render_kb_pages(string $option,array $settings): void {
+        $selected=SANRO_AI_Knowledge::ids((string)($settings['kb_pages']??''));
+        $available=get_posts(['post_type'=>'page','post_status'=>'publish','has_password'=>false,'posts_per_page'=>100,'fields'=>'ids','orderby'=>'title','order'=>'ASC','no_found_rows'=>true,'suppress_filters'=>true,'update_post_meta_cache'=>false,'update_post_term_cache'=>false]);
+        $available=array_values(array_unique(array_filter(array_map('absint',(array)$available))));
+        $rows=array_values(array_unique(array_merge($selected,$available)));
+        echo '<fieldset class="sa-kb-page-picker"><legend>Halaman publik Knowledge Base (maks. 30 dipilih)</legend><p class="description">Pilih halaman publik yang telah ditinjau. Hanya halaman publik tanpa proteksi sandi yang dipakai sebagai sumber. Halaman lain bisa dicari dari 100 judul pertama.</p><select id="sa-setting-kb-pages" name="'.esc_attr($option).'[kb_pages][]" multiple size="8">';
+        foreach (array_slice($rows,0,130) as $id) {
+            $title=function_exists('get_the_title')?get_the_title($id):'';
+            $label=is_string($title)&&$title!==''?self::field_text($title,120):'Halaman ID '.$id.' (tidak tersedia atau tidak publik)';
+            echo '<option value="'.(int)$id.'" '.selected(in_array($id,$selected,true),true,false).'>'.esc_html($label).'</option>';
+        }
+        echo '</select></fieldset>';
+    }
+    static function field_text(string $value,int $bytes): string {
+        $value=substr(wp_strip_all_tags($value),0,$bytes);
+        while ($value!==''&&preg_match('//u',$value)!==1) $value=substr($value,0,-1);
+        return trim(sanitize_text_field($value));
+    }
     static function page(): void {
         if (!current_user_can('manage_options')) wp_die('Forbidden');
         $s=self::get(); $o=self::OPTION;
@@ -81,7 +101,8 @@ final class SANRO_AI_Settings {
         echo '<p><label>Posisi <select id="sa-setting-side" name="'.esc_attr($o.'[side]').'"><option value="right" '.selected($s['side'],'right',false).'>Kanan</option><option value="left" '.selected($s['side'],'left',false).'>Kiri</option></select></label></p>';
         self::render_fields($o,$s,['name'=>'Nama','greeting'=>'Salam','color'=>'Warna HEX','avatar'=>'ID attachment logo','size'=>'Ukuran launcher','radius'=>'Radius','offset'=>'Offset desktop','mobile_offset'=>'Offset mobile']);
         echo '<h2>WhatsApp, FAQ, dan Knowledge Base</h2>';
-        self::render_fields($o,$s,['phone'=>'WhatsApp Indonesia','wa_message'=>'Pesan WhatsApp','kb_pages'=>'ID halaman publik Knowledge Base (pisahkan koma)']);
+        self::render_fields($o,$s,['phone'=>'WhatsApp Indonesia','wa_message'=>'Pesan WhatsApp']);
+        self::render_kb_pages($o,$s);
         echo '<p><label>FAQ publik (satu baris per pertanyaan | jawaban)<br><textarea rows="6" class="large-text" name="'.esc_attr($o.'[faq]').'">'.esc_textarea($s['faq']).'</textarea></label></p>';
         echo '<h2>AI Router — pelanggan tetap terkunci</h2>';
         self::render_toggle($o,$s,'provider_test','Izinkan uji model (admin saja; gate no-cost wajib)');
