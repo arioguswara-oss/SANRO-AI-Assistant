@@ -87,6 +87,9 @@ final class SANRO_AI_Settings {
     }
     static function whatsapp(): string {
         $s=self::get();
-        return $s['phone']?'https://wa.me/'.$s['phone'].'?text='.rawurlencode($s['wa_message']):'';
+        $phone=self::phone(is_string($s['phone']??null)?$s['phone']:'');
+        if ($phone==='') return '';
+        $message=is_string($s['wa_message']??null)?sanitize_text_field(substr($s['wa_message'],0,500)):self::defaults()['wa_message'];
+        return 'https://wa.me/'.$phone.'?text='.rawurlencode($message);
     }
 }

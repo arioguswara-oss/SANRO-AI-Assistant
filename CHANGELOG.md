@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.9-dev — Cycle 23
+- Revalidates/canonicalizes saved WhatsApp phone and message settings whenever a handover URL is built.
+
 ## 0.9.8-dev — Cycle 22
 - Added optional local browser language detection for Indonesian/English widget interface labels.
 

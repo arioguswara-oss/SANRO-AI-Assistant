@@ -91,3 +91,6 @@ Development QA build **V0.9.7-dev** now clears WhatsApp summary consent and rest
 
 ## Current checkpoint — native cycle 22
 Development QA build **V0.9.8-dev** adds optional client-side browser-language detection for Indonesian/English interface labels. It does not send locale data to a service. Weighted implementation completion is **64.4%** (64% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 22 checkpoint](docs/checkpoints/native-cycle-22.md).
+
+## Current checkpoint — native cycle 23
+Development QA build **V0.9.9-dev** revalidates the WhatsApp phone and message every time it builds a handover URL. Weighted implementation completion is **64.7%** (65% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 23 checkpoint](docs/checkpoints/native-cycle-23.md).
