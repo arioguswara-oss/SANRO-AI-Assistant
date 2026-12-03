@@ -1,0 +1,11 @@
+# Cycle 53 checkpoint — relevant Knowledge Base abstention
+
+- Previous implementation estimate: **75.90%** (Cycle 52). Current: **76.15%** (**76% rounded**, +0.25 percentage points). The Knowledge Base row (weight 10) advances from 87.5% to 90%, adding 0.25 weighted points; all other rows are unchanged.
+- Runtime acceptance: **BLOCKED**. Knowledge Base behavior is tested with synthetic WordPress fixtures only; runtime query/filter behavior and UI remain unverified.
+- Feature work: after a bounded 12,000-byte source search finds query terms but the bounded 100-sentence excerpt scan contains no relevant sentence, retrieval now abstains instead of returning unrelated opening text. Exact-title page lookup still provides a bounded preview, and no-query local admin preview remains available.
+- Source changes: `includes/knowledge.php`, `tests/knowledge-source-smoke.php`; version/changelog, feature matrix, install guide and standalone QA package updated.
+- Branch: `develop`; local source commit **23f2719dfaaa849e7b19565ccbf8b213efb9e8f5**; GitHub source commit **5c29a995b873b0fdbfc170f09cbaf538b734782d**. This checkpoint commit follows the source update.
+- QA evidence: PHP lint passed for Knowledge Base source and fixture; `knowledge-source-smoke.php` passed bounded search, irrelevant-match abstention, exact-title preview, internal context filtering, UTF-8 bounds, same-origin links and readiness; `knowledge-ai-consent-smoke.php` passed consent gates; `knowledge-grounding-smoke.php` passed source validation/grounding cases; `git diff --check` passed. ZIP `testzip`, version/stable tag and recent standalone readme history checks passed.
+- QA ZIP: `dist/sanro-ai-assistant-0.10.28-dev-qa.zip`; SHA-256: `f6ac6f65351bf27bd0812c140a2211c1c8e967d0d78141d152b29a573b9eed9b`.
+- Material blockers: isolated WP/Woo runtime/browser remains unavailable; provider privacy/no-cost verification remains unset; actual carrier mapping/API is not approved; license issuance/commercial terms remain pending Owner. No provider/courier API request or additional cost occurred.
+- Next: tighten OpenAI-compatible adapter response validation with synthetic fixtures, while retaining default-deny public inference. Owner action: **DIAM**.
