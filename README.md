@@ -72,3 +72,6 @@ Widget FAQ answers remain available when consent/review storage fails, and brows
 
 ## Current checkpoint — native cycle 16
 Admin preview assets are capability/page gated, KB approved-page reads use one bounded ordered query, and desktop/mobile offsets preview the same sanitized ranges as saved settings. Targeted PHP and Node smoke checks pass; WordPress runtime acceptance remains BLOCKED. See [Cycle 16 checkpoint](docs/checkpoints/native-cycle-16.md).
+
+## Current checkpoint — native cycle 17
+Development candidate **V0.9.3-dev** adds an admin setup-readiness summary for WhatsApp, manual FAQs, and approved KB pages, plus fixture coverage for variable-product filtering and the 20-child scan limit. New targeted PHP/Node checks pass. Runtime acceptance remains **BLOCKED**; no release or production readiness is claimed. See [Cycle 17 checkpoint](docs/checkpoints/native-cycle-17.md).

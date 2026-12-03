@@ -1,0 +1,29 @@
+<?php
+define('ABSPATH',__DIR__);
+$GLOBALS['variation_products']=[];
+function wc_get_product($id){return $GLOBALS['variation_products'][$id]??null;}
+function wp_strip_all_tags($value){return strip_tags($value);}
+final class VariationProduct {
+    function __construct(private int $id,private int $parent=0,private string $status='publish',private bool $visible=true){}
+    function get_status(){return $this->status;}
+    function get_parent_id(){return $this->parent;}
+    function variation_is_visible(){return $this->visible;}
+    function get_variation_attributes(){return ['attribute_pa_size'=>'M'];}
+    function get_price_html(){return '$10';}
+    function get_stock_status(){return 'instock';}
+}
+require __DIR__.'/../sanro-ai-assistant/includes/catalog.php';
+function check($ok,$label){if(!$ok)throw new Exception($label);echo "PASS $label\n";}
+$parent=new class {
+    function get_id(){return 10;}
+    function is_type($type){return $type==='variable';}
+    function get_children(){return array_merge([21,22,23],range(100,130));}
+};
+$GLOBALS['variation_products'][21]=new VariationProduct(21,10);
+$GLOBALS['variation_products'][22]=new VariationProduct(22,10,'draft');
+$GLOBALS['variation_products'][23]=new VariationProduct(23,99);
+foreach(range(100,130) as $id)$GLOBALS['variation_products'][$id]=new VariationProduct($id,10);
+$items=SANRO_AI_Catalog::variations($parent);
+check(count($items)===18,'only published visible variations with matching parent are returned within first 20 child scan');
+check($items[0]['attributes']['attribute_pa_size']==='M'&&$items[0]['stock']==='instock','variation attributes and stock are included');
+check(SANRO_AI_Catalog::variations(new class {function is_type($type){return false;}})===[],'non-variable product has no variations');

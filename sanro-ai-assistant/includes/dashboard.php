@@ -12,9 +12,14 @@ final class SANRO_AI_Dashboard {
         add_submenu_page('sanro-ai','License','License','manage_options','sanro-ai-license',[SANRO_AI_License::class,'page']);
     }
     static function guard(): void { if (!current_user_can('manage_options')) wp_die('Forbidden'); }
+    static function readiness(): array {
+        $s=SANRO_AI_Settings::get();
+        $pages=array_values(array_unique(array_merge(SANRO_AI_Knowledge::ids($s['kb_pages']??''),SANRO_AI_Knowledge_URL::approved())));
+        return ['whatsapp'=>SANRO_AI_Settings::whatsapp()!=='','faq_count'=>count(SANRO_AI_Settings::faqs()),'approved_kb_pages'=>count($pages)];
+    }
     static function overview(): void {
-        self::guard(); $s=SANRO_AI_Settings::get();
-        echo '<div class="wrap"><h1>SANRO AI Assistant '.esc_html(SANRO_AI_VERSION).'</h1><p>Development only. AI pemilih sumber QA: '.(SANRO_AI_Feature_QA::ranker($s)!==null?'ON':'OFF').'.</p><p>Widget: '.($s['enabled']?'ON':'OFF').'</p><p>WooCommerce: '.(function_exists('wc_get_product')?'Terdeteksi':'Tidak terdeteksi').'</p><p>Guest verification: '.(SANRO_AI_Customer::enabled()?'QA ON':'OFF').'</p><p>Tracking: mapping QA configurable; status kurir dan lisensi belum tersedia.</p><p>Riwayat KB server QA default OFF, membutuhkan persetujuan per pertanyaan dan retensi aktif.</p><p><a class="button button-primary" href="'.esc_url(admin_url('admin.php?page=sanro-ai-settings')).'">Pengaturan asisten</a></p></div>';
+        self::guard(); $s=SANRO_AI_Settings::get();$r=self::readiness();
+        echo '<div class="wrap"><h1>SANRO AI Assistant '.esc_html(SANRO_AI_VERSION).'</h1><p>Development only. AI pemilih sumber QA: '.(SANRO_AI_Feature_QA::ranker($s)!==null?'ON':'OFF').'. Public customer AI answer remains gated.</p><p>Widget: '.($s['enabled']?'ON':'OFF').'</p><h2>Setup readiness</h2><p>WhatsApp handover: '.($r['whatsapp']?'configured':'not configured — set a valid store number before enabling the widget').'</p><p>Manual FAQs: '.esc_html((string)$r['faq_count']).'</p><p>Approved Knowledge Base pages: '.esc_html((string)$r['approved_kb_pages']).'</p><p>WooCommerce: '.(function_exists('wc_get_product')?'Terdeteksi':'Tidak terdeteksi').'</p><p>Guest verification: '.(SANRO_AI_Customer::enabled()?'QA ON':'OFF').'</p><p>Tracking: mapping QA configurable; status kurir dan lisensi belum tersedia.</p><p>Riwayat KB server QA default OFF, membutuhkan persetujuan per pertanyaan dan retensi aktif.</p><p><a class="button button-primary" href="'.esc_url(admin_url('admin.php?page=sanro-ai-settings')).'">Pengaturan asisten</a></p></div>';
     }
     static function knowledge(): void {
         self::guard();

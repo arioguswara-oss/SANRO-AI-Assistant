@@ -37,3 +37,5 @@ jobs:
       - run: php tests/tracking-metadata-smoke.php
       - run: php tests/admin-assets-smoke.php
       - run: php tests/knowledge-source-smoke.php
+      - run: php tests/dashboard-readiness-smoke.php
+      - run: php tests/catalog-variations-smoke.php
