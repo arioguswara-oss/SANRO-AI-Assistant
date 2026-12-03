@@ -1,6 +1,6 @@
 # Native cycle 17 — 2026-12-03
 
-Baseline: GitHub `develop` at `45cfd971dba2c5194b5cca753bc65fa355f0ea58` (Cycle 16 checkpoint tree). Cycle-local plan: 3 tasks.
+Baseline: GitHub `develop` at `45cfd971dba2c5194b5cca753bc65fa355f0ea58` (Cycle 16 checkpoint tree). Implementation and checkpoint are on `develop` at `356279e351eff6e18fdb6798d3c5fc1853115196`; source tree matches local commit `538f0e71e2093fd5838a845204b04dfd92b365da`. Cycle-local plan: 3 tasks.
 
 ## Completed
 
