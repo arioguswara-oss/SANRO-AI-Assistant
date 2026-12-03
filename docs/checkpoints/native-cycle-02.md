@@ -5,3 +5,9 @@ Parent 20889dfdd82090fecffaf01d37233812c200b884. Prior CI run 47032379228 failed
 - Native widget adds isolated OTP form (no transcript identifiers/OTP, no AI), deterministic KB lookup. Shipment remains unknown; Studio custom pricing not wired.
 - Known limitations: timing differences on mail issuance need anti-enumeration review; database concurrency, delivery, replay, expiry, endpoint/cache and mobile behavior need runtime tests. QA switch is not production approval. No Google login integration changes, no external tracking or provider requests.
 - Added targeted smoke assertions. CI outcome recorded separately; no full audit or release.
+
+## Targeted verification evidence
+- Code commit: b6683004ee8087b0e0686eaa73957e04023c172b. Local PHP lint PASS on customer.php and knowledge.php; git hash-object matched connector blob IDs c9b9338f3dab534b9bc45d28cc3a3abcf2db279d and b4af0af366a77e846d4bb57b9b0df2b4e6838f4d respectively.
+- Isolated local PHP harness with WordPress/settings stubs, actual hash-matched customer/knowledge classes: 12/12 PASS (guest default OFF, billing phone/email normalization, wrong/empty identifier denial, KB allowlist, title match, unrelated query denial, FAQ priority, skipping private/password-protected pages, restricted-only results empty, unrelated fallback). Not a database, mail, WordPress, WooCommerce or browser integration test.
+- GitHub Actions run 47034150382: completed/failure. Previous run also failed; cause not proven. No repeated reruns. Remaining CI/full source lint and widget JS check not confirmed. Local test harness was isolated and not the full repository smoke runner.
+- Next: resolve CI using available runner evidence or local source transfer; test OTP delivery, expiry, replay, attempt limits, concurrent verification and timing enumeration on development environment; validate shipment and Studio pricing contracts before wiring. No production changes or provider calls. GO development, NO-GO release.
