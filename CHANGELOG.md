@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.2-dev — Cycle 26
+- Setting review retention to zero now purges saved conversation and manual review records on cleanup.
+
 ## 0.10.1-dev — Cycle 25
 - Localizes widget support and close-button accessibility labels with the selected Indonesian/English interface language.
 

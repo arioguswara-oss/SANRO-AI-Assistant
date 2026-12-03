@@ -41,7 +41,7 @@ final class SANRO_AI_Conversation {
         if (class_exists('SANRO_AI_Schema')&&!SANRO_AI_Schema::ready()) return;
         global $wpdb; $now=time(); $table=self::table(); $days=self::days(SANRO_AI_Settings::get());
         if ($days>0) $wpdb->query($wpdb->prepare("DELETE FROM $table WHERE expires<=%d OR created<%d",$now,$now-$days*86400));
-        else $wpdb->query($wpdb->prepare("DELETE FROM $table WHERE expires<=%d",$now));
+        else $wpdb->query("DELETE FROM $table");
         $otp=SANRO_AI_Customer::table(); $rate=SANRO_AI_Actions::table();
         $wpdb->query($wpdb->prepare("DELETE FROM $otp WHERE expires<=%d",$now));
         $wpdb->query($wpdb->prepare("DELETE FROM $rate WHERE expires<=%d",$now));

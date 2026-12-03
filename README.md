@@ -100,3 +100,6 @@ Development QA build **V0.10.0-dev** bounds WooCommerce variation child reads to
 
 ## Current checkpoint — native cycle 25
 Development QA build **V0.10.1-dev** localizes widget support and close-button accessibility names to the selected Indonesian/English interface language. Weighted implementation completion is **65.8%** (66% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 25 checkpoint](docs/checkpoints/native-cycle-25.md) for updated package, SHA-256, evidence and blockers.
+
+## Current checkpoint — native cycle 26
+Development QA build **V0.10.2-dev** purges stored conversation and manual review records when retention is set to zero and cleanup runs. Weighted implementation completion is **66.2%** (66% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 26 checkpoint](docs/checkpoints/native-cycle-26.md) for package, SHA-256, evidence and blockers.

@@ -42,7 +42,7 @@ final class SANRO_AI_Experience {
         return $out;
     }
     static function review_active(array $rows,int $days,int $now): array {
-        if ($days<=0) return $rows;
+        if ($days<=0) return [];
         return array_values(array_filter($rows,static fn($r)=>isset($r['created'])&&(int)$r['created']>=$now-min(90,$days)*86400));
     }
     static function fields(array $s,string $o): void {
