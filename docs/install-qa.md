@@ -4,7 +4,7 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 
 ## Package and environment
 
-- Use `dist/sanro-ai-assistant-0.10.24-dev-qa.zip` and verify its SHA-256 against the Cycle 49 checkpoint before upload.
+- Use `dist/sanro-ai-assistant-0.10.25-dev-qa.zip` and verify its SHA-256 against the Cycle 50 checkpoint before upload.
 - The plugin header requires PHP 8.0 or later. WordPress/WooCommerce minimum supported versions have not yet been established by runtime testing.
 - A working PHP MySQL driver (`mysqli` or `pdo_mysql`) and a disposable MariaDB/MySQL database are required for plugin activation/schema setup. Do not use customer or production data.
 - Runtime acceptance is currently BLOCKED. Upload/activation instructions below are for a future isolated QA host when that environment is available.
@@ -36,6 +36,7 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 - Cached tracking events are validated, deduplicated and sorted chronologically; only the ten newest validated events are retained in a snapshot. This does not provide external tracking refresh or carrier metadata mapping.
 - Do not enable guest OTP or logged-in order access until HTTPS, email delivery, schema, ownership, expiry, replay and rate-limit flows pass on synthetic orders.
 - Logged-in order discovery uses a capped WooCommerce query for the current customer and returns only recent order IDs and normalized states; runtime ordering/HPOS behavior remains unverified. Manual order-number lookup still checks ownership server-side.
+- Recent-order suggestion labels localize recognized Woo statuses and show a generic Unknown label for any unrecognized value.
 - HPOS, install/upgrade, cache compatibility, browser rendering and WooCommerce CRUD behavior are not runtime-accepted yet.
 - License activation is not implemented; commercial terms remain pending Owner approval.
 - See [V1 feature matrix](feature-matrix-v1.md), [Cycle 31 checkpoint](checkpoints/native-cycle-31.md), and repository `README.md` for current status.

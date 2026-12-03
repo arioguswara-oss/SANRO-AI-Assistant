@@ -171,4 +171,7 @@ Development QA build **V0.10.22-dev** keeps usage and analytics screens database
 Development QA build **V0.10.23-dev** disables Conversation Review storage when retention is zero in both the admin UI and POST handler. Weighted implementation completion was **74.60%** (75% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 48 checkpoint](docs/checkpoints/native-cycle-48.md).
 
 ## Current checkpoint — native cycle 49
-Development QA build **V0.10.24-dev** deduplicates and sorts normalized cached tracking history, retaining its ten newest validated events. Weighted implementation completion is **75.00%** (75% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 49 checkpoint](docs/checkpoints/native-cycle-49.md).
+Development QA build **V0.10.24-dev** deduplicates and sorts normalized cached tracking history, retaining its ten newest validated events. Weighted implementation completion was **75.00%** (75% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 49 checkpoint](docs/checkpoints/native-cycle-49.md).
+
+## Current checkpoint — native cycle 50
+Development QA build **V0.10.25-dev** localizes known statuses in recent-order suggestions and hides unknown/custom values behind a generic label. Weighted implementation completion is **75.30%** (75% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 50 checkpoint](docs/checkpoints/native-cycle-50.md).

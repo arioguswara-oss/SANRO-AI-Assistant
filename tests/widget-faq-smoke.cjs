@@ -28,12 +28,12 @@ let stored='';
 const sessionStorage={getItem:()=>null,setItem:(key,value)=>{stored=value;},removeItem(){stored='';}};
 let fetchResult={ok:false};
 let fetchCalls=0;const fetchOptions=[];
-const fetch=async(url,options)=>{fetchCalls++;fetchOptions.push(options);if(String(url).endsWith('admin-ajax.php'))return {ok:true,json:async()=>({success:true,data:{nonce:'synthetic-nonce'}})};if(String(url).endsWith('/orders/owned'))return {ok:true,json:async()=>({orders:[{order_id:123,order_status:'processing',payment_status:'payment_recorded'}]})};return fetchResult;};
+const fetch=async(url,options)=>{fetchCalls++;fetchOptions.push(options);if(String(url).endsWith('admin-ajax.php'))return {ok:true,json:async()=>({success:true,data:{nonce:'synthetic-nonce'}})};if(String(url).endsWith('/orders/owned'))return {ok:true,json:async()=>({orders:[{order_id:123,order_status:'processing',payment_status:'payment_recorded'},{order_id:456,order_status:'custom_internal_status'}]})};return fetchResult;};
 const source=fs.readFileSync(require.resolve('../sanro-ai-assistant/assets/widget.js'),'utf8');
 vm.runInNewContext(source,{document,window,sessionStorage,fetch,AbortController,setTimeout,clearTimeout,URL,URLSearchParams,navigator:{language:'en-US'},location:{href:'https://shop.example/',origin:'https://shop.example'}});
 async function main(){
   assert.equal(root.attributes.lang,'en');assert.equal(root.attributes['aria-label'],'Store support');assert.equal(launch.attributes['aria-label'],'Open help');assert.equal(panel.attributes['aria-label'],'Conversation');assert.equal(close.attributes['aria-label'],'Close help');assert.equal(search.textContent,'Find products');assert.equal(submit.textContent,'Send');assert.equal(input.placeholder,'Ask a question…');assert.match(handoverCopy.textContent,/no free chat or order data/);assert.match(aiConsentCopy.textContent,/matched keywords and public page titles/);
-  await handlers.get('owned:click')();assert.equal(root.ownedForm.children[0].attributes.list,'sa-owned-order-suggestions');assert.equal(root.ownedForm.children[1].children[0].value,'123');assert.match(root.ownedForm.children[1].children[0].label,/123/);log.replaceChildren();const callsAfterOwned=fetchCalls;
+  await handlers.get('owned:click')();assert.equal(root.ownedForm.children[0].attributes.list,'sa-owned-order-suggestions');assert.equal(root.ownedForm.children[1].children[0].value,'123');assert.equal(root.ownedForm.children[1].children[0].label,'#123 — Processing');assert.equal(root.ownedForm.children[1].children[1].label,'#456 — Unknown');log.replaceChildren();const callsAfterOwned=fetchCalls;
   input.value=faq.q;
   await handlers.get('form:submit')({preventDefault(){}});
   assert.deepEqual(log.children.map(item=>item.textContent),[faq.q,faq.a]);assert.equal(fetchCalls,callsAfterOwned);

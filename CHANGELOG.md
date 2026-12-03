@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.25-dev — Cycle 50
+- Localize recognized statuses in the logged-in customer's recent-order suggestions.
+- Render unsupported/custom status values as a generic Unknown label, matching the normalized order snapshot behavior.
+
 ## 0.10.24-dev — Cycle 49
 - Validate and deduplicate normalized cached tracking events, sort by occurrence time, and retain the ten newest within a bounded input scan.
 - Preserve existing delivered-state persistence, cache TTL, lease and budget guards; no carrier integration or mapping is added.
