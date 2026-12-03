@@ -3,9 +3,10 @@ const fs = require('node:fs');
 const vm = require('node:vm');
 
 const handlers = new Map();
+const viewportHandlers=new Map();const viewport={height:720,offsetTop:0,addEventListener(type,fn){viewportHandlers.set(type,fn);}};
 let formId=0;
 const element = id => ({
-  id, _id:++formId, hidden: false, disabled: false, value: '', checked: false, children: [], attributes: {}, eventHandlers:{},style:{},
+  id, _id:++formId, hidden: false, disabled: false, value: '', checked: false, children: [], attributes: {}, eventHandlers:{},style:{properties:{},setProperty(key,value){this.properties[key]=value;}},
   addEventListener(type, callback) { this.eventHandlers[type]=callback;handlers.set(`${id}:${type}`, callback);handlers.set(`${id}:${type}:${this._id}`,callback); },
   setAttribute(name, value) { this.attributes[name] = value; },
   append(...children) { this.children.push(...children); },
@@ -25,7 +26,7 @@ root.forms=[];form.before=child=>{root.forms.push(child);if(root.forms.length===
 root.querySelectorAll=selector=>selector==='[data-faq-question]'?[quickFaq]:selector==='.sa-whatsapp'?[whatsapp]:selector==='[data-i18n]'?[search,forget,submit,handoverCopy,aiConsentCopy]:[];
 const document={getElementById:id=>id==='sanro-ai-widget'?root:null,createElement:tag=>element(tag)};
 const faq={q:'Jam operasional?',a:'Toko buka pukul sembilan.'};
-const window={SANRO_AI_PUBLIC:{site:'https://shop.example/',faqs:[faq],refusal:'Tidak tersedia.',refusal_custom:false,language:'auto',reviewDays:0,owned:'https://shop.example/wp-json/sanro-ai/v1/order/owned',ownedList:'https://shop.example/wp-json/sanro-ai/v1/orders/owned',orderStart:'https://shop.example/wp-json/sanro-ai/v1/order/start',orderVerify:'https://shop.example/wp-json/sanro-ai/v1/order/verify',session:'https://shop.example/wp-admin/admin-ajax.php'}};
+const window={visualViewport:viewport,SANRO_AI_PUBLIC:{site:'https://shop.example/',faqs:[faq],refusal:'Tidak tersedia.',refusal_custom:false,language:'auto',reviewDays:0,owned:'https://shop.example/wp-json/sanro-ai/v1/order/owned',ownedList:'https://shop.example/wp-json/sanro-ai/v1/orders/owned',orderStart:'https://shop.example/wp-json/sanro-ai/v1/order/start',orderVerify:'https://shop.example/wp-json/sanro-ai/v1/order/verify',session:'https://shop.example/wp-admin/admin-ajax.php'}};
 let stored='';
 const sessionStorage={getItem:()=>null,setItem:(key,value)=>{stored=value;},removeItem(){stored='';}};
 let fetchResult={ok:false};
@@ -35,6 +36,7 @@ const dateTimeCalls=[];const IntlStub={DateTimeFormat:function(locale,options){d
 const source=fs.readFileSync(require.resolve('../sanro-ai-assistant/assets/widget.js'),'utf8');
 vm.runInNewContext(source,{document,window,sessionStorage,fetch,AbortController,setTimeout,clearTimeout,URL,URLSearchParams,Intl:IntlStub,navigator:{language:'en-US'},location:{href:'https://shop.example/',origin:'https://shop.example'}});
 async function main(){
+  assert.equal(root.style.properties['--sa-visible-height'],'720px');viewport.height=340;viewport.offsetTop=20;viewportHandlers.get('resize')();assert.equal(root.style.properties['--sa-visible-height'],'340px');assert.equal(root.style.properties['--sa-visible-top'],'20px');
   assert.equal(root.attributes.lang,'en');assert.equal(root.attributes['aria-label'],'Store support');assert.equal(launch.attributes['aria-label'],'Open help');assert.equal(panel.attributes['aria-label'],'Conversation');assert.equal(close.attributes['aria-label'],'Close help');assert.equal(search.textContent,'Find products');assert.equal(submit.textContent,'Send');assert.equal(input.placeholder,'Ask a question…');assert.match(handoverCopy.textContent,/no free chat or order data/);assert.match(aiConsentCopy.textContent,/matched keywords and public page titles/);
   await handlers.get('order:click')();const guestOrderForm=root.forms[1];guestOrderForm.children[0].value='123';guestOrderForm.children[1].value='buyer@example.test';await guestOrderForm.eventHandlers.submit({preventDefault(){}});guestOrderForm.children[2].value='123456';await guestOrderForm.eventHandlers.submit({preventDefault(){}});assert.match(log.children.at(-1).textContent,/• LOCALIZED en — In transit/);assert.equal(dateTimeCalls[0][0],'en');assert.equal(dateTimeCalls[0][1].dateStyle,'medium');assert.equal(dateTimeCalls[0][1].timeStyle,'short');
   await handlers.get('owned:click')();assert.equal(root.ownedForm.children[0].attributes.list,'sa-owned-order-suggestions');assert.equal(root.ownedForm.children[1].children[0].value,'123');assert.equal(root.ownedForm.children[1].children[0].label,'#123 — Processing');assert.equal(root.ownedForm.children[1].children[1].label,'#456 — Unknown');log.replaceChildren();const callsAfterOwned=fetchCalls;

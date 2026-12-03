@@ -1,7 +1,7 @@
 === SANRO AI Assistant ===
 Contributors: sanro
 Requires PHP: 8.0
-Stable tag: 0.10.47-dev
+Stable tag: 0.10.48-dev
 License: GPLv2 or later
 
 Standalone SANRO storefront assistant for WordPress and WooCommerce.
@@ -35,6 +35,9 @@ This is a development QA build, not a production release. Runtime acceptance is 
 
 = 0.10.47-dev =
 * Let admins select published Knowledge Base pages by title from a bounded picker while retaining capped legacy ID input support.
+
+= 0.10.48-dev =
+* Keep the mobile widget anchored to the visual viewport as the on-screen keyboard resizes or shifts it.
 
 = 0.10.41-dev =
 * Places the Conversation Review retention control in the Privacy settings section, without changing its behavior.

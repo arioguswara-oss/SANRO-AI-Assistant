@@ -260,3 +260,7 @@ Development QA build **V0.10.46-dev** preserves Unicode query terms in Knowledge
 
 ## Current checkpoint — native cycle 72
 Development QA build **V0.10.47-dev** adds a bounded admin page-title picker for approved Knowledge Base sources. Weighted implementation completion is **80.65%** (81% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 72 checkpoint](docs/checkpoints/native-cycle-72.md).
+
+
+## Current checkpoint — native cycle 73
+Development QA build **V0.10.48-dev** keeps the mobile widget panel within the observed visual viewport during keyboard resizing and scrolling. Weighted implementation completion is **80.95%** (81% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 73 checkpoint](docs/checkpoints/native-cycle-73.md).

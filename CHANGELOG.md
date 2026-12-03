@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.48-dev — Cycle 73
+- Keep the mobile widget aligned to the visual viewport when the on-screen keyboard changes its height or offset.
+
 ## 0.10.47-dev — Cycle 72
 - Add an admin Knowledge Base page picker with published page titles, a bounded list and a 30-page selection cap.
 
