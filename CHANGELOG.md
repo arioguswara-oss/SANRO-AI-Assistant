@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.40-dev — Cycle 65
+- Require one completed assistant choice, no refusal, and a bounded grounded selection from the OpenRouter QA adapter.
+
 ## 0.10.39-dev — Cycle 64
 - Show effective tracking QA budget configuration and UTC caps beside shipment settings without order access or external requests.
 

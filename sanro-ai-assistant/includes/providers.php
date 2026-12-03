@@ -7,6 +7,16 @@ final class SANRO_AI_OpenRouter implements SANRO_AI_Provider {
     private string $model;
     private string $key;
     public function __construct(string $model,string $key) { $this->model=$model; $this->key=$key; }
+    static function response_selection(string $raw,array $sources): ?array {
+        if (strlen($raw)>65536||count($sources)<2||count($sources)>3) return null;
+        $data=json_decode($raw,true);
+        if (!is_array($data)||!empty($data['error'])||!is_array($data['choices']??null)||count($data['choices'])!==1) return null;
+        $choice=$data['choices'][0]??null; $message=is_array($choice)?($choice['message']??null):null;
+        if (!is_array($message)||($message['role']??null)!=='assistant'||($choice['finish_reason']??null)!=='stop'||!empty($message['refusal'])) return null;
+        $text=$message['content']??null;
+        if (!is_string($text)||strlen($text)>128) return null;
+        return SANRO_AI_Grounding::select(trim($text),$sources);
+    }
     public function test_connection(): bool {
         if (!preg_match('~\A[a-z0-9._-]+/[a-z0-9._-]+:free\z~D',$this->model)||$this->key===''||preg_match('/[\r\n]/',$this->key)) return false;
         // Synthetic-only test; no public messages or customer data may enter this adapter yet.
@@ -26,9 +36,7 @@ final class SANRO_AI_OpenRouter implements SANRO_AI_Provider {
                 ]])
         ]);
         if (is_wp_error($response)||wp_remote_retrieve_response_code($response)!==200) return false;
-        $body=json_decode(wp_remote_retrieve_body($response),true);
-        $text=$body['choices'][0]['message']['content']??null;
-        return is_string($text)&&empty($body['error'])&&SANRO_AI_Grounding::select($text,$fixture['sources'])===$fixture['sources'][1];
+        return self::response_selection((string)wp_remote_retrieve_body($response),$fixture['sources'])===$fixture['sources'][1];
     }
 }
 /**
