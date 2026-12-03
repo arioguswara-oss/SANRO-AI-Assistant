@@ -1,6 +1,6 @@
 # Native cycle 28 — 2026-12-03
 
-Baseline: verified local `develop` tree `1f225a3727c9df5c8f37f13c2f724585fd9909d0`, matching GitHub `develop` HEAD `36c3b4bca4bc953b20fc359bbdff2af3d0e57b3b`. Cycle 28 source, test, workflow, matrix, docs and QA ZIP are prepared for `develop`; commit SHA will be recorded after the non-force branch update.
+Baseline: verified local tree `1f225a3727c9df5c8f37f13c2f724585fd9909d0`, matching GitHub `develop` HEAD `36c3b4bca4bc953b20fc359bbdff2af3d0e57b3b`. Cycle 28 source, test, workflow, matrix, docs and QA ZIP are committed to GitHub `develop` at `93b8188e9ab04d8599a12f7d9693436cc0105548`, tree `3398c346c971b282bde46c1c26d4d3b55a5a9463`; local source commit `d56755c16478ec354b9651fbcd1ad2422748d4cd` has the same tree.
 
 ## Completed
 
