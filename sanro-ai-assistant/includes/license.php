@@ -6,8 +6,11 @@ interface SANRO_AI_License_Adapter {
 final class SANRO_AI_License {
     static function site(): string {
         $p=wp_parse_url(home_url('/'));
-        if (!is_array($p)||empty($p['host'])) return '';
-        return strtolower($p['host']).(isset($p['port'])?':'.(int)$p['port']:'').rtrim($p['path']??'/','/');
+        if (!is_array($p)||empty($p['host'])||isset($p['user'])||isset($p['pass'])||isset($p['query'])||isset($p['fragment'])) return '';
+        $scheme=strtolower((string)($p['scheme']??''));$host=strtolower(rtrim((string)$p['host'],'.'));$port=isset($p['port'])?(int)$p['port']:0;
+        if (($scheme==='https'&&$port===443)||($scheme==='http'&&$port===80)) $port=0;
+        $path=rtrim((string)($p['path']??'/'),'/');
+        return $host.($port>0?':'.$port:'').$path;
     }
     static function page(): void {
         if (!current_user_can('manage_options')) wp_die('Forbidden');
