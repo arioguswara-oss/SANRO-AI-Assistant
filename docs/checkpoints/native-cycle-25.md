@@ -1,6 +1,6 @@
 # Native cycle 25 — 2026-12-03
 
-Baseline: verified GitHub `develop` at `b995f57dcae83020237ec2b33909ca07a9a37772`, containing Cycle 24 checkpoint and QA package. Cycle 25 source, package, matrix and documentation are prepared for `develop`; commit SHA will be recorded after the non-force branch update.
+Baseline: verified GitHub `develop` at `b995f57dcae83020237ec2b33909ca07a9a37772`, containing Cycle 24 checkpoint and QA package. Cycle 25 source, package, matrix and documentation were committed to `develop` at `9ca09fffb2ce11ade10776890f2febe0d5035ec3`, tree `bb28b20bc44d48af68c9acbddf8de3b489ce33b6`; this corresponds to local source commit `938f527564994e3f2930f0ec1214c0102db31555`.
 
 ## Completed
 
