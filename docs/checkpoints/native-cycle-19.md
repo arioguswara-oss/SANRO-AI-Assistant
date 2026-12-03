@@ -1,6 +1,6 @@
 # Native cycle 19 — 2026-12-03
 
-Baseline: GitHub `develop` at `9c66fc4626cc5b8076b5871f490f58ce8b45cfdc`, tree `2429c4ff30f9b7cecdfef7e6af6b2e63f1578701`, matching the local Cycle 18 tree. Cycle plan: 3 related tasks.
+Baseline: GitHub `develop` at `9c66fc4626cc5b8076b5871f490f58ce8b45cfdc`, tree `2429c4ff30f9b7cecdfef7e6af6b2e63f1578701`, matching the local Cycle 18 tree. Implementation, QA ZIP and checkpoint are on `develop` at `11f266005b480d8e32da2ca3f84ce5fca273bdd4`; tree `a29f0fe2ca42fcf0cf02760bdd604f480eff3d47` matches local source commit `c74adfb155520fd5affba20bdfbc756673d324dc`. Cycle plan: 3 related tasks.
 
 ## Completed
 
