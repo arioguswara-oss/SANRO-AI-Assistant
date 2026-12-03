@@ -284,3 +284,7 @@ Development QA build **V0.10.52-dev** aligns KB/product backend limits with the 
 
 ## Current checkpoint — native cycle 78
 Development QA build **V0.10.53-dev** lets admins search published KB titles beyond the initial picker list through a bounded local endpoint. Weighted implementation completion is **82.45%** (82% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 78 checkpoint](docs/checkpoints/native-cycle-78.md).
+
+
+## Current checkpoint — native cycle 79
+Development QA build **V0.10.54-dev** routes consent-gated KB source selection through the shared strict OpenRouter adapter. Weighted implementation completion is **82.75%** (83% rounded); public inference remains OFF and runtime acceptance remains **BLOCKED**. See [Cycle 79 checkpoint](docs/checkpoints/native-cycle-79.md).
