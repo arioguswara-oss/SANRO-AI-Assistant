@@ -1,7 +1,7 @@
 === SANRO AI Assistant ===
 Contributors: sanro
 Requires PHP: 8.0
-Stable tag: 0.10.27-dev
+Stable tag: 0.10.28-dev
 License: GPLv2 or later
 
 Standalone SANRO storefront assistant for WordPress and WooCommerce.
@@ -18,11 +18,13 @@ This is a development QA build, not a production release. Runtime acceptance is 
 
 == Changelog ==
 
+= 0.10.28-dev =
+* Abstains when no relevant Knowledge Base passage exists within the bounded excerpt scan while retaining exact-title and no-query previews.
+
 = 0.10.27-dev =
-* Preserve valid UTF-8 when bounding catalog product and variation display text by bytes.
+* Preserves valid UTF-8 when bounding catalog product and variation display text by bytes.
 
 = 0.10.26-dev =
-= 0.10.27-dev =
 * Counts a Knowledge Base page as ready only when its filtered permalink remains on the storefront origin.
 
 = 0.10.25-dev =

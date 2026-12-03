@@ -30,9 +30,14 @@ check($sources[0]['answer']==='First approved source.','shortcodes and markup st
 $GLOBALS['settings']['kb_pages']='9';$GLOBALS['approved']=[];$GLOBALS['posts']=[(object)['ID'=>9,'post_type'=>'page','post_status'=>'publish','post_password'=>'','post_title'=>'Panduan ukuran','post_content'=>str_repeat('Keterangan umum tanpa rincian. ',80).' Ukuran hoodie berdasarkan lingkar dada tersedia pada tabel.']];
 $long=SANRO_AI_Knowledge::sources('hoodie lingkar dada');
 check(str_contains($long[0]['search_text'],'Ukuran hoodie berdasarkan lingkar dada')&&str_contains($long[0]['answer'],'Ukuran hoodie berdasarkan lingkar dada'),'bounded full-page search selects a relevant passage beyond the first one hundred words');
+$GLOBALS['posts'][0]->post_content='Opening text has no query terms. '.str_repeat('Another unrelated sentence. ',110).' The elusive detail mentions cobalt velvet lining.';
+check(SANRO_AI_Knowledge::sources('cobalt velvet lining')===[],'query match beyond bounded sentence scan abstains instead of returning an unrelated opening passage');
+$GLOBALS['posts'][0]->post_title='Panduan ukuran';
+check(count(SANRO_AI_Knowledge::sources('Panduan ukuran'))===1,'exact page-title request retains a bounded page preview even when title words are absent from its body');
+$GLOBALS['posts'][0]->post_content=str_repeat('Keterangan umum tanpa rincian. ',80).' Ukuran hoodie berdasarkan lingkar dada tersedia pada tabel.';
 $resolved=SANRO_AI_Response::resolve('hoodie lingkar dada',$long);
 check(is_array($resolved)&&!isset($resolved['search_text'])&&str_contains($resolved['answer'],'Ukuran hoodie berdasarkan lingkar dada'),'retrieval response exposes only its relevant answer, not the internal search context');
-$GLOBALS['posts'][0]->post_content=str_repeat('a',11999).'😀 informasi setelah batas byte.';$boundary=SANRO_AI_Knowledge::sources('informasi batas byte');
+$GLOBALS['posts'][0]->post_content=str_repeat('a',11999).'😀 informasi setelah batas byte.';$boundary=SANRO_AI_Knowledge::sources();
 check(strlen($boundary[0]['search_text'])<=12000&&preg_match('//u',$boundary[0]['search_text'])===1,'source byte bound does not split a multibyte character');
 $GLOBALS['posts'][0]->ID=10;$GLOBALS['posts'][0]->post_content='Public content.';$GLOBALS['settings']['kb_pages']='10';$GLOBALS['bad_permalink']=true;
 check(SANRO_AI_Knowledge::sources()===[],'filtered permalink outside the storefront origin is rejected as a public source');

@@ -52,6 +52,7 @@ final class SANRO_AI_Knowledge {
             $score=count(array_intersect($tokens,SANRO_AI_Retrieval::tokens($part)));
             if ($score>$best_score) { $best=$part; $best_score=$score; }
         }
+        if ($best===''&&$tokens) return '';
         return wp_trim_words($best!==''?$best:$plain,100,'…');
     }
     static function sources(string $query=''): array {
@@ -66,7 +67,11 @@ final class SANRO_AI_Knowledge {
             $bounded=self::prefix($plain);
             $source_url=class_exists('SANRO_AI_Catalog')?SANRO_AI_Catalog::public_url(get_permalink($id)):'';
             if ($source_url==='') continue;
-            $sources[]=['answer'=>self::excerpt($plain,$query),'source'=>$source_url,'title'=>(string)$p->post_title,'search_text'=>$bounded];
+            $title=(string)$p->post_title;
+            $answer=self::excerpt($plain,$query);
+            if ($answer===''&&self::normalize($query)===self::normalize($title)) $answer=self::excerpt($plain,'');
+            if ($answer==='') continue;
+            $sources[]=['answer'=>$answer,'source'=>$source_url,'title'=>$title,'search_text'=>$bounded];
         }
         return $sources;
     }
