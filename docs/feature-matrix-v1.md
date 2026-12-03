@@ -1,6 +1,6 @@
 # SANRO AI Assistant V1 feature matrix
 
-Status as of Cycle 26 (2026-12-03). This is an evidence-based implementation estimate, not release acceptance.
+Status as of Cycle 27 (2026-12-03). This is an evidence-based implementation estimate, not release acceptance.
 
 ## Weighting method
 
@@ -21,6 +21,26 @@ Weights express the relative V1 implementation scope and sum to 100. Each row ha
 | Security, privacy, performance and API abuse controls | 6 | 75% | 4.5 | Partial | Blocked | Capability/nonce gates, bounded input/queries, rate and budget caps, source grounding, no-store responses, exact-host tracking links, WhatsApp URL/message validation, and capped variation queries. Comprehensive security/performance audit remains due. |
 | Standalone ZIP, installation docs, changelog and release evidence | 4 | 75% | 3.0 | Partial | Blocked | QA ZIP and SHA-256 are built for Cycle 19; install guide and limitations are documented. Final RC package, full audit, runtime acceptance report and rollback evidence remain outstanding. |
 | **Total** | **100** |  | **66.2 / 100** | **Partial** | **Blocked** | Weighted implementation estimate: **66%** rounded (66.2 exact). |
+
+## Deliverable status inventory
+
+The weighted rows above are intentionally marked partial when any material part of that broad feature group remains incomplete. This inventory separates completed source slices from incomplete scope and runtime-only acceptance gaps. “Implemented” means the listed behavior exists in source and has targeted non-runtime evidence; it does not imply runtime acceptance.
+
+| Deliverable | Scope status | Runtime acceptance | Evidence or blocker |
+|---|---|---|---|
+| Exact configured FAQ answers and configured FAQ quick actions | Implemented | Blocked | Local answer path and widget fixture; WordPress rendering and REST behavior still need isolated runtime acceptance. |
+| WhatsApp handover URL, verified destination, bounded FAQ-only opt-in summary and consent reset on history clear | Implemented | Blocked | URL safety and widget fixtures; actual client handoff/browser behavior remains unverified. |
+| Admin settings validation, setup readiness summary and local widget preview | Implemented | Blocked | Source and preview fixture; WordPress admin forms, capability/nonce behavior and visual parity need runtime verification. |
+| Read-only public WooCommerce product lookup and SANRO Studio estimate adapter | Implemented | Blocked | Source fixtures and Studio public function checks; Woo versions, actual products/prices, HPOS/cache and Studio runtime remain unverified. |
+| Guest OTP, expiry, replay prevention, rate limits and logged-in order ownership checks | Partial | Blocked | Synthetic lifecycle and ownership fixtures exist; delivery, database, session, order and runtime abuse acceptance are outstanding. |
+| Approved WordPress page Knowledge Base and FAQ retrieval | Partial | Blocked | Bounded approved-page lookup, conservative grounded retrieval and abstention exist; admin source workflow, real content and runtime behavior need acceptance. |
+| AI Router, BYOK, fallback and spend protection | Partial | Blocked | Synthetic provider adapters, allowlisted free-model format, caps and circuits exist. Public inference is deliberately unwired; provider privacy/eligibility and no-cost guarantees are unverified. |
+| Payment status and minimal order snapshot | Partial | Blocked | Read-only status mapping and ownership gate exist; HPOS and payment lifecycle behavior require runtime acceptance. |
+| Shipment status, history and tracking | Missing | Blocked | No verified AgenWebsite field mapping, carrier status/history source or approved courier integration. Do not guess metadata or make external calls. |
+| One-site license issuance and migration | Missing | Blocked | Only local site identity/status foundation exists; server, issuance, outage/migration rules and commercial terms are pending Owner decision. |
+| Public AI inference endpoint/provider answer integration | Missing | Blocked | No customer-facing provider request path. Keep OFF until eligibility, privacy and spending protections are verified. |
+| WordPress/WooCommerce isolated runtime, database driver and browser acceptance | Runtime blocked | Blocked | No validated QA runtime evidence available for install/upgrade, schema, HPOS, cache, desktop/mobile or end-to-end flows. |
+| V1.0.0-RC acceptance report and rollback evidence | Missing | Blocked | A development QA ZIP exists; comprehensive audit, runtime report, limitations sign-off and rollback evidence are not complete. |
 
 ## Acceptance status
 
