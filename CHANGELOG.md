@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.50-dev — Cycle 75
+- Add a safe, separately configurable mobile side offset and reflect it in the widget and admin preview.
+
 ## 0.10.49-dev — Cycle 74
 - Show the five-minute guest OTP expiry and provide a reset path to enter another order after an incorrect or expired attempt.
 

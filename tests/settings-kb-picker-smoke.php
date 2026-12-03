@@ -17,3 +17,5 @@ $ids=SANRO_AI_Knowledge::ids($clean['kb_pages']);
 check($ids===array_slice(array_values(array_unique(array_filter(array_map('absint',$values)))),0,30),'page-picker array values are deduplicated and capped at 30');
 $legacy=SANRO_AI_Settings::clean(['kb_pages'=>'12, 14,12']);
 check($legacy['kb_pages']==='12,14','legacy comma-separated page IDs remain supported');
+$mobile=SANRO_AI_Settings::clean(['mobile_side_offset'=>200]);check($mobile['mobile_side_offset']===80,'mobile side offset is capped at safe maximum');
+$mobile=SANRO_AI_Settings::clean(['mobile_side_offset'=>0]);check($mobile['mobile_side_offset']===8,'mobile side offset clamps to safe minimum');

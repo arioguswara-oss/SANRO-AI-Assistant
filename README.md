@@ -268,3 +268,7 @@ Development QA build **V0.10.48-dev** keeps the mobile widget panel within the o
 
 ## Current checkpoint — native cycle 74
 Development QA build **V0.10.49-dev** explains the guest OTP expiry window and gives visitors a way to restart verification. Weighted implementation completion is **81.25%** (81% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 74 checkpoint](docs/checkpoints/native-cycle-74.md).
+
+
+## Current checkpoint — native cycle 75
+Development QA build **V0.10.50-dev** adds independent mobile side spacing and keeps admin preview values in sync. Weighted implementation completion is **81.55%** (82% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 75 checkpoint](docs/checkpoints/native-cycle-75.md).

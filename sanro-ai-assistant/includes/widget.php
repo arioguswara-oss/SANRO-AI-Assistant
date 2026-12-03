@@ -18,7 +18,7 @@ final class SANRO_AI_Widget {
         if (!self::visible()) return;
         $s=SANRO_AI_Settings::get(); $wa=SANRO_AI_Settings::whatsapp();
         $avatar=$s['avatar']?wp_get_attachment_image_url($s['avatar'],'thumbnail'):'';
-        $style=sprintf('--sa-color:%s;--sa-foreground:%s;--sa-size:%dpx;--sa-radius:%dpx;--sa-offset:%dpx;--sa-mobile:%dpx',sanitize_hex_color($s['color'])?:'#1a1a1a',SANRO_AI_Settings::foreground((string)$s['color']),(int)$s['size'],(int)$s['radius'],(int)$s['offset'],(int)$s['mobile_offset']);
+        $style=sprintf('--sa-color:%s;--sa-foreground:%s;--sa-size:%dpx;--sa-radius:%dpx;--sa-offset:%dpx;--sa-mobile:%dpx;--sa-mobile-side:%dpx',sanitize_hex_color($s['color'])?:'#1a1a1a',SANRO_AI_Settings::foreground((string)$s['color']),(int)$s['size'],(int)$s['radius'],(int)$s['offset'],(int)$s['mobile_offset'],(int)$s['mobile_side_offset']);
         echo '<aside id="sanro-ai-widget" class="sa-'.esc_attr($s['side']).'" style="'.esc_attr($style).'" aria-label="Bantuan toko">';
         if ($wa) echo '<a class="sa-fallback sa-whatsapp" href="'.esc_url($wa).'" target="_blank" rel="noopener noreferrer">WhatsApp CS</a>';
         echo '<button class="sa-launch" type="button" hidden aria-expanded="false" aria-controls="sanro-ai-panel" aria-label="'.esc_attr(SANRO_AI_Experience::label($s,'Buka bantuan','Open help')).'">';

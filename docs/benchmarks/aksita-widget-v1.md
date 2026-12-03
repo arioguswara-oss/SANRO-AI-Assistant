@@ -99,6 +99,8 @@ Checkpoint: V1.3 reference LOCKED; SANRO plugin implementation remains 0% on the
 
 The standalone widget now listens to `visualViewport` resize and scroll events and adjusts its mobile bottom position and panel height when the on-screen keyboard changes the visible viewport. A synthetic DOM fixture verifies the viewport values are applied. This is source-level behavior only; Android/iOS browser, keyboard, orientation, editor-clearance and visual-parity acceptance remain pending isolated runtime testing.
 
+Cycle 75 adds a bounded mobile side-spacing setting independent from desktop and mobile bottom offsets. The live preview reflects the mobile side offset. Native browser/runtime acceptance remains pending.
+
 ## LOCK — PoC integration milestone (Owner acceptance)
 
 Decision: 2026-12-02 WIB. The Owner explicitly accepts the successful integration of two independent applications, Aksita AI and Click to Chat (WhatsApp), as the pre-development Proof of Concept for SANRO AI Assistant. The locked reference remains SANRO Aksita WhatsApp Bridge V1.3 / UX benchmark revision 3. No further changes to the temporary live integration are authorized by this lock.
