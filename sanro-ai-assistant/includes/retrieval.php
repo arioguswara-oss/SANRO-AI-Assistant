@@ -11,10 +11,16 @@ final class SANRO_AI_Retrieval {
         if (count($query)<2||count($query)>12) return false;
         return count(array_diff($query,$source))===0;
     }
+    static function matches_source(string $q,array $source): bool {
+        $query=self::tokens($q);
+        if (count($query)<2||count($query)>12||!is_string($source['title']??null)||!is_string($source['answer']??null)||trim($source['answer'])==='') return false;
+        $vocabulary=array_unique(array_merge(self::tokens($source['title']),self::tokens($source['answer'])));
+        return count(array_diff($query,$vocabulary))===0;
+    }
     static function candidates(string $q,array $sources): array {
         $out=[];
         foreach ($sources as $s) {
-            if (!is_array($s)||!is_string($s['title']??null)||!is_string($s['answer']??null)||trim($s['answer'])===''||!self::match($q,$s['title'])) continue;
+            if (!is_array($s)||!self::matches_source($q,$s)) continue;
             $out[]=$s;
             if (count($out)>=3) break;
         }

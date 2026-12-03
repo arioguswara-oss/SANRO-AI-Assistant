@@ -63,3 +63,6 @@ V0.9.1-dev: schema migration, tracking link and OTP lifecycle tests. [Cycle 12](
 
 ## Current checkpoint — native cycle 13
 Cycle 13 Task 1 runtime inventory is complete; runtime readiness for integration tasks is blocked in the available isolated environment. MariaDB, Node, Chromium and Playwright are present, but PHP MySQL extensions and a project-local WordPress/WooCommerce runtime are unavailable; Docker access is denied and package download cannot resolve Ubuntu mirrors. No plugin source/runtime tests were changed or run. See [Cycle 13 checkpoint](docs/checkpoints/native-cycle-13.md). Development remains authorized; release and production remain NO-GO.
+
+## Current checkpoint — native cycle 14
+Development candidate **V0.9.2-dev** adds privacy-constrained OpenRouter synthetic QA requests, approved-page excerpt keyword retrieval, and a local desktop/mobile widget settings preview. Targeted PHP, Node, and synthetic smoke checks pass. Browser rendering and WordPress/WooCommerce runtime acceptance remain BLOCKED; see [Cycle 14 checkpoint](docs/checkpoints/native-cycle-14.md). This is not a release candidate or production approval.

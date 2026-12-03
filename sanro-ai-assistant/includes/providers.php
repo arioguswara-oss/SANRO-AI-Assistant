@@ -17,7 +17,13 @@ final class SANRO_AI_OpenRouter implements SANRO_AI_Provider {
             'timeout'=>12,'redirection'=>0,'sslverify'=>true,'limit_response_size'=>65536,
             'headers'=>['Authorization'=>'Bearer '.$this->key,'Content-Type'=>'application/json'],
             'body'=>wp_json_encode(['model'=>$this->model,'messages'=>[['role'=>'user','content'=>$prompt]],
-                'max_tokens'=>32,'temperature'=>0,'provider'=>['allow_fallbacks'=>false,'max_price'=>['prompt'=>0,'completion'=>0]]])
+                'max_tokens'=>32,'temperature'=>0,'provider'=>[
+                    'allow_fallbacks'=>false,
+                    'max_price'=>['prompt'=>0,'completion'=>0],
+                    'data_collection'=>'deny',
+                    'zdr'=>true,
+                    'require_parameters'=>true,
+                ]])
         ]);
         if (is_wp_error($response)||wp_remote_retrieve_response_code($response)!==200) return false;
         $body=json_decode(wp_remote_retrieve_body($response),true);

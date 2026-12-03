@@ -2,13 +2,13 @@
 /**
  * Plugin Name: SANRO AI Assistant
  * Description: Native storefront assistant, deterministic actions and WhatsApp.
- * Version: 0.9.1-dev
+ * Version: 0.9.2-dev
  * Requires PHP: 8.0
  * Author: SANRO
  */
 defined('ABSPATH') || exit;
 define('SANRO_AI_FILE', __FILE__);
-define('SANRO_AI_VERSION', '0.9.1-dev');
+define('SANRO_AI_VERSION', '0.9.2-dev');
 require_once __DIR__.'/includes/settings.php';
 require_once __DIR__.'/includes/actions.php';
 require_once __DIR__.'/includes/catalog.php';
@@ -42,6 +42,7 @@ add_action('admin_post_sanro_ai_delete_conversation',[SANRO_AI_Conversation::cla
 add_action('wp_ajax_sanro_ai_session',[SANRO_AI_Customer_Session::class,'nonce']);
 add_action('rest_api_init',[SANRO_AI_Customer_Session::class,'routes']);
 add_action('admin_menu', [SANRO_AI_Dashboard::class,'menu']);
+add_action('admin_enqueue_scripts', [SANRO_AI_Settings::class,'admin_assets']);
 add_action('admin_post_sanro_ai_import_urls', [SANRO_AI_Dashboard::class,'import_urls']);
 add_action('admin_init', [SANRO_AI_Settings::class,'register']);
 add_action('admin_post_sanro_ai_test', [SANRO_AI_Providers::class,'test']);
