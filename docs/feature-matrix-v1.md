@@ -20,7 +20,7 @@ Weights express the relative V1 implementation scope and sum to 100. Each row ha
 | Install, schema upgrade and HPOS compatibility | 6 | 52.5% | 3.15 | Partial | Blocked | Activation/admin schema setup and schema readiness gates exist; Usage/Analytics avoid missing-table access until the schema verifies. Install/upgrade, DB driver, HPOS on/off and rollback behavior have no runtime evidence. |
 | Security, privacy, performance and API abuse controls | 6 | 85% | 5.1 | Partial | Blocked | Capability/nonce gates, bounded input/queries, same-origin KB source links, retention-triggered data purge, rate and budget caps, atomic tracking deduplication, source grounding, no-store responses, exact-host tracking links, WhatsApp URL/message validation, and capped variation queries. Comprehensive security/performance audit remains due. |
 | Standalone ZIP, installation docs, changelog and release evidence | 4 | 80% | 3.2 | Partial | Blocked | Current standalone plugin readme stable tag, QA gate warnings and recent changelog now match the versioned ZIP; SHA-256, install guide and limits are documented. Final RC package, full audit, runtime report and rollback evidence remain outstanding. |
-| **Total** | **100** |  | **79.10 / 100** | **Partial** | **Blocked** | Weighted implementation estimate: **77%** rounded (76.95 exact). |
+| **Total** | **100** |  | **79.10 / 100** | **Partial** | **Blocked** | Weighted implementation estimate: **79%** rounded (79.10 exact). |
 
 ## Deliverable status inventory
 
@@ -44,7 +44,7 @@ The weighted rows above are intentionally marked partial when any material part 
 
 ## Acceptance status
 
-- **Implementation completion: 75.65% (76% rounded).** This value comes only from the fixed weights and row estimates above; it is not based on version number or cycle completion.
+- **Implementation completion: 79.10% (79% rounded).** This value comes only from the fixed weights and row estimates above; it is not based on version number or cycle completion.
 - **Runtime acceptance: BLOCKED, 0 runtime gates verified in this environment.** This does not mean every source feature is absent; the runtime-dependent acceptance evidence is unavailable.
 - Public customer AI remains OFF until provider eligibility, privacy and spending protections are verified. No paid fallback, real provider request, external courier request, real customer data, merge or LIVE deployment is authorized.
 - Public KB AI source ranking additionally requires explicit per-question consent. Existing conversation-review consent is not reused as provider-sharing consent; targeted synthetic tests verify denial without consent and consent reset after the request.
