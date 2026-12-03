@@ -252,3 +252,7 @@ Development QA build **V0.10.44-dev** keeps shipment history and aggregate track
 
 ## Current checkpoint — native cycle 70
 Development QA build **V0.10.45-dev** uses the same strict Chat Completions parser for provider adapters and the gated Knowledge Base title ranker. Weighted implementation completion is **80.15%** (80% rounded); public inference remains gated OFF and runtime acceptance remains **BLOCKED**. See [Cycle 70 checkpoint](docs/checkpoints/native-cycle-70.md).
+
+
+## Current checkpoint — native cycle 71
+Development QA build **V0.10.46-dev** preserves Unicode query terms in Knowledge Base retrieval, including accented text. Weighted implementation completion is **80.40%** (80% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 71 checkpoint](docs/checkpoints/native-cycle-71.md).

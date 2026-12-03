@@ -4,6 +4,9 @@ function check($x,$s){if(!$x)throw new Exception($s);echo "PASS $s\n";}
 $a=['title'=>'Panduan ukuran kaos','answer'=>'Jawaban sumber A','source'=>'https://example.test/a'];$b=['title'=>'Panduan ukuran hoodie','answer'=>'Jawaban sumber B','source'=>'https://example.test/b'];$c=['title'=>'Bahan kain','answer'=>'Katun combed cocok untuk kaos harian','source'=>'https://example.test/c'];$sources=[$a,$b,$c];
 check(SANRO_AI_Response::resolve('tolong ukuran kaos',$sources)===$a,'unique native match');
 check(SANRO_AI_Response::resolve('katun kaos',[$c])===$c,'approved page excerpt keyword match');
+check(SANRO_AI_Retrieval::tokens('pengiriman café gratis')===['pengiriman','café','gratis'],'knowledge tokens preserve UTF-8 letters');
+$accented=['title'=>'Promo café lokal','answer'=>'Promo café lokal tersedia','source'=>'https://example.test/accent'];
+check(SANRO_AI_Response::resolve('promo café',[$accented])===$accented,'accented query retrieves approved content');
 check(SANRO_AI_Response::resolve('katun sepatu',[$c])===null,'unmatched excerpt term rejected');
 check(SANRO_AI_Response::resolve('cuaca Jakarta',$sources)===null,'outside scope');
 check(SANRO_AI_Response::resolve('kaos',$sources)===null,'single word uncertain');

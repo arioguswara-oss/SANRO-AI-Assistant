@@ -3,7 +3,9 @@ defined('ABSPATH') || exit;
 final class SANRO_AI_Retrieval {
     const STOP=['apa','apakah','yang','dan','di','ke','dari','untuk','saya','kami','kamu','anda','tolong','mohon','bisa','bagaimana','cara','gimana','dong','ya','ini','itu','tentang','mengenai','info','informasi','mau','ingin','ada','kah'];
     static function tokens(string $s): array {
-        $words=preg_split('/[^a-z0-9]+/i',strtolower($s),-1,PREG_SPLIT_NO_EMPTY);
+        $s=function_exists('mb_strtolower')?mb_strtolower($s,'UTF-8'):strtolower($s);
+        $words=preg_split('/[^\p{L}\p{N}]+/u',$s,-1,PREG_SPLIT_NO_EMPTY);
+        if (!is_array($words)) $words=preg_split('/[^a-z0-9]+/i',strtolower($s),-1,PREG_SPLIT_NO_EMPTY)?:[];
         return array_values(array_unique(array_filter($words,static fn($w)=>strlen($w)>=2&&!in_array($w,self::STOP,true))));
     }
     static function match(string $q,string $title): bool {

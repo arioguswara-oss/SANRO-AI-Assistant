@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.46-dev — Cycle 71
+- Preserve Unicode letters and numbers in Knowledge Base query and source tokenization, with a safe ASCII fallback for invalid UTF-8.
+
 ## 0.10.45-dev — Cycle 70
 - Reuse strict shared Chat Completions parsing for the gated Knowledge Base title ranker, including tool-call rejection.
 
