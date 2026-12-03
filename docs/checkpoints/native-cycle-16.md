@@ -2,6 +2,8 @@
 
 Baseline `9742e9b2eed184a639d2bf5139031a8d178eba31` (Cycle 15, `origin/develop` when work began). Runtime acceptance remains BLOCKED per prior evidence; no runtime inventory, install attempt, or old regression suite was repeated.
 
+Cycle 16 implementation is on `develop` at commit `3846f35c1bee1187f1883f8aa6dea8a754982945`.
+
 ## Completed tasks
 
 1. Hardened admin preview asset routing: only a `manage_options` user on `sanro-ai-settings` receives the assets. Non-string/malformed `page[]` input is safely ignored.
