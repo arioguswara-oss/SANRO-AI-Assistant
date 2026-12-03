@@ -27,7 +27,9 @@ ob_start();SANRO_AI_Settings::page();$html=ob_get_clean();
 $groups=['Widget dan tampilan','WhatsApp, FAQ, dan Knowledge Base','AI Router — pelanggan tetap terkunci','Privasi dan pelaporan','Tracking — konfigurasi lokal QA','Business context dan quick actions','Live preview widget'];
 $positions=[];foreach($groups as $group){$positions[]=strpos($html,'<h2'.(str_contains($group,'Live preview')?' id="sa-preview-title"':'').'>'.$group.'</h2>');}
 check(!in_array(false,$positions,true)&&$positions===array_values(array_sort_for_test($positions)),'settings form renders all feature groups in intended order');
-foreach(['enabled','kb_pages','model','ai_daily','metrics_enabled','conversation_qa','shipment_awb','shipment_url_host','strict_context'] as $field)check(str_contains($html,'name="sanro_ai_settings_v1['.$field.']"'),'field remains rendered: '.$field);
+foreach(['enabled','kb_pages','model','ai_daily','metrics_enabled','conversation_qa','review_days','shipment_awb','shipment_url_host','strict_context'] as $field)check(str_contains($html,'name="sanro_ai_settings_v1['.$field.']"'),'field remains rendered: '.$field);
+check(strpos($html,'<h2>Privasi dan pelaporan</h2>')<strpos($html,'name="sanro_ai_settings_v1[review_days]"')&&strpos($html,'name="sanro_ai_settings_v1[review_days]"')<strpos($html,'<h2>Tracking — konfigurasi lokal QA</h2>'),'retention setting is placed in the privacy group');
+check(substr_count($html,'name="sanro_ai_settings_v1[review_days]"')===1,'retention field is not duplicated');
 check(str_contains($html,'id="sa-setting-qa-provider-order"')&&str_contains($html,'OFF / verifikasi belum lengkap'),'provider selector and default-deny readiness remain visible');
 check(str_contains($html,'Budget cache tracking: <strong>OFF')&&str_contains($html,'tidak membaca pesanan atau memanggil kurir'),'tracking budget state is visible without order reads or external refresh');
 $GLOBALS['tracking_limits']=[2,30];ob_start();SANRO_AI_Settings::page();$readyHtml=ob_get_clean();check(str_contains($readyHtml,'Maksimum 2 reservasi per hari UTC dan 30 per bulan kalender UTC'),'valid tracking limits are displayed as read-only effective caps');

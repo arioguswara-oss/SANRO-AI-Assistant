@@ -4,7 +4,7 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 
 ## Package and environment
 
-- Use `dist/sanro-ai-assistant-0.10.40-dev-qa.zip` and verify its SHA-256 against the Cycle 65 checkpoint before upload.
+- Use `dist/sanro-ai-assistant-0.10.41-dev-qa.zip` and verify its SHA-256 against the Cycle 66 checkpoint before upload.
 - The plugin header requires PHP 8.0 or later. WordPress/WooCommerce minimum supported versions have not yet been established by runtime testing.
 - A working PHP MySQL driver (`mysqli` or `pdo_mysql`) and a disposable MariaDB/MySQL database are required for plugin activation/schema setup. Do not use customer or production data.
 - Runtime acceptance is currently BLOCKED. Upload/activation instructions below are for a future isolated QA host when that environment is available.
@@ -69,3 +69,5 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 - Shipment settings show whether tracking budget guards are configured and display daily/monthly caps read-only. This status check never reads order metadata or calls a carrier.
 
 - OpenRouter synthetic QA now requires one completed assistant choice, no refusal, bounded response text, and exact grounded source selection. Provider fixtures are local and do not send requests.
+
+- Conversation Review retention is configured in the Privacy and Reporting admin section; storage behavior remains unchanged and is covered by retention gate tests.

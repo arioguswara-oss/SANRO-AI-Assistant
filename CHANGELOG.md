@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.41-dev — Cycle 66
+- Move the Conversation Review retention control into the Privacy admin section; its storage/cleanup behavior is unchanged.
+
 ## 0.10.40-dev — Cycle 65
 - Require one completed assistant choice, no refusal, and a bounded grounded selection from the OpenRouter QA adapter.
 

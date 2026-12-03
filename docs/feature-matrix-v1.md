@@ -1,6 +1,6 @@
 # SANRO AI Assistant V1 feature matrix
 
-Status as of Cycle 65 (2026-12-03). This is an evidence-based implementation estimate, not release acceptance.
+Status as of Cycle 66 (2026-12-03). This is an evidence-based implementation estimate, not release acceptance.
 
 ## Weighting method
 

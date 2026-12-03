@@ -1,79 +1,130 @@
-YªçŠx-®éÜj×¢ëiºÚ+Š§j[h‘éÜ¢éíçnºN‹Z–‹­¦ëeŠw¬ÔğıÁ¡À)‘•™¥¹• 	MAQ œ¤ñğ•á¥Ğì)™¥¹…°±…ÍÌM9I=}%}M•ÑÑ¥¹Ìì(€€€½¹ÍĞ=AQ%=8€ô€Í…¹É½}…¥}Í•ÑÑ¥¹Í}ØÄœì(€€€ÍÑ…Ñ¥Œ™Õ¹Ñ¥½¸‘•™…Õ±ÑÌ ¤è…ÉÉ…äì(€€€€€€€É•ÑÕÉ¸l•¹…‰±•œôù™…±Í”°¹…µ”œôøM9I<ÍÍ¥ÍÑ…¹Ğœ°É••Ñ¥¹œœôø!…±¼„‘„å…¹œ‰¥Í„­…µ¤‰…¹ÑÔüœ°(€€€€€€€€€€€€Í¥‘”œôøÉ¥¡Ğœ°Í¥é”œôøÔÀ°É…‘¥ÕÌœôøÄĞ°½™™Í•ĞœôøÄÔ°µ½‰¥±•}½™™Í•ĞœôøÄÔ°½±½ÈœôøœŒÅ„Å„Å„œ°(€€€€€€€€€€€€…Ù…Ñ…ÈœôøÀ°Á¡½¹”œôøœœ°İ…}µ•ÍÍ…”œôø!…±¼°Í…å„µ•µ‰ÕÑÕ¡­…¸‰…¹ÑÕ…¸¸œ°(€€€€€€€€€€€€™…Äœôøœœ°­‰}Á…•Ìœôøœœ°µ½‘•°œôøœœ°™…±±‰…­}µ½‘•°œôøœœ°ÁÉ½Ù¥‘•É}Ñ•ÍĞœôù™…±Í”°…¥}‘…¥±äœôøÌ°…¥}µ½¹Ñ¡±äœôøÌÀ°µ•ÑÉ¥Í}•¹…‰±•œôù™…±Í”°•µ¥¹¥}µ½‘•°œôøœœ°½Á•¹…¥}µ½‘•°œôøœœ°…¥}ÁÕ‰±¥}Å„œôù™…±Í”°Í¡¥Áµ•¹Ñ}Ù•É¥™¥•œôù™…±Í”°Í¡¥Áµ•¹Ñ}…İˆœôøœœ°Í¡¥Áµ•¹Ñ}…ÉÉ¥•Èœôøœœ°Í¡¥Áµ•¹Ñ}ÕÉ±}­•äœôøœœ°Í¡¥Áµ•¹Ñ}ÕÉ±}¡½ÍĞœôøœœ°½¹Ù•ÉÍ…Ñ¥½¹}Å„œôù™…±Í”°Å…}ÁÉ½Ù¥‘•É}½É‘•Èœôø½Á•¹É½ÕÑ•Èt¬¡±…ÍÍ}•á¥ÍÑÌ M9I=}%}áÁ•É¥•¹”œ¤ıM9I=}%}áÁ•É¥•¹”èé‘•™…Õ±ÑÌ ¤émt¤ì(€€€ô(€€€ÍÑ…Ñ¥Œ™Õ¹Ñ¥½¸•Ğ ¤è…ÉÉ…äìÉ•ÑÕÉ¸…ÉÉ…å}É•Á±…”¡Í•±˜èé‘•™…Õ±ÑÌ ¤°€¡…ÉÉ…ä¥•Ñ}½ÁÑ¥½¸¡Í•±˜èé=AQ%=8±mt¤¤ìô(€€€ÍÑ…Ñ¥Œ™Õ¹Ñ¥½¸Á¡½¹”¡ÍÑÉ¥¹œ€‘Ù…±Õ”¤èÍÑÉ¥¹œì(€€€€€€€€‘ØõÁÉ•}É•Á±…” œ½mqÌ ¤¬¸µt¼œ°œœ±ÑÉ¥´ ‘Ù…±Õ”¤¤ì(€€€€€€€¥˜€¡ÍÑÉÁ½Ì ‘Ø°œÀàœ¤ôôôÀ¤€‘ØôœØÈœ¹ÍÕ‰ÍÑÈ ‘Ø°Ä¤ì(€€€€€€€É•ÑÕÉ¸ÁÉ•}µ…Ñ  œ½qØÉlÄ´åulÀ´åuìÜ°ÄÉõqè½œ°‘Ø¤€ü€‘Ø€è€œœì(€€€ô(€€€ÍÑ…Ñ¥Œ™Õ¹Ñ¥½¸™½É•É½Õ¹¡ÍÑÉ¥¹œ€‘½±½È¤èÍÑÉ¥¹œì(€€€€€€€€‘¡•àõÍ…¹¥Ñ¥é•}¡•á}½±½È ‘½±½È¤ì(€€€€€€€¥˜€ „‘¡•à¤É•ÑÕÉ¸€œ™™™™™˜œì(€€€€€€€€‘¡•àõÍÕ‰ÍÑÈ ‘¡•à°Ä¤ì(€€€€€€€¥˜€¡ÍÑÉ±•¸ ‘¡•à¤ôôôÌ¤€‘¡•àô‘¡•álÁt¸‘¡•álÁt¸‘¡•álÅt¸‘¡•álÅt¸‘¡•álÉt¸‘¡•álÉtì(€€€€€€€€‘Éˆõ…ÉÉ…å}µ…À¡ÍÑ…Ñ¥Œ™¸ ‘Ø¤ôù¡•á‘•Œ ‘Ø¤¼ÈÔÔ±ÍÑÉ}ÍÁ±¥Ğ ‘¡•à°È¤¤ì(€€€€€€€€‘±¥¹•…Èõ…ÉÉ…å}µ…À¡ÍÑ…Ñ¥Œ™¸ ‘Ø¤ôø‘ØğôÀ¸ÀĞÀĞÔü‘Ø¼ÄÈ¸äÈè  ‘Ø¬À¸ÀÔÔ¤¼Ä¸ÀÔÔ¤¨¨È¸Ğ°‘Éˆ¤ì(€€€€€€€€‘±Õµ¥¹…¹”ôÀ¸ÈÄÈØ¨‘±¥¹•…ÉlÁt¬À¸ÜÄÔÈ¨‘±¥¹•…ÉlÅt¬À¸ÀÜÈÈ¨‘±¥¹•…ÉlÉtì(€€€€€€€€‘İ¡¥Ñ”ôÄ¸ÀÔ¼ ‘±Õµ¥¹…¹”¬À¸ÀÔ¤ì€‘‰±…¬ô ‘±Õµ¥¹…¹”¬À¸ÀÔ¤¼À¸ÀÔì(€€€€€€€É•ÑÕÉ¸€‘‰±…¬ø‘İ¡¥Ñ”üœŒÀÀÀÀÀÀœèœ™™™™™˜œì(€€€ô(€€€ÍÑ…Ñ¥Œ™Õ¹Ñ¥½¸±•…¸ ‘¥¹ÁÕĞ¤è…ÉÉ…äì(€€€€€€€€‘Øõ¥Í}…ÉÉ…ä ‘¥¹ÁÕĞ¤ü‘¥¹ÁÕĞémtì(€€€€€€€€‘õÍ•±˜èé‘•™…Õ±ÑÌ ¤ì(€€€€€€€€‘Ìô‘ì(€€€€€€€™½É•… €¡l•¹…‰±•œ°ÁÉ½Ù¥‘•É}Ñ•ÍĞœ°µ•ÑÉ¥Í}•¹…‰±•œ°…¥}ÁÕ‰±¥}Å„œ°Í¡¥Áµ•¹Ñ}Ù•É¥™¥•œ°½¹Ù•ÉÍ…Ñ¥½¹}Å„t…Ì€‘¬¤€‘Íl‘­tô…•µÁÑä ‘Ùl‘­t¤ì(€€€€€€€™½É•… €¡l¹…µ”œ°É••Ñ¥¹œœ°İ…}µ•ÍÍ…”t…Ì€‘¬¤€‘Íl‘­tõ¥Í}ÍÑÉ¥¹œ ‘Ùl‘­tüı¹Õ±°¤ıÍÕ‰ÍÑÈ¡Í…¹¥Ñ¥é•}Ñ•áÑ}™¥•± ‘Ùl‘­t¤°À°ÔÀÀ¤è‘‘l‘­tì(€€€€€€€€‘ÍlÍ¥‘”tô ‘ÙlÍ¥‘”tüüœœ¤ôôô±•™Ğœü±•™ĞœèÉ¥¡Ğœì(€€€€€€€™½É•… €¡lÍ¥é”œôùlĞÀ°ÜÉt°É…‘¥ÕÌœôùlÀ°ÌÙt°½™™Í•Ğœôùlà°àÁt°µ½‰¥±•}½™™Í•Ğœôùlà°ÄÔÁut…Ì€‘¬ôø‘É…¹”¤ì(€€€€€€€€€€€€‘Íl‘­tõµ…à ‘É…¹•lÁt±µ¥¸ ‘É…¹•lÅt°¡¥¹Ğ¤ ‘Ùl‘­tüü‘‘l‘­t¤¤¤ì(€€€€€€€ô(€€€€€€€€‘Íl½±½ÈtõÍ…¹¥Ñ¥é•}¡•á}½±½È¡¥Í}ÍÑÉ¥¹œ ‘Ùl½±½Ètüı¹Õ±°¤ü‘Ùl½±½Ètèœœ¤üè‘‘l½±½Ètì(€€€€€€€€‘Íl…Ù…Ñ…Ètõ…‰Í¥¹Ğ ‘Ùl…Ù…Ñ…ÈtüüÀ¤ì(€€€€€€€€‘ÍlÁ¡½¹”tõÍ•±˜èéÁ¡½¹”¡¥Í}ÍÑÉ¥¹œ ‘ÙlÁ¡½¹”tüı¹Õ±°¤ü‘ÙlÁ¡½¹”tèœœ¤ì(€€€€€€€€‘Íl™…Ätõ¥Í}ÍÑÉ¥¹œ ‘Ùl™…Ätüı¹Õ±°¤ıÍÕ‰ÍÑÈ¡Í…¹¥Ñ¥é•}Ñ•áÑ…É•…}™¥•± ‘Ùl™…Ät¤°À°ÄÈÀÀÀ¤èœœì(€€€€€€€€‘µ½‘•°õ¥Í}ÍÑÉ¥¹œ ‘Ùlµ½‘•°tüı¹Õ±°¤ıÑÉ¥´ ‘Ùlµ½‘•°t¤èœœì(€€€€€€€€‘Íl­‰}Á…•Ìtõ¥µÁ±½‘” œ°œ±M9I=}%}-¹½İ±•‘”èé¥‘Ì ‘Ùl­‰}Á…•Ìtüüœœ¤¤ì(€€€€€€€€‘Íl…¥}‘…¥±ätõµ…à Ä±µ¥¸ ÈÀ°¡¥¹Ğ¤ ‘Ùl…¥}‘…¥±ätüüÌ¤¤¤ì(€€€€€€€€‘Íl…¥}µ½¹Ñ¡±ätõµ…à Ä±µ¥¸ ÄÀÀ°¡¥¹Ğ¤ ‘Ùl…¥}µ½¹Ñ¡±ätüüÌÀ¤¤¤ì(€€€€€€€€‘Íl™…±±‰…­}µ½‘•°tõM9I=}%}UÍ…”èé™É••}µ½‘•° ‘Ùl™…±±‰…­}µ½‘•°tüı¹Õ±°¤ıÑÉ¥´ ‘Ùl™…±±‰…­}µ½‘•°t¤èœœì(€€€€€€€€‘Ílµ½‘•°tõÁÉ•}µ…Ñ  ùqm„µèÀ´ä¹|µt¬½m„µèÀ´ä¹|µt¬é™É••qéùœ°‘µ½‘•°¤ü‘µ½‘•°èœœì(€€€€€€€€‘´õ¥Í}ÍÑÉ¥¹œ ‘Ùl•µ¥¹¥}µ½‘•°tüı¹Õ±°¤ıÑÉ¥´ ‘Ùl•µ¥¹¥}µ½‘•°t¤èœœì(€€€€€€€€‘Íl•µ¥¹¥}µ½‘•°tõM9I=}%}•µ¥¹¤èéÙ…±¥‘}µ½‘•° ‘´¤ü‘´èœœì(€€€€€€€€‘½´õ¥Í}ÍÑÉ¥¹œ ‘Ùl½Á•¹…¥}µ½‘•°tüı¹Õ±°¤ıÑÉ¥´ ‘Ùl½Á•¹…¥}µ½‘•°t¤èœœì(€€€€€€€€‘Íl½Á•¹…¥}µ½‘•°tõÁÉ•}µ…Ñ  œ½qm„µèÀ´åum„µèÀ´ä¹|µuìÀ°Üåõqè½¥œ°‘½´¤ü‘½´èœœì(€€€€€€€€‘ÍlÍ¡¥Áµ•¹Ñ}…İˆtõM9I=}%}•…ÑÕÉ•}Eèéµ•Ñ…}­•ä ‘ÙlÍ¡¥Áµ•¹Ñ}…İˆtüı¹Õ±°°…İˆœ¤ì(€€€€€€€€‘ÍlÍ¡¥Áµ•¹Ñ}…ÉÉ¥•ÈtõM9I=}%}•…ÑÕÉ•}Eèéµ•Ñ…}­•ä ‘ÙlÍ¡¥Áµ•¹Ñ}…ÉÉ¥•Ètüı¹Õ±°°…ÉÉ¥•Èœ¤ì(€€€€€€€€‘ÍlÍ¡¥Áµ•¹Ñ}ÕÉ±}­•ätõM9I=}%}•…ÑÕÉ•}Eèéµ•Ñ…}­•ä ‘ÙlÍ¡¥Áµ•¹Ñ}ÕÉ±}­•ätüı¹Õ±°°ÕÉ°œ¤ì(€€€€€€€€‘ÍlÍ¡¥Áµ•¹Ñ}ÕÉ±}¡½ÍĞtõM9I=}%}QÉ…­¥¹}1¥¹¬èé¡½ÍĞ ‘ÙlÍ¡¥Áµ•¹Ñ}ÕÉ±}¡½ÍĞtüı¹Õ±°¤ì(€€€€€€€€‘½É‘•Èô‘ÙlÅ…}ÁÉ½Ù¥‘•É}½É‘•Ètüüœœì(€€€€€€€€‘ÍlÅ…}ÁÉ½Ù¥‘•É}½É‘•Ètõ¥¹}…ÉÉ…ä ‘½É‘•È±l½Á•¹É½ÕÑ•É}•µ¥¹¤œ°½Á•¹É½ÕÑ•É}½Á•¹…¤t±ÑÉÕ”¤ü‘½É‘•Èè½Á•¹É½ÕÑ•Èœì(€€€€€€€É•ÑÕÉ¸…ÉÉ…å}É•Á±…” ‘Ì±M9I=}%}áÁ•É¥•¹”èé±•…¸ ‘Ø¤¤ì(€€€ô(€€€ÍÑ…Ñ¥Œ™Õ¹Ñ¥½¸É•¥ÍÑ•È ¤èÙ½¥ìÉ•¥ÍÑ•É}Í•ÑÑ¥¹œ Í…¹É½}…¤œ±Í•±˜èé=AQ%=8±lÑåÁ”œôø…ÉÉ…äœ°Í…¹¥Ñ¥é•}…±±‰…¬œôùmÍ•±˜èé±…ÍÌ°±•…¸t°‘•™…Õ±ĞœôùÍ•±˜èé‘•™…Õ±ÑÌ ¥t¤ìô(€€€ÍÑ…Ñ¥Œ™Õ¹Ñ¥½¸µ•¹Ô ¤èÙ½¥ì…‘‘}µ•¹Õ}Á…” M9I<$ÍÍ¥ÍÑ…¹Ğœ°M9I<$œ°µ…¹…•}½ÁÑ¥½¹Ìœ°Í…¹É¼µ…¤œ±mÍ•±˜èé±…ÍÌ°Á…”t°‘…Í¡¥½¹Ìµ™½Éµ…Ğµ¡…Ğœ¤ìô(€€€ÍÑ…Ñ¥Œ™Õ¹Ñ¥½¸…‘µ¥¹}…ÍÍ•ÑÌ ¤èÙ½¥ì(€€€€€€€€‘Á…”ô‘}QlÁ…”tüüœœì(€€€€€€€¥˜€ …ÕÉÉ•¹Ñ}ÕÍ•É}…¸ µ…¹…•}½ÁÑ¥½¹Ìœ¥ñğ…¥Í}ÍÑÉ¥¹œ ‘Á…”¥ññÍ…¹¥Ñ¥é•}­•ä¡İÁ}Õ¹Í±…Í  ‘Á…”¤¤„ôôÍ…¹É¼µ…¤µÍ•ÑÑ¥¹Ìœ¤É•ÑÕÉ¸ì(€€€€€€€İÁ}•¹ÅÕ•Õ•}ÍÑå±” Í…¹É¼µ…¤µ…‘µ¥¸µÁÉ•Ù¥•Üœ±Á±Õ¥¹Í}ÕÉ° …ÍÍ•ÑÌ½…‘µ¥¸µÁÉ•Ù¥•Ü¹ÍÌœ±M9I=}%}%1¤±mt±M9I=}%}YIM%=8¤ì(€€€€€€€İÁ}•¹ÅÕ•Õ•}ÍÉ¥ÁĞ Í…¹É¼µ…¤µ…‘µ¥¸µÁÉ•Ù¥•Üœ±Á±Õ¥¹Í}ÕÉ° …ÍÍ•ÑÌ½…‘µ¥¸µÁÉ•Ù¥•Ü¹©Ìœ±M9I=}%}%1¤±mt±M9I=}%}YIM%=8±ÑÉÕ”¤ì(€€€ô(€€€ÍÑ…Ñ¥Œ™Õ¹Ñ¥½¸É•¹‘•É}Ñ½±”¡ÍÑÉ¥¹œ€‘½ÁÑ¥½¸±…ÉÉ…ä€‘Í•ÑÑ¥¹Ì±ÍÑÉ¥¹œ€‘­•ä±ÍÑÉ¥¹œ€‘±…‰•°¤èÙ½¥ì(€€€€€€€•¡¼€œñÀøñ±…‰•°øñ¥¹ÁÕĞ¥ô‰Í„µÍ•ÑÑ¥¹œ´œ¹•Í}…ÑÑÈ ‘­•ä¤¸œˆÑåÁ”ô‰¡•­‰½àˆ¹…µ”ôˆœ¹•Í}…ÑÑÈ ‘½ÁÑ¥½¸¸lœ¸‘­•ä¸tœ¤¸œˆÙ…±Õ”ôˆÄˆ€œ¹¡•­• ‘Í•ÑÑ¥¹Íl‘­•åtüı™…±Í”±ÑÉÕ”±™…±Í”¤¸œø€œ¹•Í}¡Ñµ° ‘±…‰•°¤¸œğ½±…‰•°øğ½Àøœì(€€€ô(€€€ÍÑ…Ñ¥Œ™Õ¹Ñ¥½¸É•¹‘•É}™¥•±‘Ì¡ÍÑÉ¥¹œ€‘½ÁÑ¥½¸±…ÉÉ…ä€‘Í•ÑÑ¥¹Ì±…ÉÉ…ä€‘™¥•±‘Ì¤èÙ½¥ì(€€€€€€€™½É•… € ‘™¥•±‘Ì…Ì€‘­•äôø‘±…‰•°¤•¡¼€œñÀøñ±…‰•°øœ¹•Í}¡Ñµ° ‘±…‰•°¤¸œñ‰Èøñ¥¹ÁÕĞ¥ô‰Í„µÍ•ÑÑ¥¹œ´œ¹•Í}…ÑÑÈ ‘­•ä¤¸œˆ±…ÍÌô‰É•Õ±…ÈµÑ•áĞˆ¹…µ”ôˆœ¹•Í}…ÑÑÈ ‘½ÁÑ¥½¸¸lœ¸‘­•ä¸tœ¤¸œˆÙ…±Õ”ôˆœ¹•Í}…ÑÑÈ ¡ÍÑÉ¥¹œ¤ ‘Í•ÑÑ¥¹Íl‘­•åtüüœœ¤¤¸œˆøğ½±…‰•°øğ½Àøœì(€€€ô(€€€ÍÑ…Ñ¥Œ™Õ¹Ñ¥½¸Á…” ¤èÙ½¥ì(€€€€€€€¥˜€ …ÕÉÉ•¹Ñ}ÕÍ•É}…¸ µ…¹…•}½ÁÑ¥½¹Ìœ¤¤İÁ}‘¥” ½É‰¥‘‘•¸œ¤ì(€€€€€€€€‘ÌõÍ•±˜èé•Ğ ¤ì€‘¼õÍ•±˜èé=AQ%=8ì(€€€€€€€•¡¼€œñ‘¥Ø±…ÍÌô‰İÉ…Àˆøñ ÄùM9I<$ÍÍ¥ÍÑ…¹ĞƒŠP•Ù•±½Áµ•¹Ğğ½ ÄøñÀù]¥‘•Ğ=Í•…É„‘•™…Õ±Ğ¸$Á•±…¹…¸E‘•™…Õ±Ğ=¸Õ•ÍĞ½É‘•È¡…¹å„Õ¹ÑÕ¬E!QQAL‘•¹…¸­½¹ÍÑ…¹Ñ„M9I=}%}UMQ}E¸ğ½Àøñ™½É´µ•Ñ¡½ô‰Á½ÍĞˆ…Ñ¥½¸ô‰½ÁÑ¥½¹Ì¹Á¡Àˆøœì(€€€€€€€Í•ÑÑ¥¹Í}™¥•±‘Ì Í…¹É½}…¤œ¤ì(€€€€€€€•¡¼€œñ Èù]¥‘•Ğ‘…¸Ñ…µÁ¥±…¸ğ½ Èøœì(€€€€€€€Í•±˜èéÉ•¹‘•É}Ñ½±” ‘¼°‘Ì°•¹…‰±•œ°­Ñ¥™­…¸İ¥‘•Ğœ¤ì(€€€€€€€•¡¼€œñÀøñ±…‰•°ùA½Í¥Í¤€ñÍ•±•Ğ¥ô‰Í„µÍ•ÑÑ¥¹œµÍ¥‘”ˆ¹…µ”ôˆœ¹•Í}…ÑÑÈ ‘¼¸mÍ¥‘•tœ¤¸œˆøñ½ÁÑ¥½¸Ù…±Õ”ô‰É¥¡Ğˆ€œ¹Í•±•Ñ• ‘ÍlÍ¥‘”t°É¥¡Ğœ±™…±Í”¤¸œù-…¹…¸ğ½½ÁÑ¥½¸øñ½ÁÑ¥½¸Ù…±Õ”ô‰±•™Ğˆ€œ¹Í•±•Ñ• ‘ÍlÍ¥‘”t°±•™Ğœ±™…±Í”¤¸œù-¥É¤ğ½½ÁÑ¥½¸øğ½Í•±•Ğøğ½±…‰•°øğ½Àøœì(€€€€€€€Í•±˜èéÉ•¹‘•É}™¥•±‘Ì ‘¼°‘Ì±l¹…µ”œôø9…µ„œ°É••Ñ¥¹œœôøM…±…´œ°½±½Èœôø]…É¹„!`œ°…Ù…Ñ…Èœôø%…ÑÑ…¡µ•¹Ğ±½¼œ°Í¥é”œôøU­ÕÉ…¸±…Õ¹¡•Èœ°É…‘¥ÕÌœôøI…‘¥ÕÌœ°½™™Í•Ğœôø=™™Í•Ğ‘•Í­Ñ½Àœ°µ½‰¥±•}½™™Í•Ğœôø=™™Í•Ğµ½‰¥±”t¤ì(€€€€€€€•¡¼€œñ Èù]¡…ÑÍÁÀ°D°‘…¸-¹½İ±•‘”	…Í”ğ½ Èøœì(€€€€€€€Í•±˜èéÉ•¹‘•É}™¥•±‘Ì ‘¼°‘Ì±lÁ¡½¹”œôø]¡…ÑÍÁÀ%¹‘½¹•Í¥„œ°İ…}µ•ÍÍ…”œôøA•Í…¸]¡…ÑÍÁÀœ°­‰}Á…•Ìœôø%¡…±…µ…¸ÁÕ‰±¥¬-¹½İ±•‘”	…Í”€¡Á¥Í…¡­…¸­½µ„¤t¤ì(€€€€€€€•¡¼€œñÀøñ±…‰•°ùDÁÕ‰±¥¬€¡Í…ÑÔ‰…É¥ÌÁ•ÈÁ•ÉÑ…¹å……¸ğ©…İ…‰…¸¤ñ‰ÈøñÑ•áÑ…É•„É½İÌôˆØˆ±…ÍÌô‰±…É”µÑ•áĞˆ¹…µ”ôˆœ¹•Í}…ÑÑÈ ‘¼¸m™…Åtœ¤¸œˆøœ¹•Í}Ñ•áÑ…É•„ ‘Íl™…Ät¤¸œğ½Ñ•áÑ…É•„øğ½±…‰•°øğ½Àøœì(€€€€€€€•¡¼€œñ Èù$I½ÕÑ•ÈƒŠPÁ•±…¹…¸Ñ•Ñ…ÀÑ•É­Õ¹¤ğ½ Èøœì(€€€€€€€Í•±˜èéÉ•¹‘•É}Ñ½±” ‘¼°‘Ì°ÁÉ½Ù¥‘•É}Ñ•ÍĞœ°%é¥¹­…¸Õ©¤µ½‘•°€¡…‘µ¥¸Í…©„ì…Ñ”¹¼µ½ÍĞİ…©¥ˆ¤œ¤ì(€€€€€€€Í•±˜èéÉ•¹‘•É}Ñ½±” ‘¼°‘Ì°…¥}ÁÕ‰±¥}Å„œ°%é¥¹­…¸Á•µ¥±¥ ÍÕµ‰•È$Í•Ñ•±… Í•±ÕÉÕ …Ñ”ÁÉ½Ù¥‘•È°ÁÉ¥Ù…ä°¹¼µ½ÍĞ°½¹Í•¹Ğ³nº¶‰ËkºwµçNÂˆXÚÈ	ÏX™[•\][ˆ›İšY\ˆ\ÈÚ[]\ÈÙ[XİYHœØK\Ù][™Ë\XK\›İšY\‹[Ü™\ˆˆ˜[YOH‰Ë™\Ø×Ø]Š	Ë‰ÖÜXWÜ›İšY\—ÛÜ™\—IÊK‰ÈÜ[Ûˆ˜[YOH›Ü[œ›İ]\ˆˆ	ËœÙ[XİY
-	ÖÉÜXWÜ›İšY\—ÛÜ™\‰×K	ÛÜ[œ›İ]\‰Ë˜[ÙJK‰Ï“Ü[”›İ]\ˆØZ˜OÛÜ[ÛÜ[Ûˆ˜[YOH›Ü[œ›İ]\—ÙÙ[Z[šHˆ	ËœÙ[XİY
-	ÖÉÜXWÜ›İšY\—ÛÜ™\‰×K	ÛÜ[œ›İ]\—ÙÙ[Z[šIË˜[ÙJK‰Ï“Ü[”›İ]\ˆ[HÙ[Z[šH
-PH™\š^š[ŠOÛÜ[ÛÜ[Ûˆ˜[YOH›Ü[œ›İ]\—ÛÜ[˜ZHˆ	ËœÙ[XİY
-	ÖÉÜXWÜ›İšY\—ÛÜ™\‰×K	ÛÜ[œ›İ]\—ÛÜ[˜ZIË˜[ÙJK‰Ï“Ü[”›İ]\ˆ[HÜ[RKXÛÛ\]X›H
-[š™XİY˜[œÜÜPJOÛÜ[ÛÜÙ[XİÛX™[ÜÛ\ÜÏH™\ØÜš\[Ûˆ“Ü[RKXÛÛ\]X›HPHY˜][Ñ‘È[XHX\İZÈ™[˜Ø[˜H[™Ø[ˆĞS”“×ĞRWÓÔSRWÔPO]YKĞS”“×ĞRWÓÔSRWÓ“×ĞÓÔÕÕ‘T’Q’QQ]YKĞS”“×ĞRWÓÔSRWÒÑVKØ[X›HĞS”“×ĞRWÓÔSRWÕS”ÔÔ•›İšY\ˆ\İZİY‹^š[ˆYZ[‹[ˆ[Ù[˜[YˆYZÈY[™ØZİYšØ[ˆ[™™\™[˜ÙH[[™ÙØ[‹Ü”İ]\ÈØ]HÜ[RKXÛÛ\]X›Nˆİ›Û™Ï‰ËŠĞS”“×ĞRWÔ›İšY\—Ô[›Ü[˜ZWÜ™XYJ	ÊOÉÜÚX\[ZÈ\ÈÚ[]\ÈYZ[‰Î‰ÓÑ‘ˆÈÛÛ™šYİ\˜\ÚH™[[HY[Y[ZHØ]IÊK‰ÏÜİ›Û™Ï‹ˆ[Y\šZÜØX[ˆ[šHYZÈY[™Ú\š[H™\]Y\İÜ‰ÎÂˆXÚÈ	Ï”š]˜\ÚH[ˆ[\Ü˜[Ú‰ÎÂˆÙ[œ™[™\—İÙÙÛJ	Ë	Ë	ÛY]šXÜ×Ù[˜X›Y	Ë	ĞZİYšØ[ˆY]šZÈYÜ™YØ][œH\ÚH\˜ØZØ\[‰ÊNÂˆÙ[œ™[™\—İÙÙÛJ	Ë	Ë	ØÛÛ™\œØ][Û—ÜXIË	ÔÚ[\[ˆ[\˜ZÜÚHĞˆ[™Ø[ˆ\œÙ]ZX[ˆ\ˆ\[XX[ˆ
-PK™][œÚHØZšXŠIÊNÂˆXÚÈ	Ï•˜XÚÚ[™È8 %ÛÛ™šYİ\˜\ÚHÚØ[POÚ‰ÎÂˆÙ[œ™[™\—İÙÙÛJ	Ë	Ë	ÜÚ\Y[İ™\šYšYY	Ë	ÓX\[™È™\ÚHİYZ]™\šYšZØ\ÚHYZ[ˆ
-Y[Y\›ZØ[ˆĞS”“×ĞRWÔÒTQS•ÔPJIÊNÂˆÙ[œ™[™\—ÙšY[Ê	Ë	ËÉÜÚ\Y[Ø]Ø‰ÏO‰ÓY]HÙ^H™\ÚH\™\šYšZØ\ÚIË	ÜÚ\Y[ØØ\œšY\‰ÏO‰ÓY]HÙ^Hİ\š\ˆ\™\šYšZØ\ÚIË	ÜÚ\Y[İ\›ÚÙ^IÏO‰ÓY]HÙ^H[šÈ˜XÚÚ[™È
-ÜÚ[Û˜[
-IË	ÜÚ\Y[İ\›ÚÜİ	ÏO‰ÒÜİ˜[YHÈ[šÈ˜XÚÚ[™È
-ÜÚ[Û˜[
-I×JNÂˆ	˜XÚÚ[™×Û[Z]ÏTĞS”“×ĞRWÕ˜XÚÚ[™×ĞØXÚN›[Z]Ê
-NÂˆXÚÈ	ÏÛ\ÜÏH™\ØÜš\[ÛˆYÙ]ØXÚH˜XÚÚ[™Îˆİ›Û™Ï‰ËŠ	˜XÚÚ[™×Û[Z]ÏOO[[ÉÓÑ‘ˆ8 %ÛÛœİ[HPH]]H˜]\È\šX[‹Ø[[˜[ˆ™[[H˜[Y	Î‰ÔPHİX\™ÈÛÛ™šYİ\™Y	ÊK‰ÏÜİ›Û™Ï‰ËŠ	˜XÚÚ[™×Û[Z]ÈOO[[ÉÈXZÜÚ[][H	ËŠ[
-I˜XÚÚ[™×Û[Z]ÖÌK‰È™\Ù\˜\ÚH\ˆ\šHUÈ[ˆ	ËŠ[
-I˜XÚÚ[™×Û[Z]ÖÌWK‰È\ˆ[[ˆØ[[™\ˆUÎÈ˜]\È\ˆ\Ø[˜[ˆ]\È\ˆ˜[K‰Î‰ÉÊK‰È]\Y[Y\›ZØ[ˆØÚ[XHÚX\Ø\Xš[]HYZ[‹[ˆX\[™ÈY]Y]HX[™È]™\šYšZØ\ÚKˆ[\[[ˆ[šHYZÈY[X˜XØH\Ø[˜[ˆ]]HY[X[™ÙÚ[İ\š\‹Ü‰ÎÂˆXÚÈ	ÏÛ\ÜÏH™\ØÜš\[Ûˆ’˜[™Ø[ˆY[™X˜ZÈY]Y]HYÙ[•ÙXœÚ]H]]Hİ\š\‹ˆYZÈYHTHZÜİ\›˜[X[™ÈZÛÛ™šYİ\˜\ÚH\šH[™Ø]\˜[ˆ[šKÜ‰ÎÂˆXÚÈ	Ï\Ú[™\ÜÈÛÛ^[ˆ]ZXÚÈXİ[ÛœÏÚ‰ÎÂˆĞS”“×ĞRWÑ^\šY[˜ÙN™šY[Ê	Ë	ÊNÂˆ	]˜]\IÖÉØ]˜]\‰×OİÜÙÙ]Ø]XÚY[Ú[XYÙWİ\›
-	ÖÉØ]˜]\‰×K	İ[X›˜Z[	ÊN‰ÉÎÂˆXÚÈ	ÏÙXİ[ÛˆÛ\ÜÏHœØKXYZ[‹\™]šY]Èˆ\šXK[X™[YOHœØK\™]šY]Ë]]HˆYHœØK\™]šY]Ë]]H“]™H™]šY]ÈÚYÙ]Ú”˜][š˜]HÚØ[Y[™ÚZİ]H[™Ø]\˜[ˆX[™È™[[H\Ú[\[‹ˆ˜][š˜]H]˜]\ˆY[™ÚZİ]HØ[X˜\ˆ\œÚ[\[ÈQ]˜]\ˆX[™È˜\H]X˜Z\›Z]Ù][Z\Ú[\[‹Ü]ˆÛ\ÜÏHœØKXYZ[‹\™]šY]ËXÛÛ›ÛÈˆ›ÛOH™Ü›İ\ˆ\šXK[X™[H•Zİ\˜[ˆ˜][š˜]H]Ûˆ\OH˜]Ûˆˆ]K\™]šY]Ë]šY]ÜÜH™\ÚİÜˆ\šXK\™\ÜÙYHYH‘\ÚİÜØ]Û]Ûˆ\OH˜]Ûˆˆ]K\™]šY]Ë]šY]ÜÜH›[Øš[Hˆ\šXK\™\ÜÙYH™˜[ÙH“[Øš[OØ]Û]Ûˆ\OH˜]Ûˆˆ]K\™]šY]Ë]ÙÙÛH\šXKY^[™YHYHZØHÈ]\[™[Ø]ÛÙ]]ˆÛ\ÜÏHœØKXYZ[‹\™]šY]Ë\İYÙHˆYHœØK\™]šY]Ë\İYÙHˆ]K]šY]ÜÜH™\ÚİÜÜ[ˆÛ\ÜÏHœØKXYZ[‹\™]šY]Ë\İÜ™H”˜][š˜]H[[X[ˆÚÛÏÜÜ[\ÚYHÛ\ÜÏHœØKXYZ[‹\™]šY]Ë]ÚYÙ]ØK\šYÚˆYHœØK\™]šY]Ë]ÚYÙ]ˆİ[OH‹K\ØK\™]šY]ËXÛÛÜ‰Ë™\Ø×Ø]Š	ÖÉØÛÛÜ‰×JK‰ÎËK\ØK\™]šY]Ë\Ú^™N‰ËŠ[
-IÖÉÜÚ^™I×K‰ÜËK\ØK\™]šY]Ë\˜Y]\Î‰ËŠ[
-IÖÉÜ˜Y]\É×K‰ÜËK\ØK\™]šY]Ë[Ù™œÙ]‰ËŠ[
-IÖÉÛÙ™œÙ]	×K‰ÜËK\ØK\™]šY]Ë[[Øš[N‰ËŠ[
-IÖÉÛ[Øš[WÛÙ™œÙ]	×K‰Üˆ]KX]˜]\H‰Ë™\Ø×İ\›
-	]˜]\ŠK‰Èˆ]KX]˜]\‹ZYH‰ËŠ[
-IÖÉØ]˜]\‰×K‰Èˆ\šXK[X™[H”˜][š˜]HÚYÙ]]ÛˆÛ\ÜÏHœØKXYZ[‹\™]šY]Ë[][˜Úˆ\OH˜]Ûˆˆ\šXK[X™[HZØH˜[X[ˆ‰ËŠ	]˜]\ÉÏ[YÈÜ˜ÏH‰Ë™\Ø×İ\›
-	]˜]\ŠK‰Èˆ[Hˆ‰Î‰ü'ä«	ÊK‰ÏØ]ÛÙXİ[ÛˆÛ\ÜÏHœØKXYZ[‹\™]šY]Ë\[™[XY\İ›Û™Ï‰Ë™\Ø×Ú[
-	ÖÉÛ˜[YI×JK‰ÏÜİ›Û™ÏH™YHˆÜ™]šY]Ë]Ú]Ø\ˆXš[™^H‹LH•Ú]Ğ\ØOÜ[ˆ\šXKZY[HYH°åÏÜÜ[ÚXY\]ˆÛ\ÜÏHœØKXYZ[‹\™]šY]Ë[Y\ÜØYÙ\È‰Ë™\Ø×Ú[
-	ÖÉÙÜ™Y][™É×JK‰ÏÜÙ]]ˆÛ\ÜÏHœØKXYZ[‹\™]šY]ËY›Ü›HÜ[‰Ë™\Ø×Ú[
-ĞS”“×ĞRWÑ^\šY[˜ÙN›X™[
-	Ë	Õ[\È\[XX[¸ )‰Ë	Ğ\ÚÈH]Y\İ[Û¸ )‰ÊJK‰ÏÜÜ[‰Ë™\Ø×Ú[
-ĞS”“×ĞRWÑ^\šY[˜ÙN›X™[
-	Ë	ÒÚ\š[IË	ÔÙ[™	ÊJK‰ÏØÙ]ÜÙXİ[ÛØ\ÚYOÙ]Û\ÜÏH™\ØÜš\[Ûˆ”™]šY]ÈYZÈY[™Ú\š[H™\]Y\İY[]X]]HÚÛË]]HY[™ØZİYšØ[ˆRKÜÜÙXİ[Û‰ÎÂˆİX›Z]Ø]ÛŠ
-NÈXÚÈ	ÏÙ›Ü›ORH›İšY\ˆ8 %Ü[”›İ]\Ú’Ù^HÙ\™\‹\ÚYNˆĞS”“×ĞRWÓÔS”“ÕUT—ÒÑVHHÜXÛÛ™šYËœˆ[Ù[\\È™\˜ZÚ\˜[ˆ™œ™YNÈ˜[™Ø[ˆZİYšØ[ˆÙX™[[HY[Y\šZÜØHÙ][X[ˆ[Ù[[ˆš]˜\ÚKˆ\È[XHY[™Ú\š[H›Û\Ú[]\Ëˆ[Ù[][XHZ[KØY[™Ø[ˆXZÜÚ[X[Ø]HØ[KˆZY˜[˜XÚÈÑ‘‹Ü‰ÎÂˆXÚÈ	Ï›Ü›HY]ÙHœÜİˆXİ[ÛH‰Ë™\Ø×İ\›
-YZ[—İ\›
-	ØYZ[‹\Üİœ	ÊJK‰È[œ]\OHšY[ˆˆ˜[YOH˜Xİ[Ûˆˆ˜[YOHœØ[œ›×ØZWİ\İ‰ÎÂˆÜÛ›Û˜ÙWÙšY[
-	ÜØ[œ›×ØZWİ\İ	ÊNÈİX›Z]Ø]ÛŠ	Õ\İÛÛ›™Xİ[Û‰Ë	ÜÙXÛÛ™\IÊNÈXÚÈ	ÏÙ›Ü›O‘Ù[Z[šH8 %Ş[]XÈPOÚ“Ñ‘ˆÙXİX[HĞS”“×ĞRWÑÑSRS’WÑ”‘QWÔPO]YKĞS”“×ĞRWÑÑSRS’WÓ“×ĞÓÔÕÕ‘T’Q’QQ]YKÙ^HÙ\™\‹\ÚYH\œÙYXH[ˆYZ[ˆØ\Xš[]HZİY‹ˆTHYZÈY[Z[ZÚH\™™\›Ë\šXÙH™\]Y\İØ\È˜[™Ø[ˆÙ]›ËXÛÜİ™\šYšXØ][ÛˆÙX™[[HšX^XH›Û™[˜\‹X™[˜\ˆZÛÛ™š\›X\ÚKˆ˜[˜XÚÈ[\È›İšY\ˆ[XH[ZÈ\ÈÚ[]\È[™Ø[ˆ^š[ˆĞS”“×ĞRWĞÔ“ÔÔ×Ô“Õ’QT—ÔPNÈYZÈ[ZÈ[[™ÙØ[‹Ü”İ]\ÈØ]HØX][šNˆİ›Û™Ï‰ËŠĞS”“×ĞRWÑÙ[Z[šN˜YZ[—Ü™XYJ	ÊOÉÜÚX\[ZÈ\ÈÚ[]\ÈYZ[‰Î‰ÓÑ‘ˆÈÛÛ™šYİ\˜\ÚH™[[HY[Y[ZHØ]IÊK‰ÏÜİ›Û™Ï‹ˆ[Y\šZÜØX[ˆ[šHYZÈY[™Ú\š[H™\]Y\İÜ›Ü›HY]ÙHœÜİˆXİ[ÛH‰Ë™\Ø×İ\›
-YZ[—İ\›
-	ØYZ[‹\Üİœ	ÊJK‰È[œ]\OHšY[ˆˆ˜[YOH˜Xİ[Ûˆˆ˜[YOHœØ[œ›×ØZWÙÙ[Z[šWİ\İ‰ÎÈÜÛ›Û˜ÙWÙšY[
-	ÜØ[œ›×ØZWÙÙ[Z[šWİ\İ	ÊNÈİX›Z]Ø]ÛŠ	Õ\İÙ[Z[šIË	ÜÙXÛÛ™\IÊNÈXÚÈ	ÏÙ›Ü›O”[™Ùİ[˜X[ˆRH8 %™\Ù\˜\ÚH\˜ÛØ˜X[ˆ
-UÊOÚ‰Ë™\Ø×Ú[
-
-İš[™ÊTĞS”“×ĞRWÕ\ØYÙN˜Ûİ[
-	Ù^IÊJK‰ÈÈ	Ë™\Ø×Ú[
-
-İš[™ÊIÖÉØZWÙZ[I×JK‰È\šH[šNÈ	Ë™\Ø×Ú[
-
-İš[™ÊTĞS”“×ĞRWÕ\ØYÙN˜Ûİ[
-	Û[Û	ÊJK‰ÈÈ	Ë™\Ø×Ú[
-
-İš[™ÊIÖÉØZWÛ[ÛI×JK‰È[[ˆ[šKˆZØ[ˆ\Ü˜[ˆÚÙ[ˆZİX[]]HYÚZ[ˆ›İšY\‹Ü‘XYÛ›ÜİXÜÏÚ‰ÎÂˆ›Ü™XXÚ
-\œ˜^WÜ™]™\œÙJ
-\œ˜^JYÙ]ÛÜ[ÛŠ	ÜØ[œ›×ØZWÙXYÉË×JJH\È	]™[
-HÂˆYˆ
-\×Ø\œ˜^J	]™[
-H	‰ˆ\ÜÙ]
-	]™[Éİ[YI×K	]™[ÉÙ]™[	×JJHXÚÈ	Ï‰Ë™\Ø×Ú[
-ÛY]J	ÖK[KYšNœÉË
-[
-I]™[Éİ[YI×JK‰ÈUÈ8 %	Ë‰]™[ÉÙ]™[	×JK‰ÏÜ‰ÎÂˆBˆXÚÈ	ÏÙ]‰ÎÂˆBˆİ]XÈ[˜İ[Ûˆ˜\\Ê
-Nˆ\œ˜^HÂˆ	İ]V×NÂˆ›Ü™XXÚ
-™Y×ÜÜ]
-	Ë×‹ÉËÙ[™Ù]
-
-VÉÙ˜\I×JH\È	[™JHÂˆ	X\œ˜^WÛX\
-	İš[IË^ÙJ	ß	Ë	[™KŠJNÂˆYˆ
-Ûİ[
-	
-OOOLˆ	‰ˆ	ÌHOOIÉÈ	‰ˆ	ÌWHOOIÉÊH	İ]×OVÉÜIÏO‰ÌK	ØIÏO‰ÌWWNÂˆYˆ
-Ûİ[
-	İ]
-OLÌ
-Hœ™XZÎÂˆBˆ™]\›ˆ	İ]ÂˆBˆİ]XÈ[˜İ[ÛˆÚ]Ø\
-
-Nˆİš[™ÈÂˆ	Ï\Ù[™Ù]
-
-NÂˆ	Û™O\Ù[œÛ™J\×Üİš[™Ê	ÖÉÜÛ™I×OÏÛ[
-OÉÖÉÜÛ™I×N‰ÉÊNÂˆYˆ
-	Û™OOOIÉÊH™]\›ˆ	ÉÎÂˆ	Y\ÜØYÙOZ\×Üİš[™Ê	ÖÉİØWÛY\ÜØYÙI×OÏÛ[
-OÜØ[š]^™Wİ^ÙšY[
-İXœİŠ	ÖÉİØWÛY\ÜØYÙI×KL
-JNœÙ[™Y˜][Ê
-VÉİØWÛY\ÜØYÙI×NÂˆ™]\›ˆ	ÚÎ‹ËİØK›YKÉË‰Û™K‰Ïİ^IËœ˜]İ\›[˜ÛÙJ	Y\ÜØYÙJNÂˆBŸB
+<?php
+defined('ABSPATH') || exit;
+final class SANRO_AI_Settings {
+    const OPTION = 'sanro_ai_settings_v1';
+    static function defaults(): array {
+        return ['enabled'=>false,'name'=>'SANRO Assistant','greeting'=>'Halo! Ada yang bisa kami bantu?',
+            'side'=>'right','size'=>50,'radius'=>14,'offset'=>15,'mobile_offset'=>15,'color'=>'#1a1a1a',
+            'avatar'=>0,'phone'=>'','wa_message'=>'Halo, saya membutuhkan bantuan.',
+            'faq'=>'','kb_pages'=>'','model'=>'','fallback_model'=>'','provider_test'=>false,'ai_daily'=>3,'ai_monthly'=>30,'metrics_enabled'=>false,'gemini_model'=>'','openai_model'=>'','ai_public_qa'=>false,'shipment_verified'=>false,'shipment_awb'=>'','shipment_carrier'=>'','shipment_url_key'=>'','shipment_url_host'=>'','conversation_qa'=>false,'qa_provider_order'=>'openrouter']+(class_exists('SANRO_AI_Experience')?SANRO_AI_Experience::defaults():[]);
+    }
+    static function get(): array { return array_replace(self::defaults(), (array)get_option(self::OPTION,[])); }
+    static function phone(string $value): string {
+        $v=preg_replace('/[\s()+.-]/','',trim($value));
+        if (strpos($v,'08')===0) $v='62'.substr($v,1);
+        return preg_match('/\A62[1-9][0-9]{7,12}\z/D',$v) ? $v : '';
+    }
+    static function foreground(string $color): string {
+        $hex=sanitize_hex_color($color);
+        if (!$hex) return '#ffffff';
+        $hex=substr($hex,1);
+        if (strlen($hex)===3) $hex=$hex[0].$hex[0].$hex[1].$hex[1].$hex[2].$hex[2];
+        $rgb=array_map(static fn($v)=>hexdec($v)/255,str_split($hex,2));
+        $linear=array_map(static fn($v)=>$v<=0.04045?$v/12.92:(($v+0.055)/1.055)**2.4,$rgb);
+        $luminance=0.2126*$linear[0]+0.7152*$linear[1]+0.0722*$linear[2];
+        $white=1.05/($luminance+0.05); $black=($luminance+0.05)/0.05;
+        return $black>$white?'#000000':'#ffffff';
+    }
+    static function clean($input): array {
+        $v=is_array($input)?$input:[];
+        $d=self::defaults();
+        $s=$d;
+        foreach (['enabled','provider_test','metrics_enabled','ai_public_qa','shipment_verified','conversation_qa'] as $k) $s[$k]=!empty($v[$k]);
+        foreach (['name','greeting','wa_message'] as $k) $s[$k]=is_string($v[$k]??null)?substr(sanitize_text_field($v[$k]),0,500):$d[$k];
+        $s['side']=($v['side']??'')==='left'?'left':'right';
+        foreach (['size'=>[40,72],'radius'=>[0,36],'offset'=>[8,80],'mobile_offset'=>[8,150]] as $k=>$range) {
+            $s[$k]=max($range[0],min($range[1],(int)($v[$k]??$d[$k])));
+        }
+        $s['color']=sanitize_hex_color(is_string($v['color']??null)?$v['color']:'')?:$d['color'];
+        $s['avatar']=absint($v['avatar']??0);
+        $s['phone']=self::phone(is_string($v['phone']??null)?$v['phone']:'');
+        $s['faq']=is_string($v['faq']??null)?substr(sanitize_textarea_field($v['faq']),0,12000):'';
+        $model=is_string($v['model']??null)?trim($v['model']):'';
+        $s['kb_pages']=implode(',',SANRO_AI_Knowledge::ids($v['kb_pages']??''));
+        $s['ai_daily']=max(1,min(20,(int)($v['ai_daily']??3)));
+        $s['ai_monthly']=max(1,min(100,(int)($v['ai_monthly']??30)));
+        $s['fallback_model']=SANRO_AI_Usage::free_model($v['fallback_model']??null)?trim($v['fallback_model']):'';
+        $s['model']=preg_match('~\A[a-z0-9._-]+/[a-z0-9._-]+:free\z~D',$model)?$model:'';
+        $gm=is_string($v['gemini_model']??null)?trim($v['gemini_model']):'';
+        $s['gemini_model']=SANRO_AI_Gemini::valid_model($gm)?$gm:'';
+        $om=is_string($v['openai_model']??null)?trim($v['openai_model']):'';
+        $s['openai_model']=preg_match('/\A[a-z0-9][a-z0-9._-]{0,79}\z/iD',$om)?$om:'';
+        $s['shipment_awb']=SANRO_AI_Feature_QA::meta_key($v['shipment_awb']??null,'awb');
+        $s['shipment_carrier']=SANRO_AI_Feature_QA::meta_key($v['shipment_carrier']??null,'carrier');
+        $s['shipment_url_key']=SANRO_AI_Feature_QA::meta_key($v['shipment_url_key']??null,'url');
+        $s['shipment_url_host']=SANRO_AI_Tracking_Link::host($v['shipment_url_host']??null);
+        $order=$v['qa_provider_order']??'';
+        $s['qa_provider_order']=in_array($order,['openrouter_gemini','openrouter_openai'],true)?$order:'openrouter';
+        return array_replace($s,SANRO_AI_Experience::clean($v));
+    }
+    static function register(): void { register_setting('sanro_ai',self::OPTION,['type'=>'array','sanitize_callback'=>[self::class,'clean'],'default'=>self::defaults()]); }
+    static function menu(): void { add_menu_page('SANRO AI Assistant','SANRO AI','manage_options','sanro-ai',[self::class,'page'],'dashicons-format-chat'); }
+    static function admin_assets(): void {
+        $page=$_GET['page']??'';
+        if (!current_user_can('manage_options')||!is_string($page)||sanitize_key(wp_unslash($page))!=='sanro-ai-settings') return;
+        wp_enqueue_style('sanro-ai-admin-preview',plugins_url('assets/admin-preview.css',SANRO_AI_FILE),[],SANRO_AI_VERSION);
+        wp_enqueue_script('sanro-ai-admin-preview',plugins_url('assets/admin-preview.js',SANRO_AI_FILE),[],SANRO_AI_VERSION,true);
+    }
+    static function render_toggle(string $option,array $settings,string $key,string $label): void {
+        echo '<p><label><input id="sa-setting-'.esc_attr($key).'" type="checkbox" name="'.esc_attr($option.'['.$key.']').'" value="1" '.checked($settings[$key]??false,true,false).'> '.esc_html($label).'</label></p>';
+    }
+    static function render_fields(string $option,array $settings,array $fields): void {
+        foreach ($fields as $key=>$label) echo '<p><label>'.esc_html($label).'<br><input id="sa-setting-'.esc_attr($key).'" class="regular-text" name="'.esc_attr($option.'['.$key.']').'" value="'.esc_attr((string)($settings[$key]??'')).'"></label></p>';
+    }
+    static function page(): void {
+        if (!current_user_can('manage_options')) wp_die('Forbidden');
+        $s=self::get(); $o=self::OPTION;
+        echo '<div class="wrap"><h1>SANRO AI Assistant â€” Development</h1><p>Widget OFF secara default. AI pelanggan QA default OFF. Guest order hanya untuk QA HTTPS dengan konstanta SANRO_AI_GUEST_QA.</p><form method="post" action="options.php">';
+        settings_fields('sanro_ai');
+        echo '<h2>Widget dan tampilan</h2>';
+        self::render_toggle($o,$s,'enabled','Aktifkan widget');
+        echo '<p><label>Posisi <select id="sa-setting-side" name="'.esc_attr($o.'[side]').'"><option value="right" '.selected($s['side'],'right',false).'>Kanan</option><option value="left" '.selected($s['side'],'left',false).'>Kiri</option></select></label></p>';
+        self::render_fields($o,$s,['name'=>'Nama','greeting'=>'Salam','color'=>'Warna HEX','avatar'=>'ID attachment logo','size'=>'Ukuran launcher','radius'=>'Radius','offset'=>'Offset desktop','mobile_offset'=>'Offset mobile']);
+        echo '<h2>WhatsApp, FAQ, dan Knowledge Base</h2>';
+        self::render_fields($o,$s,['phone'=>'WhatsApp Indonesia','wa_message'=>'Pesan WhatsApp','kb_pages'=>'ID halaman publik Knowledge Base (pisahkan koma)']);
+        echo '<p><label>FAQ publik (satu baris per pertanyaan | jawaban)<br><textarea rows="6" class="large-text" name="'.esc_attr($o.'[faq]').'">'.esc_textarea($s['faq']).'</textarea></label></p>';
+        echo '<h2>AI Router â€” pelanggan tetap terkunci</h2>';
+        self::render_toggle($o,$s,'provider_test','Izinkan uji model (admin saja; gate no-cost wajib)');
+        self::render_toggle($o,$s,'ai_public_qa','Izinkan pemilih sumber AI setelah seluruh gate provider, privacy, no-cost, consent, dan TLS diverifikasi');
+        self::render_fields($o,$s,['model'=>'OpenRouter model utama (:free)','fallback_model'=>'OpenRouter model cadangan (:free)','gemini_model'=>'Gemini model (QA saja)','openai_model'=>'OpenAI-compatible model (QA saja)','ai_daily'=>'Batas reservasi AI per hari (UTC)','ai_monthly'=>'Batas reservasi AI per bulan (UTC)']);
+        echo '<p class="description">Inference publik Knowledge Base tetap terkunci kecuali SANRO_AI_PUBLIC_AI_QA=true, SANRO_AI_OPENROUTER_PRIVACY_VERIFIED=true, SANRO_AI_OPENROUTER_NO_COST_VERIFIED=true, model :free, key valid, widget aktif, dan HTTPS. Status gate saat ini: <strong>'.(SANRO_AI_Feature_QA::public_ai_ready($s)?'memenuhi konfigurasi gate':'OFF / verifikasi belum lengkap').'</strong>. Pemeriksaan ini tidak mengirim request.</p>';
+        echo '<p><label>Urutan provider tes sintetis <select id="sa-setting-qa-provider-order" name="'.esc_attr($o.'[qa_provider_order]').'"><option value="openrouter" '.selected($s['qa_provider_order'],'openrouter',false).'>OpenRouter saja</option><option value="openrouter_gemini" '.selected($s['qa_provider_order'],'openrouter_gemini',false).'>OpenRouter lalu Gemini (QA berizin)</option><option value="openrouter_openai" '.selected($s['qa_provider_order'],'openrouter_openai',false).'>OpenRouter lalu OpenAI-compatible (injected transport QA)</option></select></label></p><p class="description">OpenAI-compatible QA default OFF; hanya masuk rencana dengan SANRO_AI_OPENAI_QA=true, SANRO_AI_OPENAI_NO_COST_VERIFIED=true, SANRO_AI_OPENAI_KEY, callable SANRO_AI_OPENAI_TRANSPORT, provider test aktif, izin admin, dan model valid. Tidak mengaktifkan inference pelanggan.</p><p>Status gate OpenAI-compatible: <strong>'.(SANRO_AI_Provider_Plan::openai_ready($s)?'siap untuk tes sintetis admin':'OFF / konfigurasi belum memenuhi gate').'</strong>. Pemeriksaan ini tidak mengirim request.</p>';
+        echo '<h2>Privasi dan pelaporan</h2>';
+        self::render_fields($o,$s,['review_days'=>'Retensi review (0 = hapus; 1â€“90 hari)']);
+        self::render_toggle($o,$s,'metrics_enabled','Aktifkan metrik agregat tanpa isi percakapan');
+        self::render_toggle($o,$s,'conversation_qa','Simpan interaksi KB dengan persetujuan per pertanyaan (QA, retensi wajib)');
+        echo '<h2>Tracking â€” konfigurasi lokal QA</h2>';
+        self::render_toggle($o,$s,'shipment_verified','Mapping resi sudah diverifikasi admin (memerlukan SANRO_AI_SHIPMENT_QA)');
+        self::render_fields($o,$s,['shipment_awb'=>'Meta key resi terverifikasi','shipment_carrier'=>'Meta key kurir terverifikasi','shipment_url_key'=>'Meta key link tracking (opsional)','shipment_url_host'=>'Hostname HTTPS link tracking (opsional)']);
+        $tracking_limits=SANRO_AI_Tracking_Cache::limits();
+        echo '<p class="description">Budget cache tracking: <strong>'.($tracking_limits===null?'OFF â€” konstanta QA atau batas harian/bulanan belum valid':'QA guards configured').'</strong>'.($tracking_limits!==null?' Maksimum '.(int)$tracking_limits[0].' reservasi per hari UTC dan '.(int)$tracking_limits[1].' per bulan kalender UTC; batas per pesanan tetap 3 per jam.':'').' Tetap memerlukan schema siap, capability admin, dan mapping metadata yang diverifikasi. Tampilan ini tidak membaca pesanan atau memanggil kurir.</p>';
+        echo '<p class="description">Jangan menebak metadata AgenWebsite atau kurir. Tidak ada API eksternal yang dikonfigurasi dari pengaturan ini.</p>';
+        echo '<h2>Business context dan quick actions</h2>';
+        SANRO_AI_Experience::fields($s,$o);
+        $avatar=$s['avatar']?wp_get_attachment_image_url($s['avatar'],'thumbnail'):'';
+        echo '<section class="sa-admin-preview" aria-labelledby="sa-preview-title"><h2 id="sa-preview-title">Live preview widget</h2><p>Pratinjau lokal mengikuti pengaturan yang belum disimpan. Pratinjau avatar mengikuti gambar tersimpan; ID avatar yang baru diubah terlihat setelah disimpan.</p><div class="sa-admin-preview-controls" role="group" aria-label="Ukuran pratinjau"><button type="button" data-preview-viewport="desktop" aria-pressed="true">Desktop</button><button type="button" data-preview-viewport="mobile" aria-pressed="false">Mobile</button><button type="button" data-preview-toggle aria-expanded="true">Buka / tutup panel</button></div><div class="sa-admin-preview-stage" id="sa-preview-stage" data-viewport="desktop"><span class="sa-admin-preview-store">Pratinjau halaman toko</span><aside class="sa-admin-preview-widget sa-right" id="sa-preview-widget" style="--sa-preview-color:'.esc_attr($s['color']).';--sa-preview-size:'.(int)$s['size'].'px;--sa-preview-radius:'.(int)$s['radius'].'px;--sa-preview-offset:'.(int)$s['offset'].'px;--sa-preview-mobile:'.(int)$s['mobile_offset'].'px" data-avatar="'.esc_url($avatar).'" data-avatar-id="'.(int)$s['avatar'].'" aria-label="Pratinjau widget"><button class="sa-admin-preview-launch" type="button" aria-label="Buka bantuan">'.($avatar?'<img src="'.esc_url($avatar).'" alt="">':'ğŸ’¬').'</button><section class="sa-admin-preview-panel"><header><strong>'.esc_html($s['name']).'</strong><a href="#preview-whatsapp" tabindex="-1">WhatsApp</a><span aria-hidden="true">Ã—</span></header><div class="sa-admin-preview-messages"><p>'.esc_html($s['greeting']).'</p></div><div class="sa-admin-preview-form"><span>'.esc_html(SANRO_AI_Experience::label($s,'Tulis pertanyaanâ€¦','Ask a questionâ€¦')).'</span><b>'.esc_html(SANRO_AI_Experience::label($s,'Kirim','Send')).'</b></div></section></aside></div><p class="description">Preview tidak mengirim request, memuat data toko, atau mengaktifkan AI.</p></section>';
+        submit_button(); echo '</form><h2>AI Provider â€” OpenRouter</h2><p>Key server-side: SANRO_AI_OPENROUTER_KEY di wp-config.php. Model harus berakhiran :free; jangan aktifkan sebelum memeriksa ketentuan model dan privasi. Tes hanya mengirim prompt sintetis. Model utama dahulu, cadangan maksimal satu kali. Paid fallback OFF.</p>';
+        echo '<form method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="sanro_ai_test">';
+        wp_nonce_field('sanro_ai_test'); submit_button('Test Connection','secondary'); echo '</form><h2>Gemini â€” synthetic QA</h2><p>OFF kecuali SANRO_AI_GEMINI_FREE_QA=true, SANRO_AI_GEMINI_NO_COST_VERIFIED=true, key server-side tersedia dan admin capability aktif. API tidak memiliki hard zero-price request cap; jangan set no-cost verification sebelum biaya nol benar-benar dikonfirmasi. Fallback lintas provider hanya untuk tes sintetis dengan izin SANRO_AI_CROSS_PROVIDER_QA; tidak untuk pelanggan.</p><p>Status gate saat ini: <strong>'.(SANRO_AI_Gemini::admin_ready($s)?'siap untuk tes sintetis admin':'OFF / konfigurasi belum memenuhi gate').'</strong>. Pemeriksaan ini tidak mengirim request.</p><form method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="sanro_ai_gemini_test">'; wp_nonce_field('sanro_ai_gemini_test'); submit_button('Test Gemini','secondary'); echo '</form><h2>Penggunaan AI â€” reservasi percobaan (UTC)</h2><p>'.esc_html((string)SANRO_AI_Usage::count('day')).' / '.esc_html((string)$s['ai_daily']).' hari ini; '.esc_html((string)SANRO_AI_Usage::count('month')).' / '.esc_html((string)$s['ai_monthly']).' bulan ini. Bukan laporan token aktual atau tagihan provider.</p><h2>Diagnostics</h2>';
+        foreach (array_reverse((array)get_option('sanro_ai_diag',[])) as $event) {
+            if (is_array($event) && isset($event['time'],$event['event'])) echo '<p>'.esc_html(gmdate('Y-m-d H:i:s',(int)$event['time']).' UTC â€” '.$event['event']).'</p>';
+        }
+        echo '</div>';
+    }
+    static function faqs(): array {
+        $out=[];
+        foreach (preg_split('/\R/',self::get()['faq']) as $line) {
+            $p=array_map('trim',explode('|',$line,2));
+            if (count($p)===2 && $p[0]!=='' && $p[1]!=='') $out[]=['q'=>$p[0],'a'=>$p[1]];
+            if (count($out)>=30) break;
+        }
+        return $out;
+    }
+    static function whatsapp(): string {
+        $s=self::get();
+        $phone=self::phone(is_string($s['phone']??null)?$s['phone']:'');
+        if ($phone==='') return '';
+        $message=is_string($s['wa_message']??null)?sanitize_text_field(substr($s['wa_message'],0,500)):self::defaults()['wa_message'];
+        return 'https://wa.me/'.$phone.'?text='.rawurlencode($message);
+    }
+}
