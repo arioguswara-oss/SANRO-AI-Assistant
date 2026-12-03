@@ -1,0 +1,31 @@
+<?php
+// Rendered admin markup fixture; WordPress runtime and provider transports are not used.
+define('ABSPATH',__DIR__);define('SANRO_AI_FILE',__FILE__);define('SANRO_AI_VERSION','test');
+$GLOBALS['options']=[];
+class SANRO_AI_Experience {static function defaults(){return ['language'=>'id','show_faq_buttons'=>true,'retention_days'=>30,'refusal'=>''];}static function clean($v){return [];}static function fields($s,$o){echo '<input name="'.htmlspecialchars($o.'[strict_context]',ENT_QUOTES).'">';}static function label($s,$id,$en){return $id;}}
+class SANRO_AI_Feature_QA {static function public_ai_ready($s){return false;}}
+class SANRO_AI_Provider_Plan {static function openai_ready($s){return false;}}
+class SANRO_AI_Gemini {static function admin_ready($s){return false;}}
+class SANRO_AI_Usage {static function count($p){return 0;}}
+function current_user_can($cap){return $cap==='manage_options';}
+function get_option($name,$default=false){return $GLOBALS['options'][$name]??$default;}
+function settings_fields($name){echo '<input type="hidden" name="_settings_group" value="'.htmlspecialchars($name,ENT_QUOTES).'">';}
+function esc_attr($value){return htmlspecialchars((string)$value,ENT_QUOTES);}
+function esc_html($value){return htmlspecialchars((string)$value,ENT_QUOTES);}
+function esc_textarea($value){return htmlspecialchars((string)$value,ENT_QUOTES);}
+function esc_url($value){return htmlspecialchars((string)$value,ENT_QUOTES);}
+function checked($a,$b,$echo=true){return $a===$b?'checked="checked"':'';}
+function selected($a,$b,$echo=true){return $a===$b?'selected="selected"':'';}
+function wp_get_attachment_image_url($id,$size){return '';}
+function submit_button($label='Save Changes',$type='primary'){echo '<button>'.$label.'</button>';}
+function admin_url($path=''){return '/wp-admin/'.$path;}
+function wp_nonce_field($action){echo '<input type="hidden" name="_nonce" value="'.esc_attr($action).'">';}
+require __DIR__.'/../sanro-ai-assistant/includes/settings.php';
+function check($ok,$label){if(!$ok)throw new Exception($label);echo "PASS $label\n";}
+ob_start();SANRO_AI_Settings::page();$html=ob_get_clean();
+$groups=['Widget dan tampilan','WhatsApp, FAQ, dan Knowledge Base','AI Router — pelanggan tetap terkunci','Privasi dan pelaporan','Tracking — konfigurasi lokal QA','Business context dan quick actions','Live preview widget'];
+$positions=[];foreach($groups as $group){$positions[]=strpos($html,'<h2'.(str_contains($group,'Live preview')?' id="sa-preview-title"':'').'>'.$group.'</h2>');}
+check(!in_array(false,$positions,true)&&$positions===array_values(array_sort_for_test($positions)),'settings form renders all feature groups in intended order');
+foreach(['enabled','kb_pages','model','ai_daily','metrics_enabled','conversation_qa','shipment_awb','shipment_url_host','strict_context'] as $field)check(str_contains($html,'name="sanro_ai_settings_v1['.$field.']"'),'field remains rendered: '.$field);
+check(str_contains($html,'id="sa-setting-qa-provider-order"')&&str_contains($html,'OFF / verifikasi belum lengkap'),'provider selector and default-deny readiness remain visible');
+function array_sort_for_test($values){sort($values);return $values;}

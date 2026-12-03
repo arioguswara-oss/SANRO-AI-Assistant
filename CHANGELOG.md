@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.32-dev — Cycle 57
+- Group admin settings by feature and keep AI/provider/tracking safety states adjacent to their controls.
+
 ## 0.10.31-dev — Cycle 56
 - Require one normally completed assistant response with no refusal before the gated Knowledge Base ranker accepts a grounded index.
 
