@@ -2,18 +2,19 @@
 /**
  * Plugin Name: SANRO AI Assistant
  * Description: Native storefront assistant, deterministic actions and WhatsApp.
- * Version: 0.10.57-dev
+ * Version: 0.11.0-dev
  * Requires PHP: 8.0
  * Author: SANRO
  */
 defined('ABSPATH') || exit;
 define('SANRO_AI_FILE', __FILE__);
-define('SANRO_AI_VERSION', '0.10.57-dev');
+define('SANRO_AI_VERSION', '0.11.0-dev');
 require_once __DIR__.'/includes/settings.php';
 require_once __DIR__.'/includes/input.php';
 require_once __DIR__.'/includes/actions.php';
 require_once __DIR__.'/includes/catalog.php';
 require_once __DIR__.'/includes/providers.php';
+require_once __DIR__.'/includes/router.php';
 require_once __DIR__.'/includes/usage.php';
 require_once __DIR__.'/includes/customer.php';
 require_once __DIR__.'/includes/knowledge.php';
@@ -34,6 +35,7 @@ require_once __DIR__.'/includes/provider-plan.php';
 require_once __DIR__.'/includes/schema.php';
 require_once __DIR__.'/includes/tracking-link.php';
 require_once __DIR__.'/includes/tracking-cache.php';
+require_once __DIR__.'/includes/tracking-engine.php';
 require_once __DIR__.'/includes/woocommerce.php';
 require_once __DIR__.'/includes/widget.php';
 add_action('before_woocommerce_init',[SANRO_AI_WooCommerce::class,'declare_hpos_compatibility']);

@@ -5,7 +5,7 @@ final class SANRO_AI_Gemini implements SANRO_AI_Provider {
     function __construct(string $model,string $key){$this->model=$model;$this->key=$key;}
     static function valid_model(string $model): bool {return preg_match('/\Agemini-[a-z0-9][a-z0-9.-]{1,80}\z/D',$model)===1;}
     static function eligible(string $model,string $key): bool {
-        return defined('SANRO_AI_GEMINI_FREE_QA')&&SANRO_AI_GEMINI_FREE_QA===true&&defined('SANRO_AI_GEMINI_NO_COST_VERIFIED')&&SANRO_AI_GEMINI_NO_COST_VERIFIED===true&&function_exists('current_user_can')&&current_user_can('manage_options')&&self::valid_model($model)&&$key!==''&&!preg_match('/[\r\n]/',$key);
+        return defined('SANRO_AI_GEMINI_FREE_QA')&&SANRO_AI_GEMINI_FREE_QA===true&&defined('SANRO_AI_GEMINI_PRIVACY_VERIFIED')&&SANRO_AI_GEMINI_PRIVACY_VERIFIED===true&&defined('SANRO_AI_GEMINI_NO_COST_VERIFIED')&&SANRO_AI_GEMINI_NO_COST_VERIFIED===true&&function_exists('current_user_can')&&current_user_can('manage_options')&&self::valid_model($model)&&$key!==''&&!preg_match('/[\r\n]/',$key);
     }
     static function test_ready(array $s,string $key): bool {
         return !empty($s['provider_test'])&&self::eligible((string)($s['gemini_model']??''),$key);

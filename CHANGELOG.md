@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.11.0-dev — Cycle 83 functional closure milestone
+- Integrate the grounded response engine with a shared default-off router, injected synthetic provider evidence, bounded fallback, circuits and budget reservations.
+- Add an internal carrier adapter engine with finally-based lease release, serialized DB lock acquisition/store, delivered history protection and cached order snapshots.
+- Deny login order access before schema readiness, cap filtered Woo results, repair stale schema markers under an expiring installer lease and reject database downgrades.
+- Add default-off trusted license adapter inspection with website binding and bounded results; activation, issuance and commercial lifecycle remain pending Owner.
+- Audit and harden provider privacy/cost gates; consolidate offline regression evidence and reproducible standalone QA packaging.
+
+
 ## 0.10.57-dev — Cycle 82
 - Add a read-only admin preview of the selected provider QA route, missing keys and open circuits without requests or budget reservations.
 

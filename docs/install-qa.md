@@ -4,12 +4,12 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 
 ## Package and environment
 
-- Use `dist/sanro-ai-assistant-0.10.57-dev-qa.zip` and verify its SHA-256 against the Cycle 82 checkpoint before upload.
+- Use `dist/sanro-ai-assistant-0.11.0-dev-qa.zip` and verify its SHA-256 against the Cycle 83 checkpoint before upload.
 - The plugin header requires PHP 8.0 or later. WordPress/WooCommerce minimum supported versions have not yet been established by runtime testing.
 - A working PHP MySQL driver (`mysqli` or `pdo_mysql`) and a disposable MariaDB/MySQL database are required for plugin activation/schema setup. Do not use customer or production data.
 - Runtime acceptance is currently BLOCKED. Upload/activation instructions below are for a future isolated QA host when that environment is available.
 - WooCommerce HPOS compatibility is declared through the official feature API after order access was reviewed for CRUD usage; this declaration is not runtime acceptance. Verify order flows with HPOS both enabled and disabled on isolated QA before release.
-- OpenAI-compatible provider QA remains disabled unless provider terms/privacy and zero-cost eligibility have been verified and all explicit admin gates are set. It requires a callable transport supplied in server configuration and sends only the fixed synthetic grounding fixture. Do not configure a transport that can make paid requests; public inference is not implemented.
+- OpenAI-compatible provider QA remains disabled unless provider terms/privacy and zero-cost eligibility have been verified and all explicit admin gates are set. It requires a callable transport supplied in server configuration. Connection tests send a fixed synthetic grounding fixture; explicit internal admin source-selection QA may send only matched terms and approved public titles. The public factory never selects this adapter. Do not configure a transport that can make paid requests; public inference is not implemented.
 - Public Knowledge Base AI title-ranking is locked unless `SANRO_AI_PUBLIC_AI_QA`, `SANRO_AI_OPENROUTER_PRIVACY_VERIFIED`, and `SANRO_AI_OPENROUTER_NO_COST_VERIFIED` are explicitly true, plus the admin setting, valid free model/key, widget enablement and HTTPS. Keep all verification constants unset until independent evidence is available.
 - Approved page retrieval searches up to 12,000 characters per page internally. The answer remains a bounded grounded excerpt; the internal search context is never returned by the REST response or sent as ranker input.
 - The Knowledge Base admin screen previews currently usable approved page titles, same-origin links and excerpts locally. It does not fetch remote content or call a provider.
@@ -74,3 +74,13 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 - OpenRouter synthetic QA now requires one completed assistant choice, no refusal, bounded response text, and exact grounded source selection. Provider fixtures are local and do not send requests.
 
 - Conversation Review retention is configured in the Privacy and Reporting admin section; storage behavior remains unchanged and is covered by retention gate tests.
+
+## Cycle 83 engine/configuration limits
+
+- `SANRO_AI_Router` accepts at most two explicitly supplied source selectors. Enabled/privacy/no-cost/consent gates require boolean `true`; no raw question, order data or model-generated business text is accepted as an answer. Public FAQ and native retrieval work without a provider.
+- Keep all provider privacy/no-cost verification flags unset. This includes `SANRO_AI_OPENAI_PRIVACY_VERIFIED`, `SANRO_AI_OPENAI_NO_COST_VERIFIED`, `SANRO_AI_GEMINI_PRIVACY_VERIFIED` and `SANRO_AI_GEMINI_NO_COST_VERIFIED`. OpenRouter synthetic admin tests now also require the existing OpenRouter privacy/no-cost verification flags and an administrator.
+- `SANRO_AI_Tracking_Engine::refresh_order` is an internal admin QA method, not a public REST refresh. It requires the QA flags, verified metadata, schema, budgets and an explicitly supplied `SANRO_AI_Carrier_Adapter`. No carrier implementation or HTTP transport is registered by default.
+- Tracking acquire/store use MySQL/MariaDB advisory locks on the current DB connection and fail closed if lock acquisition is unavailable. Multi-connection behavior, proxy/cluster routing and persistent object-cache behavior must be tested on isolated runtime before use. Cache five-minute and terminal 90-day constants remain QA limits, not approved vendor polling or pricing policy.
+- Schema migration verifies ready markers, primary/expiry indexes and repairs under an expiring installer lease. It does not downgrade a future schema marker. Synthetic tests are not proof that real dbDelta install/upgrade succeeds.
+- `SANRO_AI_LICENSE_QA` defaults unset. With explicit admin QA, `SANRO_AI_License::inspect` can inspect a trusted injected adapter result bound to the local website. It does not validate an untrusted license token, establish a signing authority, activate, persist, enforce, issue or migrate a license. Commercial decisions remain pending Owner.
+- Run `python3 scripts/qa-static.py` for offline regression and `python3 scripts/build-qa.py` for the reproducible development package. `scripts/build-dev.sh` combines them. These checks do not start WordPress or make real provider/carrier requests.

@@ -1,11 +1,11 @@
 <?php
 // Synthetic router plan test; provider adapters are stubs and never use network.
-define('ABSPATH',__DIR__);
+define('ABSPATH',__DIR__);define('SANRO_AI_OPENROUTER_PRIVACY_VERIFIED',true);define('SANRO_AI_OPENROUTER_NO_COST_VERIFIED',true);
 define('SANRO_AI_GEMINI_FREE_QA',true);
 define('SANRO_AI_CROSS_PROVIDER_QA',true);
 define('SANRO_AI_GEMINI_KEY','synthetic-gemini-key');
 define('SANRO_AI_GEMINI_NO_COST_VERIFIED',true);
-define('SANRO_AI_OPENAI_QA',true);define('SANRO_AI_OPENAI_NO_COST_VERIFIED',true);define('SANRO_AI_OPENAI_KEY','synthetic-openai-key');define('SANRO_AI_OPENAI_TRANSPORT','synthetic_openai_transport');
+define('SANRO_AI_OPENAI_QA',true);define('SANRO_AI_OPENAI_NO_COST_VERIFIED',true);define('SANRO_AI_OPENAI_PRIVACY_VERIFIED',true);define('SANRO_AI_OPENAI_KEY','synthetic-openai-key');define('SANRO_AI_OPENAI_TRANSPORT','synthetic_openai_transport');
 function synthetic_openai_transport($url,$args){return null;}
 $GLOBALS['admin']=false;$GLOBALS['budget']=true;$GLOBALS['outcomes']=[];$GLOBALS['calls']=[];$GLOBALS['transients']=[];$GLOBALS['reserved']=0;
 function get_option($key,$default=false){return $GLOBALS['options'][$key]??$default;}

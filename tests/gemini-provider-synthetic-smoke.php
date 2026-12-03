@@ -1,6 +1,6 @@
 <?php
 // Adapter fixture: injected WordPress transport is a local stub, never network.
-define('ABSPATH',__DIR__);define('SANRO_AI_GEMINI_FREE_QA',true);define('SANRO_AI_GEMINI_NO_COST_VERIFIED',true);
+define('ABSPATH',__DIR__);define('SANRO_AI_GEMINI_FREE_QA',true);define('SANRO_AI_GEMINI_NO_COST_VERIFIED',true);define('SANRO_AI_GEMINI_PRIVACY_VERIFIED',true);
 final class SANRO_AI_Grounding {
     static function fixture(){return ['question'=>'Which synthetic store offers pickup?','sources'=>[['answer'=>'Store A delivers.'],['answer'=>'Store B offers pickup.'],['answer'=>'Store C is closed.']]];}
     static function select(string $text,array $sources): ?array{return preg_match('/\A[1-3]\z/D',trim($text))?($sources[(int)trim($text)-1]??null):null;}

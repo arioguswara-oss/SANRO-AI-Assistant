@@ -79,7 +79,7 @@ final class SANRO_AI_Actions {
         $args=['post_type'=>'product','post_status'=>'publish','has_password'=>false,'s'=>$q,'posts_per_page'=>5,'fields'=>'ids','no_found_rows'=>true,'ignore_sticky_posts'=>true];
         if ($ids) $args['tax_query']=[['taxonomy'=>'product_visibility','field'=>'term_taxonomy_id','terms'=>array_values($ids),'operator'=>'NOT IN']];
         $result=[];
-        foreach ((new WP_Query($args))->posts as $id) {
+        foreach (array_slice((array)(new WP_Query($args))->posts,0,5) as $id) {
             $p=wc_get_product($id);
             if (!$p||$p->get_status()!=='publish'||!in_array($p->get_catalog_visibility(),['visible','search'],true)||get_post_field('post_password',$id)!=='') continue;
             $price=SANRO_AI_Catalog::price($p);
@@ -104,7 +104,7 @@ final class SANRO_AI_Actions {
         if (!$uid||!function_exists('wc_get_orders')) return ['orders'=>[]];
         $orders=wc_get_orders(['customer_id'=>$uid,'limit'=>5,'orderby'=>'date','order'=>'DESC','return'=>'objects']);
         $out=[];
-        foreach ((array)$orders as $order) {
+        foreach (array_slice((array)$orders,0,5) as $order) {
             if (!is_a($order,'WC_Order')||$order->get_type()!=='shop_order'||(int)$order->get_customer_id()!==$uid) continue;
             $status=self::order_status((string)$order->get_status());
             $payment=self::payment_status($order,$status);

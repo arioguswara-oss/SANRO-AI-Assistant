@@ -1,6 +1,7 @@
 <?php
 // Synthetic provider adapter test; no credentials, network or customer data.
-define('ABSPATH',__DIR__);
+define('ABSPATH',__DIR__);define('SANRO_AI_OPENROUTER_PRIVACY_VERIFIED',true);define('SANRO_AI_OPENROUTER_NO_COST_VERIFIED',true);
+function current_user_can($cap){return true;}
 final class SANRO_AI_Grounding {
     static function fixture(): array {return ['question'=>'Which fictional shop offers pickup?','sources'=>[
         ['answer'=>'Synthetic shop A offers delivery only.'],

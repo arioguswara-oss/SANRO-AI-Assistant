@@ -1,0 +1,133 @@
+{
+  "baseline": "887daa2da64c79667972add23b3b838be28f85ca",
+  "source_baseline": "Plugin source files match; differences were limited to these historic ZIPs and the mapped historical Cycle 28 checkpoint.",
+  "historical_checkpoint": "Remote Cycle 28 checkpoint retained as-is; local and GitHub source/checkpoint commit IDs have separate histories.",
+  "repairs": [
+    {
+      "path": "dist/sanro-ai-assistant-0.10.27-dev-qa.zip",
+      "sha256": "5566e3d6f0328299b8a205f2c1668e71712c430a2f1045d68f99d222eb88956b",
+      "git_blob_sha": "ccc4be76a29d6c34fd3e02a68b755b47e2601ec9",
+      "manifest_matches": true,
+      "zip_valid": true,
+      "previous_remote_blob": "adc8bfdef2b801db96781151c153ef8d33d216b8",
+      "action": "Restore verified local archive blob without rewriting commit history"
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.28-dev-qa.zip",
+      "sha256": "f6ac6f65351bf27bd0812c140a2211c1c8e967d0d78141d152b29a573b9eed9b",
+      "git_blob_sha": "278e7133c8e3c9c5a5758bd956c3394befcf0504",
+      "manifest_matches": true,
+      "zip_valid": true,
+      "previous_remote_blob": "0461fe31663ee0a9ee2142269da5188d5ccd8ea3",
+      "action": "Restore verified local archive blob without rewriting commit history"
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.29-dev-qa.zip",
+      "sha256": "31c8d964a3d0bc502c172677806601e313df8d341213f5305d29cc057843e54f",
+      "git_blob_sha": "029e307bcbabe24adbdbbe1bdca92b5c19c8a683",
+      "manifest_matches": true,
+      "zip_valid": true,
+      "previous_remote_blob": "f70466b29c9b5402faf8e342711e85793f5300e9",
+      "action": "Restore verified local archive blob without rewriting commit history"
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.30-dev-qa.zip",
+      "sha256": "0c9b895f0c64e8b560c3fe9e6c34e5d01afd6ad05bc69883205211b4c4cda517",
+      "git_blob_sha": "1246f19606a2a54e813187890d170a1291f52595",
+      "manifest_matches": true,
+      "zip_valid": true,
+      "previous_remote_blob": "99ec490bb1102a82afd8febf3f176f91a9a28ea3",
+      "action": "Restore verified local archive blob without rewriting commit history"
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.31-dev-qa.zip",
+      "sha256": "00c4bb37a9ac499177bd48621f5fbfd2e021807a3a7cbd76490fe19436b0d707",
+      "git_blob_sha": "1c6fca95c8756d27d6c43ea4c003f35785bd9703",
+      "manifest_matches": true,
+      "zip_valid": true,
+      "previous_remote_blob": "3486946aad761595115adc021ea819bd2509e6a1",
+      "action": "Restore verified local archive blob without rewriting commit history"
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.32-dev-qa.zip",
+      "sha256": "86c066f05c64ab1598148017211634247e5376ec7b27a53dbc81425676a44791",
+      "git_blob_sha": "fa98403339e86d483e308b96e69979dd34e9ea43",
+      "manifest_matches": true,
+      "zip_valid": true,
+      "previous_remote_blob": "ecf899410d29939fb72f16fe6041d6b2a934eb1d",
+      "action": "Restore verified local archive blob without rewriting commit history"
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.33-dev-qa.zip",
+      "sha256": "61fa3c4fee9b13cc22aaae441f6c7e6fe648a12fe73b1683c7f135cf019b5cdf",
+      "git_blob_sha": "c825fe586d1472753b62d8bf01f88e069a25577e",
+      "manifest_matches": true,
+      "zip_valid": true,
+      "previous_remote_blob": "33b11b9d35997ad712007f3d3090210eed973c6f",
+      "action": "Restore verified local archive blob without rewriting commit history"
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.34-dev-qa.zip",
+      "sha256": "4d929a78fb6f00ab30c1db8ddd416206397d3088db26e19405cb4c557df38e0b",
+      "git_blob_sha": "235960f462818b00b04d5a53d9b72ddfcbf98b51",
+      "manifest_matches": true,
+      "zip_valid": true,
+      "previous_remote_blob": "13f5390fbe3d8c2455d5883a0e19e0659716d0de",
+      "action": "Restore verified local archive blob without rewriting commit history"
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.35-dev-qa.zip",
+      "sha256": "446fa3ed76f039acb65b422b7cd64ed83b9cd7138a1d05cb0ff8e3633424a1c4",
+      "git_blob_sha": "08b49a12af8d39ec2f2154a6922620f22f5fd148",
+      "manifest_matches": true,
+      "zip_valid": true,
+      "previous_remote_blob": "e5fcfa809df1388a91d9d75b2659f25255b46bb1",
+      "action": "Restore verified local archive blob without rewriting commit history"
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.36-dev-qa.zip",
+      "sha256": "b7f57190b1a22de9bdbcf38b8b03eb9d084d3c7536493dfbca6fea1fff794df4",
+      "git_blob_sha": "868ea28426fb0f353beaa445c8e15032e40edf14",
+      "manifest_matches": true,
+      "zip_valid": true,
+      "previous_remote_blob": "ea842d3088dacd1a43b0d45f7a025953b76f24aa",
+      "action": "Restore verified local archive blob without rewriting commit history"
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.37-dev-qa.zip",
+      "sha256": "92a4118ecf943901381af81be7f2d32e1a97e5b0780fae13ffab9e2d5eb62312",
+      "git_blob_sha": "9e23520bd31a74937737e809b82e67db44881c7c",
+      "manifest_matches": true,
+      "zip_valid": true,
+      "previous_remote_blob": "3614faea86c9e9e2c00ac44fd27aed8d3c940468",
+      "action": "Restore verified local archive blob without rewriting commit history"
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.38-dev-qa.zip",
+      "sha256": "96345deeb52e2afde54e6900776336d694959d669b240548143f3343f4719d9f",
+      "git_blob_sha": "a5b70eec14c00e0a4b7f90b819688d2a1dad4621",
+      "manifest_matches": true,
+      "zip_valid": true,
+      "previous_remote_blob": "e7404398d1609d8f5e1d32e58a2f2d06974f519d",
+      "action": "Restore verified local archive blob without rewriting commit history"
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.39-dev-qa.zip",
+      "sha256": "9c4fc9aecaf2d446665c61c5021a47da4c2930238ed9f4c13beb3b5781360053",
+      "git_blob_sha": "99421bd487c8b562dda778a7b59a1c8b62e36a9b",
+      "manifest_matches": true,
+      "zip_valid": true,
+      "previous_remote_blob": "eef2d693e4edc57baabec9536fb18cc32769767f",
+      "action": "Restore verified local archive blob without rewriting commit history"
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.10.40-dev-qa.zip",
+      "sha256": "06d756f8a28dea50a863f4efa036466f716f8781b17d306b067cc8edac84d183",
+      "git_blob_sha": "a83760605bb0d2c43a624dd1cfc71b3e4ea2011d",
+      "manifest_matches": true,
+      "zip_valid": true,
+      "previous_remote_blob": "0e050a6f43f5f9914c4b43b3fdd0b62e2fdea92e",
+      "action": "Restore verified local archive blob without rewriting commit history"
+    }
+  ]
+}

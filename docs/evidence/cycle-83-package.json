@@ -1,0 +1,11 @@
+{
+  "version": "0.11.0-dev",
+  "archive": "dist/sanro-ai-assistant-0.11.0-dev-qa.zip",
+  "sha256": "8d4168c98132073943a68b9b3661233dd6ce09053cd3026168313245853db1f8",
+  "files": 36,
+  "integrity": "PASS",
+  "standalone_root": "PASS",
+  "source_bytes_match": "PASS",
+  "rebuild_same_sha256": "PASS",
+  "runtime_acceptance": "BLOCKED"
+}

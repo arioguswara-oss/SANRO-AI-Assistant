@@ -37,19 +37,17 @@ final class SANRO_AI_Feature_QA {
     static function ranker(array $s): ?callable {
         if (!self::public_ai_ready($s)) return null;
         $key=(string)SANRO_AI_OPENROUTER_KEY;
-        return static function(array $terms,array $labels) use ($s,$key): ?string {
-            // Only matched public-title vocabulary and approved titles, never raw question or order data.
-            if (!SANRO_AI_OpenRouter::valid_selection_input($terms,$labels)) return null;
-            foreach (SANRO_AI_Usage::models($s) as $model) {
-                $circuit=SANRO_AI_Usage::circuit($model);
-                if (get_transient($circuit)) continue;
-                if (!SANRO_AI_Usage::reserve($s)) return null;
-                $text=(new SANRO_AI_OpenRouter($model,$key))->rank_source($terms,$labels);
-                if ($text==='0') return null; // Abstention is final, not a failure to retry.
-                if ($text!==null) return $text;
-                set_transient($circuit,1,300);
-            }
-            return null;
-        };
+        $steps=[];
+        foreach (SANRO_AI_Usage::models($s) as $model) {
+            $adapter=new SANRO_AI_OpenRouter($model,$key);
+            $steps[]=['id'=>$model,'select'=>[$adapter,'rank_source']];
+        }
+        $router=new SANRO_AI_Router($steps,
+            static fn()=>SANRO_AI_Usage::reserve($s),
+            static fn($id)=>(bool)get_transient(SANRO_AI_Usage::circuit($id)),
+            static function($id): void { set_transient(SANRO_AI_Usage::circuit($id),1,300); }
+        );
+        // Creation is already gated. Consent remains per-turn in Knowledge::answer.
+        return $router->ranker(['enabled'=>true,'privacy'=>true,'no_cost'=>true,'consent'=>true]);
     }
 }

@@ -3,7 +3,7 @@ defined('ABSPATH') || exit;
 final class SANRO_AI_Provider_Plan {
     // Admin-only synthetic QA. Never use Gemini for public fallback.
     static function openai_ready(array $s): bool {
-        if (empty($s['provider_test'])||!defined('SANRO_AI_OPENAI_QA')||SANRO_AI_OPENAI_QA!==true||!defined('SANRO_AI_OPENAI_NO_COST_VERIFIED')||SANRO_AI_OPENAI_NO_COST_VERIFIED!==true||!defined('SANRO_AI_OPENAI_KEY')||!defined('SANRO_AI_OPENAI_TRANSPORT')||!is_callable(SANRO_AI_OPENAI_TRANSPORT)||!function_exists('current_user_can')||!current_user_can('manage_options')) return false;
+        if (empty($s['provider_test'])||!defined('SANRO_AI_OPENAI_QA')||SANRO_AI_OPENAI_QA!==true||!defined('SANRO_AI_OPENAI_PRIVACY_VERIFIED')||SANRO_AI_OPENAI_PRIVACY_VERIFIED!==true||!defined('SANRO_AI_OPENAI_NO_COST_VERIFIED')||SANRO_AI_OPENAI_NO_COST_VERIFIED!==true||!defined('SANRO_AI_OPENAI_KEY')||!defined('SANRO_AI_OPENAI_TRANSPORT')||!is_callable(SANRO_AI_OPENAI_TRANSPORT)||!function_exists('current_user_can')||!current_user_can('manage_options')) return false;
         $key=(string)SANRO_AI_OPENAI_KEY; $model=(string)($s['openai_model']??'');
         return $key!==''&&!preg_match('/[\r\n]/',$key)&&preg_match('/\A[a-z0-9][a-z0-9._-]{0,79}\z/iD',$model)===1;
     }
@@ -29,7 +29,8 @@ final class SANRO_AI_Provider_Plan {
             $is_g=$p['provider']==='gemini'; $is_o=$p['provider']==='openai';
             $key=$is_g?(string)SANRO_AI_GEMINI_KEY:($is_o?(string)SANRO_AI_OPENAI_KEY:$openrouter_key);
             $circuit=SANRO_AI_Usage::circuit(($is_g?'gemini:':($is_o?'openai:':'' )).$p['model']);
-            $state=$key===''||preg_match('/[\r\n]/',$key)?'key_missing':(get_transient($circuit)?'circuit_open':'ready');
+            $verified=$is_g||$is_o||(defined('SANRO_AI_OPENROUTER_PRIVACY_VERIFIED')&&SANRO_AI_OPENROUTER_PRIVACY_VERIFIED===true&&defined('SANRO_AI_OPENROUTER_NO_COST_VERIFIED')&&SANRO_AI_OPENROUTER_NO_COST_VERIFIED===true);
+            $state=$key===''||preg_match('/[\r\n]/',$key)?'key_missing':(!$verified?'verification_missing':(get_transient($circuit)?'circuit_open':'ready'));
             $steps[]=['provider'=>$p['provider'],'model'=>$p['model'],'state'=>$state];
         }
         return $steps;
@@ -49,7 +50,8 @@ final class SANRO_AI_Provider_Plan {
             if (!SANRO_AI_Usage::reserve($s)) return 'provider_rate';
             $attempted=true;
             $adapter=$is_g?new SANRO_AI_Gemini($p['model'],$k):($is_o?new SANRO_AI_OpenAI_Compatible($p['model'],$k,SANRO_AI_OPENAI_TRANSPORT):new SANRO_AI_OpenRouter($p['model'],$k));
-            if ($adapter->test_connection()) {delete_transient($c);return $is_g?'gemini_ok':($is_o?'openai_ok':'provider_ok');}
+            try { $success=$adapter->test_connection(); } catch (Throwable $error) { $success=false; }
+            if ($success) {delete_transient($c);return $is_g?'gemini_ok':($is_o?'openai_ok':'provider_ok');}
             set_transient($c,1,300);
         }
         return $attempted?'provider_failed':'provider_denied';

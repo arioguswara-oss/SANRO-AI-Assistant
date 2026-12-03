@@ -2,6 +2,14 @@
 
 Standalone WordPress & WooCommerce customer service plugin. Slug: `sanro-ai-assistant`. Target V1.0.0; initial development V0.1.0-dev. First deployment candidate: KaosCetak.id (staging first).
 
+## Current milestone — Cycle 83
+
+**V0.11.0-dev — 89.15% weighted implementation; runtime acceptance BLOCKED; release NO-GO.**
+
+One functional milestone integrates the grounded response engine/router with synthetic providers, the carrier engine/cache lifecycle, schema repair safeguards, customer schema gating and a default-off site-bound license adapter contract. Real provider/courier calls, public inference, license activation and production remain disabled.
+
+Use the [feature matrix](docs/feature-matrix-v1.md), [Cycle 83 checkpoint](docs/checkpoints/native-cycle-83.md), [comprehensive audit](docs/audit-cycle-83.md), [QA installation/configuration](docs/install-qa.md) and [acceptance/blocker/rollback report](docs/acceptance-cycle-83.md). The latest standalone package is `dist/sanro-ai-assistant-0.11.0-dev-qa.zip`; historical checkpoint entries below describe prior states.
+
 ## Scope V1
 - Floating responsive chat, minimized icon bottom right, expand/minimize without losing session, no automatic popup by default; configurable page visibility, name, avatar, colors, greeting, tone, language and optional language detection.
 - Configurable quick actions (FAQ, AI question, direct action/link), WhatsApp human handover via wa.me, configurable number and message; optional sanitized conversation summary with consent.

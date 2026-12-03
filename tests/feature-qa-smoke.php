@@ -5,7 +5,7 @@ class SANRO_AI_Usage {static function models($s){return ['test/a:free','test/b:f
 class OrderFixture {function get_meta($k,$single){return $GLOBALS['meta'][$k]??null;}}
 final class SANRO_AI_Grounding {static function select(string $text,array $sources): ?array{return $sources[(int)$text-1]??null;}}
 function is_ssl(){return true;}function get_transient($k){return false;}function set_transient($k,$v,$ttl){}function wp_json_encode($v){return json_encode($v);}function is_wp_error($v){return false;}function wp_remote_retrieve_response_code($v){return $v['status'];}function wp_remote_retrieve_body($v){return $v['body'];}function wp_safe_remote_post($url,$args){$GLOBALS['calls'][]=json_decode($args['body'],true);return array_shift($GLOBALS['responses']);}
-require __DIR__.'/../sanro-ai-assistant/includes/providers.php';
+require __DIR__.'/../sanro-ai-assistant/includes/providers.php';require __DIR__.'/../sanro-ai-assistant/includes/router.php';
 require __DIR__.'/../sanro-ai-assistant/includes/feature-qa.php';
 function check($x,$s){if(!$x)throw new Exception($s);echo "PASS $s\n";}
 $s=['enabled'=>true,'ai_public_qa'=>true,'shipment_verified'=>true,'shipment_awb'=>'_test_awb','shipment_carrier'=>'_test_courier'];$settings=$s;$meta=['_test_awb'=>'ABC123456','_test_courier'=>'Synthetic Courier'];$order=new OrderFixture();$calls=[];$reserved=0;$budget=true;$responses=[];

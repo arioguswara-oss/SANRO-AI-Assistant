@@ -12,7 +12,7 @@ final class SANRO_AI_Customer_Session {
         wp_send_json_success(['nonce'=>wp_create_nonce('wp_rest')]);
     }
     static function gate($req) {
-        if (!self::enabled()||!is_user_logged_in()||!wp_verify_nonce((string)$req->get_header('X-WP-Nonce'),'wp_rest')) return SANRO_AI_Actions::denied();
+        if (!self::enabled()||(class_exists('SANRO_AI_Schema')&&!SANRO_AI_Schema::ready())||!is_user_logged_in()||!wp_verify_nonce((string)$req->get_header('X-WP-Nonce'),'wp_rest')) return SANRO_AI_Actions::denied();
         if (!SANRO_AI_Actions::rate('owned-order',(string)get_current_user_id(),10,60)) return SANRO_AI_Customer::limited();
         return true;
     }

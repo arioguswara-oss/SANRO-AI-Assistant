@@ -40,15 +40,16 @@ final class SANRO_AI_Tracking_Cache {
     static function normalize(array $value): ?array {
         $status=$value['status']??null;
         if (!is_string($status)||!in_array($status,self::STATES,true)) return null;
-        $events=[];$seen=[];
+        $events=[];$seen=[];$delivered=$status==='delivered';
         foreach (array_slice((array)($value['events']??[]),0,50) as $event) {
             if (!is_array($event)||!in_array($event['status']??null,self::STATES,true)||!is_int($event['occurred_at']??null)||$event['occurred_at']<1||$event['occurred_at']>time()+300) continue;
+            if ($event['status']==='delivered') $delivered=true;
             $identity=$event['status'].':'.$event['occurred_at'];if (isset($seen[$identity])) continue;$seen[$identity]=true;
             $events[]=['status'=>$event['status'],'occurred_at'=>$event['occurred_at']];
         }
         usort($events,static fn($a,$b)=>($a['occurred_at']<=>$b['occurred_at'])?:strcmp($a['status'],$b['status']));
         $events=array_slice($events,-10);
-        foreach ($events as $event) if ($event['status']==='delivered') { $status='delivered'; break; }
+        if ($delivered) $status='delivered';
         return ['status'=>$status,'events'=>$events,'cached_at'=>time()];
     }
     static function limits(): ?array {
@@ -57,7 +58,21 @@ final class SANRO_AI_Tracking_Cache {
         if ($day<1||$day>100||$month<$day||$month>2000) return null;
         return [$day,$month];
     }
+    /** Serialize lease acquisition and writes across DB connections, including external object caches. */
+    private static function guarded(string $key,callable $work,$denied) {
+        if (!preg_match('/\A[a-f0-9]{64}\z/D',$key)) return $denied;
+        global $wpdb;
+        $name='sanro_track_'.substr($key,0,48);
+        if ((string)$wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s,0)',$name))!=='1') return $denied;
+        try { return $work(); }
+        finally { $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)',$name)); }
+    }
     static function acquire(int $order_id,array $shipment): ?array {
+        if (!function_exists('current_user_can')||!current_user_can('manage_options')||self::limits()===null||!class_exists('SANRO_AI_Schema')||!SANRO_AI_Schema::ready()) return null;
+        $key=self::key($order_id,$shipment);
+        return self::guarded($key,static fn()=>self::acquire_locked($order_id,$shipment),null);
+    }
+    private static function acquire_locked(int $order_id,array $shipment): ?array {
         if (!function_exists('current_user_can')||!current_user_can('manage_options')||!class_exists('SANRO_AI_Schema')||!SANRO_AI_Schema::ready()) return null;
         $key=self::key($order_id,$shipment); if ($key==='') return null;
         $cached=self::cached($key);
@@ -79,9 +94,20 @@ final class SANRO_AI_Tracking_Cache {
         return ['key'=>$key,'lease'=>$value];
     }
     static function store(array $lease,array $payload): bool {
+        $key=$lease['key']??null;
+        if (!is_string($key)) return false;
+        return self::guarded($key,static fn()=>self::store_locked($lease,$payload),false);
+    }
+    private static function store_locked(array $lease,array $payload): bool {
         $key=$lease['key']??null; $token=$lease['lease']??null;
-        if (!is_string($key)||!preg_match('/\A[a-f0-9]{64}\z/D',$key)||!is_string($token)||!preg_match('/\A[a-f0-9]{32}:([0-9]+)\z/D',$token,$m)||(int)$m[1]<time()||get_option(self::lock_name($key),false)!==$token) return false;
+        if (!is_string($key)||!preg_match('/\A[a-f0-9]{64}\z/D',$key)||!is_string($token)||!preg_match('/\A[a-f0-9]{32}:([0-9]+)\z/D',$token,$m)||(int)$m[1]<=time()) return false;
+        global $wpdb;
+        // Bypass a potentially stale persistent option-cache entry when fencing the writer.
+        if ($wpdb->get_var($wpdb->prepare("SELECT option_value FROM {$wpdb->options} WHERE option_name=%s",self::lock_name($key)))!==$token) return false;
         $clean=self::normalize($payload); if ($clean===null) return false;
+        // Terminal history must survive conflicting later writes under the same lease.
+        $terminal=get_transient(self::delivered_name($key));
+        if (is_array($terminal)&&self::delivered($terminal)) return true;
         if (self::delivered($clean)) {
             $ok=set_transient(self::delivered_name($key),$clean,self::DELIVERED_TTL);
             if ($ok===false&&!self::delivered(get_transient(self::delivered_name($key)))) return false;

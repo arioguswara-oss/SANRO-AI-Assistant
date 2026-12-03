@@ -81,13 +81,12 @@ final class SANRO_AI_Knowledge {
             if (self::normalize($f['q'])===self::normalize($q)) { SANRO_AI_Metrics::record('faq_hit'); return ['answer'=>$f['a'],'source'=>null]; }
         }
         $sources=self::sources($q);
-        foreach ($sources as $source) if (self::normalize($q)===self::normalize($source['title'])) { SANRO_AI_Metrics::record('page_hit'); return self::public_source($source); }
-        $answer=SANRO_AI_Response::resolve($q,$sources);
-        if ($answer!==null) { SANRO_AI_Metrics::record('page_hit'); return $answer; }
+        $answer=SANRO_AI_Response::answer($q,[],$sources);
+        if ($answer['answer']!==null) { SANRO_AI_Metrics::record('page_hit'); return $answer; }
         $ranker=$ai_consent?SANRO_AI_Feature_QA::ranker(SANRO_AI_Settings::get()):null;
         if ($ranker!==null) {
-            $related=SANRO_AI_Response::resolve($q,$sources,$ranker);
-            if ($related!==null) { $related['answer']='Sumber terkait (pilihan AI, silakan periksa): '.$related['answer']; return $related; }
+            $related=SANRO_AI_Response::answer($q,[],$sources,$ranker);
+            if ($related['answer']!==null) { SANRO_AI_Metrics::record('page_hit'); return $related; }
         }
         SANRO_AI_Metrics::record('no_match');
         return ['answer'=>null,'source'=>null];
