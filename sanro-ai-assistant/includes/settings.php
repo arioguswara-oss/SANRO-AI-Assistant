@@ -66,6 +66,23 @@ final class SANRO_AI_Settings {
         if (!current_user_can('manage_options')||!is_string($page)||sanitize_key(wp_unslash($page))!=='sanro-ai-settings') return;
         wp_enqueue_style('sanro-ai-admin-preview',plugins_url('assets/admin-preview.css',SANRO_AI_FILE),[],SANRO_AI_VERSION);
         wp_enqueue_script('sanro-ai-admin-preview',plugins_url('assets/admin-preview.js',SANRO_AI_FILE),[],SANRO_AI_VERSION,true);
+        wp_enqueue_script('sanro-ai-kb-picker',plugins_url('assets/admin-kb-picker.js',SANRO_AI_FILE),[],SANRO_AI_VERSION,true);
+        wp_localize_script('sanro-ai-kb-picker','SANRO_AI_KB_PICKER',['ajaxUrl'=>admin_url('admin-ajax.php'),'nonce'=>wp_create_nonce('sanro_ai_kb_search')]);
+    }
+    static function search_kb_pages(): void {
+        if (!current_user_can('manage_options')) wp_send_json_error(['message'=>'Forbidden'],403);
+        check_ajax_referer('sanro_ai_kb_search');
+        $raw=isset($_POST['query'])?wp_unslash($_POST['query']):'';
+        $query=SANRO_AI_Input::text($raw);
+        if (!is_string($query)||strlen($query)<2) wp_send_json_success(['pages'=>[]]);
+        $ids=get_posts(['post_type'=>'page','post_status'=>'publish','has_password'=>false,'s'=>$query,'posts_per_page'=>20,'fields'=>'ids','no_found_rows'=>true,'suppress_filters'=>true,'update_post_meta_cache'=>false,'update_post_term_cache'=>false]);
+        $pages=[];
+        foreach (array_slice(array_map('absint',(array)$ids),0,20) as $id) {
+            $title=function_exists('get_the_title')?get_the_title($id):'';
+            $label=is_string($title)&&$title!==''?self::field_text($title,120):'';
+            if ($id>0&&$label!=='') $pages[]=['id'=>$id,'title'=>$label];
+        }
+        wp_send_json_success(['pages'=>$pages]);
     }
     static function render_toggle(string $option,array $settings,string $key,string $label): void {
         echo '<p><label><input id="sa-setting-'.esc_attr($key).'" type="checkbox" name="'.esc_attr($option.'['.$key.']').'" value="1" '.checked($settings[$key]??false,true,false).'> '.esc_html($label).'</label></p>';
@@ -78,7 +95,7 @@ final class SANRO_AI_Settings {
         $available=get_posts(['post_type'=>'page','post_status'=>'publish','has_password'=>false,'posts_per_page'=>100,'fields'=>'ids','orderby'=>'title','order'=>'ASC','no_found_rows'=>true,'suppress_filters'=>true,'update_post_meta_cache'=>false,'update_post_term_cache'=>false]);
         $available=array_values(array_unique(array_filter(array_map('absint',(array)$available))));
         $rows=array_values(array_unique(array_merge($selected,$available)));
-        echo '<fieldset class="sa-kb-page-picker"><legend>Halaman publik Knowledge Base (maks. 30 dipilih)</legend><p class="description">Pilih halaman publik yang telah ditinjau. Hanya halaman publik tanpa proteksi sandi yang dipakai sebagai sumber. Halaman lain bisa dicari dari 100 judul pertama.</p><select id="sa-setting-kb-pages" name="'.esc_attr($option).'[kb_pages][]" multiple size="8">';
+        echo '<fieldset class="sa-kb-page-picker"><legend>Halaman publik Knowledge Base (maks. 30 dipilih)</legend><p class="description">Pilih halaman publik yang telah ditinjau. Hanya halaman publik tanpa proteksi sandi yang dipakai sebagai sumber.</p><label for="sa-kb-page-search">Cari judul halaman publik</label><br><input id="sa-kb-page-search" type="search" autocomplete="off" maxlength="160"><span id="sa-kb-page-search-status" role="status" aria-live="polite"></span><select id="sa-setting-kb-pages" name="'.esc_attr($option).'[kb_pages][]" multiple size="8" aria-label="Pilih halaman Knowledge Base">';
         foreach (array_slice($rows,0,130) as $id) {
             $title=function_exists('get_the_title')?get_the_title($id):'';
             $label=is_string($title)&&$title!==''?self::field_text($title,120):'Halaman ID '.$id.' (tidak tersedia atau tidak publik)';

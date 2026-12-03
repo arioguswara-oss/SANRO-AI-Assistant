@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.53-dev — Cycle 78
+- Search beyond the initial Knowledge Base title list through a bounded, admin-only, nonce-protected page search.
+
 ## 0.10.52-dev — Cycle 77
 - Enforce the shared 160-character UTF-8 input limit for Knowledge Base and product search while rejecting invalid UTF-8 and oversized byte strings.
 

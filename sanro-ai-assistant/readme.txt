@@ -1,7 +1,7 @@
 === SANRO AI Assistant ===
 Contributors: sanro
 Requires PHP: 8.0
-Stable tag: 0.10.52-dev
+Stable tag: 0.10.53-dev
 License: GPLv2 or later
 
 Standalone SANRO storefront assistant for WordPress and WooCommerce.
@@ -50,6 +50,9 @@ This is a development QA build, not a production release. Runtime acceptance is 
 
 = 0.10.52-dev =
 * Apply the widget's 160-character limit to UTF-8 Knowledge Base and product queries while retaining a bounded byte ceiling.
+
+= 0.10.53-dev =
+* Search additional published Knowledge Base pages from the admin picker through a nonce- and capability-gated local endpoint.
 
 = 0.10.41-dev =
 * Places the Conversation Review retention control in the Privacy settings section, without changing its behavior.
