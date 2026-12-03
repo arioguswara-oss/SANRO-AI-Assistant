@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.14-dev — Cycle 39
+- Order snapshots now distinguish a positive WooCommerce refund total as `partially_refunded` without exposing the amount; fully refunded and unknown states keep their existing handling.
+- Localized the partial-refund status in the customer widget and added a synthetic order snapshot case.
+
 ## 0.10.13-dev — Cycle 38
 - Require the explicit `SANRO_AI_GEMINI_NO_COST_VERIFIED` gate in Gemini adapter, admin test and cross-provider router because Gemini requests do not support a hard zero-price cap.
 - Added synthetic tests proving denial before transport without verification and bounded fixture behavior when explicitly verified.

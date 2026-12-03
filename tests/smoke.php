@@ -14,6 +14,7 @@ class WC_Order {
     function get_customer_id(){return $this->uid;}
     function get_status(){return 'completed';}
     function get_date_paid(){return true;}
+    function get_total_refunded(){return '0.00';}
     function is_paid(){return true;}
     function get_id(){return 1;}
 }
@@ -35,6 +36,11 @@ verify(SANRO_AI_Actions::owned_order(2) instanceof WP_Error,'foreign order denie
 $s=SANRO_AI_Actions::owned_order(1);
 verify($s['payment_status']==='payment_recorded'&&$s['shipment']===null,'owned snapshot without invented shipment');
 verify(SANRO_AI_Actions::order_status('processing')==='processing'&&SANRO_AI_Actions::order_status('internal_review')==='unavailable','unknown WooCommerce order statuses are not exposed');
+$partial=new class {
+    function get_id(){return 9;}function get_status(){return 'processing';}function get_total_refunded(){return '25.00';}
+    function get_date_paid(){return true;}function is_paid(){return true;}
+};
+verify(SANRO_AI_Actions::snapshot($partial)['payment_status']==='partially_refunded','positive native refund amount maps to partial-refund status without exposing amount');
 verify(!(new SANRO_AI_OpenRouter('vendor/paid','synthetic'))->test_connection(),'paid model rejected');
 verify(!SANRO_AI_Customer::enabled(),'guest QA off by default');
 verify(SANRO_AI_Customer::matches('081234567890','buyer@example.test','+6281234567890'),'billing phone normalized');

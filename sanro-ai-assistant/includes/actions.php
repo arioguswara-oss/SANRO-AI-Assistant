@@ -87,7 +87,8 @@ final class SANRO_AI_Actions {
     // Minimal snapshot adapted from CAB 0.1.4; no billing data or unverified shipping mapping.
     static function snapshot($order): array {
         $status=self::order_status((string)$order->get_status());
-        $payment=$status==='refunded'?'refunded':($status==='unavailable'?'unavailable':($order->get_date_paid()?'payment_recorded':($order->is_paid()?'paid_status_only':'not_marked_paid')));
+        $refund=method_exists($order,'get_total_refunded')?$order->get_total_refunded():null;
+        $payment=$status==='refunded'?'refunded':($status==='unavailable'?'unavailable':(is_numeric($refund)&&(float)$refund>0?'partially_refunded':($order->get_date_paid()?'payment_recorded':($order->is_paid()?'paid_status_only':'not_marked_paid'))));
         return ['order_id'=>(int)$order->get_id(),'order_status'=>$status,'payment_status'=>$payment,'shipment'=>class_exists('SANRO_AI_Feature_QA')?SANRO_AI_Feature_QA::shipment($order):null,'production_status'=>null];
     }
     static function order_status(string $status): string {

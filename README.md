@@ -139,3 +139,6 @@ Development QA build **V0.10.12-dev** selects a contrasting foreground for accen
 
 ## Current checkpoint — native cycle 38
 Development QA build **V0.10.13-dev** adds an explicit no-cost verification gate to Gemini testing and fallback, with denial-before-transport evidence. Implementation remains **70.95%**; runtime acceptance remains **BLOCKED**. See [Cycle 38 checkpoint](docs/checkpoints/native-cycle-38.md).
+
+## Current checkpoint — native cycle 39
+Development QA build **V0.10.14-dev** reports positive WooCommerce refunds as a partial-refund state without disclosing amounts. Weighted implementation completion is **71.25%**; runtime acceptance remains **BLOCKED**. See [Cycle 39 checkpoint](docs/checkpoints/native-cycle-39.md).
