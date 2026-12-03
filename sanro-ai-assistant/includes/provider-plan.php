@@ -18,6 +18,22 @@ final class SANRO_AI_Provider_Plan {
         } else foreach ($models as $m) $out[]=['provider'=>'openrouter','model'=>$m];
         return array_slice($out,0,2);
     }
+    /** Admin-only read-only preview; never reserves budget or performs a provider request. */
+    static function preview(array $s,string $openrouter_key): array {
+        if (empty($s['provider_test'])) return [];
+        $gemini_allowed=defined('SANRO_AI_CROSS_PROVIDER_QA')&&SANRO_AI_CROSS_PROVIDER_QA===true
+            &&defined('SANRO_AI_GEMINI_KEY')&&SANRO_AI_Gemini::test_ready($s,(string)SANRO_AI_GEMINI_KEY);
+        $openai_allowed=self::openai_ready($s);
+        $steps=[];
+        foreach (self::plan($s,$gemini_allowed,$openai_allowed) as $p) {
+            $is_g=$p['provider']==='gemini'; $is_o=$p['provider']==='openai';
+            $key=$is_g?(string)SANRO_AI_GEMINI_KEY:($is_o?(string)SANRO_AI_OPENAI_KEY:$openrouter_key);
+            $circuit=SANRO_AI_Usage::circuit(($is_g?'gemini:':($is_o?'openai:':'' )).$p['model']);
+            $state=$key===''||preg_match('/[\r\n]/',$key)?'key_missing':(get_transient($circuit)?'circuit_open':'ready');
+            $steps[]=['provider'=>$p['provider'],'model'=>$p['model'],'state'=>$state];
+        }
+        return $steps;
+    }
     static function run(array $s,string $key): string {
         if (empty($s['provider_test'])) return 'provider_denied';
         $g=defined('SANRO_AI_CROSS_PROVIDER_QA')&&SANRO_AI_CROSS_PROVIDER_QA===true&&defined('SANRO_AI_GEMINI_KEY')&&SANRO_AI_Gemini::test_ready($s,(string)SANRO_AI_GEMINI_KEY);

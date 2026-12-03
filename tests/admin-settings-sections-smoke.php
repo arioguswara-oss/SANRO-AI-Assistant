@@ -11,7 +11,7 @@ class SANRO_AI_Knowledge {
 }
 class SANRO_AI_Experience {static function defaults(){return ['language'=>'id','show_faq_buttons'=>true,'retention_days'=>30,'refusal'=>''];}static function clean($v){return [];}static function fields($s,$o){echo '<input name="'.htmlspecialchars($o.'[strict_context]',ENT_QUOTES).'">';}static function label($s,$id,$en){return $id;}}
 class SANRO_AI_Feature_QA {static function public_ai_ready($s){return false;}}
-class SANRO_AI_Provider_Plan {static function openai_ready($s){return false;}}
+class SANRO_AI_Provider_Plan {static function openai_ready($s){return false;}static function preview($s,$key){return [];}}
 class SANRO_AI_Gemini {static function admin_ready($s){return false;}}
 class SANRO_AI_Usage {static function count($p){return 0;}}
 class SANRO_AI_Tracking_Cache {static function limits(){return $GLOBALS['tracking_limits'];}}
@@ -46,6 +46,7 @@ check(str_contains($html,'id="sa-kb-page-search"')&&str_contains($html,'id="sa-k
 check(str_contains($html,'name="sanro_ai_settings_v1[mobile_side_offset]"')&&str_contains($html,'--sa-preview-mobile-side:15px'),'mobile side spacing is configurable and reflected in preview');
 check(substr_count($html,'name="sanro_ai_settings_v1[review_days]"')===1,'retention field is not duplicated');
 check(str_contains($html,'id="sa-setting-qa-provider-order"')&&str_contains($html,'OFF / verifikasi belum lengkap'),'provider selector and default-deny readiness remain visible');
+check(str_contains($html,'Pratinjau urutan provider QA')&&str_contains($html,'tidak mengirim request atau mengambil reservasi budget'),'provider route preview is clearly read-only');
 check(str_contains($html,'Budget cache tracking: <strong>OFF')&&str_contains($html,'tidak membaca pesanan atau memanggil kurir'),'tracking budget state is visible without order reads or external refresh');
 $GLOBALS['tracking_limits']=[2,30];ob_start();SANRO_AI_Settings::page();$readyHtml=ob_get_clean();check(str_contains($readyHtml,'Maksimum 2 reservasi per hari UTC dan 30 per bulan kalender UTC'),'valid tracking limits are displayed as read-only effective caps');
 function array_sort_for_test($values){sort($values);return $values;}

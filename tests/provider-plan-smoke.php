@@ -43,6 +43,8 @@ $settings=['provider_test'=>false,'model'=>'vendor/main:free','fallback_model'=>
 check(SANRO_AI_Provider_Plan::run($settings,'synthetic-key')==='provider_denied'&&$GLOBALS['calls']===[],'provider test gate denies requests');
 $settings['provider_test']=true;
 check(SANRO_AI_Provider_Plan::run($settings,'')==='provider_denied'&&$GLOBALS['calls']===[],'missing key denies requests');
+$reservation_count=$GLOBALS['reserved'];$preview=SANRO_AI_Provider_Plan::preview($settings,'');check(count($preview)===2&&$preview[0]['state']==='key_missing'&&$preview[1]['state']==='key_missing'&&$GLOBALS['calls']===[]&&$GLOBALS['reserved']===$reservation_count,'read-only route preview identifies missing keys without request or reservation');
+$preview=SANRO_AI_Provider_Plan::preview($settings,'synthetic-key');check($preview[0]['state']==='ready'&&$preview[0]['provider']==='openrouter'&&$GLOBALS['reserved']===$reservation_count,'configured preview shows ready route without consuming budget');
 $GLOBALS['outcomes']=[false,true];
 check(SANRO_AI_Provider_Plan::run($settings,'synthetic-key')==='provider_ok','primary failure uses one configured free fallback');
 check($GLOBALS['calls']===['openrouter:vendor/main:free','openrouter:vendor/backup:free']&&$GLOBALS['reserved']===2,'bounded two calls and two reservations');

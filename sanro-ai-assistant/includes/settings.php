@@ -147,6 +147,11 @@ final class SANRO_AI_Settings {
         foreach (array_reverse((array)get_option('sanro_ai_diag',[])) as $event) {
             if (is_array($event) && isset($event['time'],$event['event'])) echo '<p>'.esc_html(gmdate('Y-m-d H:i:s',(int)$event['time']).' UTC — '.$event['event']).'</p>';
         }
+        $router_key=defined('SANRO_AI_OPENROUTER_KEY')?(string)SANRO_AI_OPENROUTER_KEY:'';
+        $route_preview=SANRO_AI_Provider_Plan::preview($s,$router_key);
+        echo '<h3>Pratinjau urutan provider QA</h3><p>Pratinjau baca-saja; tidak mengirim request atau mengambil reservasi budget.</p>';
+        if (!$route_preview) echo '<p>Provider test OFF atau belum ada model yang dapat direncanakan.</p>';
+        else { echo '<ol>';foreach ($route_preview as $step) echo '<li>'.esc_html($step['provider'].' — '.$step['model'].' — '.($step['state']==='ready'?'siap (belum dites)':($step['state']==='circuit_open'?'circuit terbuka':'key tidak tersedia'))).'</li>';echo '</ol>'; }
         echo '</div>';
     }
     static function faqs(): array {

@@ -296,3 +296,7 @@ Development QA build **V0.10.55-dev** makes ambiguous duplicate KB titles abstai
 
 ## Current checkpoint — native cycle 81
 Development QA build **V0.10.56-dev** also treats case and repeated whitespace variants as duplicate KB titles. Weighted implementation completion is **83.00%** (83% rounded); public inference remains OFF and runtime acceptance remains **BLOCKED**. See [Cycle 81 checkpoint](docs/checkpoints/native-cycle-81.md).
+
+
+## Current checkpoint — native cycle 82
+Development QA build **V0.10.57-dev** previews the provider QA route and readiness without sending requests or reserving budget. Weighted implementation completion is **83.30%** (83% rounded); public inference remains OFF and runtime acceptance remains **BLOCKED**. See [Cycle 82 checkpoint](docs/checkpoints/native-cycle-82.md).

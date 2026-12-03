@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.57-dev — Cycle 82
+- Add a read-only admin preview of the selected provider QA route, missing keys and open circuits without requests or budget reservations.
+
 ## 0.10.56-dev — Cycle 81
 - Normalize case and whitespace when comparing candidate Knowledge Base titles so visually equivalent labels abstain before provider reservation.
 
