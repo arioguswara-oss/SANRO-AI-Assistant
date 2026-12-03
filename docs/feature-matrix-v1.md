@@ -1,6 +1,6 @@
 # SANRO AI Assistant V1 feature matrix
 
-Status as of Cycle 34 (2026-12-03). This is an evidence-based implementation estimate, not release acceptance.
+Status as of Cycle 35 (2026-12-03). This is an evidence-based implementation estimate, not release acceptance.
 
 ## Weighting method
 
@@ -9,7 +9,7 @@ Weights express the relative V1 implementation scope and sum to 100. Each row ha
 | V1 scope | Weight | Implementation coverage | Weighted points | State | Runtime acceptance | Evidence / remaining closure |
 |---|---:|---:|---:|---|---|---|
 | Responsive floating widget, launcher, settings and UX | 12 | 82.5% | 9.9 | Partial | Blocked | `widget.php`, `assets/widget.js`, admin preview, optional local browser-language detection for Indonesian/English labels, localized root/launcher/panel/close accessibility names; targeted DOM fixture only. Desktop/mobile browser rendering and Aksita benchmark acceptance are pending. |
-| Admin settings, FAQ/quick actions, WhatsApp handover | 8 | 85% | 6.8 | Partial | Blocked | Sanitized settings, verified phone formatting, same-origin links, local FAQ quick action, setup readiness. WordPress admin/form UX is unverified. |
+| Admin settings, FAQ/quick actions, WhatsApp handover | 8 | 87.5% | 7.0 | Partial | Blocked | Sanitized settings, verified phone formatting, same-origin links, local FAQ quick action, setup readiness, and explicit OpenAI-compatible gate readiness display with no request. WordPress admin/form UX is unverified. |
 | Knowledge Base, FAQs, approved page sources and review queue | 10 | 75% | 7.5 | Partial | Blocked | Bounded approved-page query, lexical matching, title-relevance ranking before top-three limiting, deterministic clear-winner selection and conservative abstention; consented review. Dashboard separates configured IDs from currently published/unprotected page IDs. Real WP content/query behavior remains untested. |
 | Strict business context, AI Router, BYOK, fallback and cost gates | 12 | 45% | 5.4 | Partial | Blocked | OpenRouter/Gemini adapters, bounded fallback/caps/circuits and gated plan exist. OpenAI-compatible adapter is now an optional admin-only synthetic-QA fallback behind explicit provider/model/key/injected-transport/capability/provider-test/no-cost gates. No default transport or customer inference route; provider eligibility and privacy remain unverified. |
 | WooCommerce catalog, variations, stock, price and Studio estimate | 10 | 87.5% | 8.75 | Partial | Blocked | Native search includes visible/search-only products and excludes only exclude-from-search; bounded product/variation queries, plain-text bounded labels/attributes, normalized stock codes, and storefront-origin-only product permalinks. Studio estimate remains read-only. Live catalog, Woo versions, cache behavior and integration acceptance are pending. |
@@ -20,7 +20,7 @@ Weights express the relative V1 implementation scope and sum to 100. Each row ha
 | Install, schema upgrade and HPOS compatibility | 6 | 50% | 3.0 | Partial | Blocked | Activation/admin schema setup and schema readiness gates exist. Install/upgrade, DB driver, HPOS on/off and rollback behavior have no runtime evidence. |
 | Security, privacy, performance and API abuse controls | 6 | 80% | 4.8 | Partial | Blocked | Capability/nonce gates, bounded input/queries, rate and budget caps, atomic tracking deduplication, source grounding, no-store responses, exact-host tracking links, WhatsApp URL/message validation, and capped variation queries. Comprehensive security/performance audit remains due. |
 | Standalone ZIP, installation docs, changelog and release evidence | 4 | 75% | 3.0 | Partial | Blocked | QA ZIP and SHA-256 are built for Cycle 19; install guide and limitations are documented. Final RC package, full audit, runtime acceptance report and rollback evidence remain outstanding. |
-| **Total** | **100** |  | **70.25 / 100** | **Partial** | **Blocked** | Weighted implementation estimate: **70%** rounded (70.25 exact). |
+| **Total** | **100** |  | **70.45 / 100** | **Partial** | **Blocked** | Weighted implementation estimate: **70%** rounded (70.45 exact). |
 
 ## Deliverable status inventory
 
@@ -44,7 +44,7 @@ The weighted rows above are intentionally marked partial when any material part 
 
 ## Acceptance status
 
-- **Implementation completion: 70.25% (70% rounded).** This value comes only from the fixed weights and row estimates above; it is not based on version number or cycle completion.
+- **Implementation completion: 70.45% (70% rounded).** This value comes only from the fixed weights and row estimates above; it is not based on version number or cycle completion.
 - **Runtime acceptance: BLOCKED, 0 runtime gates verified in this environment.** This does not mean every source feature is absent; the runtime-dependent acceptance evidence is unavailable.
 - Public customer AI remains OFF until provider eligibility, privacy and spending protections are verified. No paid fallback, real provider request, external courier request, real customer data, merge or LIVE deployment is authorized.
 - The matrix must be recalculated when implementation evidence changes. Do not mark a row runtime accepted from source-only or stub evidence.

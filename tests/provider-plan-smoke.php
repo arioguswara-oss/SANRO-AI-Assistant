@@ -7,6 +7,8 @@ define('SANRO_AI_GEMINI_KEY','synthetic-gemini-key');
 define('SANRO_AI_OPENAI_QA',true);define('SANRO_AI_OPENAI_NO_COST_VERIFIED',true);define('SANRO_AI_OPENAI_KEY','synthetic-openai-key');define('SANRO_AI_OPENAI_TRANSPORT','synthetic_openai_transport');
 function synthetic_openai_transport($url,$args){return null;}
 $GLOBALS['admin']=false;$GLOBALS['budget']=true;$GLOBALS['outcomes']=[];$GLOBALS['calls']=[];$GLOBALS['transients']=[];$GLOBALS['reserved']=0;
+function get_option($key,$default=false){return $GLOBALS['options'][$key]??$default;}
+function update_option($key,$value,$autoload=null){$GLOBALS['options'][$key]=$value;return true;}
 function current_user_can($cap){return $GLOBALS['admin'];}
 function get_transient($key){return $GLOBALS['transients'][$key]??false;}
 function set_transient($key,$value,$ttl){$GLOBALS['transients'][$key]=$value;}
@@ -31,6 +33,7 @@ final class SANRO_AI_OpenAI_Compatible {
     function test_connection(): bool {$GLOBALS['calls'][]='openai:'.$this->model;return (bool)array_shift($GLOBALS['outcomes']);}
 }
 require __DIR__.'/../sanro-ai-assistant/includes/provider-plan.php';
+require __DIR__.'/../sanro-ai-assistant/includes/actions.php';
 function check($ok,$label){if(!$ok)throw new Exception($label);echo "PASS $label\n";}
 $settings=['provider_test'=>false,'model'=>'vendor/main:free','fallback_model'=>'vendor/backup:free','gemini_model'=>'gemini-test','qa_provider_order'=>'openrouter','ai_daily'=>3,'ai_monthly'=>10];
 check(SANRO_AI_Provider_Plan::run($settings,'synthetic-key')==='provider_denied'&&$GLOBALS['calls']===[],'provider test gate denies requests');
@@ -49,7 +52,12 @@ $GLOBALS['admin']=true;$GLOBALS['outcomes']=[false,true];$GLOBALS['calls']=[];
 check(SANRO_AI_Provider_Plan::run($settings,'synthetic-key')==='gemini_ok'&&$GLOBALS['calls']===['openrouter:vendor/main:free','gemini:gemini-test'],'cross-provider fallback is explicit and bounded');
 $GLOBALS['calls']=[];$GLOBALS['transients']=[];$GLOBALS['outcomes']=[false,true];$settings['qa_provider_order']='openrouter_openai';$settings['openai_model']='synthetic-model';
 check(SANRO_AI_Provider_Plan::run($settings,'synthetic-key')==='openai_ok'&&$GLOBALS['calls']===['openrouter:vendor/main:free','openai:synthetic-model'],'OpenAI-compatible QA follows only explicit bounded fallback plan');
+check(SANRO_AI_Provider_Plan::openai_ready($settings),'admin readiness reflects all configured OpenAI-compatible QA gates');
 $GLOBALS['calls']=[];$GLOBALS['transients']=[];$GLOBALS['outcomes']=[true];$settings['qa_provider_order']='openrouter';
 check(SANRO_AI_Provider_Plan::run($settings,'synthetic-key')==='provider_ok'&&$GLOBALS['calls']===['openrouter:vendor/main:free'],'OpenAI-compatible provider excluded by default');
+$settings['openai_model']='bad model';check(!SANRO_AI_Provider_Plan::openai_ready($settings),'invalid model remains visibly not ready');$settings['openai_model']='synthetic-model';
 $GLOBALS['calls']=[];$GLOBALS['transients']=[];$GLOBALS['admin']=false;$settings['qa_provider_order']='openrouter_openai';$GLOBALS['outcomes']=[true];
 check(SANRO_AI_Provider_Plan::run($settings,'')==='provider_denied'&&$GLOBALS['calls']===[],'OpenAI-compatible route denied without admin capability');
+check(!SANRO_AI_Provider_Plan::openai_ready($settings),'admin readiness remains off without admin capability');
+$GLOBALS['options']=[];SANRO_AI_Actions::diagnostic('openai_ok');
+check(($GLOBALS['options']['sanro_ai_diag'][0]['event']??'')==='openai_ok','OpenAI-compatible success is retained in bounded admin diagnostics');

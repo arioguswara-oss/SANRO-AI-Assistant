@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.10-dev — Cycle 35
+- Show whether the OpenAI-compatible admin synthetic QA gate is ready without making a provider request.
+- Record the OpenAI-compatible successful test event in bounded admin diagnostics; readiness and logging are covered by synthetic tests.
+
 ## 0.10.9-dev — Cycle 34
 - Restrict native catalog product links to the storefront origin; filtered external permalinks are omitted.
 - Normalize WooCommerce order status output to the supported core status set and hide unknown/custom status strings as unavailable.

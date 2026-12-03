@@ -2,6 +2,11 @@
 defined('ABSPATH') || exit;
 final class SANRO_AI_Provider_Plan {
     // Admin-only synthetic QA. Never use Gemini for public fallback.
+    static function openai_ready(array $s): bool {
+        if (empty($s['provider_test'])||!defined('SANRO_AI_OPENAI_QA')||SANRO_AI_OPENAI_QA!==true||!defined('SANRO_AI_OPENAI_NO_COST_VERIFIED')||SANRO_AI_OPENAI_NO_COST_VERIFIED!==true||!defined('SANRO_AI_OPENAI_KEY')||!defined('SANRO_AI_OPENAI_TRANSPORT')||!is_callable(SANRO_AI_OPENAI_TRANSPORT)||!function_exists('current_user_can')||!current_user_can('manage_options')) return false;
+        $key=(string)SANRO_AI_OPENAI_KEY; $model=(string)($s['openai_model']??'');
+        return $key!==''&&!preg_match('/[\r\n]/',$key)&&preg_match('/\A[a-z0-9][a-z0-9._-]{0,79}\z/iD',$model)===1;
+    }
     static function plan(array $s,bool $gemini_allowed,bool $openai_allowed=false): array {
         $models=SANRO_AI_Usage::models($s); $out=[];
         if (($s['qa_provider_order']??'openrouter')==='openrouter_gemini'&&$gemini_allowed&&SANRO_AI_Gemini::valid_model((string)($s['gemini_model']??''))) {
@@ -17,7 +22,7 @@ final class SANRO_AI_Provider_Plan {
         if (empty($s['provider_test'])) return 'provider_denied';
         $g=defined('SANRO_AI_GEMINI_FREE_QA')&&SANRO_AI_GEMINI_FREE_QA===true&&defined('SANRO_AI_CROSS_PROVIDER_QA')&&SANRO_AI_CROSS_PROVIDER_QA===true&&defined('SANRO_AI_GEMINI_KEY')&&current_user_can('manage_options');
         $gkey=$g?(string)SANRO_AI_GEMINI_KEY:''; $g=$g&&$gkey!==''&&!preg_match('/[\r\n]/',$gkey);
-        $o=defined('SANRO_AI_OPENAI_QA')&&SANRO_AI_OPENAI_QA===true&&defined('SANRO_AI_OPENAI_NO_COST_VERIFIED')&&SANRO_AI_OPENAI_NO_COST_VERIFIED===true&&defined('SANRO_AI_OPENAI_KEY')&&defined('SANRO_AI_OPENAI_TRANSPORT')&&is_callable(SANRO_AI_OPENAI_TRANSPORT)&&current_user_can('manage_options')&&!empty($s['provider_test'])&&preg_match('/\A[a-z0-9][a-z0-9._-]{0,79}\z/iD',(string)($s['openai_model']??''));
+        $o=self::openai_ready($s);
         $okey=$o?(string)SANRO_AI_OPENAI_KEY:''; $o=$o&&$okey!==''&&!preg_match('/[\r\n]/',$okey);
         $attempted=false;
         foreach (self::plan($s,$g,$o) as $p) {

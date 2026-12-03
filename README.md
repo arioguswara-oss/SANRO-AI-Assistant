@@ -127,3 +127,6 @@ Development QA build **V0.10.8-dev** ranks approved Knowledge Base matches by ti
 
 ## Current checkpoint — native cycle 34
 Development QA build **V0.10.9-dev** limits product permalinks to the storefront origin and normalizes order statuses to the WooCommerce core allowlist. Weighted implementation completion is **70.25%** (70% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 34 checkpoint](docs/checkpoints/native-cycle-34.md).
+
+## Current checkpoint — native cycle 35
+Development QA build **V0.10.10-dev** shows admin readiness for the gated OpenAI-compatible synthetic QA configuration without sending a request and records successful tests in diagnostics. Weighted implementation completion is **70.45%** (70% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 35 checkpoint](docs/checkpoints/native-cycle-35.md).
