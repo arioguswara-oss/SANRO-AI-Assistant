@@ -1,6 +1,6 @@
 # Native cycle 23 — 2026-12-03
 
-Baseline: verified GitHub `develop` at `32a85fdcb74ccf62f598cf5db73d07a500d2133e`, tree `ac01a007a4d8dcd11a61387cffe4f871f5d3ece6`, matching the local Cycle 22 tree. Cycle plan: five related tasks.
+Baseline: verified GitHub `develop` at `32a85fdcb74ccf62f598cf5db73d07a500d2133e`, tree `ac01a007a4d8dcd11a61387cffe4f871f5d3ece6`, matching the local Cycle 22 tree. Implementation, QA ZIP and checkpoint are on `develop` at `aaacc292b69292dfb86bdafaf016b2e8502b8180`; tree `f445f1eea40c879f044676eb27106efd17c99a26` matches local source commit `0234b533f0222d2ff80957a2e22e10626cbd23fe`. Cycle plan: five related tasks.
 
 ## Completed
 
