@@ -48,6 +48,7 @@ async function main(){
   log.replaceChildren();input.value='Pertanyaan umum';consent.checked=false;fetchResult={ok:false};
   await handlers.get('form:submit')({preventDefault(){}});
   assert.deepEqual(log.children.map(item=>item.textContent),['Informasi sementara tidak tersedia. Hubungi WhatsApp CS.']);
+  handover.checked=true;handlers.get('whatsapp:click')();handlers.get('forget:click')();assert.equal(handover.checked,false);assert.equal(whatsapp.href,'https://wa.me/6281234567890?text=Halo%20CS');assert.equal(stored,'');
   console.log('PASS matched local FAQ remains available when review storage fails or returns no answer');
 }
 main().catch(error=>{console.error(error);process.exitCode=1;});

@@ -85,3 +85,6 @@ Development QA build **V0.9.5-dev** corrects admin preview parity between mobile
 
 ## Current checkpoint — native cycle 20
 Development QA build **V0.9.6-dev** supports an unchecked-by-default, FAQ-only summary for WhatsApp handover after separate consent. Free-text chat and order details are excluded. Weighted implementation completion is **63.4%**; runtime acceptance remains **BLOCKED**. See [Cycle 20 checkpoint](docs/checkpoints/native-cycle-20.md) for evidence, package SHA-256 and remaining blockers.
+
+## Current checkpoint — native cycle 21
+Development QA build **V0.9.7-dev** now clears WhatsApp summary consent and restores the original URL when local FAQ history is erased. Weighted implementation completion is **63.8%** (64% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 21 checkpoint](docs/checkpoints/native-cycle-21.md).

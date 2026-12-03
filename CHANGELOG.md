@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.7-dev — Cycle 21
+- Clearing local FAQ history also withdraws WhatsApp summary consent and restores the original handover URL.
+
 ## 0.9.6-dev — Cycle 20
 - Added opt-in WhatsApp handover summary containing only the public FAQs viewed in the current tab session.
 - Summary requires a separate unchecked-by-default consent; free-text chat and order details are never included.
