@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.36-dev — Cycle 61
+- Enforce tracking monthly budgets on UTC calendar-month boundaries with atomic rate reservations.
+
 ## 0.10.35-dev — Cycle 60
 - Require one normally completed Gemini model candidate and one bounded non-thought part for grounded synthetic QA.
 

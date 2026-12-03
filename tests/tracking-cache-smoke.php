@@ -11,7 +11,7 @@ function get_transient($key){return $GLOBALS['transients'][$key]??false;}
 function set_transient($key,$value,$ttl){$GLOBALS['transients'][$key]=$value;$GLOBALS['last_ttl']=$ttl;$GLOBALS['ttls'][$key]=$ttl;return true;}
 class SANRO_AI_Schema {static function ready(){return $GLOBALS['schema_ready'];}}
 class SANRO_AI_Settings {static function get(){return $GLOBALS['settings'];}}
-class SANRO_AI_Actions {static function rate($bucket,$subject,$limit,$window){$key=$bucket.':'.$window;$GLOBALS['budgets'][$key]=($GLOBALS['budgets'][$key]??0)+1;return $GLOBALS['budgets'][$key]<=$limit;}}
+class SANRO_AI_Actions {static function rate($bucket,$subject,$limit,$window){$key=$bucket.':'.$window;$GLOBALS['budgets'][$key]=($GLOBALS['budgets'][$key]??0)+1;return $GLOBALS['budgets'][$key]<=$limit;}static function rate_month($bucket,$subject,$limit){$key=$bucket.':calendar-month';$GLOBALS['budgets'][$key]=($GLOBALS['budgets'][$key]??0)+1;return $GLOBALS['budgets'][$key]<=$limit;}}
 class DB {public $options='wp_options';function prepare($sql,...$args){return [$sql,$args];}function query($prepared){[$sql,$args]=$prepared;if(str_starts_with($sql,'DELETE FROM wp_options')){[$name,$value]=$args;if(($GLOBALS['options'][$name]??null)===$value){unset($GLOBALS['options'][$name]);return 1;}return 0;}return false;}}
 $wpdb=new DB();require __DIR__.'/../sanro-ai-assistant/includes/feature-qa.php';require __DIR__.'/../sanro-ai-assistant/includes/tracking-link.php';require __DIR__.'/../sanro-ai-assistant/includes/tracking-cache.php';
 class OrderFixture {function __construct(private $id){}function get_id(){return $this->id;}function get_meta($key,$single){return $GLOBALS['metadata'][$key]??null;}}

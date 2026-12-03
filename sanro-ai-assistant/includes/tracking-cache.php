@@ -72,7 +72,7 @@ final class SANRO_AI_Tracking_Cache {
             if (!add_option($name,$value,'','no')) return null;
         }
         $allowed=SANRO_AI_Actions::rate('tracking-daily','all',$limits[0],86400)
-            &&SANRO_AI_Actions::rate('tracking-monthly','all',$limits[1],30*86400)
+            &&SANRO_AI_Actions::rate_month('tracking-monthly','all',$limits[1])
             &&SANRO_AI_Actions::rate('tracking-order',$key,3,3600);
         if (!$allowed) { self::release($key,$value); return null; }
         return ['key'=>$key,'lease'=>$value];
