@@ -63,10 +63,20 @@
   const owned=root.querySelector('.sa-owned');
   if(owned&&cfg.owned&&cfg.session){
     const box=document.createElement('form');box.hidden=true;box.className='sa-form';
-    const id=document.createElement('input');id.placeholder=t('Nomor pesanan','Order number');id.setAttribute('aria-label',t('Nomor pesanan akun','Account order number'));id.inputMode='numeric';id.maxLength=16;id.required=true;id.autocomplete='off';box.append(id);
+    const id=document.createElement('input');id.placeholder=t('Nomor pesanan','Order number');id.setAttribute('aria-label',t('Nomor pesanan akun; pilih dari lima pesanan terbaru atau masukkan nomor','Account order number; choose from the five latest orders or enter a number'));id.inputMode='numeric';id.maxLength=16;id.required=true;id.autocomplete='off';
+    const suggestions=document.createElement('datalist');suggestions.id='sa-owned-order-suggestions';id.setAttribute('list',suggestions.id);box.append(id,suggestions);
     const go=document.createElement('button');go.type='submit';go.textContent=t('Cek','Check');box.append(go);form.before(box);
     let pending=false;
-    owned.addEventListener('click',()=>{if(!pending){box.hidden=!box.hidden;id.value='';if(!box.hidden)id.focus();}});
+    owned.addEventListener('click',async()=>{if(pending)return;box.hidden=!box.hidden;id.value='';suggestions.replaceChildren();if(box.hidden)return;if(!cfg.ownedList){id.focus();return;}pending=true;go.disabled=true;
+      const c=new AbortController(),timer=setTimeout(()=>c.abort(),12000);
+      try{const session=new URL(cfg.session,location.href),endpoint=new URL(cfg.ownedList,location.href);if(session.origin!==location.origin||endpoint.origin!==location.origin)throw Error('origin');
+        const n=await fetch(session,{method:'POST',credentials:'same-origin',cache:'no-store',body:new URLSearchParams({action:'sanro_ai_session'}),signal:c.signal});if(!n.ok)throw Error('session');const token=await n.json();if(!token.success||typeof token.data?.nonce!=='string')throw Error('session');
+        const r=await fetch(endpoint,{method:'POST',credentials:'same-origin',cache:'no-store',headers:{'Content-Type':'application/json','X-WP-Nonce':token.data.nonce},body:'{}',signal:c.signal});if(!r.ok)throw Error('orders');const data=await r.json();if(!Array.isArray(data.orders))throw Error('orders');
+        data.orders.slice(0,5).forEach(order=>{if(!/^[1-9][0-9]{0,15}$/.test(String(order?.order_id||'')))return;const option=document.createElement('option');option.value=String(order.order_id);option.label='#'+option.value+' — '+String(order.order_status||'');suggestions.append(option);});
+        if(suggestions.children.length)say(t('Pilih salah satu dari lima pesanan terbaru atau masukkan nomor pesanan Anda.','Choose one of your five latest orders or enter your order number.'));
+        else say(t('Tidak ada pesanan terbaru untuk ditampilkan. Anda tetap dapat memasukkan nomor pesanan sendiri.','No recent orders to show. You can still enter your order number.'));
+      }catch(_){say(t('Daftar pesanan terbaru tidak tersedia. Anda tetap dapat memasukkan nomor pesanan sendiri.','Recent orders are unavailable. You can still enter your order number.'));}
+      finally{clearTimeout(timer);pending=false;go.disabled=false;id.focus();}});
     box.addEventListener('submit',async e=>{e.preventDefault();if(pending||!(/^[1-9][0-9]{0,15}$/).test(id.value.trim()))return;pending=true;go.disabled=true;
       const c=new AbortController(),timer=setTimeout(()=>c.abort(),12000),order_id=id.value.trim();id.value='';
       try{const session=new URL(cfg.session,location.href),endpoint=new URL(cfg.owned,location.href);if(session.origin!==location.origin||endpoint.origin!==location.origin)throw Error('origin');

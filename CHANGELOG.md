@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.18-dev — Cycle 43
+- Add a same-origin, nonce-protected list of up to five recent logged-in customer orders through WooCommerce CRUD queries, with customer ownership rechecked and only order ID/status fields returned.
+- Add accessible datalist suggestions while preserving manual order-number lookup when the list is empty or unavailable.
+
 ## 0.10.17-dev — Cycle 42
 - Require per-question public-AI consent before the gated Knowledge Base title ranker can run; show scope disclosure only when provider/privacy/no-cost gates are satisfied.
 - Reset consent after the request and verify unconsented ambiguity does not call the ranker.

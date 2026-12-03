@@ -150,4 +150,7 @@ Development QA build **V0.10.15-dev** shows Gemini synthetic-QA readiness in adm
 Development QA build **V0.10.16-dev** synchronizes the standalone plugin readme and current QA/provider gates inside the installable ZIP. Weighted implementation completion is **71.65%**; runtime acceptance remains **BLOCKED**. See [Cycle 41 checkpoint](docs/checkpoints/native-cycle-41.md).
 
 ## Current checkpoint — native cycle 42
-Development QA build **V0.10.17-dev** requires per-question consent before the gated AI ranker processes matched keywords and public page titles. Weighted implementation completion is **71.85%** (72% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 42 checkpoint](docs/checkpoints/native-cycle-42.md).
+Development QA build **V0.10.17-dev** requires per-question consent before the gated AI ranker processes matched keywords and public page titles. Weighted implementation completion was **71.85%** (72% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 42 checkpoint](docs/checkpoints/native-cycle-42.md).
+
+## Current checkpoint — native cycle 43
+Development QA build **V0.10.18-dev** offers signed-in customers a bounded list of their five latest orders, with WooCommerce customer ownership checked server-side and manual order lookup preserved. Weighted implementation completion is **72.45%** (72% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 43 checkpoint](docs/checkpoints/native-cycle-43.md).

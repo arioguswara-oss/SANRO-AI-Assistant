@@ -18,7 +18,9 @@ final class SANRO_AI_Customer_Session {
     }
     static function routes(): void {
         register_rest_route(SANRO_AI_Actions::NS,'/order/owned',['methods'=>'POST','permission_callback'=>[self::class,'gate'],'callback'=>[self::class,'lookup']]);
+        register_rest_route(SANRO_AI_Actions::NS,'/orders/owned',['methods'=>'POST','permission_callback'=>[self::class,'gate'],'callback'=>[self::class,'recent']]);
     }
+    static function recent($req) { return SANRO_AI_Actions::owned_recent_orders(); }
     static function lookup($req) {
         $b=$req->get_json_params(); $id=is_array($b)?($b['order_id']??null):null;
         if (!is_string($id)||!preg_match('/\A[1-9][0-9]{0,15}\z/D',$id)) return SANRO_AI_Actions::denied();

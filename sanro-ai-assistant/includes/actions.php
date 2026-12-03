@@ -83,13 +83,30 @@ final class SANRO_AI_Actions {
         if (!$order||!is_a($order,'WC_Order')||$order->get_type()!=='shop_order'||(int)$order->get_customer_id()!==$uid) return self::denied();
         return self::snapshot($order);
     }
+    // HPOS-compatible discovery for the signed-in customer; expose only IDs and normalized states.
+    static function owned_recent_orders(): array {
+        $uid=(int)get_current_user_id();
+        if (!$uid||!function_exists('wc_get_orders')) return ['orders'=>[]];
+        $orders=wc_get_orders(['customer_id'=>$uid,'limit'=>5,'orderby'=>'date','order'=>'DESC','return'=>'objects']);
+        $out=[];
+        foreach ((array)$orders as $order) {
+            if (!is_a($order,'WC_Order')||$order->get_type()!=='shop_order'||(int)$order->get_customer_id()!==$uid) continue;
+            $status=self::order_status((string)$order->get_status());
+            $payment=self::payment_status($order,$status);
+            $out[]=['order_id'=>(int)$order->get_id(),'order_status'=>$status,'payment_status'=>$payment];
+            if (count($out)>=5) break;
+        }
+        return ['orders'=>$out];
+    }
     static function denied() { return new WP_Error('sanro_denied','Akses tidak tersedia.',['status'=>403]); }
     // Minimal snapshot adapted from CAB 0.1.4; no billing data or unverified shipping mapping.
     static function snapshot($order): array {
         $status=self::order_status((string)$order->get_status());
+        return ['order_id'=>(int)$order->get_id(),'order_status'=>$status,'payment_status'=>self::payment_status($order,$status),'shipment'=>class_exists('SANRO_AI_Feature_QA')?SANRO_AI_Feature_QA::shipment($order):null,'production_status'=>null];
+    }
+    static function payment_status($order,string $status): string {
         $refund=method_exists($order,'get_total_refunded')?$order->get_total_refunded():null;
-        $payment=$status==='refunded'?'refunded':($status==='unavailable'?'unavailable':(is_numeric($refund)&&(float)$refund>0?'partially_refunded':($order->get_date_paid()?'payment_recorded':($order->is_paid()?'paid_status_only':'not_marked_paid'))));
-        return ['order_id'=>(int)$order->get_id(),'order_status'=>$status,'payment_status'=>$payment,'shipment'=>class_exists('SANRO_AI_Feature_QA')?SANRO_AI_Feature_QA::shipment($order):null,'production_status'=>null];
+        return $status==='refunded'?'refunded':($status==='unavailable'?'unavailable':(is_numeric($refund)&&(float)$refund>0?'partially_refunded':($order->get_date_paid()?'payment_recorded':($order->is_paid()?'paid_status_only':'not_marked_paid'))));
     }
     static function order_status(string $status): string {
         return in_array($status,['pending','processing','on-hold','completed','cancelled','refunded','failed','checkout-draft'],true)?$status:'unavailable';

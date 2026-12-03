@@ -7,6 +7,7 @@ function absint($v){return abs((int)$v);}
 function sanitize_hex_color($v){return is_string($v)&&preg_match('/\A#(?:[a-f0-9]{3}|[a-f0-9]{6})\z/i',$v)?$v:'';}
 function get_current_user_id(){return 7;}
 function wc_get_order($id){return $id===1?new WC_Order(7):new WC_Order(8);}
+function wc_get_orders($args){$GLOBALS['owned_order_query']=$args;return [new WC_Order(7),new WC_Order(8)];}
 class WC_Order {
     private int $uid;
     function __construct(int $uid){$this->uid=$uid;}
@@ -35,6 +36,8 @@ verify(SANRO_AI_Actions::registry()['order_status']['public']===false,'order int
 verify(SANRO_AI_Actions::owned_order(2) instanceof WP_Error,'foreign order denied');
 $s=SANRO_AI_Actions::owned_order(1);
 verify($s['payment_status']==='payment_recorded'&&$s['shipment']===null,'owned snapshot without invented shipment');
+verify(SANRO_AI_Actions::owned_recent_orders()===['orders'=>[['order_id'=>1,'order_status'=>'completed','payment_status'=>'payment_recorded']]],'recent-order discovery returns only orders owned by the current customer');
+verify($GLOBALS['owned_order_query']['customer_id']===7&&$GLOBALS['owned_order_query']['limit']===5&&$GLOBALS['owned_order_query']['return']==='objects','recent-order query is customer-filtered and capped at five WooCommerce objects');
 verify(SANRO_AI_Actions::order_status('processing')==='processing'&&SANRO_AI_Actions::order_status('internal_review')==='unavailable','unknown WooCommerce order statuses are not exposed');
 $partial=new class {
     function get_id(){return 9;}function get_status(){return 'processing';}function get_total_refunded(){return '25.00';}
