@@ -34,6 +34,7 @@ final class SANRO_AI_Usage {
             && self::reserve_period('month',max(1,min(100,(int)($s['ai_monthly']??30))));
     }
     static function count(string $period): int {
+        if (class_exists('SANRO_AI_Schema')&&!SANRO_AI_Schema::ready()) return 0;
         global $wpdb;
         [$key]=self::bucket($period); $table=SANRO_AI_Actions::table();
         return (int)$wpdb->get_var($wpdb->prepare("SELECT attempts FROM $table WHERE digest=%s",$key));

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.22-dev — Cycle 47
+- Guard AI usage counts and aggregate analytics reads/writes while the plugin schema is unready; admin screens now show zero without querying missing tables.
+- Add a synthetic schema-readiness fixture and CI smoke step.
+
 ## 0.10.21-dev — Cycle 46
 - Run privacy cleanup when the settings option is saved with zero conversation retention, instead of waiting for WP-Cron or the review screen to be opened.
 - Preserve the shared cleanup path for conversation, manual review, expired OTP and expired rate-limit rows.

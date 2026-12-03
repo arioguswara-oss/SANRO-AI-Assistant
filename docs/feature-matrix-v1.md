@@ -1,6 +1,6 @@
 # SANRO AI Assistant V1 feature matrix
 
-Status as of Cycle 46 (2026-12-03). This is an evidence-based implementation estimate, not release acceptance.
+Status as of Cycle 47 (2026-12-03). This is an evidence-based implementation estimate, not release acceptance.
 
 ## Weighting method
 
@@ -9,7 +9,7 @@ Weights express the relative V1 implementation scope and sum to 100. Each row ha
 | V1 scope | Weight | Implementation coverage | Weighted points | State | Runtime acceptance | Evidence / remaining closure |
 |---|---:|---:|---:|---|---|---|
 | Responsive floating widget, launcher, settings and UX | 12 | 85% | 10.2 | Partial | Blocked | `widget.php`, `assets/widget.js`, contrast-aware foreground for accent-colored controls, optional local browser-language detection for Indonesian/English labels, localized accessibility names and targeted DOM fixtures. Desktop/mobile browser rendering and Aksita benchmark acceptance are pending. |
-| Admin settings, FAQ/quick actions, WhatsApp handover | 8 | 95% | 7.6 | Partial | Blocked | Sanitized settings, verified phone formatting, same-origin links, local FAQ quick action, setup readiness, OpenAI and Gemini gate readiness displays without requests, contrast-aware widget preview and escaped local Knowledge Base source preview. WordPress admin/form UX remains runtime-unverified. |
+| Admin settings, FAQ/quick actions, WhatsApp handover | 8 | 96.25% | 7.7 | Partial | Blocked | Sanitized settings, verified phone formatting, same-origin links, local FAQ quick action, setup readiness, OpenAI/Gemini readiness displays without requests, contrast-aware widget preview, escaped local KB source preview, and zero-safe usage/analytics while schema is unavailable. WordPress admin/form UX remains runtime-unverified. |
 | Knowledge Base, FAQs, approved page sources and review queue | 10 | 85% | 8.5 | Partial | Blocked | Bounded approved-page query; up to 12,000 characters per source are searched internally and the query-relevant sentence is returned as the bounded excerpt. Internal search context is removed from responses/provider inputs; filtered permalink origin is rechecked. Admin can preview available pages locally. Lexical matching, title ranking, abstention, consented review and source readiness are covered synthetically. Real WP behavior remains untested. |
 | Strict business context, AI Router, BYOK, fallback and cost gates | 12 | 45% | 5.4 | Partial | Blocked | OpenRouter/Gemini adapters, bounded fallback/caps/circuits and gated plan exist. OpenAI-compatible adapter is admin-only synthetic QA behind explicit gates. Gemini now also requires explicit `GEMINI_NO_COST_VERIFIED` because its API has no hard price cap. Public KB title ranking requires separate privacy/no-cost verification constants, public-QA opt-in, free model, valid key, widget enabled and HTTPS; all verification constants remain unset. Public answers remain limited/grounded and runtime/provider eligibility is unverified. |
 | WooCommerce catalog, variations, stock, price and Studio estimate | 10 | 87.5% | 8.75 | Partial | Blocked | Native search includes visible/search-only products and excludes only exclude-from-search; bounded product/variation queries, plain-text bounded labels/attributes, normalized stock codes, and storefront-origin-only product permalinks. Studio estimate remains read-only. Live catalog, Woo versions, cache behavior and integration acceptance are pending. |
@@ -17,10 +17,10 @@ Weights express the relative V1 implementation scope and sum to 100. Each row ha
 | Shipment metadata, tracking link/history and external tracking | 8 | 60% | 4.8 | Partial | Blocked | Configurable metadata QA and exact-host HTTPS links; added local normalized status/history cache, expiring atomic refresh lease, 90-day delivered-state persistence, and default-deny QA rate/budget guards. No AgenWebsite mapping or courier/API connector is enabled. |
 | Conversation consent, retention, review and analytics | 8 | 95% | 7.6 | Partial | Blocked | Per-turn review consent, separate per-question external AI source-ranking consent, bounded retention, cleanup on schedule/read, and an option-update hook that purges conversation/manual-review rows when retention is saved as zero. Review UI, aggregate no-raw-text metrics, opt-in FAQ-only WhatsApp summary and consent withdrawal/reset are implemented. DB/runtime deletion/privacy acceptance remain pending. |
 | One-site license foundation | 4 | 25% | 1.0 | Partial | Blocked | Local site identity and admin status only. License server, issuance, migration, outage and commercial policy require Owner decisions. |
-| Install, schema upgrade and HPOS compatibility | 6 | 50% | 3.0 | Partial | Blocked | Activation/admin schema setup and schema readiness gates exist. Install/upgrade, DB driver, HPOS on/off and rollback behavior have no runtime evidence. |
+| Install, schema upgrade and HPOS compatibility | 6 | 52.5% | 3.15 | Partial | Blocked | Activation/admin schema setup and schema readiness gates exist; Usage/Analytics avoid missing-table access until the schema verifies. Install/upgrade, DB driver, HPOS on/off and rollback behavior have no runtime evidence. |
 | Security, privacy, performance and API abuse controls | 6 | 85% | 5.1 | Partial | Blocked | Capability/nonce gates, bounded input/queries, same-origin KB source links, retention-triggered data purge, rate and budget caps, atomic tracking deduplication, source grounding, no-store responses, exact-host tracking links, WhatsApp URL/message validation, and capped variation queries. Comprehensive security/performance audit remains due. |
 | Standalone ZIP, installation docs, changelog and release evidence | 4 | 80% | 3.2 | Partial | Blocked | Current standalone plugin readme stable tag, QA gate warnings and recent changelog now match the versioned ZIP; SHA-256, install guide and limits are documented. Final RC package, full audit, runtime report and rollback evidence remain outstanding. |
-| **Total** | **100** |  | **74.15 / 100** | **Partial** | **Blocked** | Weighted implementation estimate: **74%** rounded (74.15 exact). |
+| **Total** | **100** |  | **74.40 / 100** | **Partial** | **Blocked** | Weighted implementation estimate: **74%** rounded (74.40 exact). |
 
 ## Deliverable status inventory
 
@@ -44,7 +44,7 @@ The weighted rows above are intentionally marked partial when any material part 
 
 ## Acceptance status
 
-- **Implementation completion: 74.15% (74% rounded).** This value comes only from the fixed weights and row estimates above; it is not based on version number or cycle completion.
+- **Implementation completion: 74.40% (74% rounded).** This value comes only from the fixed weights and row estimates above; it is not based on version number or cycle completion.
 - **Runtime acceptance: BLOCKED, 0 runtime gates verified in this environment.** This does not mean every source feature is absent; the runtime-dependent acceptance evidence is unavailable.
 - Public customer AI remains OFF until provider eligibility, privacy and spending protections are verified. No paid fallback, real provider request, external courier request, real customer data, merge or LIVE deployment is authorized.
 - Public KB AI source ranking additionally requires explicit per-question consent. Existing conversation-review consent is not reused as provider-sharing consent; targeted synthetic tests verify denial without consent and consent reset after the request.

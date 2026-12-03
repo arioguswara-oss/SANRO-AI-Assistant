@@ -162,4 +162,7 @@ Development QA build **V0.10.19-dev** searches bounded approved-page context bey
 Development QA build **V0.10.20-dev** adds an escaped local preview of active Knowledge Base sources and rechecks that filtered permalinks remain on the storefront origin. Weighted implementation completion was **73.80%** (74% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 45 checkpoint](docs/checkpoints/native-cycle-45.md).
 
 ## Current checkpoint — native cycle 46
-Development QA build **V0.10.21-dev** triggers retention cleanup when zero-retention settings are saved, without waiting for cron or the review page. Weighted implementation completion is **74.15%** (74% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 46 checkpoint](docs/checkpoints/native-cycle-46.md).
+Development QA build **V0.10.21-dev** triggers retention cleanup when zero-retention settings are saved, without waiting for cron or the review page. Weighted implementation completion was **74.15%** (74% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 46 checkpoint](docs/checkpoints/native-cycle-46.md).
+
+## Current checkpoint — native cycle 47
+Development QA build **V0.10.22-dev** keeps usage and analytics screens database-safe while schema readiness is blocked. Weighted implementation completion is **74.40%** (74% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 47 checkpoint](docs/checkpoints/native-cycle-47.md).
