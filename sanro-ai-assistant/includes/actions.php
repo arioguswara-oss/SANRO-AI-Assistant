@@ -36,6 +36,7 @@ final class SANRO_AI_Actions {
     static function registry(): array {
         return [
             'product_search'=>['description'=>'Search public catalog','schema'=>['query'=>'string'],'handler'=>[self::class,'products'],'public'=>true],
+            'studio_estimate'=>['description'=>'Read-only custom print tariff estimate','schema'=>['product_id'=>'integer','size'=>'string','front'=>'nullable category','back'=>'nullable category','quantity'=>'integer'],'handler'=>[SANRO_AI_Catalog::class,'estimate'],'public'=>true],
             'order_status'=>['description'=>'Read owned order','schema'=>['order_id'=>'integer'],'handler'=>[self::class,'owned_order'],'public'=>false],
         ];
     }
@@ -64,7 +65,9 @@ final class SANRO_AI_Actions {
         foreach ((new WP_Query($args))->posts as $id) {
             $p=wc_get_product($id);
             if (!$p||$p->get_status()!=='publish'||$p->get_catalog_visibility()!=='visible'||get_post_field('post_password',$id)!=='') continue;
-            $result[]=['name'=>$p->get_name(),'price'=>html_entity_decode(wp_strip_all_tags($p->get_price_html()),ENT_QUOTES,'UTF-8'),'stock'=>$p->get_stock_status(),'url'=>$p->get_permalink()];
+            $price=SANRO_AI_Catalog::price($p);
+            $result[]=['product_id'=>(int)$id,'name'=>$p->get_name(),'stock'=>$p->get_stock_status(),'url'=>$p->get_permalink(),
+                'variations'=>$price['price_type']==='woocommerce'?SANRO_AI_Catalog::variations($p):[]]+$price;
         }
         return ['products'=>$result];
     }

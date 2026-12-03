@@ -36,3 +36,6 @@ Native development cycle 01 candidate: [checkpoint](docs/checkpoints/native-cycl
 
 ## Current checkpoint — native cycle 02
 Development candidate V0.2.0-dev: gated customer OTP flow and approved WordPress page lookup, with widget integration. See [checkpoint](docs/checkpoints/native-cycle-02.md). Guest QA requires explicit server constant and HTTPS; do not enable before schema installation and QA. No release or production authorization.
+
+## Current checkpoint — native cycle 03
+V0.3.0-dev adds Studio-aware catalog prices, bounded regular variation output and native tariff estimate endpoint. See [cycle 03](docs/checkpoints/native-cycle-03.md). No production release.
