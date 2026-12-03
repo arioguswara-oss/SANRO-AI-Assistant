@@ -1,0 +1,29 @@
+<?php
+// Synthetic approved-page fixtures; no WordPress runtime or database.
+define('ABSPATH',__DIR__);
+$GLOBALS['settings']=['kb_pages'=>''];$GLOBALS['approved']=[];$GLOBALS['posts']=[];$GLOBALS['query']=null;
+final class SANRO_AI_Settings {static function get(): array {return $GLOBALS['settings'];}static function faqs(): array {return [];}}
+final class SANRO_AI_Knowledge_URL {static function approved(): array {return $GLOBALS['approved'];}}
+function absint($value){return abs((int)$value);}
+function get_posts($query){$GLOBALS['query']=$query;return $GLOBALS['posts'];}
+function strip_shortcodes($content){return preg_replace('/\[[^]]*\]/','',$content);}
+function wp_strip_all_tags($content,$remove_breaks=false){return strip_tags($content);}
+function wp_trim_words($text,$count,$more){return $text;}
+function get_permalink($id){return 'https://shop.example/page-'.$id;}
+require __DIR__.'/../sanro-ai-assistant/includes/knowledge.php';
+function check($ok,$label){if(!$ok)throw new Exception($label);echo "PASS $label\n";}
+check(SANRO_AI_Knowledge::sources()===[]&&$GLOBALS['query']===null,'empty allowlist does not query all posts');
+$GLOBALS['settings']['kb_pages']='2,2,3';$GLOBALS['approved']=[3,4,2];
+$GLOBALS['posts']=[
+    (object)['ID'=>2,'post_type'=>'page','post_status'=>'publish','post_password'=>'','post_title'=>'Approved first','post_content'=>'<p>First [shortcode] approved source.</p>'],
+    (object)['ID'=>3,'post_type'=>'page','post_status'=>'private','post_password'=>'','post_title'=>'Private page','post_content'=>'Private source.'],
+    (object)['ID'=>4,'post_type'=>'attachment','post_status'=>'publish','post_password'=>'','post_title'=>'Attachment','post_content'=>'Not a page.'],
+    (object)['ID'=>5,'post_type'=>'page','post_status'=>'publish','post_password'=>'locked','post_title'=>'Password page','post_content'=>'Locked source.'],
+];
+$sources=SANRO_AI_Knowledge::sources();
+check($GLOBALS['query']['post__in']===[2,3,4]&&$GLOBALS['query']['orderby']==='post__in','deduplicated IDs queried in allowlist order');
+check($GLOBALS['query']['posts_per_page']===3&&$GLOBALS['query']['no_found_rows']===true&&$GLOBALS['query']['has_password']===false,'bounded query skips unnecessary count and password pages');
+check(count($sources)===1&&$sources[0]['title']==='Approved first'&&$sources[0]['source']==='https://shop.example/page-2','only public approved page becomes a source');
+check($sources[0]['answer']==='First  approved source.','shortcodes and markup stripped from excerpt');
+$GLOBALS['settings']['kb_pages']=implode(',',range(1,80));$GLOBALS['approved']=range(31,60);$GLOBALS['posts']=[];
+SANRO_AI_Knowledge::sources();check(count($GLOBALS['query']['post__in'])===60&&$GLOBALS['query']['posts_per_page']===60,'approved page limit remains 60');

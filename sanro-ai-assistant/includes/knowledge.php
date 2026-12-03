@@ -23,20 +23,25 @@ final class SANRO_AI_Knowledge {
         if (($body['review_consent']??false)===true) $result['review_saved']=SANRO_AI_Conversation::record($q,$result,true);
         return $result;
     }
+    static function sources(): array {
+        $ids=array_slice(array_values(array_unique(array_merge(self::ids(SANRO_AI_Settings::get()['kb_pages']),SANRO_AI_Knowledge_URL::approved()))),0,60);
+        if (!$ids) return [];
+        $posts=get_posts(['post_type'=>'page','post_status'=>'publish','post__in'=>$ids,'posts_per_page'=>count($ids),'orderby'=>'post__in','has_password'=>false,'no_found_rows'=>true,'suppress_filters'=>true,'update_post_meta_cache'=>false,'update_post_term_cache'=>false]);
+        $sources=[];
+        foreach ((array)$posts as $p) {
+            if (!$p||!isset($p->ID)||($p->post_type??null)!=='page'||($p->post_status??null)!=='publish'||($p->post_password??'')!=='') continue;
+            $id=(int)$p->ID;$plain=trim(wp_strip_all_tags(strip_shortcodes((string)$p->post_content),true));
+            if ($plain==='') continue;
+            $sources[]=['answer'=>wp_trim_words($plain,100,'…'),'source'=>get_permalink($id),'title'=>(string)$p->post_title];
+        }
+        return $sources;
+    }
     static function answer(string $q): array {
         foreach (SANRO_AI_Settings::faqs() as $f) {
             if (self::normalize($f['q'])===self::normalize($q)) { SANRO_AI_Metrics::record('faq_hit'); return ['answer'=>$f['a'],'source'=>null]; }
         }
-        $sources=[];
-        foreach (array_slice(array_unique(array_merge(self::ids(SANRO_AI_Settings::get()['kb_pages']),SANRO_AI_Knowledge_URL::approved())),0,60) as $id) {
-            $p=get_post($id);
-            if (!$p||$p->post_type!=='page'||$p->post_status!=='publish'||$p->post_password!=='') continue;
-            $plain=trim(wp_strip_all_tags(strip_shortcodes($p->post_content),true));
-            if ($plain==='') continue;
-            $source=['answer'=>wp_trim_words($plain,100,'…'),'source'=>get_permalink($id),'title'=>$p->post_title];
-            if (self::normalize($q)===self::normalize($p->post_title)) { SANRO_AI_Metrics::record('page_hit'); return $source; }
-            $sources[]=$source;
-        }
+        $sources=self::sources();
+        foreach ($sources as $source) if (self::normalize($q)===self::normalize($source['title'])) { SANRO_AI_Metrics::record('page_hit'); return $source; }
         $answer=SANRO_AI_Response::resolve($q,$sources);
         if ($answer!==null) { SANRO_AI_Metrics::record('page_hit'); return $answer; }
         $ranker=SANRO_AI_Feature_QA::ranker(SANRO_AI_Settings::get());

@@ -10,7 +10,9 @@
     stage.style.setProperty('--sa-preview-color',/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(color)?color:'#1a1a1a');
     stage.style.setProperty('--sa-preview-size',bounded('size',40,72,50)+'px');
     stage.style.setProperty('--sa-preview-radius',bounded('radius',0,36,14)+'px');
-    stage.style.setProperty('--sa-preview-offset',bounded(stage.dataset.viewport==='mobile'?'mobile_offset':'offset',8,150,15)+'px');
+    const desktopOffset=bounded('offset',8,80,15),mobileOffset=bounded('mobile_offset',8,150,15);
+    stage.style.setProperty('--sa-preview-mobile',mobileOffset+'px');
+    stage.style.setProperty('--sa-preview-offset',(stage.dataset.viewport==='mobile'?mobileOffset:desktopOffset)+'px');
     widget.classList.toggle('sa-left',field('side')?.value==='left');
     widget.classList.toggle('sa-right',field('side')?.value!=='left');
     const name=field('name')?.value?.trim();

@@ -69,3 +69,6 @@ Development candidate **V0.9.2-dev** adds privacy-constrained OpenRouter synthet
 
 ## Current checkpoint — native cycle 15
 Widget FAQ answers remain available when consent/review storage fails, and browser session history stores short fingerprints instead of FAQ text. Added synthetic AI router budget/fallback and tracking metadata smoke tests. Targeted tests pass; no provider, customer or WooCommerce runtime request was made. Runtime acceptance remains BLOCKED; see [Cycle 15 checkpoint](docs/checkpoints/native-cycle-15.md).
+
+## Current checkpoint — native cycle 16
+Admin preview assets are capability/page gated, KB approved-page reads use one bounded ordered query, and desktop/mobile offsets preview the same sanitized ranges as saved settings. Targeted PHP and Node smoke checks pass; WordPress runtime acceptance remains BLOCKED. See [Cycle 16 checkpoint](docs/checkpoints/native-cycle-16.md).

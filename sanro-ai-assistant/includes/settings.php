@@ -46,7 +46,8 @@ final class SANRO_AI_Settings {
     static function register(): void { register_setting('sanro_ai',self::OPTION,['type'=>'array','sanitize_callback'=>[self::class,'clean'],'default'=>self::defaults()]); }
     static function menu(): void { add_menu_page('SANRO AI Assistant','SANRO AI','manage_options','sanro-ai',[self::class,'page'],'dashicons-format-chat'); }
     static function admin_assets(): void {
-        if (!current_user_can('manage_options')||sanitize_key(wp_unslash($_GET['page']??''))!=='sanro-ai-settings') return;
+        $page=$_GET['page']??'';
+        if (!current_user_can('manage_options')||!is_string($page)||sanitize_key(wp_unslash($page))!=='sanro-ai-settings') return;
         wp_enqueue_style('sanro-ai-admin-preview',plugins_url('assets/admin-preview.css',SANRO_AI_FILE),[],SANRO_AI_VERSION);
         wp_enqueue_script('sanro-ai-admin-preview',plugins_url('assets/admin-preview.js',SANRO_AI_FILE),[],SANRO_AI_VERSION,true);
     }
