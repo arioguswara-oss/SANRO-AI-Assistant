@@ -17,6 +17,7 @@ function sanitize_text_field($v){return trim(preg_replace('/[\r\n\t ]+/',' ',$v)
 function wp_trim_words($v,$words,$more='...'){$parts=preg_split('/\s+/',$v);return count($parts)>$words?implode(' ',array_slice($parts,0,$words)).$more:$v;}
 function esc_url_raw($v){return filter_var($v,FILTER_VALIDATE_URL)?$v:'';}
 class WP_Query {public $posts;function __construct($args){$GLOBALS['query_args']=$args;$this->posts=$GLOBALS['query_ids'];}}
+class WP_Error {function __construct(public $code='',public $message='',public $data=[]){} }
 class SANRO_AI_Metrics {static function record($name){$GLOBALS['metric']=$name;}}
 class ProductFixture {
     function __construct(private $id){}function get_status(){return 'publish';}function get_catalog_visibility(){return $GLOBALS['products'][$this->id]['visibility'];}
@@ -34,3 +35,5 @@ check($result['products'][0]['name']==='Classic & premium shirt'&&$result['produ
 check($result['products'][1]['stock']==='outofstock'&&$result['products'][1]['url']==='https://shop.example/p/2','stock and same-site permalink retained');
 check($result['products'][2]['url']==='','external permalink is not exposed as a storefront product URL');
 check(SANRO_AI_Catalog::stock('custom_status')==='unknown','unknown stock status is normalized');
+$before=$GLOBALS['query_args'];check(SANRO_AI_Actions::products('   ') instanceof WP_Error&&$GLOBALS['query_args']===$before,'input empty after sanitization is denied before an empty WooCommerce query');
+check(SANRO_AI_Actions::products(str_repeat('x',161)) instanceof WP_Error&&$GLOBALS['query_args']===$before,'overlong native catalog query is denied before WooCommerce search');

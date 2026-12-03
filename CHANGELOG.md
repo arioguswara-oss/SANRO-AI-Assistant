@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.34-dev — Cycle 59
+- Reject sanitized-empty and overlong native catalog queries before running WooCommerce product search.
+
 ## 0.10.33-dev — Cycle 58
 - Apply shortened positive conversation-review retention immediately when settings are saved.
 

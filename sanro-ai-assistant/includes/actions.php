@@ -53,10 +53,11 @@ final class SANRO_AI_Actions {
     }
     static function catalog($req) {
         $body=$req->get_json_params(); $q=is_array($body)?($body['query']??null):null;
-        if (!is_string($q)||strlen($q)>160||strlen(trim($q))<2) return new WP_Error('sanro_invalid','Masukkan nama produk.',['status'=>400]);
-        return self::products(sanitize_text_field($q));
+        if (!is_string($q)) return new WP_Error('sanro_invalid','Masukkan nama produk.',['status'=>400]);
+        return self::products($q);
     }
     static function products(string $q) {
+        if (strlen($q)>160||strlen($q=sanitize_text_field($q))<2) return new WP_Error('sanro_invalid','Masukkan nama produk.',['status'=>400]);
         if (!function_exists('wc_get_product')||!function_exists('wc_get_product_visibility_term_ids')) return new WP_Error('sanro_unavailable','Katalog tidak tersedia.',['status'=>503]);
         $visibility=wc_get_product_visibility_term_ids();
         // This endpoint is a search action: omit only products explicitly hidden from search.
