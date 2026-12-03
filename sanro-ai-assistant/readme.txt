@@ -1,7 +1,7 @@
 === SANRO AI Assistant ===
 Contributors: sanro
 Requires PHP: 8.0
-Stable tag: 0.10.6-dev
+Stable tag: 0.10.16-dev
 License: GPLv2 or later
 
 Standalone SANRO storefront assistant for WordPress and WooCommerce.
@@ -14,9 +14,39 @@ Standalone SANRO storefront assistant for WordPress and WooCommerce.
 See the repository file docs/install-qa.md for the complete QA procedure and known limitations.
 
 == Important ==
-This is a development QA build, not a production release. Public customer AI remains disabled. Do not configure real provider credentials, customer data, or shipment metadata without the required acceptance evidence and approvals.
+This is a development QA build, not a production release. Runtime acceptance is BLOCKED. Public Knowledge Base AI ranking remains locked until the public-QA, provider-privacy and no-cost verification gates are independently verified; free-form customer answers are not implemented. Gemini requires both its QA and no-cost verification gates because the API has no hard zero-price cap. Keep unverified gates unset. Do not use production customer data or shipment metadata.
 
 == Changelog ==
+= 0.10.16-dev =
+* Synchronizes the standalone plugin readme metadata and current QA gates with the current package.
+
+= 0.10.15-dev =
+* Shows Gemini synthetic-QA readiness without a provider request and shares eligibility gates with the router.
+
+= 0.10.14-dev =
+* Reports positive WooCommerce refund totals as a partial-refund state without exposing amounts.
+
+= 0.10.13-dev =
+* Requires explicit Gemini no-cost verification before the admin synthetic test or cross-provider fallback.
+
+= 0.10.12-dev =
+* Uses a contrast-aware foreground for widget accent controls and the local admin preview.
+
+= 0.10.11-dev =
+* Adds independent provider privacy and no-cost verification gates to public Knowledge Base ranking.
+
+= 0.10.10-dev =
+* Shows OpenAI-compatible synthetic-QA gate readiness and records successful test diagnostics.
+
+= 0.10.9-dev =
+* Restricts product links to the storefront origin and normalizes unknown WooCommerce order statuses.
+
+= 0.10.8-dev =
+* Ranks approved Knowledge Base candidates by title relevance and abstains on ambiguous results.
+
+= 0.10.7-dev =
+* Adds the gated OpenAI-compatible adapter to the admin-only synthetic QA fallback plan.
+
 = 0.10.6-dev =
 * Separates configured Knowledge Base page IDs from currently published, unprotected pages in dashboard readiness.
 

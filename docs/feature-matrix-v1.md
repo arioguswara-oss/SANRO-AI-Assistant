@@ -1,6 +1,6 @@
 # SANRO AI Assistant V1 feature matrix
 
-Status as of Cycle 40 (2026-12-03). This is an evidence-based implementation estimate, not release acceptance.
+Status as of Cycle 41 (2026-12-03). This is an evidence-based implementation estimate, not release acceptance.
 
 ## Weighting method
 
@@ -19,8 +19,8 @@ Weights express the relative V1 implementation scope and sum to 100. Each row ha
 | One-site license foundation | 4 | 25% | 1.0 | Partial | Blocked | Local site identity and admin status only. License server, issuance, migration, outage and commercial policy require Owner decisions. |
 | Install, schema upgrade and HPOS compatibility | 6 | 50% | 3.0 | Partial | Blocked | Activation/admin schema setup and schema readiness gates exist. Install/upgrade, DB driver, HPOS on/off and rollback behavior have no runtime evidence. |
 | Security, privacy, performance and API abuse controls | 6 | 80% | 4.8 | Partial | Blocked | Capability/nonce gates, bounded input/queries, rate and budget caps, atomic tracking deduplication, source grounding, no-store responses, exact-host tracking links, WhatsApp URL/message validation, and capped variation queries. Comprehensive security/performance audit remains due. |
-| Standalone ZIP, installation docs, changelog and release evidence | 4 | 75% | 3.0 | Partial | Blocked | QA ZIP and SHA-256 are built for Cycle 19; install guide and limitations are documented. Final RC package, full audit, runtime acceptance report and rollback evidence remain outstanding. |
-| **Total** | **100** |  | **71.45 / 100** | **Partial** | **Blocked** | Weighted implementation estimate: **71%** rounded (71.45 exact). |
+| Standalone ZIP, installation docs, changelog and release evidence | 4 | 80% | 3.2 | Partial | Blocked | Current standalone plugin readme stable tag, QA gate warnings and recent changelog now match the versioned ZIP; SHA-256, install guide and limits are documented. Final RC package, full audit, runtime report and rollback evidence remain outstanding. |
+| **Total** | **100** |  | **71.65 / 100** | **Partial** | **Blocked** | Weighted implementation estimate: **72%** rounded (71.65 exact). |
 
 ## Deliverable status inventory
 
@@ -44,7 +44,7 @@ The weighted rows above are intentionally marked partial when any material part 
 
 ## Acceptance status
 
-- **Implementation completion: 71.45% (71% rounded).** This value comes only from the fixed weights and row estimates above; it is not based on version number or cycle completion.
+- **Implementation completion: 71.65% (72% rounded).** This value comes only from the fixed weights and row estimates above; it is not based on version number or cycle completion.
 - **Runtime acceptance: BLOCKED, 0 runtime gates verified in this environment.** This does not mean every source feature is absent; the runtime-dependent acceptance evidence is unavailable.
 - Public customer AI remains OFF until provider eligibility, privacy and spending protections are verified. No paid fallback, real provider request, external courier request, real customer data, merge or LIVE deployment is authorized.
 - The matrix must be recalculated when implementation evidence changes. Do not mark a row runtime accepted from source-only or stub evidence.

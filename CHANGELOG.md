@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.16-dev — Cycle 41
+- Synchronize standalone plugin readme stable tag, QA status and recent changelog with source and package gates.
+
 ## 0.10.15-dev — Cycle 40
 - Added a no-request Gemini readiness status to admin settings, using the same provider-test, model/key, admin and explicit no-cost gates as the Router.
 - Reused the readiness helper in the admin test handler and cross-provider Router plan to prevent gate drift.

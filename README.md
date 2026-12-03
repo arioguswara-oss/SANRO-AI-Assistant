@@ -145,3 +145,6 @@ Development QA build **V0.10.14-dev** reports positive WooCommerce refunds as a 
 
 ## Current checkpoint — native cycle 40
 Development QA build **V0.10.15-dev** shows Gemini synthetic-QA readiness in admin without a request and shares gate logic with the Router. Weighted implementation completion is **71.45%**; runtime acceptance remains **BLOCKED**. See [Cycle 40 checkpoint](docs/checkpoints/native-cycle-40.md).
+
+## Current checkpoint — native cycle 41
+Development QA build **V0.10.16-dev** synchronizes the standalone plugin readme and current QA/provider gates inside the installable ZIP. Weighted implementation completion is **71.65%**; runtime acceptance remains **BLOCKED**. See [Cycle 41 checkpoint](docs/checkpoints/native-cycle-41.md).
