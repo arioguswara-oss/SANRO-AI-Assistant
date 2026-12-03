@@ -60,3 +60,6 @@ V0.9.0-dev: consented KB review capture, scheduled cleanup, logged-in owned-orde
 
 ## Current checkpoint — native cycle 12
 V0.9.1-dev: schema migration, tracking link and OTP lifecycle tests. [Cycle 12](docs/checkpoints/native-cycle-12.md). 142/142 isolated assertions PASS; production NO-GO.
+
+## Current checkpoint — native cycle 13
+Cycle 13 Task 1 runtime readiness assessment is blocked in the available isolated environment. MariaDB, Node, Chromium and Playwright are present, but PHP MySQL extensions and a project-local WordPress/WooCommerce runtime are unavailable; Docker access is denied and package download cannot resolve Ubuntu mirrors. No plugin source/runtime tests were changed or run. See [Cycle 13 checkpoint](docs/checkpoints/native-cycle-13.md). Development remains authorized; release and production remain NO-GO.
