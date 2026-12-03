@@ -48,6 +48,7 @@ final class SANRO_AI_Tracking_Cache {
         }
         usort($events,static fn($a,$b)=>($a['occurred_at']<=>$b['occurred_at'])?:strcmp($a['status'],$b['status']));
         $events=array_slice($events,-10);
+        foreach ($events as $event) if ($event['status']==='delivered') { $status='delivered'; break; }
         return ['status'=>$status,'events'=>$events,'cached_at'=>time()];
     }
     static function limits(): ?array {

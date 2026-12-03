@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.44-dev — Cycle 69
+- Promote tracking snapshots to terminal delivered when normalized history contains a delivered event, preserving delivered-state protection.
+
 ## 0.10.43-dev — Cycle 68
 - Share strict OpenAI Chat Completions-compatible response parsing; reject tool calls and unknown response fields.
 

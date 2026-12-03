@@ -244,3 +244,7 @@ Development QA build **V0.10.42-dev** presents bounded WooCommerce variation lab
 
 ## Current checkpoint — native cycle 68
 Development QA build **V0.10.43-dev** shares fail-closed Chat Completions response validation across OpenRouter and OpenAI-compatible adapters. Weighted implementation completion is **79.65%** (80% rounded); runtime acceptance remains **BLOCKED**, and public inference remains gated OFF. See [Cycle 68 checkpoint](docs/checkpoints/native-cycle-68.md).
+
+
+## Current checkpoint — native cycle 69
+Development QA build **V0.10.44-dev** keeps shipment history and aggregate tracking state consistent after a delivered event. Weighted implementation completion is **79.85%** (80% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 69 checkpoint](docs/checkpoints/native-cycle-69.md).

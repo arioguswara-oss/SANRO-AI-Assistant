@@ -1,7 +1,7 @@
 === SANRO AI Assistant ===
 Contributors: sanro
 Requires PHP: 8.0
-Stable tag: 0.10.43-dev
+Stable tag: 0.10.44-dev
 License: GPLv2 or later
 
 Standalone SANRO storefront assistant for WordPress and WooCommerce.
@@ -23,6 +23,9 @@ This is a development QA build, not a production release. Runtime acceptance is 
 
 = 0.10.43-dev =
 * Share strict response validation across OpenAI Chat Completions-compatible provider adapters; reject tool calls and unknown response fields.
+
+= 0.10.44-dev =
+* Keep normalized tracking status terminal at delivered when shipment history records a delivered event.
 
 = 0.10.41-dev =
 * Places the Conversation Review retention control in the Privacy settings section, without changing its behavior.
