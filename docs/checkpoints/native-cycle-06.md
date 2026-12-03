@@ -1,0 +1,8 @@
+# Native cycle 06 — 2026-12-03
+Parent dee22194e09884f932d59af0aa75ca5d09e8d030. Five work areas:
+1. Native knowledge retrieval: exact FAQ/page title remains first; unique conservative multi-token title match with stop words, no unmatched significant token; ambiguous/no match falls back. Still not semantic search or full-page retrieval.
+2. Response engine accepts only an index into approved sources. Optional ranking callback receives matched title vocabulary and labels, not raw query; public model callback intentionally not wired pending privacy, scope and runtime checks. No customer data sent.
+3. Gemini official generateContent REST adapter (synthetic admin test only, server key, explicit SANRO_AI_GEMINI_FREE_QA gate, existing request reservation, no automatic fallback). Official https://ai.google.dev/api/generate-content ; https://ai.google.dev/gemini-api/terms ; https://ai.google.dev/gemini-api/docs/pricing . Free-tier content may be used for improvements; age/region restrictions and actual billing/model eligibility require review. No zero-price guarantee or API call; do not enable without separate authorization.
+4. Admin-curated review queue, max 100 items, explicit de-identification confirmation, reject digits/email marker, manual delete. Not automatic customer transcript collection or comprehensive PII detection. Retention policy remains undecided.
+5. License adapter interface and site identity display; no remote verification, enforcement, pricing, issuance or outage policy.
+Targeted smoke test source added; execution evidence pending. Prior CI remains blocked; no manual reruns, no ZIP, no live deployment or paid usage. GO development, NO-GO release.

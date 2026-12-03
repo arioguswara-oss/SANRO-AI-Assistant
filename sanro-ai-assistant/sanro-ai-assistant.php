@@ -2,13 +2,13 @@
 /**
  * Plugin Name: SANRO AI Assistant
  * Description: Native storefront assistant, deterministic actions and WhatsApp.
- * Version: 0.5.0-dev
+ * Version: 0.6.0-dev
  * Requires PHP: 8.0
  * Author: SANRO
  */
 defined('ABSPATH') || exit;
 define('SANRO_AI_FILE', __FILE__);
-define('SANRO_AI_VERSION', '0.5.0-dev');
+define('SANRO_AI_VERSION', '0.6.0-dev');
 require_once __DIR__.'/includes/settings.php';
 require_once __DIR__.'/includes/actions.php';
 require_once __DIR__.'/includes/catalog.php';
@@ -20,12 +20,19 @@ require_once __DIR__.'/includes/knowledge-url.php';
 require_once __DIR__.'/includes/metrics.php';
 require_once __DIR__.'/includes/grounding.php';
 require_once __DIR__.'/includes/dashboard.php';
+require_once __DIR__.'/includes/retrieval.php';
+require_once __DIR__.'/includes/response.php';
+require_once __DIR__.'/includes/gemini.php';
+require_once __DIR__.'/includes/review.php';
+require_once __DIR__.'/includes/license.php';
 require_once __DIR__.'/includes/widget.php';
 register_activation_hook(__FILE__, static function(){ SANRO_AI_Actions::install(); SANRO_AI_Customer::install(); });
 add_action('admin_menu', [SANRO_AI_Dashboard::class,'menu']);
 add_action('admin_post_sanro_ai_import_urls', [SANRO_AI_Dashboard::class,'import_urls']);
 add_action('admin_init', [SANRO_AI_Settings::class,'register']);
 add_action('admin_post_sanro_ai_test', [SANRO_AI_Providers::class,'test']);
+add_action('admin_post_sanro_ai_gemini_test', [SANRO_AI_Gemini::class,'admin_test']);
+add_action('admin_post_sanro_ai_review', [SANRO_AI_Review::class,'save']);
 add_action('rest_api_init', [SANRO_AI_Actions::class,'routes']);
 add_action('rest_api_init', [SANRO_AI_Catalog::class,'routes']);
 add_action('rest_api_init', [SANRO_AI_Customer::class,'routes']);

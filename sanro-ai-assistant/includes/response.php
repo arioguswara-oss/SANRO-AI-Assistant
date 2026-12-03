@@ -1,0 +1,18 @@
+<?php
+defined('ABSPATH') || exit;
+final class SANRO_AI_Response {
+    static function resolve(string $query,array $sources,?callable $ranker=null): ?array {
+        $c=SANRO_AI_Retrieval::candidates($query,$sources);
+        if (count($c)===1) return $c[0];
+        if (!$c||$ranker===null) return null;
+        // Only vocabulary already present in approved titles may leave the native process.
+        $terms=[];
+        foreach ($c as $s) $terms=array_merge($terms,SANRO_AI_Retrieval::tokens($s['title']));
+        $safe=array_values(array_intersect(SANRO_AI_Retrieval::tokens($query),array_unique($terms)));
+        $labels=array_map(static fn($s)=>$s['title'],$c);
+        $output=$ranker($safe,$labels);
+        return is_string($output)?SANRO_AI_Grounding::select($output,$c):null;
+    }
+    // Public inference intentionally not wired. This interface is for controlled QA
+    // until model privacy, terms, scope classification and rate enforcement pass.
+}

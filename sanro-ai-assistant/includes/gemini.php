@@ -1,0 +1,35 @@
+<?php
+defined('ABSPATH') || exit;
+final class SANRO_AI_Gemini implements SANRO_AI_Provider {
+    private string $model; private string $key;
+    function __construct(string $model,string $key){$this->model=$model;$this->key=$key;}
+    static function valid_model(string $model): bool {return preg_match('/\Agemini-[a-z0-9][a-z0-9.-]{1,80}\z/D',$model)===1;}
+    function test_connection(): bool {
+        // The API does not provide an equivalent hard zero-price request guard.
+        // Explicit separate QA permission is necessary after billing is verified.
+        if (!defined('SANRO_AI_GEMINI_FREE_QA')||SANRO_AI_GEMINI_FREE_QA!==true||!current_user_can('manage_options')||!self::valid_model($this->model)||$this->key===''||preg_match('/[\r\n]/',$this->key)) return false;
+        $fixture=SANRO_AI_Grounding::fixture();
+        $prompt=$fixture['question']."\nReturn only the number of the matching source.\n";
+        foreach ($fixture['sources'] as $i=>$s) $prompt.=($i+1).'. '.$s['answer']."\n";
+        $response=wp_safe_remote_post('https://generativelanguage.googleapis.com/v1beta/models/'.$this->model.':generateContent',[
+            'timeout'=>12,'redirection'=>0,'sslverify'=>true,'limit_response_size'=>65536,
+            'headers'=>['x-goog-api-key'=>$this->key,'Content-Type'=>'application/json'],
+            'body'=>wp_json_encode(['contents'=>[['role'=>'user','parts'=>[['text'=>$prompt]]]],'generationConfig'=>['temperature'=>0,'maxOutputTokens'=>32]])
+        ]);
+        if (is_wp_error($response)||wp_remote_retrieve_response_code($response)!==200) return false;
+        $body=json_decode(wp_remote_retrieve_body($response),true);
+        $text=$body['candidates'][0]['content']['parts'][0]['text']??null;
+        return is_string($text)&&empty($body['error'])&&SANRO_AI_Grounding::select($text,$fixture['sources'])===$fixture['sources'][1];
+    }
+    static function admin_test(): void {
+        if (!current_user_can('manage_options')) wp_die('Forbidden');
+        check_admin_referer('sanro_ai_gemini_test');
+        $s=SANRO_AI_Settings::get();$key=defined('SANRO_AI_GEMINI_KEY')?(string)SANRO_AI_GEMINI_KEY:'';
+        $model=(string)$s['gemini_model'];
+        if (!defined('SANRO_AI_GEMINI_FREE_QA')||SANRO_AI_GEMINI_FREE_QA!==true||empty($s['provider_test'])||!self::valid_model($model)||$key===''||preg_match('/[\r\n]/',$key)) $event='provider_denied';
+        elseif (!SANRO_AI_Usage::reserve($s)) $event='provider_rate';
+        else $event=(new self($model,$key))->test_connection()?'gemini_ok':'gemini_failed';
+        SANRO_AI_Actions::diagnostic($event);
+        wp_safe_redirect(admin_url('admin.php?page=sanro-ai-settings'));exit;
+    }
+}

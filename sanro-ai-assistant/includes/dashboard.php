@@ -8,6 +8,8 @@ final class SANRO_AI_Dashboard {
         add_submenu_page('sanro-ai','Knowledge Base','Knowledge Base','manage_options','sanro-ai-knowledge',[self::class,'knowledge']);
         add_submenu_page('sanro-ai','Actions','Actions','manage_options','sanro-ai-actions',[self::class,'actions']);
         add_submenu_page('sanro-ai','Analytics','Analytics','manage_options','sanro-ai-analytics',[self::class,'analytics']);
+        add_submenu_page('sanro-ai','Conversations','Conversations','manage_options','sanro-ai-review',[SANRO_AI_Review::class,'page']);
+        add_submenu_page('sanro-ai','License','License','manage_options','sanro-ai-license',[SANRO_AI_License::class,'page']);
     }
     static function guard(): void { if (!current_user_can('manage_options')) wp_die('Forbidden'); }
     static function overview(): void {

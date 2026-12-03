@@ -45,3 +45,6 @@ V0.4.0-dev: corrected settings parse defect, widget Studio estimate and regular 
 
 ## Current checkpoint — native cycle 05
 V0.5.0-dev: modular admin, native same-site URL approval, synthetic grounding test, opt-in aggregate analytics, gated ZIP build script. [Cycle 05](docs/checkpoints/native-cycle-05.md). No public AI, release or deployment.
+
+## Current checkpoint — native cycle 06
+V0.6.0-dev adds conservative lexical retrieval, source-selection response interface, gated Gemini synthetic QA adapter, admin-curated review and site license foundation. [Cycle 06](docs/checkpoints/native-cycle-06.md). Public inference and license activation remain OFF.
