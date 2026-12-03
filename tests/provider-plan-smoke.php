@@ -4,6 +4,7 @@ define('ABSPATH',__DIR__);
 define('SANRO_AI_GEMINI_FREE_QA',true);
 define('SANRO_AI_CROSS_PROVIDER_QA',true);
 define('SANRO_AI_GEMINI_KEY','synthetic-gemini-key');
+define('SANRO_AI_GEMINI_NO_COST_VERIFIED',true);
 define('SANRO_AI_OPENAI_QA',true);define('SANRO_AI_OPENAI_NO_COST_VERIFIED',true);define('SANRO_AI_OPENAI_KEY','synthetic-openai-key');define('SANRO_AI_OPENAI_TRANSPORT','synthetic_openai_transport');
 function synthetic_openai_transport($url,$args){return null;}
 $GLOBALS['admin']=false;$GLOBALS['budget']=true;$GLOBALS['outcomes']=[];$GLOBALS['calls']=[];$GLOBALS['transients']=[];$GLOBALS['reserved']=0;
@@ -26,6 +27,7 @@ final class SANRO_AI_OpenRouter {
 final class SANRO_AI_Gemini {
     function __construct(private string $model,private string $key){}
     static function valid_model(string $m): bool {return preg_match('/\Agemini-[a-z0-9][a-z0-9.-]{1,80}\z/D',$m)===1;}
+    static function eligible(string $m,string $k): bool {return defined('SANRO_AI_GEMINI_FREE_QA')&&SANRO_AI_GEMINI_FREE_QA===true&&defined('SANRO_AI_GEMINI_NO_COST_VERIFIED')&&SANRO_AI_GEMINI_NO_COST_VERIFIED===true&&current_user_can('manage_options')&&self::valid_model($m)&&$k!=='';}
     function test_connection(): bool {$GLOBALS['calls'][]='gemini:'.$this->model;return (bool)array_shift($GLOBALS['outcomes']);}
 }
 final class SANRO_AI_OpenAI_Compatible {

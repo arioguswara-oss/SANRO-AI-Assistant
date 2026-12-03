@@ -4,12 +4,13 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 
 ## Package and environment
 
-- Use `dist/sanro-ai-assistant-0.10.12-dev-qa.zip` and verify its SHA-256 against the Cycle 37 checkpoint before upload.
+- Use `dist/sanro-ai-assistant-0.10.13-dev-qa.zip` and verify its SHA-256 against the Cycle 38 checkpoint before upload.
 - The plugin header requires PHP 8.0 or later. WordPress/WooCommerce minimum supported versions have not yet been established by runtime testing.
 - A working PHP MySQL driver (`mysqli` or `pdo_mysql`) and a disposable MariaDB/MySQL database are required for plugin activation/schema setup. Do not use customer or production data.
 - Runtime acceptance is currently BLOCKED. Upload/activation instructions below are for a future isolated QA host when that environment is available.
 - OpenAI-compatible provider QA remains disabled unless provider terms/privacy and zero-cost eligibility have been verified and all explicit admin gates are set. It requires a callable transport supplied in server configuration and sends only the fixed synthetic grounding fixture. Do not configure a transport that can make paid requests; public inference is not implemented.
 - Public Knowledge Base AI title-ranking is locked unless `SANRO_AI_PUBLIC_AI_QA`, `SANRO_AI_OPENROUTER_PRIVACY_VERIFIED`, and `SANRO_AI_OPENROUTER_NO_COST_VERIFIED` are explicitly true, plus the admin setting, valid free model/key, widget enablement and HTTPS. Keep all verification constants unset until independent evidence is available.
+- Gemini API has no request-level zero-price cap. Both `SANRO_AI_GEMINI_FREE_QA=true` and `SANRO_AI_GEMINI_NO_COST_VERIFIED=true` are required for synthetic admin test/fallback, along with the key/model/admin gates. Keep both unset until no-cost eligibility is independently verified.
 
 ## Install
 

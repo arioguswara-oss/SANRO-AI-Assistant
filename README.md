@@ -136,3 +136,6 @@ Development QA build **V0.10.11-dev** keeps public Knowledge Base AI ranking loc
 
 ## Current checkpoint — native cycle 37
 Development QA build **V0.10.12-dev** selects a contrasting foreground for accent-colored widget controls and mirrors it in the local admin preview. Weighted implementation completion is **70.95%**; runtime acceptance remains **BLOCKED**. See [Cycle 37 checkpoint](docs/checkpoints/native-cycle-37.md).
+
+## Current checkpoint — native cycle 38
+Development QA build **V0.10.13-dev** adds an explicit no-cost verification gate to Gemini testing and fallback, with denial-before-transport evidence. Implementation remains **70.95%**; runtime acceptance remains **BLOCKED**. See [Cycle 38 checkpoint](docs/checkpoints/native-cycle-38.md).

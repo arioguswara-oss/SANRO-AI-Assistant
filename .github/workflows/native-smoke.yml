@@ -32,6 +32,8 @@ jobs:
       - run: php tests/provider-router-smoke.php
       - run: php tests/openai-compatible-smoke.php
       - run: php tests/provider-plan-smoke.php
+      - run: php tests/gemini-provider-gate-smoke.php
+      - run: php tests/gemini-provider-synthetic-smoke.php
       - run: php tests/experience-smoke.php
       - run: php tests/conversation-session-router-smoke.php
       - run: php tests/otp-flow-smoke.php

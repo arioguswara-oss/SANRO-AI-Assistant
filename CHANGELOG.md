@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.13-dev — Cycle 38
+- Require the explicit `SANRO_AI_GEMINI_NO_COST_VERIFIED` gate in Gemini adapter, admin test and cross-provider router because Gemini requests do not support a hard zero-price cap.
+- Added synthetic tests proving denial before transport without verification and bounded fixture behavior when explicitly verified.
+
 ## 0.10.12-dev — Cycle 37
 - Select a black or white foreground for the configured widget accent based on WCAG relative luminance, improving contrast on the launcher, panel header, and action buttons.
 - Match the local admin preview foreground to the storefront widget and cover dark, light, midtone and invalid-color cases.
