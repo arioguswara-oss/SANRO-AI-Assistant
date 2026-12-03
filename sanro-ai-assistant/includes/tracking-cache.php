@@ -40,11 +40,14 @@ final class SANRO_AI_Tracking_Cache {
     static function normalize(array $value): ?array {
         $status=$value['status']??null;
         if (!is_string($status)||!in_array($status,self::STATES,true)) return null;
-        $events=[];
-        foreach (array_slice((array)($value['events']??[]),0,10) as $event) {
+        $events=[];$seen=[];
+        foreach (array_slice((array)($value['events']??[]),0,50) as $event) {
             if (!is_array($event)||!in_array($event['status']??null,self::STATES,true)||!is_int($event['occurred_at']??null)||$event['occurred_at']<1||$event['occurred_at']>time()+300) continue;
+            $identity=$event['status'].':'.$event['occurred_at'];if (isset($seen[$identity])) continue;$seen[$identity]=true;
             $events[]=['status'=>$event['status'],'occurred_at'=>$event['occurred_at']];
         }
+        usort($events,static fn($a,$b)=>($a['occurred_at']<=>$b['occurred_at'])?:strcmp($a['status'],$b['status']));
+        $events=array_slice($events,-10);
         return ['status'=>$status,'events'=>$events,'cached_at'=>time()];
     }
     static function limits(): ?array {

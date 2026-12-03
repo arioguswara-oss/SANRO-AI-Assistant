@@ -21,9 +21,11 @@ check($key!==''&&SANRO_AI_Tracking_Cache::key(0,$shipment)==='','tracking cache 
 $lease=SANRO_AI_Tracking_Cache::acquire(11,$shipment);check(is_array($lease)&&isset($lease['lease']),'QA gate creates tracking reservation');
 check(SANRO_AI_Tracking_Cache::acquire(11,$shipment)===null,'atomic lock deduplicates concurrent refresh');
 check(!SANRO_AI_Tracking_Cache::release($key,'00000000000000000000000000000000:'.(time()+30)),'foreign lease cannot release reservation');
-$payload=['status'=>'in_transit','events'=>array_fill(0,12,['status'=>'in_transit','occurred_at'=>time()])];
+$baseTime=time()-100;$events=[];for($i=0;$i<12;$i++)$events[]=['status'=>'in_transit','occurred_at'=>$baseTime-$i];$payload=['status'=>'in_transit','events'=>array_reverse($events)];
 check(SANRO_AI_Tracking_Cache::store($lease,$payload),'valid normalized snapshot stored under owned lease');
-check(count(SANRO_AI_Tracking_Cache::cached($key)['events'])===10&&$GLOBALS['last_ttl']===300,'cache bounds history to ten events and five minutes');
+$cachedEvents=SANRO_AI_Tracking_Cache::cached($key)['events'];check(count($cachedEvents)===10&&$cachedEvents[0]['occurred_at']===$baseTime-9&&$cachedEvents[9]['occurred_at']===$baseTime&&$GLOBALS['last_ttl']===300,'cache keeps the ten newest events in chronological order and five-minute freshness');
+$eventTime=time()-100;$normalized=SANRO_AI_Tracking_Cache::normalize(['status'=>'in_transit','events'=>[['status'=>'pre_transit','occurred_at'=>$eventTime-2],['status'=>'pre_transit','occurred_at'=>$eventTime-2],['status'=>'in_transit','occurred_at'=>$eventTime-1]]]);
+check($normalized['events']===[['status'=>'pre_transit','occurred_at'=>$eventTime-2],['status'=>'in_transit','occurred_at'=>$eventTime-1]],'tracking history normalizes chronology and removes duplicate events');
 check(SANRO_AI_Tracking_Cache::release($key,$lease['lease']),'lease released by owner');
 check(SANRO_AI_Tracking_Cache::acquire(11,$shipment)===null,'fresh cache prevents duplicate refresh');
 $deliveredShipment=['awb'=>'XYZ987654','carrier'=>'Synthetic Carrier'];$deliveredKey=SANRO_AI_Tracking_Cache::key(12,$deliveredShipment);$deliveredLease=SANRO_AI_Tracking_Cache::acquire(12,$deliveredShipment);

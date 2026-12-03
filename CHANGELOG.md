@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.24-dev — Cycle 49
+- Validate and deduplicate normalized cached tracking events, sort by occurrence time, and retain the ten newest within a bounded input scan.
+- Preserve existing delivered-state persistence, cache TTL, lease and budget guards; no carrier integration or mapping is added.
+
 ## 0.10.23-dev — Cycle 48
 - Hide the manual Conversation Review intake form when retention is zero and reject direct POST attempts under the same condition.
 - Preserve existing delete/read cleanup and require positive retention before a review record can be stored.
