@@ -1,6 +1,6 @@
 # SANRO AI Assistant V1 feature matrix
 
-Status as of Cycle 41 (2026-12-03). This is an evidence-based implementation estimate, not release acceptance.
+Status as of Cycle 42 (2026-12-03). This is an evidence-based implementation estimate, not release acceptance.
 
 ## Weighting method
 
@@ -15,12 +15,12 @@ Weights express the relative V1 implementation scope and sum to 100. Each row ha
 | WooCommerce catalog, variations, stock, price and Studio estimate | 10 | 87.5% | 8.75 | Partial | Blocked | Native search includes visible/search-only products and excludes only exclude-from-search; bounded product/variation queries, plain-text bounded labels/attributes, normalized stock codes, and storefront-origin-only product permalinks. Studio estimate remains read-only. Live catalog, Woo versions, cache behavior and integration acceptance are pending. |
 | Guest OTP, logged-in ownership, payment/order status | 12 | 70% | 8.4 | Partial | Blocked | Gated OTP and own-order snapshot code plus synthetic lifecycle fixtures; order status is restricted to Woo core values with unknown/custom values hidden, and native positive refund totals map to a partial-refund state without exposing amounts. Real email delivery, sessions, ownership and HPOS behavior require runtime acceptance. |
 | Shipment metadata, tracking link/history and external tracking | 8 | 60% | 4.8 | Partial | Blocked | Configurable metadata QA and exact-host HTTPS links; added local normalized status/history cache, expiring atomic refresh lease, 90-day delivered-state persistence, and default-deny QA rate/budget guards. No AgenWebsite mapping or courier/API connector is enabled. |
-| Conversation consent, retention, review and analytics | 8 | 90% | 7.2 | Partial | Blocked | Per-turn consent, bounded retention, cleanup, immediate purge when retention is set to zero, review UI, aggregate metrics, no-raw-text metrics, opt-in FAQ-only WhatsApp summary, and withdrawal/reset on history clear are implemented in source. DB/runtime deletion and privacy acceptance are pending. |
+| Conversation consent, retention, review and analytics | 8 | 92.5% | 7.4 | Partial | Blocked | Per-turn review consent, separate per-question external AI source-ranking consent, bounded retention, cleanup, immediate purge when retention is set to zero, review UI, aggregate metrics, no-raw-text metrics, opt-in FAQ-only WhatsApp summary, and withdrawal/reset on history clear are implemented in source. DB/runtime deletion and privacy acceptance are pending. |
 | One-site license foundation | 4 | 25% | 1.0 | Partial | Blocked | Local site identity and admin status only. License server, issuance, migration, outage and commercial policy require Owner decisions. |
 | Install, schema upgrade and HPOS compatibility | 6 | 50% | 3.0 | Partial | Blocked | Activation/admin schema setup and schema readiness gates exist. Install/upgrade, DB driver, HPOS on/off and rollback behavior have no runtime evidence. |
 | Security, privacy, performance and API abuse controls | 6 | 80% | 4.8 | Partial | Blocked | Capability/nonce gates, bounded input/queries, rate and budget caps, atomic tracking deduplication, source grounding, no-store responses, exact-host tracking links, WhatsApp URL/message validation, and capped variation queries. Comprehensive security/performance audit remains due. |
 | Standalone ZIP, installation docs, changelog and release evidence | 4 | 80% | 3.2 | Partial | Blocked | Current standalone plugin readme stable tag, QA gate warnings and recent changelog now match the versioned ZIP; SHA-256, install guide and limits are documented. Final RC package, full audit, runtime report and rollback evidence remain outstanding. |
-| **Total** | **100** |  | **71.65 / 100** | **Partial** | **Blocked** | Weighted implementation estimate: **72%** rounded (71.65 exact). |
+| **Total** | **100** |  | **71.85 / 100** | **Partial** | **Blocked** | Weighted implementation estimate: **72%** rounded (71.85 exact). |
 
 ## Deliverable status inventory
 
@@ -44,7 +44,8 @@ The weighted rows above are intentionally marked partial when any material part 
 
 ## Acceptance status
 
-- **Implementation completion: 71.65% (72% rounded).** This value comes only from the fixed weights and row estimates above; it is not based on version number or cycle completion.
+- **Implementation completion: 71.85% (72% rounded).** This value comes only from the fixed weights and row estimates above; it is not based on version number or cycle completion.
 - **Runtime acceptance: BLOCKED, 0 runtime gates verified in this environment.** This does not mean every source feature is absent; the runtime-dependent acceptance evidence is unavailable.
 - Public customer AI remains OFF until provider eligibility, privacy and spending protections are verified. No paid fallback, real provider request, external courier request, real customer data, merge or LIVE deployment is authorized.
+- Public KB AI source ranking additionally requires explicit per-question consent. Existing conversation-review consent is not reused as provider-sharing consent; targeted synthetic tests verify denial without consent and consent reset after the request.
 - The matrix must be recalculated when implementation evidence changes. Do not mark a row runtime accepted from source-only or stub evidence.

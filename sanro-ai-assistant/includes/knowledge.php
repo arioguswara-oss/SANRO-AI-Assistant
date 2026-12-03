@@ -27,7 +27,7 @@ final class SANRO_AI_Knowledge {
         $body=$req->get_json_params(); $q=is_array($body)?($body['query']??null):null;
         if (!is_string($q)||strlen($q)>160) return new WP_Error('sanro_invalid','Permintaan tidak valid.',['status'=>400]);
         $q=sanitize_text_field($q);
-        $result=self::answer($q);
+        $result=self::answer($q,($body['ai_consent']??false)===true);
         if (($body['review_consent']??false)===true) $result['review_saved']=SANRO_AI_Conversation::record($q,$result,true);
         return $result;
     }
@@ -44,7 +44,7 @@ final class SANRO_AI_Knowledge {
         }
         return $sources;
     }
-    static function answer(string $q): array {
+    static function answer(string $q,bool $ai_consent=false): array {
         foreach (SANRO_AI_Settings::faqs() as $f) {
             if (self::normalize($f['q'])===self::normalize($q)) { SANRO_AI_Metrics::record('faq_hit'); return ['answer'=>$f['a'],'source'=>null]; }
         }
@@ -52,7 +52,7 @@ final class SANRO_AI_Knowledge {
         foreach ($sources as $source) if (self::normalize($q)===self::normalize($source['title'])) { SANRO_AI_Metrics::record('page_hit'); return $source; }
         $answer=SANRO_AI_Response::resolve($q,$sources);
         if ($answer!==null) { SANRO_AI_Metrics::record('page_hit'); return $answer; }
-        $ranker=SANRO_AI_Feature_QA::ranker(SANRO_AI_Settings::get());
+        $ranker=$ai_consent?SANRO_AI_Feature_QA::ranker(SANRO_AI_Settings::get()):null;
         if ($ranker!==null) {
             $related=SANRO_AI_Response::resolve($q,$sources,$ranker);
             if ($related!==null) { $related['answer']='Sumber terkait (pilihan AI, silakan periksa): '.$related['answer']; return $related; }

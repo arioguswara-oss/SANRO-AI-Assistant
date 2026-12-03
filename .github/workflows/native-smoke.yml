@@ -42,6 +42,7 @@ jobs:
       - run: php tests/tracking-cache-smoke.php
       - run: php tests/admin-assets-smoke.php
       - run: php tests/knowledge-source-smoke.php
+      - run: php tests/knowledge-ai-consent-smoke.php
       - run: php tests/dashboard-readiness-smoke.php
       - run: php tests/catalog-variations-smoke.php
       - run: php tests/whatsapp-safety-smoke.php

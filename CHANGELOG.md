@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.17-dev — Cycle 42
+- Require per-question public-AI consent before the gated Knowledge Base title ranker can run; show scope disclosure only when provider/privacy/no-cost gates are satisfied.
+- Reset consent after the request and verify unconsented ambiguity does not call the ranker.
+
 ## 0.10.16-dev — Cycle 41
 - Synchronize standalone plugin readme stable tag, QA status and recent changelog with source and package gates.
 
