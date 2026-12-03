@@ -248,3 +248,7 @@ Development QA build **V0.10.43-dev** shares fail-closed Chat Completions respon
 
 ## Current checkpoint — native cycle 69
 Development QA build **V0.10.44-dev** keeps shipment history and aggregate tracking state consistent after a delivered event. Weighted implementation completion is **79.85%** (80% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 69 checkpoint](docs/checkpoints/native-cycle-69.md).
+
+
+## Current checkpoint — native cycle 70
+Development QA build **V0.10.45-dev** uses the same strict Chat Completions parser for provider adapters and the gated Knowledge Base title ranker. Weighted implementation completion is **80.15%** (80% rounded); public inference remains gated OFF and runtime acceptance remains **BLOCKED**. See [Cycle 70 checkpoint](docs/checkpoints/native-cycle-70.md).

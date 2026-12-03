@@ -14,14 +14,9 @@ final class SANRO_AI_Feature_QA {
         return $value;
     }
     static function response_index(string $raw,int $labels): ?string {
-        if (strlen($raw)>65536||$labels<2||$labels>3) return null;
-        $data=json_decode($raw,true);
-        if (!is_array($data)||!empty($data['error'])||!is_array($data['choices']??null)||count($data['choices'])!==1) return null;
-        $choice=$data['choices'][0]??null; $message=is_array($choice)?($choice['message']??null):null;
-        if (!is_array($message)||($message['role']??null)!=='assistant'||($choice['finish_reason']??null)!=='stop'||!empty($message['refusal'])) return null;
-        $text=$message['content']??null;
-        if (!is_string($text)||strlen($text)>128) return null;
-        $text=trim($text);
+        if ($labels<2||$labels>3) return null;
+        $text=SANRO_AI_Chat_Completion::content($raw);
+        if ($text===null) return null;
         return $text==='0'||(preg_match('/\A[1-3]\z/D',$text)&&(int)$text<=$labels)?$text:null;
     }
     static function shipment($order): ?array {

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.45-dev — Cycle 70
+- Reuse strict shared Chat Completions parsing for the gated Knowledge Base title ranker, including tool-call rejection.
+
 ## 0.10.44-dev — Cycle 69
 - Promote tracking snapshots to terminal delivered when normalized history contains a delivered event, preserving delivered-state protection.
 

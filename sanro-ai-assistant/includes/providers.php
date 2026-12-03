@@ -5,8 +5,8 @@ interface SANRO_AI_Provider {
 }
 /** Shared fail-closed parser for OpenAI Chat Completions-compatible adapters. */
 final class SANRO_AI_Chat_Completion {
-    static function response_selection(string $raw,array $sources): ?array {
-        if (strlen($raw)>65536||count($sources)<2||count($sources)>3) return null;
+    static function content(string $raw): ?string {
+        if (strlen($raw)>65536) return null;
         $data=json_decode($raw,true);
         if (!is_array($data)||!empty($data['error'])||!is_array($data['choices']??null)||count($data['choices'])!==1) return null;
         $choice=$data['choices'][0]??null;
@@ -14,8 +14,12 @@ final class SANRO_AI_Chat_Completion {
         $message=$choice['message'];
         if (!is_array($message)||array_diff(array_keys($message),['role','content','refusal'])||($message['role']??null)!=='assistant'||($choice['finish_reason']??null)!=='stop'||!empty($message['refusal'])) return null;
         $text=$message['content']??null;
-        if (!is_string($text)||strlen($text)>128) return null;
-        return SANRO_AI_Grounding::select(trim($text),$sources);
+        return is_string($text)&&strlen($text)<=128?trim($text):null;
+    }
+    static function response_selection(string $raw,array $sources): ?array {
+        if (count($sources)<2||count($sources)>3) return null;
+        $text=self::content($raw);
+        return $text===null?null:SANRO_AI_Grounding::select($text,$sources);
     }
 }
 final class SANRO_AI_OpenRouter implements SANRO_AI_Provider {
