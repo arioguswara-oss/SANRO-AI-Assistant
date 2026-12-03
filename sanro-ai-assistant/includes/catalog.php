@@ -1,9 +1,14 @@
 <?php
 defined('ABSPATH') || exit;
 final class SANRO_AI_Catalog {
+    static function utf8_prefix(string $value,int $bytes): string {
+        $value=substr($value,0,max(0,$bytes));
+        while ($value!==''&&preg_match('//u',$value)!==1) $value=substr($value,0,-1);
+        return $value;
+    }
     static function display_text($value,int $words=30): string {
         if (!is_string($value)||$value==='') return '';
-        $plain=html_entity_decode(wp_strip_all_tags(substr($value,0,4096)),ENT_QUOTES,'UTF-8');
+        $plain=html_entity_decode(wp_strip_all_tags(self::utf8_prefix($value,4096)),ENT_QUOTES,'UTF-8');
         return wp_trim_words(sanitize_text_field($plain),max(1,min(60,$words)),'…');
     }
     static function stock($value): string {

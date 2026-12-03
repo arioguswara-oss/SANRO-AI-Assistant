@@ -1,123 +1,4 @@
-# SANRO AI Assistant
-
-Standalone WordPress & WooCommerce customer service plugin. Slug: `sanro-ai-assistant`. Target V1.0.0; initial development V0.1.0-dev. First deployment candidate: KaosCetak.id (staging first).
-
-## Scope V1
-- Floating responsive chat, minimized icon bottom right, expand/minimize without losing session, no automatic popup by default; configurable page visibility, name, avatar, colors, greeting, tone, language and optional language detection.
-- Configurable quick actions (FAQ, AI question, direct action/link), WhatsApp human handover via wa.me, configurable number and message; optional sanitized conversation summary with consent.
-- Knowledge Base from approved WordPress content and manual FAQs; WooCommerce products, prices, variations and stock as authoritative live data. Unanswered questions reviewed by admin before adding answers. Conversation dashboard, retention configurable (proposed 30 days).
-- WooCommerce native CRUD/HPOS read-only integration. Pending/on-hold/processing/completed/cancelled/failed/refunded mapping; processing indicates processing, completed with shipment evidence indicates sent. No separate production workflow. Read shipment metadata, carrier, tracking link and history if available; configurable mapping. Never invent tracking data.
-- Guest order lookup without account registration; verify ownership before disclosing order-specific data, using signed order link or email OTP; logged-in users only their own orders. Order number alone is not authentication. No transaction writes, refunds, discounts or cancellations by AI.
-- Optional external tracking module, default OFF, BYOK. No mandatory carrier API/webhook. Only verified store shipments; cache per carrier/resi (proposed 12h), no polling, no customer forced refresh, atomic deduplication, stop refreshing delivered parcels, daily request and monthly budget caps (proposed 100/day and Rp50,000/month, configurable). Fall back to WooCommerce data/link.
-- AI router: OpenRouter, Gemini, OpenAI-compatible adapter initially proposed; configurable provider/model/key, fallback, connection test. FAQ and deterministic WooCommerce actions first, AI only when necessary. Strict business context default ON; configurable refusal, no unrelated answers or invented data. Rate limits, message size limits, anti-spam, usage metrics, request/token caps, bounded fallback; protect credentials server-side and minimize personal data sent to providers. FAQ/order/WhatsApp remain available when AI unavailable.
-- One plugin ZIP, modular architecture, one license per WordPress site, BYOK separate from license, no Hermes dependency. License server, migration and outage policy to be specified; staging test license proposed.
-
-## Development policy
-Development First; one integration branch `develop` after initialization; max five related tasks per cycle. Targeted lint/security/runtime tests during development; comprehensive audit near 90%. Staging only; merge and production require explicit owner approval. No Codex/Hermes execution without owner authorization. Keep secrets and customer data out of public repository.
-
-## Initial checkpoint ‚Äî 2026-11-27
-Implementation baseline: 0%. Documentation only; no plugin code, tests, deployment or release yet. Pending: verify shipment metadata, provider APIs/pricing, license infrastructure and guest verification UX. Proposed defaults above are subject to owner confirmation.
-
-## First development cycle
-1. Initialize plugin skeleton and integration branch.
-2. Establish checkpoint and progress ledger.
-3. Admin settings and identity/language.
-4. Responsive floating widget, shortcuts and WhatsApp handover.
-5. Knowledge Base and basic WooCommerce read-only integration.
-
-## Current checkpoint ‚Äî 2026-12-02
-- Historical snapshot from this date; later cycle entries below supersede its implementation percentage and runtime status.
-- Pre-development UI/UX PoC: **OWNER ACCEPTED / LOCKED** ‚Äî Aksita AI + Click to Chat, temporary integration reference V1.3 (benchmark revision 3).
-- [Locked UX and integration benchmark](docs/benchmarks/aksita-widget-v1.md): One Widget, Two Services, Own AI Resources. Apply during existing admin settings and responsive widget tasks; neither reference application is a SANRO runtime dependency.
-- Native plugin implementation: **0%**, pending. Next: first development cycle above, starting with native skeleton and checkpoint ledger. The `develop` integration branch already exists.
-- Owner evidence and limitations are documented in the benchmark; native staging acceptance and final release remain pending. Documentation only; no merge or deployment.
-
-## Current checkpoint ‚Äî 2026-12-03
-Native development cycle 01 candidate: [checkpoint](docs/checkpoints/native-cycle-01.md). Development plugin source is in `sanro-ai-assistant/`. Widget, native catalog, public FAQ, and admin-only synthetic OpenRouter adapter foundation added. Historical 0% entries above are prior baselines, not current implementation status. Targeted CI added; runtime acceptance remains pending. No production deployment or release.
-
-## Current checkpoint ‚Äî native cycle 02
-Development candidate V0.2.0-dev: gated customer OTP flow and approved WordPress page lookup, with widget integration. See [checkpoint](docs/checkpoints/native-cycle-02.md). Guest QA requires explicit server constant and HTTPS; do not enable before schema installation and QA. No release or production authorization.
-
-## Current checkpoint ‚Äî native cycle 03
-V0.3.0-dev adds Studio-aware catalog prices, bounded regular variation output and native tariff estimate endpoint. See [cycle 03](docs/checkpoints/native-cycle-03.md). No production release.
-
-## Current checkpoint ‚Äî native cycle 04
-V0.4.0-dev: corrected settings parse defect, widget Studio estimate and regular variations, tab-local approved FAQ persistence, admin-only free-model priority/circuit/usage caps. [Cycle 04](docs/checkpoints/native-cycle-04.md). No production or public AI inference.
-
-## Current checkpoint ‚Äî native cycle 05
-V0.5.0-dev: modular admin, native same-site URL approval, synthetic grounding test, opt-in aggregate analytics, gated ZIP build script. [Cycle 05](docs/checkpoints/native-cycle-05.md). No public AI, release or deployment.
-
-## Current checkpoint ‚Äî native cycle 06
-V0.6.0-dev adds conservative lexical retrieval, source-selection response interface, gated Gemini synthetic QA adapter, admin-curated review and site license foundation. [Cycle 06](docs/checkpoints/native-cycle-06.md). Public inference and license activation remain OFF.
-
-## Current checkpoint ‚Äî native cycle 09
-V0.7.0-dev: default-OFF grounded public AI QA, verified-order shipment mapping QA and widget history clearing. [Cycle 09](docs/checkpoints/native-cycle-09.md). 77/77 isolated tests PASS; no production readiness.
-
-## Current checkpoint ‚Äî native cycle 10
-V0.8.0-dev: configurable widget experience, strict scope and optional review retention. [Cycle 10](docs/checkpoints/native-cycle-10.md). 91/91 isolated assertions PASS; production NO-GO.
-
-## Current checkpoint ‚Äî native cycle 11
-V0.9.0-dev: consented KB review capture, scheduled cleanup, logged-in owned-order QA and synthetic cross-provider plan. [Cycle 11](docs/checkpoints/native-cycle-11.md). 113/113 isolated assertions PASS; production NO-GO.
-
-## Current checkpoint ‚Äî native cycle 12
-V0.9.1-dev: schema migration, tracking link and OTP lifecycle tests. [Cycle 12](docs/checkpoints/native-cycle-12.md). 142/142 isolated assertions PASS; production NO-GO.
-
-## Current checkpoint ‚Äî native cycle 13
-Cycle 13 Task 1 runtime inventory is complete; runtime readiness for integration tasks is blocked in the available isolated environment. MariaDB, Node, Chromium and Playwright are present, but PHP MySQL extensions and a project-local WordPress/WooCommerce runtime are unavailable; Docker access is denied and package download cannot resolve Ubuntu mirrors. No plugin source/runtime tests were changed or run. See [Cycle 13 checkpoint](docs/checkpoints/native-cycle-13.md). Development remains authorized; release and production remain NO-GO.
-
-## Current checkpoint ‚Äî native cycle 14
-Development candidate **V0.9.2-dev** adds privacy-constrained OpenRouter synthetic QA requests, approved-page excerpt keyword retrieval, and a local desktop/mobile widget settings preview. Targeted PHP, Node, and synthetic smoke checks pass. Browser rendering and WordPress/WooCommerce runtime acceptance remain BLOCKED; see [Cycle 14 checkpoint](docs/checkpoints/native-cycle-14.md). This is not a release candidate or production approval.
-
-## Current checkpoint ‚Äî native cycle 15
-Widget FAQ answers remain available when consent/review storage fails, and browser session history stores short fingerprints instead of FAQ text. Added synthetic AI router budget/fallback and tracking metadata smoke tests. Targeted tests pass; no provider, customer or WooCommerce runtime request was made. Runtime acceptance remains BLOCKED; see [Cycle 15 checkpoint](docs/checkpoints/native-cycle-15.md).
-
-## Current checkpoint ‚Äî native cycle 16
-Admin preview assets are capability/page gated, KB approved-page reads use one bounded ordered query, and desktop/mobile offsets preview the same sanitized ranges as saved settings. Targeted PHP and Node smoke checks pass; WordPress runtime acceptance remains BLOCKED. See [Cycle 16 checkpoint](docs/checkpoints/native-cycle-16.md).
-
-## Current checkpoint ‚Äî native cycle 17
-Development candidate **V0.9.3-dev** adds an admin setup-readiness summary for WhatsApp, manual FAQs, and approved KB pages, plus fixture coverage for variable-product filtering and the 20-child scan limit. New targeted PHP/Node checks pass. Runtime acceptance remains **BLOCKED**; no release or production readiness is claimed. See [Cycle 17 checkpoint](docs/checkpoints/native-cycle-17.md).
-
-## Current checkpoint ‚Äî native cycle 18
-Development QA build **V0.9.4-dev** adds local FAQ quick actions. A transparent weighted matrix estimates implementation completion at 62.4% (62% rounded); runtime acceptance remains BLOCKED with zero runtime gates verified. The [QA install guide](docs/install-qa.md), [feature matrix](docs/feature-matrix-v1.md), package SHA-256 and limitations are recorded in [Cycle 18 checkpoint](docs/checkpoints/native-cycle-18.md). This is not a release candidate or production approval.
-
-## Current checkpoint ‚Äî native cycle 19
-Development QA build **V0.9.5-dev** corrects admin preview parity between mobile vertical offset and horizontal placement. Weighted implementation completion is **63.0%**; runtime acceptance remains **BLOCKED**. See [Cycle 19 checkpoint](docs/checkpoints/native-cycle-19.md) for updated QA ZIP, SHA-256, evidence and blockers.
-
-## Current checkpoint ‚Äî native cycle 20
-Development QA build **V0.9.6-dev** supports an unchecked-by-default, FAQ-only summary for WhatsApp handover after separate consent. Free-text chat and order details are excluded. Weighted implementation completion is **63.4%**; runtime acceptance remains **BLOCKED**. See [Cycle 20 checkpoint](docs/checkpoints/native-cycle-20.md) for evidence, package SHA-256 and remaining blockers.
-
-## Current checkpoint ‚Äî native cycle 21
-Development QA build **V0.9.7-dev** now clears WhatsApp summary consent and restores the original URL when local FAQ history is erased. Weighted implementation completion is **63.8%** (64% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 21 checkpoint](docs/checkpoints/native-cycle-21.md).
-
-## Current checkpoint ‚Äî native cycle 22
-Development QA build **V0.9.8-dev** adds optional client-side browser-language detection for Indonesian/English interface labels. It does not send locale data to a service. Weighted implementation completion is **64.4%** (64% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 22 checkpoint](docs/checkpoints/native-cycle-22.md).
-
-## Current checkpoint ‚Äî native cycle 23
-Development QA build **V0.9.9-dev** revalidates the WhatsApp phone and message every time it builds a handover URL. Weighted implementation completion is **64.7%** (65% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 23 checkpoint](docs/checkpoints/native-cycle-23.md).
-
-## Current checkpoint ‚Äî native cycle 24
-Development QA build **V0.10.0-dev** bounds WooCommerce variation child reads to at most 20 published IDs before loading products. Weighted implementation completion was **65.5%** (66% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 24 checkpoint](docs/checkpoints/native-cycle-24.md).
-
-## Current checkpoint ‚Äî native cycle 25
-Development QA build **V0.10.1-dev** localizes widget support and close-button accessibility names to the selected Indonesian/English interface language. Weighted implementation completion is **65.8%** (66% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 25 checkpoint](docs/checkpoints/native-cycle-25.md) for updated package, SHA-256, evidence and blockers.
-
-## Current checkpoint ‚Äî native cycle 26
-Development QA build **V0.10.2-dev** purges stored conversation and manual review records when retention is set to zero and cleanup runs. Weighted implementation completion is **66.2%** (66% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 26 checkpoint](docs/checkpoints/native-cycle-26.md) for package, SHA-256, evidence and blockers.
-
-## Current checkpoint ‚Äî native cycle 27
-The [V1 feature matrix](docs/feature-matrix-v1.md) now distinguishes implemented source slices, partial work, missing scope and runtime-blocked acceptance. Implementation estimate remains **66.2%**; runtime acceptance remains **BLOCKED**. The latest plugin artifact is still the V0.10.2-dev QA ZIP from Cycle 26; Cycle 27 changes matrix clarity only.
-
-## Current checkpoint ‚Äî native cycle 28
-Development QA build **V0.10.3-dev** adds an OpenAI-compatible adapter for synthetic grounded source-selection tests. It has a fixed endpoint, requires injected transport and is not registered for public inference. Weighted implementation completion is **66.5%** (67% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 28 checkpoint](docs/checkpoints/native-cycle-28.md).
-
-## Current checkpoint ‚Äî native cycle 29
-Development QA build **V0.10.4-dev** adds a default-deny local tracking cache/refresh guard with atomic dedupe, bounded history, rate and budget checks, and 90-day delivered-state protection. The order snapshot can display cached normalized status/history; no carrier API or unverified metadata mapping is enabled. Weighted implementation completion is **68.4%** (68% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 29 checkpoint](docs/checkpoints/native-cycle-29.md).
-
-## Current checkpoint ‚Äî native cycle 30
-Development QA build **V0.10.5-dev** includes WooCommerce products configured to appear in search and bounds/sanitizes catalog display data. The Studio estimate limits are localized to Indonesian/English. Weighted implementation completion is **68.9%** (69% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 30 checkpoint](docs/checkpoints/native-cycle-30.md).
-
-## Current checkpoint ‚Äî native cycle 31
-Development QA build **V0.10.6-dev** distinguishes configured Knowledge Base IDs from pages currently available to public source lookup. Weighted implementation completion is **69.15%** (69% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 31 checkpoint](docs/checkpoints/native-cycle-31.md).
+Y™Áäx-ÆÈ‹j◊ù¢Îi∫⁄+äßj[hëÈ‹¢ÈÌÔü|NãZñã≠¶Îeäw¨‘åÅM9I<Å$ÅÕÕ•Õ—Öπ–()M—ÖπëÖ±ΩπîÅ]Ω…ëA…ïÕÃÄòÅ]ΩΩΩµµï…çîÅç’Õ—Ωµï»ÅÕï…Ÿ•çîÅ¡±’ù•∏∏ÅM±’úËÅÅÕÖπ…ºµÖ§µÖÕÕ•Õ—Öπ—Ä∏ÅQÖ…ùï–ÅXƒ∏¿∏¿ÏÅ•π•—•Ö∞ÅëïŸï±Ω¡µïπ–ÅX¿∏ƒ∏¿µëïÿ∏Å•…Õ–Åëï¡±ΩÂµïπ–ÅçÖπë•ëÖ—îËÅ-ÖΩÕï—Ö¨π•êÄ°Õ—Öù•πúÅô•…Õ–§∏((ååÅMçΩ¡îÅXƒ(¥Å±ΩÖ—•πúÅ…ïÕ¡ΩπÕ•ŸîÅç°Ö–∞Åµ•π•µ•ÈïêÅ•çΩ∏ÅâΩ——Ω¥Å…•ù°–∞Åï·¡ÖπêΩµ•π•µ•ÈîÅ›•—°Ω’–Å±ΩÕ•πúÅÕïÕÕ•Ω∏∞ÅπºÅÖ’—ΩµÖ—•åÅ¡Ω¡’¿Åâ‰ÅëïôÖ’±–ÏÅçΩπô•ù’…Öâ±îÅ¡ÖùîÅŸ•Õ•â•±•—‰∞ÅπÖµî∞ÅÖŸÖ—Ö»∞ÅçΩ±Ω…Ã∞Åù…ïï—•πú∞Å—Ωπî∞Å±Öπù’ÖùîÅÖπêÅΩ¡—•ΩπÖ∞Å±Öπù’ÖùîÅëï—ïç—•Ω∏∏(¥ÅΩπô•ù’…Öâ±îÅ≈’•ç¨ÅÖç—•ΩπÃÄ°D∞Å$Å≈’ïÕ—•Ω∏∞Åë•…ïç–ÅÖç—•Ω∏Ω±•π¨§∞Å]°Ö—Õ¡¿Å°’µÖ∏Å°ÖπëΩŸï»ÅŸ•ÑÅ›Ñπµî∞ÅçΩπô•ù’…Öâ±îÅπ’µâï»ÅÖπêÅµïÕÕÖùîÏÅΩ¡—•ΩπÖ∞ÅÕÖπ•—•ÈïêÅçΩπŸï…ÕÖ—•Ω∏ÅÕ’µµÖ…‰Å›•—†ÅçΩπÕïπ–∏(¥Å-πΩ›±ïëùîÅ	ÖÕîÅô…Ω¥ÅÖ¡¡…ΩŸïêÅ]Ω…ëA…ïÕÃÅçΩπ—ïπ–ÅÖπêÅµÖπ’Ö∞ÅEÃÏÅ]ΩΩΩµµï…çîÅ¡…Ωë’ç—Ã∞Å¡…•çïÃ∞ÅŸÖ…•Ö—•ΩπÃÅÖπêÅÕ—Ωç¨ÅÖÃÅÖ’—°Ω…•—Ö—•ŸîÅ±•ŸîÅëÖ—Ñ∏ÅUπÖπÕ›ï…ïêÅ≈’ïÕ—•ΩπÃÅ…ïŸ•ï›ïêÅâ‰ÅÖëµ•∏ÅâïôΩ…îÅÖëë•πúÅÖπÕ›ï…Ã∏ÅΩπŸï…ÕÖ—•Ω∏ÅëÖÕ°âΩÖ…ê∞Å…ï—ïπ—•Ω∏ÅçΩπô•ù’…Öâ±îÄ°¡…Ω¡ΩÕïêÄÃ¿ÅëÖÂÃ§∏(¥Å]ΩΩΩµµï…çîÅπÖ—•ŸîÅIUΩ!A=LÅ…ïÖêµΩπ±‰Å•π—ïù…Ö—•Ω∏∏ÅAïπë•πúΩΩ∏µ°Ω±êΩ¡…ΩçïÕÕ•πúΩçΩµ¡±ï—ïêΩçÖπçï±±ïêΩôÖ•±ïêΩ…ïô’πëïêÅµÖ¡¡•πúÏÅ¡…ΩçïÕÕ•πúÅ•πë•çÖ—ïÃÅ¡…ΩçïÕÕ•πú∞ÅçΩµ¡±ï—ïêÅ›•—†ÅÕ°•¡µïπ–ÅïŸ•ëïπçîÅ•πë•çÖ—ïÃÅÕïπ–∏Å9ºÅÕï¡Ö…Ö—îÅ¡…Ωë’ç—•Ω∏Å›Ω…≠ô±Ω‹∏ÅIïÖêÅÕ°•¡µïπ–Åµï—ÖëÖ—Ñ∞ÅçÖ……•ï»∞Å—…Öç≠•πúÅ±•π¨ÅÖπêÅ°•Õ—Ω…‰Å•òÅÖŸÖ•±Öâ±îÏÅçΩπô•ù’…Öâ±îÅµÖ¡¡•πú∏Å9ïŸï»Å•πŸïπ–Å—…Öç≠•πúÅëÖ—Ñ∏(¥Å’ïÕ–ÅΩ…ëï»Å±ΩΩ≠’¿Å›•—°Ω’–ÅÖççΩ’π–Å…ïù•Õ—…Ö—•Ω∏ÏÅŸï…•ô‰ÅΩ›πï…Õ°•¿ÅâïôΩ…îÅë•Õç±ΩÕ•πúÅΩ…ëï»µÕ¡ïç•ô•åÅëÖ—Ñ∞Å’Õ•πúÅÕ•ùπïêÅΩ…ëï»Å±•π¨ÅΩ»ÅïµÖ•∞Å=Q@ÏÅ±Ωùùïêµ•∏Å’Õï…ÃÅΩπ±‰Å—°ï•»ÅΩ›∏ÅΩ…ëï…Ã∏Å=…ëï»Åπ’µâï»ÅÖ±ΩπîÅ•ÃÅπΩ–ÅÖ’—°ïπ—•çÖ—•Ω∏∏Å9ºÅ—…ÖπÕÖç—•Ω∏Å›…•—ïÃ∞Å…ïô’πëÃ∞Åë•ÕçΩ’π—ÃÅΩ»ÅçÖπçï±±Ö—•ΩπÃÅâ‰Å$∏(¥Å=¡—•ΩπÖ∞Åï·—ï…πÖ∞Å—…Öç≠•πúÅµΩë’±î∞ÅëïôÖ’±–Å=∞Å	e=,∏Å9ºÅµÖπëÖ—Ω…‰ÅçÖ……•ï»ÅA$Ω›ïâ°ΩΩ¨∏Å=π±‰ÅŸï…•ô•ïêÅÕ—Ω…îÅÕ°•¡µïπ—ÃÏÅçÖç°îÅ¡ï»ÅçÖ……•ï»Ω…ïÕ§Ä°¡…Ω¡ΩÕïêÄƒ…†§∞ÅπºÅ¡Ω±±•πú∞ÅπºÅç’Õ—Ωµï»ÅôΩ…çïêÅ…ïô…ïÕ†∞ÅÖ—Ωµ•åÅëïë’¡±•çÖ—•Ω∏∞ÅÕ—Ω¿Å…ïô…ïÕ°•πúÅëï±•Ÿï…ïêÅ¡Ö…çï±Ã∞ÅëÖ•±‰Å…ï≈’ïÕ–ÅÖπêÅµΩπ—°±‰Åâ’ëùï–ÅçÖ¡ÃÄ°¡…Ω¡ΩÕïêÄƒ¿¿ΩëÖ‰ÅÖπêÅI¿‘¿∞¿¿¿ΩµΩπ—†∞ÅçΩπô•ù’…Öâ±î§∏ÅÖ±∞ÅâÖç¨Å—ºÅ]ΩΩΩµµï…çîÅëÖ—ÑΩ±•π¨∏(¥Å$Å…Ω’—ï»ËÅ=¡ïπIΩ’—ï»∞Åïµ•π§∞Å=¡ïπ$µçΩµ¡Ö—•â±îÅÖëÖ¡—ï»Å•π•—•Ö±±‰Å¡…Ω¡ΩÕïêÏÅçΩπô•ù’…Öâ±îÅ¡…ΩŸ•ëï»ΩµΩëï∞Ω≠ï‰∞ÅôÖ±±âÖç¨∞ÅçΩππïç—•Ω∏Å—ïÕ–∏ÅDÅÖπêÅëï—ï…µ•π•Õ—•åÅ]ΩΩΩµµï…çîÅÖç—•ΩπÃÅô•…Õ–∞Å$ÅΩπ±‰Å›°ï∏ÅπïçïÕÕÖ…‰∏ÅM—…•ç–Åâ’Õ•πïÕÃÅçΩπ—ï·–ÅëïôÖ’±–Å=8ÏÅçΩπô•ù’…Öâ±îÅ…ïô’ÕÖ∞∞ÅπºÅ’π…ï±Ö—ïêÅÖπÕ›ï…ÃÅΩ»Å•πŸïπ—ïêÅëÖ—Ñ∏ÅIÖ—îÅ±•µ•—Ã∞ÅµïÕÕÖùîÅÕ•ÈîÅ±•µ•—Ã∞ÅÖπ—§µÕ¡Ö¥∞Å’ÕÖùîÅµï—…•çÃ∞Å…ï≈’ïÕ–Ω—Ω≠ï∏ÅçÖ¡Ã∞ÅâΩ’πëïêÅôÖ±±âÖç¨ÏÅ¡…Ω—ïç–Åç…ïëïπ—•Ö±ÃÅÕï…Ÿï»µÕ•ëîÅÖπêÅµ•π•µ•ÈîÅ¡ï…ÕΩπÖ∞ÅëÖ—ÑÅÕïπ–Å—ºÅ¡…ΩŸ•ëï…Ã∏ÅDΩΩ…ëï»Ω]°Ö—Õ¡¿Å…ïµÖ•∏ÅÖŸÖ•±Öâ±îÅ›°ï∏Å$Å’πÖŸÖ•±Öâ±î∏(¥Å=πîÅ¡±’ù•∏Åi%@∞ÅµΩë’±Ö»ÅÖ…ç°•—ïç—’…î∞ÅΩπîÅ±•çïπÕîÅ¡ï»Å]Ω…ëA…ïÕÃÅÕ•—î∞Å	e=,ÅÕï¡Ö…Ö—îÅô…Ω¥Å±•çïπÕî∞ÅπºÅ!ï…µïÃÅëï¡ïπëïπç‰∏Å1•çïπÕîÅÕï…Ÿï»∞Åµ•ù…Ö—•Ω∏ÅÖπêÅΩ’—ÖùîÅ¡Ω±•ç‰Å—ºÅâîÅÕ¡ïç•ô•ïêÏÅÕ—Öù•πúÅ—ïÕ–Å±•çïπÕîÅ¡…Ω¡ΩÕïê∏((ååÅïŸï±Ω¡µïπ–Å¡Ω±•ç‰)ïŸï±Ω¡µïπ–Å•…Õ–ÏÅΩπîÅ•π—ïù…Ö—•Ω∏Åâ…Öπç†ÅÅëïŸï±Ω¡ÄÅÖô—ï»Å•π•—•Ö±•ÈÖ—•Ω∏ÏÅµÖ‡Åô•ŸîÅ…ï±Ö—ïêÅ—ÖÕ≠ÃÅ¡ï»ÅçÂç±î∏ÅQÖ…ùï—ïêÅ±•π–ΩÕïç’…•—‰Ω…’π—•µîÅ—ïÕ—ÃÅë’…•πúÅëïŸï±Ω¡µïπ–ÏÅçΩµ¡…ï°ïπÕ•ŸîÅÖ’ë•–ÅπïÖ»Ä‰¿î∏ÅM—Öù•πúÅΩπ±‰ÏÅµï…ùîÅÖπêÅ¡…Ωë’ç—•Ω∏Å…ï≈’•…îÅï·¡±•ç•–ÅΩ›πï»ÅÖ¡¡…ΩŸÖ∞∏Å9ºÅΩëï‡Ω!ï…µïÃÅï·ïç’—•Ω∏Å›•—°Ω’–ÅΩ›πï»ÅÖ’—°Ω…•ÈÖ—•Ω∏∏Å-ïï¿ÅÕïç…ï—ÃÅÖπêÅç’Õ—Ωµï»ÅëÖ—ÑÅΩ’–ÅΩòÅ¡’â±•åÅ…ï¡ΩÕ•—Ω…‰∏((ååÅ%π•—•Ö∞Åç°ïç≠¡Ω•π–ÉäPÄ»¿»ÿ¥ƒƒ¥»‹)%µ¡±ïµïπ—Ö—•Ω∏ÅâÖÕï±•πîËÄ¿î∏ÅΩç’µïπ—Ö—•Ω∏ÅΩπ±‰ÏÅπºÅ¡±’ù•∏ÅçΩëî∞Å—ïÕ—Ã∞Åëï¡±ΩÂµïπ–ÅΩ»Å…ï±ïÖÕîÅÂï–∏ÅAïπë•πúËÅŸï…•ô‰ÅÕ°•¡µïπ–Åµï—ÖëÖ—Ñ∞Å¡…ΩŸ•ëï»ÅA%ÃΩ¡…•ç•πú∞Å±•çïπÕîÅ•πô…ÖÕ—…’ç—’…îÅÖπêÅù’ïÕ–ÅŸï…•ô•çÖ—•Ω∏ÅU`∏ÅA…Ω¡ΩÕïêÅëïôÖ’±—ÃÅÖâΩŸîÅÖ…îÅÕ’â©ïç–Å—ºÅΩ›πï»ÅçΩπô•…µÖ—•Ω∏∏((ååÅ•…Õ–ÅëïŸï±Ω¡µïπ–ÅçÂç±î(ƒ∏Å%π•—•Ö±•ÈîÅ¡±’ù•∏ÅÕ≠ï±ï—Ω∏ÅÖπêÅ•π—ïù…Ö—•Ω∏Åâ…Öπç†∏(»∏ÅÕ—Öâ±•Õ†Åç°ïç≠¡Ω•π–ÅÖπêÅ¡…Ωù…ïÕÃÅ±ïëùï»∏(Ã∏Åëµ•∏ÅÕï——•πùÃÅÖπêÅ•ëïπ—•—‰Ω±Öπù’Öùî∏(–∏ÅIïÕ¡ΩπÕ•ŸîÅô±ΩÖ—•πúÅ›•ëùï–∞ÅÕ°Ω…—ç’—ÃÅÖπêÅ]°Ö—Õ¡¿Å°ÖπëΩŸï»∏(‘∏Å-πΩ›±ïëùîÅ	ÖÕîÅÖπêÅâÖÕ•åÅ]ΩΩΩµµï…çîÅ…ïÖêµΩπ±‰Å•π—ïù…Ö—•Ω∏∏((ååÅ’……ïπ–Åç°ïç≠¡Ω•π–ÉäPÄ»¿»ÿ¥ƒ»¥¿»(¥Å!•Õ—Ω…•çÖ∞ÅÕπÖ¡Õ°Ω–Åô…Ω¥Å—°•ÃÅëÖ—îÏÅ±Ö—ï»ÅçÂç±îÅïπ—…•ïÃÅâï±Ω‹ÅÕ’¡ï…ÕïëîÅ•—ÃÅ•µ¡±ïµïπ—Ö—•Ω∏Å¡ï…çïπ—ÖùîÅÖπêÅ…’π—•µîÅÕ—Ö—’Ã∏(¥ÅA…îµëïŸï±Ω¡µïπ–ÅU$ΩU`ÅAΩËÄ®©=]9HÅAQÄºÅ1=-®®ÉäPÅ≠Õ•—ÑÅ$Ä¨Å±•ç¨Å—ºÅ°Ö–∞Å—ïµ¡Ω…Ö…‰Å•π—ïù…Ö—•Ω∏Å…ïôï…ïπçîÅXƒ∏ÃÄ°âïπç°µÖ…¨Å…ïŸ•Õ•Ω∏ÄÃ§∏(¥Åm1Ωç≠ïêÅU`ÅÖπêÅ•π—ïù…Ö—•Ω∏Åâïπç°µÖ…≠t°ëΩçÃΩâïπç°µÖ…≠ÃΩÖ≠Õ•—Ñµ›•ëùï–µÿƒπµê§ËÅ=πîÅ]•ëùï–∞ÅQ›ºÅMï…Ÿ•çïÃ∞Å=›∏Å$ÅIïÕΩ’…çïÃ∏Å¡¡±‰Åë’…•πúÅï·•Õ—•πúÅÖëµ•∏ÅÕï——•πùÃÅÖπêÅ…ïÕ¡ΩπÕ•ŸîÅ›•ëùï–Å—ÖÕ≠ÃÏÅπï•—°ï»Å…ïôï…ïπçîÅÖ¡¡±•çÖ—•Ω∏Å•ÃÅÑÅM9I<Å…’π—•µîÅëï¡ïπëïπç‰∏(¥Å9Ö—•ŸîÅ¡±’ù•∏Å•µ¡±ïµïπ—Ö—•Ω∏ËÄ®®¿î®®∞Å¡ïπë•πú∏Å9ï·–ËÅô•…Õ–ÅëïŸï±Ω¡µïπ–ÅçÂç±îÅÖâΩŸî∞ÅÕ—Ö…—•πúÅ›•—†ÅπÖ—•ŸîÅÕ≠ï±ï—Ω∏ÅÖπêÅç°ïç≠¡Ω•π–Å±ïëùï»∏ÅQ°îÅÅëïŸï±Ω¡ÄÅ•π—ïù…Ö—•Ω∏Åâ…Öπç†ÅÖ±…ïÖë‰Åï·•Õ—Ã∏(¥Å=›πï»ÅïŸ•ëïπçîÅÖπêÅ±•µ•—Ö—•ΩπÃÅÖ…îÅëΩç’µïπ—ïêÅ•∏Å—°îÅâïπç°µÖ…¨ÏÅπÖ—•ŸîÅÕ—Öù•πúÅÖççï¡—ÖπçîÅÖπêÅô•πÖ∞Å…ï±ïÖÕîÅ…ïµÖ•∏Å¡ïπë•πú∏ÅΩç’µïπ—Ö—•Ω∏ÅΩπ±‰ÏÅπºÅµï…ùîÅΩ»Åëï¡±ΩÂµïπ–∏((ååÅ’……ïπ–Åç°ïç≠¡Ω•π–ÉäPÄ»¿»ÿ¥ƒ»¥¿Ã)9Ö—•ŸîÅëïŸï±Ω¡µïπ–ÅçÂç±îÄ¿ƒÅçÖπë•ëÖ—îËÅmç°ïç≠¡Ω•π—t°ëΩçÃΩç°ïç≠¡Ω•π—ÃΩπÖ—•ŸîµçÂç±î¥¿ƒπµê§∏ÅïŸï±Ω¡µïπ–Å¡±’ù•∏ÅÕΩ’…çîÅ•ÃÅ•∏ÅÅÕÖπ…ºµÖ§µÖÕÕ•Õ—Öπ–ΩÄ∏Å]•ëùï–∞ÅπÖ—•ŸîÅçÖ—Ö±Ωú∞Å¡’â±•åÅD∞ÅÖπêÅÖëµ•∏µΩπ±‰ÅÕÂπ—°ï—•åÅ=¡ïπIΩ’—ï»ÅÖëÖ¡—ï»ÅôΩ’πëÖ—•Ω∏ÅÖëëïê∏Å!•Õ—Ω…•çÖ∞Ä¿îÅïπ—…•ïÃÅÖâΩŸîÅÖ…îÅ¡…•Ω»ÅâÖÕï±•πïÃ∞ÅπΩ–Åç’……ïπ–Å•µ¡±ïµïπ—Ö—•Ω∏ÅÕ—Ö—’Ã∏ÅQÖ…ùï—ïêÅ$ÅÖëëïêÏÅ…’π—•µîÅÖççï¡—ÖπçîÅ…ïµÖ•πÃÅ¡ïπë•πú∏Å9ºÅ¡…Ωë’ç—•Ω∏Åëï¡±ΩÂµïπ–ÅΩ»Å…ï±ïÖÕî∏((ååÅ’……ïπ–Åç°ïç≠¡Ω•π–ÉäPÅπÖ—•ŸîÅçÂç±îÄ¿»)ïŸï±Ω¡µïπ–ÅçÖπë•ëÖ—îÅX¿∏»∏¿µëïÿËÅùÖ—ïêÅç’Õ—Ωµï»Å=Q@Åô±Ω‹ÅÖπêÅÖ¡¡…ΩŸïêÅ]Ω…ëA…ïÕÃÅ¡ÖùîÅ±ΩΩ≠’¿∞Å›•—†Å›•ëùï–Å•π—ïù…Ö—•Ω∏∏ÅMïîÅmç°ïç≠¡Ω•π—t°ëΩçÃΩç°ïç≠¡Ω•π—ÃΩπÖ—•ŸîµçÂç±î¥¿»πµê§∏Å’ïÕ–ÅEÅ…ï≈’•…ïÃÅï·¡±•ç•–ÅÕï…Ÿï»ÅçΩπÕ—Öπ–ÅÖπêÅ!QQALÏÅëºÅπΩ–ÅïπÖâ±îÅâïôΩ…îÅÕç°ïµÑÅ•πÕ—Ö±±Ö—•Ω∏ÅÖπêÅE∏Å9ºÅ…ï±ïÖÕîÅΩ»Å¡…Ωë’ç—•Ω∏ÅÖ’—°Ω…•ÈÖ—•Ω∏∏((ååÅ’……ïπ–Åç°ïç≠¡Ω•π–ÉäPÅπÖ—•ŸîÅçÂç±îÄ¿Ã)X¿∏Ã∏¿µëïÿÅÖëëÃÅM—’ë•ºµÖ›Ö…îÅçÖ—Ö±ΩúÅ¡…•çïÃ∞ÅâΩ’πëïêÅ…ïù’±Ö»ÅŸÖ…•Ö—•Ω∏ÅΩ’—¡’–ÅÖπêÅπÖ—•ŸîÅ—Ö…•ôòÅïÕ—•µÖ—îÅïπë¡Ω•π–∏ÅMïîÅmçÂç±îÄ¿Õt°ëΩçÃΩç°ïç≠¡Ω•π—ÃΩπÖ—•ŸîµçÂç±î¥¿Ãπµê§∏Å9ºÅ¡…Ωë’ç—•Ω∏Å…ï±ïÖÕî∏((ååÅ’……ïπ–Åç°ïç≠¡Ω•π–ÉäPÅπÖ—•ŸîÅçÂç±îÄ¿–)X¿∏–∏¿µëïÿËÅçΩ……ïç—ïêÅÕï——•πùÃÅ¡Ö…ÕîÅëïôïç–∞Å›•ëùï–ÅM—’ë•ºÅïÕ—•µÖ—îÅÖπêÅ…ïù’±Ö»ÅŸÖ…•Ö—•ΩπÃ∞Å—Öàµ±ΩçÖ∞ÅÖ¡¡…ΩŸïêÅDÅ¡ï…Õ•Õ—ïπçî∞ÅÖëµ•∏µΩπ±‰Åô…ïîµµΩëï∞Å¡…•Ω…•—‰Ωç•…ç’•–Ω’ÕÖùîÅçÖ¡Ã∏ÅmÂç±îÄ¿—t°ëΩçÃΩç°ïç≠¡Ω•π—ÃΩπÖ—•ŸîµçÂç±î¥¿–πµê§∏Å9ºÅ¡…Ωë’ç—•Ω∏ÅΩ»Å¡’â±•åÅ$Å•πôï…ïπçî∏((ååÅ’……ïπ–Åç°ïç≠¡Ω•π–ÉäPÅπÖ—•ŸîÅçÂç±îÄ¿‘)X¿∏‘∏¿µëïÿËÅµΩë’±Ö»ÅÖëµ•∏∞ÅπÖ—•ŸîÅÕÖµîµÕ•—îÅUI0ÅÖ¡¡…ΩŸÖ∞∞ÅÕÂπ—°ï—•åÅù…Ω’πë•πúÅ—ïÕ–∞ÅΩ¡–µ•∏ÅÖùù…ïùÖ—îÅÖπÖ±Â—•çÃ∞ÅùÖ—ïêÅi%@Åâ’•±êÅÕç…•¡–∏ÅmÂç±îÄ¿’t°ëΩçÃΩç°ïç≠¡Ω•π—ÃΩπÖ—•ŸîµçÂç±î¥¿‘πµê§∏Å9ºÅ¡’â±•åÅ$∞Å…ï±ïÖÕîÅΩ»Åëï¡±ΩÂµïπ–∏((ååÅ’……ïπ–Åç°ïç≠¡Ω•π–ÉäPÅπÖ—•ŸîÅçÂç±îÄ¿ÿ)X¿∏ÿ∏¿µëïÿÅÖëëÃÅçΩπÕï…ŸÖ—•ŸîÅ±ï·•çÖ∞Å…ï—…•ïŸÖ∞∞ÅÕΩ’…çîµÕï±ïç—•Ω∏Å…ïÕ¡ΩπÕîÅ•π—ï…ôÖçî∞ÅùÖ—ïêÅïµ•π§ÅÕÂπ—°ï—•åÅEÅÖëÖ¡—ï»∞ÅÖëµ•∏µç’…Ö—ïêÅ…ïŸ•ï‹ÅÖπêÅÕ•—îÅ±•çïπÕîÅôΩ’πëÖ—•Ω∏∏ÅmÂç±îÄ¿Ÿt°ëΩçÃΩç°ïç≠¡Ω•π—ÃΩπÖ—•ŸîµçÂç±î¥¿ÿπµê§∏ÅA’â±•åÅ•πôï…ïπçîÅÖπêÅ±•çïπÕîÅÖç—•ŸÖ—•Ω∏Å…ïµÖ•∏Å=∏((ååÅ’……ïπ–Åç°ïç≠¡Ω•π–ÉäPÅπÖ—•ŸîÅçÂç±îÄ¿‰)X¿∏‹∏¿µëïÿËÅëïôÖ’±–µ=Åù…Ω’πëïêÅ¡’â±•åÅ$ÅE∞ÅŸï…•ô•ïêµΩ…ëï»ÅÕ°•¡µïπ–ÅµÖ¡¡•πúÅEÅÖπêÅ›•ëùï–Å°•Õ—Ω…‰Åç±ïÖ…•πú∏ÅmÂç±îÄ¿Ât°ëΩçÃΩç°ïç≠¡Ω•π—ÃΩπÖ—•ŸîµçÂç±î¥¿‰πµê§∏Ä‹‹º‹‹Å•ÕΩ±Ö—ïêÅ—ïÕ—ÃÅAMLÏÅπºÅ¡…Ωë’ç—•Ω∏Å…ïÖë•πïÕÃ∏((ååÅ’……ïπ–Åç°ïç≠¡Ω•π–ÉäPÅπÖ—•ŸîÅçÂç±îÄƒ¿)X¿∏‡∏¿µëïÿËÅçΩπô•ù’…Öâ±îÅ›•ëùï–Åï·¡ï…•ïπçî∞ÅÕ—…•ç–ÅÕçΩ¡îÅÖπêÅΩ¡—•ΩπÖ∞Å…ïŸ•ï‹Å…ï—ïπ—•Ω∏∏ÅmÂç±îÄƒ¡t°ëΩçÃΩç°ïç≠¡Ω•π—ÃΩπÖ—•ŸîµçÂç±î¥ƒ¿πµê§∏Ä‰ƒº‰ƒÅ•ÕΩ±Ö—ïêÅÖÕÕï…—•ΩπÃÅAMLÏÅ¡…Ωë’ç—•Ω∏Å9<µ<∏((ååÅ’……ïπ–Åç°ïç≠¡Ω•π–ÉäPÅπÖ—•ŸîÅçÂç±îÄƒƒ)X¿∏‰∏¿µëïÿËÅçΩπÕïπ—ïêÅ-Å…ïŸ•ï‹ÅçÖ¡—’…î∞ÅÕç°ïë’±ïêÅç±ïÖπ’¿∞Å±Ωùùïêµ•∏ÅΩ›πïêµΩ…ëï»ÅEÅÖπêÅÕÂπ—°ï—•åÅç…ΩÕÃµ¡…ΩŸ•ëï»Å¡±Ö∏∏ÅmÂç±îÄƒ≈t°ëΩçÃΩç°ïç≠¡Ω•π—ÃΩπÖ—•ŸîµçÂç±î¥ƒƒπµê§∏ÄƒƒÃºƒƒÃÅ•ÕΩ±Ö—ïêÅÖÕÕï…—•ΩπÃÅAMLÏÅ¡…Ωë’ç—•Ω∏Å9<µ<∏((ååÅ’……ïπ–Åç°ïç≠¡Ω•π–ÉäPÅπÖ—•ŸîÅçÂç±îÄƒ»)X¿∏‰∏ƒµëïÿËÅÕç°ïµÑÅµ•ù…Ö—•Ω∏∞Å—…Öç≠•πúÅ±•π¨ÅÖπêÅ=Q@Å±•ôïçÂç±îÅ—ïÕ—Ã∏ÅmÂç±îÄƒ…t°ëΩçÃΩç°ïç≠¡Ω•π—ÃΩπÖ—•ŸîµçÂç±î¥ƒ»πµê§∏Äƒ–»ºƒ–»Åßn}Ú⁄$z{-ÆÈ‹j◊ùurrently available to public source lookup. Weighted implementation completion is **69.15%** (69% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 31 checkpoint](docs/checkpoints/native-cycle-31.md).
 
 ## Current checkpoint ‚Äî native cycle 32
 Development QA build **V0.10.7-dev** adds the OpenAI-compatible adapter to an optional admin-only synthetic QA fallback plan, behind an explicit model, injected transport, provider-test, capability, and no-cost verification gate. Public inference remains unwired. Weighted implementation completion is **69.45%** (69% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 32 checkpoint](docs/checkpoints/native-cycle-32.md).
@@ -177,4 +58,4 @@ Development QA build **V0.10.24-dev** deduplicates and sorts normalized cached t
 Development QA build **V0.10.25-dev** localizes known statuses in recent-order suggestions and hides unknown/custom values behind a generic label. Weighted implementation completion was **75.30%** (75% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 50 checkpoint](docs/checkpoints/native-cycle-50.md).
 
 ## Current checkpoint ‚Äî native cycle 51
-Development QA build **V0.10.26-dev** counts only published Knowledge Base pages with a same-origin permalink as source-ready. Weighted implementation completion is **75.65%** (76% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 51 checkpoint](docs/checkpoints/native-cycle-51.md).
+Development QA build **V0.10.27-dev** bounds catalog product and variation display text without emitting partial UTF-8 characters. Weighted implementation completion is **75.90%** (76% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 52 checkpoint](docs/checkpoints/native-cycle-52.md).

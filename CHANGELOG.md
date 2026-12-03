@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.27-dev — Cycle 52
+- Bound product and variation display text without emitting a partial UTF-8 character at the byte limit.
+
 ## 0.10.26-dev — Cycle 51
 - Align Knowledge Base readiness with source serving by requiring a usable same-origin permalink in addition to public/unprotected page status.
 - Add synthetic positive/negative readiness cases for permalink filters.
