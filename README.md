@@ -236,3 +236,7 @@ Development QA build **V0.10.40-dev** rejects multiple, refused, truncated, or u
 
 ## Current checkpoint — native cycle 66
 Development QA build **V0.10.41-dev** places the Conversation Review retention control beside privacy and reporting settings. Weighted implementation completion remains **79.10%** (79% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 66 checkpoint](docs/checkpoints/native-cycle-66.md).
+
+
+## Current checkpoint — native cycle 67
+Development QA build **V0.10.42-dev** presents bounded WooCommerce variation labels and public term names in catalog responses. Weighted implementation completion is **79.35%** (79% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 67 checkpoint](docs/checkpoints/native-cycle-67.md).

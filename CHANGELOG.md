@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.42-dev — Cycle 67
+- Return bounded WooCommerce variation labels and public taxonomy term names instead of internal attribute keys and term slugs.
+
 ## 0.10.41-dev — Cycle 66
 - Move the Conversation Review retention control into the Privacy admin section; its storage/cleanup behavior is unchanged.
 

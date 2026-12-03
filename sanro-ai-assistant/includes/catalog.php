@@ -78,7 +78,19 @@ final class SANRO_AI_Catalog {
             $attributes=[];
             foreach (array_slice((array)$v->get_variation_attributes(),0,12,true) as $key=>$value) {
                 if (!is_string($key)||!preg_match('/\Aattribute_[a-z0-9_-]{1,80}\z/iD',$key)||!is_string($value)) continue;
-                $attributes[$key]=self::display_text($value,8);
+                $attribute=substr($key,10);
+                $label=function_exists('wc_attribute_label')?wc_attribute_label($attribute,$p):ucwords(str_replace(['pa_','_','-'],['',' ',' '],$attribute));
+                $label=self::display_text(is_string($label)?$label:'',8);
+                if ($label==='') continue;
+                $display=self::display_text($value,8);
+                if (strpos($attribute,'pa_')===0&&function_exists('get_term_by')) {
+                    $term=get_term_by('slug',$value,$attribute);
+                    if (is_object($term)&&is_string($term->name??null)) $display=self::display_text($term->name,8);
+                }
+                if ($display==='') continue;
+                $base=$label; $suffix=2;
+                while (array_key_exists($label,$attributes)) $label=$base.' ('.$suffix++.')';
+                $attributes[$label]=$display;
             }
             $out[]=['attributes'=>$attributes,'price'=>self::display_text($v->get_price_html(),30),'stock'=>self::stock($v->get_stock_status())];
         }
