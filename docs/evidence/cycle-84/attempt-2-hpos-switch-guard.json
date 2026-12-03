@@ -1,0 +1,148 @@
+{
+    "cycle": 84,
+    "baseline": {
+        "wp": "7.1.5",
+        "woo": "11.3.1",
+        "plugin": "0.11.0-dev",
+        "schema": true,
+        "hpos": "yes",
+        "cron_scheduled": true
+    },
+    "checks": [
+        {
+            "check": "reuse ready schema and scheduled cron",
+            "pass": true
+        },
+        {
+            "check": "idempotent real dbDelta baseline",
+            "pass": true
+        },
+        {
+            "check": "unready schema denies login access",
+            "pass": true
+        },
+        {
+            "check": "upgrade marker zero to current with actual dbDelta",
+            "pass": true
+        },
+        {
+            "check": "detect missing expiry index despite ready marker",
+            "pass": true
+        },
+        {
+            "check": "repair missing index under installer lease",
+            "pass": true
+        },
+        {
+            "check": "future version downgrade refused",
+            "pass": true
+        },
+        {
+            "check": "migration lease released",
+            "pass": true
+        },
+        {
+            "check": "REST catalog native price stock and hidden exclusion",
+            "pass": true
+        },
+        {
+            "check": "REST native variation attributes price and stock",
+            "pass": true
+        },
+        {
+            "check": "REST approved KB grounded answer",
+            "pass": true
+        },
+        {
+            "check": "private KB excluded",
+            "pass": true
+        },
+        {
+            "check": "unknown KB abstains",
+            "pass": true
+        },
+        {
+            "check": "REST response private no-store",
+            "pass": true
+        },
+        {
+            "check": "provider and guest defaults closed on HTTP",
+            "pass": true
+        },
+        {
+            "check": "HPOS yes actual selected storage",
+            "pass": true
+        },
+        {
+            "check": "HPOS yes actual Woo CRUD storage class",
+            "pass": true
+        },
+        {
+            "check": "HPOS yes logged-in own order",
+            "pass": true
+        },
+        {
+            "check": "HPOS yes foreign order denied",
+            "pass": true
+        },
+        {
+            "check": "HPOS yes invalid nonce denied",
+            "pass": true
+        },
+        {
+            "check": "HPOS yes recent list scoped to owner",
+            "pass": true
+        },
+        {
+            "check": "HPOS yes logged-out access denied",
+            "pass": true
+        },
+        {
+            "check": "HPOS yes synthetic OTP captured and only HMAC persisted",
+            "pass": true
+        },
+        {
+            "check": "HPOS yes OTP verified through actual SQL",
+            "pass": true
+        },
+        {
+            "check": "HPOS yes OTP replay denied",
+            "pass": true
+        },
+        {
+            "check": "HPOS yes wrong identifier generic no mail",
+            "pass": true
+        },
+        {
+            "check": "HPOS yes expired OTP denied",
+            "pass": true
+        },
+        {
+            "check": "HPOS yes attempt cap denied",
+            "pass": true
+        },
+        {
+            "check": "HPOS yes billing change invalidates OTP",
+            "pass": true
+        },
+        {
+            "check": "HPOS yes blocked-mail failure removes challenge",
+            "pass": true
+        }
+    ],
+    "passed": 30,
+    "error": "Exception: The authoritative table for orders storage can't be changed while there are orders out of sync",
+    "safety": {
+        "http_attempts_blocked": 0,
+        "synthetic_mail_intercepted": 4,
+        "real_mail_sent": 0,
+        "qa_flags_persisted": false
+    },
+    "restored": {
+        "hpos": "yes",
+        "settings": true,
+        "schema": true,
+        "schema_marker": 1,
+        "cron_scheduled": true
+    }
+}

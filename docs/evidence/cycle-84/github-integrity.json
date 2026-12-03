@@ -1,0 +1,83 @@
+{
+  "cycle": 84,
+  "branch": "develop",
+  "baseline_commit": "a50d77bb96e9f03d5b7b9b8ca3cfd4f76bf3e121",
+  "baseline_tree": "48df3672ac4d4039595af53da494c0d6b7a0372a",
+  "non_force_update": true,
+  "plugin_source_changed": false,
+  "checks": {
+    "runtime": 48,
+    "browser": 29,
+    "restoration": 13,
+    "php_lint": "PASS",
+    "node_syntax": "PASS",
+    "diff_whitespace": "PASS"
+  },
+  "uploaded_blobs_verified": [
+    {
+      "path": "docs/acceptance-cycle-84.md",
+      "git_blob_sha": "8d9e6ab411c567926222ba9785f74d657a883a1d",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/checkpoints/native-cycle-84.md",
+      "git_blob_sha": "ecf8e2d95da2e9a332576365e94ab01c6b8448b8",
+      "remote_matches": true
+    },
+    {
+      "path": "scripts/qa-runtime-cycle-84.php",
+      "git_blob_sha": "e2990e8ab4650d3c34ce0d76fb9e0996b2336f0e",
+      "remote_matches": true
+    },
+    {
+      "path": "scripts/qa-widget-cycle-84.cjs",
+      "git_blob_sha": "11f1765afee0c6dd5c814b3ea1c0695bc2936f22",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-84/attempt-1-dispatch-harness.json",
+      "git_blob_sha": "31c86c20ce5045b75af551740ed8a316897f97f1",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-84/attempt-2-hpos-switch-guard.json",
+      "git_blob_sha": "f60e8785dbf83b50410fc28808743b6dca2566cd",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-84/cycle-84-browser.json",
+      "git_blob_sha": "61a921145175f2b19f95aca17ef1298b3d207daf",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-84/cycle-84-desktop.png",
+      "git_blob_sha": "8223d12ebc4b2e78afe5ccde3f61981256e81ee5",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-84/cycle-84-mobile-small.png",
+      "git_blob_sha": "e0c2eaeb4bb51c67bfab543a32b7dd2e254711c4",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-84/cycle-84-mobile.png",
+      "git_blob_sha": "8c4728ff6b330122d7915dd195252a2eb48092fb",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-84/cycle-84-restoration.json",
+      "git_blob_sha": "6db8b6d8a364f1505e3e7e5caaaf7ec4f76fe064",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-84/cycle-84-runtime.json",
+      "git_blob_sha": "52c0dcac77684a2a973a09bf120931fe21bab7ff",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-84/cycle-84-widget.html",
+      "git_blob_sha": "470e2051cd1b2ece153afbf858e96f352628d8c0",
+      "remote_matches": true
+    }
+  ]
+}

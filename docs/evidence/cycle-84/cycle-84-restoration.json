@@ -1,0 +1,21 @@
+{
+    "cycle": 84,
+    "method": "Independent wpqa process after fixture cleanup",
+    "checks": {
+        "HPOS restored ON": true,
+        "schema and indexes ready": true,
+        "cron remains scheduled": true,
+        "no migration lease": true,
+        "no synthetic users": true,
+        "no synthetic products or pages": true,
+        "no synthetic HPOS orders": true,
+        "no pending HPOS synchronization": true,
+        "guest QA flag remains off": true,
+        "login QA flag remains off": true,
+        "public inference remains off": true,
+        "persistent mail block works": true,
+        "installed plugin bytes match checkout": true
+    },
+    "installed_files_compared": 36,
+    "passed": 13
+}

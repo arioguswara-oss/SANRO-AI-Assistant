@@ -1,0 +1,84 @@
+{
+    "cycle": 84,
+    "baseline": {
+        "wp": "7.1.5",
+        "woo": "11.3.1",
+        "plugin": "0.11.0-dev",
+        "schema": true,
+        "hpos": "yes",
+        "cron_scheduled": true
+    },
+    "checks": [
+        {
+            "check": "reuse ready schema and scheduled cron",
+            "pass": true
+        },
+        {
+            "check": "idempotent real dbDelta baseline",
+            "pass": true
+        },
+        {
+            "check": "unready schema denies login access",
+            "pass": true
+        },
+        {
+            "check": "upgrade marker zero to current with actual dbDelta",
+            "pass": true
+        },
+        {
+            "check": "detect missing expiry index despite ready marker",
+            "pass": true
+        },
+        {
+            "check": "repair missing index under installer lease",
+            "pass": true
+        },
+        {
+            "check": "future version downgrade refused",
+            "pass": true
+        },
+        {
+            "check": "migration lease released",
+            "pass": true
+        },
+        {
+            "check": "REST catalog native price stock and hidden exclusion",
+            "pass": true
+        },
+        {
+            "check": "REST native variation attributes price and stock",
+            "pass": true
+        },
+        {
+            "check": "REST approved KB grounded answer",
+            "pass": true
+        },
+        {
+            "check": "private KB excluded",
+            "pass": true
+        },
+        {
+            "check": "unknown KB abstains",
+            "pass": true
+        },
+        {
+            "check": "REST response private no-store",
+            "pass": false
+        }
+    ],
+    "passed": 13,
+    "error": "RuntimeException: REST response private no-store",
+    "safety": {
+        "http_attempts_blocked": 0,
+        "synthetic_mail_intercepted": 0,
+        "real_mail_sent": 0,
+        "qa_flags_persisted": false
+    },
+    "restored": {
+        "hpos": "yes",
+        "settings": true,
+        "schema": true,
+        "schema_marker": 1,
+        "cron_scheduled": true
+    }
+}

@@ -1,0 +1,125 @@
+{
+  "cycle": 84,
+  "method": "Actual WordPress rendered widget and installed JS/CSS; Chromium setContent, all network blocked; no theme or HTTP transport claim",
+  "checks": [
+    {
+      "check": "desktop: initialized and closed",
+      "pass": true
+    },
+    {
+      "check": "desktop: launch opens panel",
+      "pass": true
+    },
+    {
+      "check": "desktop: focus moves to close",
+      "pass": true
+    },
+    {
+      "check": "desktop: actual FAQ answers",
+      "pass": true
+    },
+    {
+      "check": "desktop: panel fits viewport",
+      "pass": true
+    },
+    {
+      "check": "desktop: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "desktop: search focuses input",
+      "pass": true
+    },
+    {
+      "check": "desktop: clear history removes FAQ",
+      "pass": true
+    },
+    {
+      "check": "desktop: Escape closes and restores focus",
+      "pass": true
+    },
+    {
+      "check": "mobile: initialized and closed",
+      "pass": true
+    },
+    {
+      "check": "mobile: launch opens panel",
+      "pass": true
+    },
+    {
+      "check": "mobile: focus moves to close",
+      "pass": true
+    },
+    {
+      "check": "mobile: actual FAQ answers",
+      "pass": true
+    },
+    {
+      "check": "mobile: panel fits viewport",
+      "pass": true
+    },
+    {
+      "check": "mobile: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "mobile: search focuses input",
+      "pass": true
+    },
+    {
+      "check": "mobile: clear history removes FAQ",
+      "pass": true
+    },
+    {
+      "check": "mobile: Escape closes and restores focus",
+      "pass": true
+    },
+    {
+      "check": "mobile-small: initialized and closed",
+      "pass": true
+    },
+    {
+      "check": "mobile-small: launch opens panel",
+      "pass": true
+    },
+    {
+      "check": "mobile-small: focus moves to close",
+      "pass": true
+    },
+    {
+      "check": "mobile-small: actual FAQ answers",
+      "pass": true
+    },
+    {
+      "check": "mobile-small: panel fits viewport",
+      "pass": true
+    },
+    {
+      "check": "mobile-small: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "mobile-small: search focuses input",
+      "pass": true
+    },
+    {
+      "check": "mobile-small: clear history removes FAQ",
+      "pass": true
+    },
+    {
+      "check": "mobile-small: Escape closes and restores focus",
+      "pass": true
+    },
+    {
+      "check": "no browser JavaScript errors",
+      "pass": true
+    },
+    {
+      "check": "zero browser network requests",
+      "pass": true
+    }
+  ],
+  "errors": [],
+  "network": 0,
+  "passed": 29
+}
