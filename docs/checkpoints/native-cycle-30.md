@@ -1,6 +1,6 @@
 # Native cycle 30 — 2026-12-03
 
-Baseline: verified GitHub `develop` at `c66f99b5f04d77eaaa13529034e5dee2ed0c2d58`, containing Cycle 29 source, QA ZIP and checkpoint. Cycle 30 implementation, focused fixture, CI wiring, matrix and QA package are prepared for `develop`; commit SHA will be recorded after the non-force branch update.
+Baseline: verified GitHub `develop` at `c66f99b5f04d77eaaa13529034e5dee2ed0c2d58`, containing Cycle 29 source, QA ZIP and checkpoint. Cycle 30 implementation, focused fixture, CI wiring, matrix and QA package are committed to GitHub `develop` at `123e1ce9907f27a120d37d1e6f9bef1b1fca9762`, tree `28d5658d6d61ece86e23badaa54288df145d7986`; local source commit `66cfc49e0b5e54bddcee7019b298e90981fd490f` has the same tree.
 
 ## Completed
 
