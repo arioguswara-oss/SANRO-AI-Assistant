@@ -29,6 +29,7 @@ jobs:
       - run: php tests/retrieval-response-smoke.php
       - run: php tests/feature-qa-smoke.php
       - run: php tests/provider-router-smoke.php
+      - run: php tests/openai-compatible-smoke.php
       - run: php tests/provider-plan-smoke.php
       - run: php tests/experience-smoke.php
       - run: php tests/conversation-session-router-smoke.php

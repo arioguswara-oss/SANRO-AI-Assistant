@@ -106,3 +106,6 @@ Development QA build **V0.10.2-dev** purges stored conversation and manual revie
 
 ## Current checkpoint — native cycle 27
 The [V1 feature matrix](docs/feature-matrix-v1.md) now distinguishes implemented source slices, partial work, missing scope and runtime-blocked acceptance. Implementation estimate remains **66.2%**; runtime acceptance remains **BLOCKED**. The latest plugin artifact is still the V0.10.2-dev QA ZIP from Cycle 26; Cycle 27 changes matrix clarity only.
+
+## Current checkpoint — native cycle 28
+Development QA build **V0.10.3-dev** adds an OpenAI-compatible adapter for synthetic grounded source-selection tests. It has a fixed endpoint, requires injected transport and is not registered for public inference. Weighted implementation completion is **66.5%** (67% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 28 checkpoint](docs/checkpoints/native-cycle-28.md).

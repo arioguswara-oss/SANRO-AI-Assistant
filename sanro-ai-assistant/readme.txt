@@ -1,7 +1,7 @@
 === SANRO AI Assistant ===
 Contributors: sanro
 Requires PHP: 8.0
-Stable tag: 0.10.2-dev
+Stable tag: 0.10.3-dev
 License: GPLv2 or later
 
 Standalone SANRO storefront assistant for WordPress and WooCommerce.
@@ -17,6 +17,9 @@ See the repository file docs/install-qa.md for the complete QA procedure and kno
 This is a development QA build, not a production release. Public customer AI remains disabled. Do not configure real provider credentials, customer data, or shipment metadata without the required acceptance evidence and approvals.
 
 == Changelog ==
+= 0.10.3-dev =
+* Adds a fixed-endpoint OpenAI-compatible synthetic adapter with injected transport and no default network transport.
+
 = 0.10.2-dev =
 * Setting retention to zero purges stored conversation and manual review records during cleanup.
 

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.3-dev — Cycle 28
+- Added a fixed-endpoint OpenAI-compatible adapter for synthetic source-selection tests; it requires injected transport and is not registered for public inference.
+
 ## 0.10.2-dev — Cycle 26
 - Setting review retention to zero now purges saved conversation and manual review records on cleanup.
 

@@ -1,0 +1,31 @@
+<?php
+// OpenAI-compatible adapter fixture; injected transport is synthetic and performs no network request.
+define('ABSPATH',__DIR__);define('SANRO_AI_OPENAI_QA',true);
+final class SANRO_AI_Grounding {
+    static function fixture(): array {return ['question'=>'Which synthetic store offers pickup?','sources'=>[
+        ['answer'=>'Synthetic store A offers delivery.'],['answer'=>'Synthetic store B offers pickup.'],['answer'=>'Synthetic store C is closed.']
+    ]];}
+    static function select(string $text,array $sources): ?array {return preg_match('/\A[1-3]\z/D',$text)?($sources[(int)$text-1]??null):null;}
+}
+class WP_Error {}
+function current_user_can($cap){return $cap==='manage_options';}
+function wp_json_encode($v){return json_encode($v);}
+function is_wp_error($v){return $v instanceof WP_Error;}
+function wp_remote_retrieve_response_code($v){return $v['status'];}
+function wp_remote_retrieve_body($v){return $v['body'];}
+require __DIR__.'/../sanro-ai-assistant/includes/providers.php';
+function check($ok,$label){if(!$ok)throw new Exception($label);echo "PASS $label\n";}
+$requests=[];$transport=static function($url,$args)use(&$requests){$requests[]=[$url,$args];return ['status'=>200,'body'=>json_encode(['choices'=>[['message'=>['content'=>'2']]]])];};
+$adapter=new SANRO_AI_OpenAI_Compatible('synthetic-model','synthetic-key',$transport);
+check($adapter->test_connection(),'synthetic OpenAI-compatible grounded selection accepted');
+[$url,$args]=$requests[0];$body=json_decode($args['body'],true);
+check($url==='https://api.openai.com/v1/chat/completions','fixed OpenAI endpoint');
+check($args['timeout']===8&&$args['redirection']===0&&$args['sslverify']===true&&$args['limit_response_size']===65536,'bounded verified transport options');
+check($body['model']==='synthetic-model'&&$body['max_tokens']===16&&$body['temperature']===0,'bounded compatible request payload');
+check(str_contains($body['messages'][0]['content'],'Synthetic store')&&!str_contains($body['messages'][0]['content'],'customer'),'synthetic fixture only');
+$before=count($requests);$noTransport=new SANRO_AI_OpenAI_Compatible('synthetic-model','synthetic-key');
+check(!$noTransport->test_connection()&&count($requests)===$before,'no default transport and no external request');
+$freeText=static function(){return ['status'=>200,'body'=>json_encode(['choices'=>[['message'=>['content'=>'The answer is pickup']]]])];};
+check(!(new SANRO_AI_OpenAI_Compatible('synthetic-model','synthetic-key',$freeText))->test_connection(),'ungrounded free text rejected');
+check(!(new SANRO_AI_OpenAI_Compatible('synthetic-model',"bad\nkey",$transport))->test_connection(),'malformed credential rejected');
+check(SANRO_AI_OpenAI_Compatible::request_body('invalid model',SANRO_AI_Grounding::fixture())===null,'invalid model rejected');

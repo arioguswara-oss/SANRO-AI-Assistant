@@ -31,6 +31,42 @@ final class SANRO_AI_OpenRouter implements SANRO_AI_Provider {
         return is_string($text)&&empty($body['error'])&&SANRO_AI_Grounding::select($text,$fixture['sources'])===$fixture['sources'][1];
     }
 }
+/**
+ * OpenAI Chat Completions-compatible synthetic adapter.
+ * No default transport is provided; enabling a real provider requires a separately
+ * reviewed privacy, eligibility, and spending gate. Never pass customer prompts here.
+ */
+final class SANRO_AI_OpenAI_Compatible implements SANRO_AI_Provider {
+    const ENDPOINT='https://api.openai.com/v1/chat/completions';
+    private string $model;
+    private string $key;
+    private $transport;
+    public function __construct(string $model,string $key,?callable $transport=null) {
+        $this->model=$model; $this->key=$key; $this->transport=$transport;
+    }
+    static function request_body(string $model,array $fixture): ?array {
+        if (!preg_match('/\A[a-z0-9][a-z0-9._-]{0,79}\z/iD',$model)||!is_string($fixture['question']??null)||strlen($fixture['question'])>200||!is_array($fixture['sources']??null)||count($fixture['sources'])<2||count($fixture['sources'])>3) return null;
+        $prompt=$fixture['question']."\nReturn only the number of the matching source.\n";
+        foreach ($fixture['sources'] as $i=>$source) {
+            if (!is_array($source)||!is_string($source['answer']??null)||strlen($source['answer'])>500) return null;
+            $prompt.=($i+1).'. '.$source['answer']."\n";
+        }
+        return ['model'=>$model,'messages'=>[['role'=>'user','content'=>$prompt]],'max_tokens'=>16,'temperature'=>0];
+    }
+    public function test_connection(): bool {
+        if (!defined('SANRO_AI_OPENAI_QA')||SANRO_AI_OPENAI_QA!==true||!function_exists('current_user_can')||!current_user_can('manage_options')||!is_callable($this->transport)||$this->key===''||preg_match('/[\r\n]/',$this->key)) return false;
+        $fixture=SANRO_AI_Grounding::fixture(); $body=self::request_body($this->model,$fixture);
+        if ($body===null) return false;
+        $response=call_user_func($this->transport,self::ENDPOINT,[
+            'timeout'=>8,'redirection'=>0,'sslverify'=>true,'limit_response_size'=>65536,
+            'headers'=>['Authorization'=>'Bearer '.$this->key,'Content-Type'=>'application/json'],
+            'body'=>wp_json_encode($body),
+        ]);
+        if (is_wp_error($response)||wp_remote_retrieve_response_code($response)!==200) return false;
+        $data=json_decode(wp_remote_retrieve_body($response),true); $text=$data['choices'][0]['message']['content']??null;
+        return is_string($text)&&empty($data['error'])&&SANRO_AI_Grounding::select(trim($text),$fixture['sources'])===$fixture['sources'][1];
+    }
+}
 final class SANRO_AI_Providers {
     static function test(): void {
         if (!current_user_can('manage_options')) wp_die('Forbidden');
