@@ -1,0 +1,90 @@
+<?php
+defined('ABSPATH') || exit;
+final class SANRO_AI_Actions {
+    const NS = 'sanro-ai/v1';
+    static function table(): string { global $wpdb; return $wpdb->prefix.'sanro_ai_rate'; }
+    static function install(): void {
+        global $wpdb;
+        require_once ABSPATH.'wp-admin/includes/upgrade.php';
+        $table=self::table(); $charset=$wpdb->get_charset_collate();
+        dbDelta("CREATE TABLE $table (
+            digest char(64) NOT NULL,
+            expires bigint(20) unsigned NOT NULL,
+            attempts int(10) unsigned NOT NULL DEFAULT 0,
+            PRIMARY KEY  (digest),
+            KEY expires (expires)
+        ) $charset;");
+    }
+    // Atomic fixed window; adapted from Customer Access Bridge V0.1.4-reference.
+    static function rate(string $bucket,string $subject,int $max,int $seconds=60): bool {
+        global $wpdb;
+        $w=intdiv(time(),$seconds); $table=self::table();
+        $key=hash_hmac('sha256',$bucket.':'.$subject.':'.$w,wp_salt('auth'));
+        $ok=$wpdb->query($wpdb->prepare("INSERT INTO $table (digest,expires,attempts) VALUES (%s,%d,1) ON DUPLICATE KEY UPDATE attempts=attempts+1",$key,($w+2)*$seconds));
+        if ($ok===false) return false;
+        $n=$wpdb->get_var($wpdb->prepare("SELECT attempts FROM $table WHERE digest=%s",$key));
+        $wpdb->query($wpdb->prepare("DELETE FROM $table WHERE expires<=%d LIMIT 100",time()));
+        return $n!==null && (int)$n<=$max;
+    }
+    static function diagnostic(string $event): void {
+        if (!in_array($event,['provider_ok','provider_denied','provider_failed','provider_rate'],true)) return;
+        $items=(array)get_option('sanro_ai_diag',[]);
+        $items=array_values(array_filter($items,static fn($e)=>is_array($e)&&isset($e['time'])&&$e['time']>=time()-86400));
+        $items[]=['time'=>time(),'event'=>$event];
+        update_option('sanro_ai_diag',array_slice($items,-20),false);
+    }
+    static function registry(): array {
+        return [
+            'product_search'=>['description'=>'Search public catalog','schema'=>['query'=>'string'],'handler'=>[self::class,'products'],'public'=>true],
+            'order_status'=>['description'=>'Read owned order','schema'=>['order_id'=>'integer'],'handler'=>[self::class,'owned_order'],'public'=>false],
+        ];
+    }
+    static function routes(): void {
+        register_rest_route(self::NS,'/catalog',[
+            'methods'=>'POST','permission_callback'=>[self::class,'catalog_gate'],'callback'=>[self::class,'catalog'],
+        ]);
+    }
+    static function catalog_gate() {
+        if (!SANRO_AI_Settings::get()['enabled']) return new WP_Error('sanro_unavailable','Layanan tidak tersedia.',['status'=>403]);
+        if (!self::rate('catalog-global','all',120) || !self::rate('catalog-ip',(string)($_SERVER['REMOTE_ADDR']??'unknown'),12)) return new WP_Error('sanro_limit','Coba lagi nanti.',['status'=>429]);
+        return true;
+    }
+    static function catalog($req) {
+        $body=$req->get_json_params(); $q=is_array($body)?($body['query']??null):null;
+        if (!is_string($q)||strlen($q)>160||strlen(trim($q))<2) return new WP_Error('sanro_invalid','Masukkan nama produk.',['status'=>400]);
+        return self::products(sanitize_text_field($q));
+    }
+    static function products(string $q) {
+        if (!function_exists('wc_get_product')||!function_exists('wc_get_product_visibility_term_ids')) return new WP_Error('sanro_unavailable','Katalog tidak tersedia.',['status'=>503]);
+        $visibility=wc_get_product_visibility_term_ids();
+        $ids=array_filter([$visibility['exclude-from-search']??0,$visibility['exclude-from-catalog']??0]);
+        $args=['post_type'=>'product','post_status'=>'publish','has_password'=>false,'s'=>$q,'posts_per_page'=>5,'fields'=>'ids','no_found_rows'=>true,'ignore_sticky_posts'=>true];
+        if ($ids) $args['tax_query']=[['taxonomy'=>'product_visibility','field'=>'term_taxonomy_id','terms'=>array_values($ids),'operator'=>'NOT IN']];
+        $result=[];
+        foreach ((new WP_Query($args))->posts as $id) {
+            $p=wc_get_product($id);
+            if (!$p||$p->get_status()!=='publish'||$p->get_catalog_visibility()!=='visible'||get_post_field('post_password',$id)!=='') continue;
+            $result[]=['name'=>$p->get_name(),'price'=>html_entity_decode(wp_strip_all_tags($p->get_price_html()),ENT_QUOTES,'UTF-8'),'stock'=>$p->get_stock_status(),'url'=>$p->get_permalink()];
+        }
+        return ['products'=>$result];
+    }
+    // Internal only. Never register an order endpoint until guest verification is implemented.
+    static function owned_order(int $id) {
+        $uid=(int)get_current_user_id();
+        if (!$uid||$id<1||!function_exists('wc_get_order')) return self::denied();
+        $order=wc_get_order($id);
+        if (!$order||!is_a($order,'WC_Order')||$order->get_type()!=='shop_order'||(int)$order->get_customer_id()!==$uid) return self::denied();
+        return self::snapshot($order);
+    }
+    static function denied() { return new WP_Error('sanro_denied','Akses tidak tersedia.',['status'=>403]); }
+    // Minimal snapshot adapted from CAB 0.1.4; no billing data or unverified shipping mapping.
+    static function snapshot($order): array {
+        $status=(string)$order->get_status();
+        $payment=$status==='refunded'?'refunded':($order->get_date_paid()?'payment_recorded':($order->is_paid()?'paid_status_only':'not_marked_paid'));
+        return ['order_id'=>(int)$order->get_id(),'order_status'=>$status,'payment_status'=>$payment,'shipment'=>null,'production_status'=>null];
+    }
+    static function no_cache($response,$server,$request) {
+        if (strpos($request->get_route(),'/'.self::NS.'/')===0 && method_exists($response,'header')) $response->header('Cache-Control','private, no-store, max-age=0');
+        return $response;
+    }
+}

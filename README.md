@@ -30,3 +30,6 @@ Implementation baseline: 0%. Documentation only; no plugin code, tests, deployme
 - [Locked UX and integration benchmark](docs/benchmarks/aksita-widget-v1.md): One Widget, Two Services, Own AI Resources. Apply during existing admin settings and responsive widget tasks; neither reference application is a SANRO runtime dependency.
 - Native plugin implementation: **0%**, pending. Next: first development cycle above, starting with native skeleton and checkpoint ledger. The `develop` integration branch already exists.
 - Owner evidence and limitations are documented in the benchmark; native staging acceptance and final release remain pending. Documentation only; no merge or deployment.
+
+## Current checkpoint — 2026-12-03
+Native development cycle 01 candidate: [checkpoint](docs/checkpoints/native-cycle-01.md). Development plugin source is in `sanro-ai-assistant/`. Widget, native catalog, public FAQ, and admin-only synthetic OpenRouter adapter foundation added. Historical 0% entries above are prior baselines, not current implementation status. Targeted CI added; runtime acceptance remains pending. No production deployment or release.

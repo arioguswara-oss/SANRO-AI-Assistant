@@ -1,0 +1,18 @@
+#sanro-ai-widget{position:fixed;bottom:var(--sa-offset);z-index:9990;font:14px/1.45 system-ui,sans-serif;color:#202124}
+#sanro-ai-widget.sa-left{left:var(--sa-offset)}#sanro-ai-widget.sa-right{right:var(--sa-offset)}
+#sanro-ai-widget [hidden]{display:none!important}
+#sanro-ai-widget button,#sanro-ai-widget a{cursor:pointer}#sanro-ai-widget button:focus-visible,#sanro-ai-widget a:focus-visible,#sanro-ai-widget input:focus-visible{outline:3px solid #2684ff;outline-offset:2px}
+#sanro-ai-widget .sa-launch{width:var(--sa-size);height:var(--sa-size);padding:0;border:0;border-radius:var(--sa-radius);background:var(--sa-color);color:#fff;font-size:24px;box-shadow:0 3px 14px #0003}
+#sanro-ai-widget .sa-launch img{width:32px;height:32px;object-fit:contain;vertical-align:middle}
+#sanro-ai-widget .sa-fallback{display:block;padding:12px;background:#126b42;color:#fff;border-radius:12px}
+#sanro-ai-panel{position:absolute;bottom:calc(var(--sa-size) + 10px);width:min(360px,calc(100vw - 2 * var(--sa-offset)));height:min(540px,75vh);height:min(540px,75dvh,calc(100dvh - var(--sa-offset) - var(--sa-size) - 22px));display:flex;flex-direction:column;background:white;border:1px solid #ddd;border-radius:16px;box-shadow:0 6px 26px #0003;overflow:hidden}
+.sa-left #sanro-ai-panel{left:0}.sa-right #sanro-ai-panel{right:0}
+#sanro-ai-panel header{display:flex;align-items:center;gap:8px;padding:12px;background:var(--sa-color);color:white}
+#sanro-ai-panel header strong{flex:1;overflow-wrap:anywhere}#sanro-ai-panel header a,#sanro-ai-panel header button{color:inherit;background:transparent;border:0;padding:4px;margin:0}
+#sanro-ai-panel .sa-messages{flex:1;min-height:0;overflow:auto;padding:12px;overflow-wrap:anywhere}#sanro-ai-panel .sa-messages p{margin:0 0 8px;white-space:pre-wrap}
+#sanro-ai-panel .sa-quick{display:flex;gap:6px;flex-wrap:wrap;padding:8px;max-height:100px;overflow:auto}
+#sanro-ai-panel .sa-quick button{font-size:12px;padding:5px 8px;border:1px solid #ddd;background:#fff;border-radius:12px;margin:0;color:#222;text-transform:none;min-height:0}
+#sanro-ai-panel .sa-form{display:flex;gap:6px;padding:8px;margin:0}#sanro-ai-panel input{flex:1;min-width:0;margin:0;font-size:16px}
+#sanro-ai-panel .sa-form button{background:var(--sa-color);color:white;border:0;border-radius:8px;margin:0;padding:6px 12px;text-transform:none}
+#sanro-ai-panel small{text-align:center;padding:4px;color:#666}
+@media(max-width:767px){#sanro-ai-widget{bottom:calc(var(--sa-mobile) + env(safe-area-inset-bottom,0px))}#sanro-ai-panel{height:min(75dvh,calc(100dvh - var(--sa-mobile) - env(safe-area-inset-bottom,0px) - var(--sa-size) - 22px));width:min(360px,calc(100vw - 2 * var(--sa-offset)))}}

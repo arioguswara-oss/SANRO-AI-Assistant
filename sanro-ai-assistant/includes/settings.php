@@ -1,0 +1,71 @@
+<?php
+defined('ABSPATH') || exit;
+final class SANRO_AI_Settings {
+    const OPTION = 'sanro_ai_settings_v1';
+    static function defaults(): array {
+        return ['enabled'=>false,'name'=>'SANRO Assistant','greeting'=>'Halo! Ada yang bisa kami bantu?',
+            'side'=>'right','size'=>50,'radius'=>14,'offset'=>15,'mobile_offset'=>15,'color'=>'#1a1a1a',
+            'avatar'=>0,'phone'=>'','wa_message'=>'Halo, saya membutuhkan bantuan.',
+            'faq'=>'','model'=>'','provider_test'=>false];
+    }
+    static function get(): array { return array_replace(self::defaults(), (array)get_option(self::OPTION,[])); }
+    static function phone(string $value): string {
+        $v=preg_replace('/[\s()+.-]/','',trim($value));
+        if (strpos($v,'08')===0) $v='62'.substr($v,1);
+        return preg_match('/\A62[1-9][0-9]{7,12}\z/D',$v) ? $v : '';
+    }
+    static function clean($input): array {
+        $v=is_array($input)?$input:[];
+        $d=self::defaults();
+        $s=$d;
+        foreach (['enabled','provider_test'] as $k) $s[$k]=!empty($v[$k]);
+        foreach (['name','greeting','wa_message'] as $k) $s[$k]=is_string($v[$k]??null)?substr(sanitize_text_field($v[$k]),0,500):$d[$k];
+        $s['side']=($v['side']??'')==='left'?'left':'right';
+        foreach (['size'=>[40,72],'radius'=>[0,36],'offset'=>[8,80],'mobile_offset'=>[8,150]] as $k=>$range) {
+            $s[$k]=max($range[0],min($range[1],(int)($v[$k]??$d[$k])));
+        }
+        $s['color']=sanitize_hex_color(is_string($v['color']??null)?$v['color']:'')?:$d['color'];
+        $s['avatar']=absint($v['avatar']??0);
+        $s['phone']=self::phone(is_string($v['phone']??null)?$v['phone']:'');
+        $s['faq']=is_string($v['faq']??null)?substr(sanitize_textarea_field($v['faq']),0,12000):'';
+        $model=is_string($v['model']??null)?trim($v['model']):'';
+        $s['model']=preg_match('~\A[a-z0-9._-]+/[a-z0-9._-]+:free\z~D',$model)?$model:'';
+        return $s;
+    }
+    static function register(): void { register_setting('sanro_ai',self::OPTION,['type'=>'array','sanitize_callback'=>[self::class,'clean'],'default'=>self::defaults()]); }
+    static function menu(): void { add_menu_page('SANRO AI Assistant','SANRO AI','manage_options','sanro-ai',[self::class,'page'],'dashicons-format-chat'); }
+    static function page(): void {
+        if (!current_user_can('manage_options')) wp_die('Forbidden');
+        $s=self::get(); $o=self::OPTION;
+        echo '<div class="wrap"><h1>SANRO AI Assistant — Development</h1><p>Widget OFF secara default. AI pelanggan dan guest order belum aktif.</p><form method="post" action="options.php">';
+        settings_fields('sanro_ai');
+        foreach (['enabled'=>'Aktifkan widget','provider_test'=>'Izinkan uji model gratis (admin saja)'] as $k=>$label) {
+            echo '<p><label><input type="checkbox" name="'.esc_attr($o.'['.$k.']').'" value="1" '.checked($s[$k],true,false).'> '.esc_html($label).'</label></p>';
+        }
+        echo '<p><label>Posisi <select name="'.esc_attr($o.'[side]').'"><option value="right" '.selected($s['side'],'right',false).'>Kanan</option><option value="left" '.selected($s['side'],'left',false).'>Kiri</option></select></label></p>';
+        foreach (['name'=>'Nama','greeting'=>'Salam','color'=>'Warna HEX','avatar'=>'ID attachment logo','size'=>'Ukuran launcher','radius'=>'Radius','offset'=>'Offset desktop','mobile_offset'=>'Offset mobile','phone'=>'WhatsApp Indonesia','wa_message'=>'Pesan WhatsApp','model'=>'OpenRouter model ID (:free)'] as $k=>$label) {
+            echo '<p><label>'.esc_html($label).'<br><input class="regular-text" name="'.esc_attr($o.'['.$k.']').'" value="'.esc_attr((string)$s[$k]).'"></label></p>';
+        }
+        echo '<p><label>FAQ publik (satu baris per pertanyaan | jawaban)<br><textarea rows="6" class="large-text" name="'.esc_attr($o.'[faq]').'">'.esc_textarea($s['faq']).'</textarea></label></p>';
+        submit_button(); echo '</form><h2>AI Provider — OpenRouter</h2><p>Key server-side: SANRO_AI_OPENROUTER_KEY di wp-config.php. Model harus berakhiran :free; jangan aktifkan sebelum memeriksa ketentuan model dan privasi. Tes hanya mengirim prompt sintetis.</p>';
+        echo '<form method="post" action="'.esc_url(admin_url('admin-post.php')).'"><input type="hidden" name="action" value="sanro_ai_test">';
+        wp_nonce_field('sanro_ai_test'); submit_button('Test Connection','secondary'); echo '</form><h2>Diagnostics</h2>';
+        foreach (array_reverse((array)get_option('sanro_ai_diag',[])) as $event) {
+            if (is_array($event) && isset($event['time'],$event['event'])) echo '<p>'.esc_html(gmdate('Y-m-d H:i:s',(int)$event['time']).' UTC — '.$event['event']).'</p>';
+        }
+        echo '</div>';
+    }
+    static function faqs(): array {
+        $out=[];
+        foreach (preg_split('/\R/',self::get()['faq']) as $line) {
+            $p=array_map('trim',explode('|',$line,2));
+            if (count($p)===2 && $p[0]!=='' && $p[1]!=='') $out[]=['q'=>$p[0],'a'=>$p[1]];
+            if (count($out)>=30) break;
+        }
+        return $out;
+    }
+    static function whatsapp(): string {
+        $s=self::get();
+        return $s['phone']?'https://wa.me/'.$s['phone'].'?text='.rawurlencode($s['wa_message']):'';
+    }
+}
