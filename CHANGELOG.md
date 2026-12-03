@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.31-dev — Cycle 56
+- Require one normally completed assistant response with no refusal before the gated Knowledge Base ranker accepts a grounded index.
+
 ## 0.10.30-dev — Cycle 55
 - Reject cache and delivered-state writes from a tracking refresh lease after its expiry.
 
