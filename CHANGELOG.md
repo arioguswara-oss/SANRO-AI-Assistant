@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.23-dev — Cycle 48
+- Hide the manual Conversation Review intake form when retention is zero and reject direct POST attempts under the same condition.
+- Preserve existing delete/read cleanup and require positive retention before a review record can be stored.
+
 ## 0.10.22-dev — Cycle 47
 - Guard AI usage counts and aggregate analytics reads/writes while the plugin schema is unready; admin screens now show zero without querying missing tables.
 - Add a synthetic schema-readiness fixture and CI smoke step.

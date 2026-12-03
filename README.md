@@ -165,4 +165,7 @@ Development QA build **V0.10.20-dev** adds an escaped local preview of active Kn
 Development QA build **V0.10.21-dev** triggers retention cleanup when zero-retention settings are saved, without waiting for cron or the review page. Weighted implementation completion was **74.15%** (74% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 46 checkpoint](docs/checkpoints/native-cycle-46.md).
 
 ## Current checkpoint — native cycle 47
-Development QA build **V0.10.22-dev** keeps usage and analytics screens database-safe while schema readiness is blocked. Weighted implementation completion is **74.40%** (74% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 47 checkpoint](docs/checkpoints/native-cycle-47.md).
+Development QA build **V0.10.22-dev** keeps usage and analytics screens database-safe while schema readiness is blocked. Weighted implementation completion was **74.40%** (74% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 47 checkpoint](docs/checkpoints/native-cycle-47.md).
+
+## Current checkpoint — native cycle 48
+Development QA build **V0.10.23-dev** disables Conversation Review storage when retention is zero in both the admin UI and POST handler. Weighted implementation completion is **74.60%** (75% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 48 checkpoint](docs/checkpoints/native-cycle-48.md).

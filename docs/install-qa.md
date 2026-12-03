@@ -4,7 +4,7 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 
 ## Package and environment
 
-- Use `dist/sanro-ai-assistant-0.10.22-dev-qa.zip` and verify its SHA-256 against the Cycle 47 checkpoint before upload.
+- Use `dist/sanro-ai-assistant-0.10.23-dev-qa.zip` and verify its SHA-256 against the Cycle 48 checkpoint before upload.
 - The plugin header requires PHP 8.0 or later. WordPress/WooCommerce minimum supported versions have not yet been established by runtime testing.
 - A working PHP MySQL driver (`mysqli` or `pdo_mysql`) and a disposable MariaDB/MySQL database are required for plugin activation/schema setup. Do not use customer or production data.
 - Runtime acceptance is currently BLOCKED. Upload/activation instructions below are for a future isolated QA host when that environment is available.
@@ -14,6 +14,7 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 - The Knowledge Base admin screen previews currently usable approved page titles, same-origin links and excerpts locally. It does not fetch remote content or call a provider.
 - Saving conversation retention as `0` invokes the cleanup routine immediately; DB deletion still needs isolated WordPress runtime acceptance.
 - Until schema verification succeeds, Usage and Analytics show zeros and avoid reading/writing rate-table-backed data.
+- With review retention set to `0`, the manual Conversation Review form is hidden and direct storage POSTs are rejected. Set a positive retention period before adding any manually reviewed question.
 - Gemini API has no request-level zero-price cap. Both `SANRO_AI_GEMINI_FREE_QA=true` and `SANRO_AI_GEMINI_NO_COST_VERIFIED=true` are required for synthetic admin test/fallback, along with the key/model/admin gates. Keep both unset until no-cost eligibility is independently verified.
 - When public AI gates are ready, the widget shows separate per-question consent before the external source ranker can run. Only matched keywords and approved public page titles are sent; raw question and order details are not part of that provider request. Unconsented ambiguous matches abstain.
 
