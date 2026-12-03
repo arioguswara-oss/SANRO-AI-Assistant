@@ -156,4 +156,7 @@ Development QA build **V0.10.17-dev** requires per-question consent before the g
 Development QA build **V0.10.18-dev** offers signed-in customers a bounded list of their five latest orders, with WooCommerce customer ownership checked server-side and manual order lookup preserved. Weighted implementation completion was **72.45%** (72% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 43 checkpoint](docs/checkpoints/native-cycle-43.md).
 
 ## Current checkpoint — native cycle 44
-Development QA build **V0.10.19-dev** searches bounded approved-page context beyond the first excerpt and returns a relevant source passage without exposing its internal search text. Weighted implementation completion is **73.20%** (73% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 44 checkpoint](docs/checkpoints/native-cycle-44.md).
+Development QA build **V0.10.19-dev** searches bounded approved-page context beyond the first excerpt and returns a relevant source passage without exposing its internal search text. Weighted implementation completion was **73.20%** (73% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 44 checkpoint](docs/checkpoints/native-cycle-44.md).
+
+## Current checkpoint — native cycle 45
+Development QA build **V0.10.20-dev** adds an escaped local preview of active Knowledge Base sources and rechecks that filtered permalinks remain on the storefront origin. Weighted implementation completion is **73.80%** (74% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 45 checkpoint](docs/checkpoints/native-cycle-45.md).

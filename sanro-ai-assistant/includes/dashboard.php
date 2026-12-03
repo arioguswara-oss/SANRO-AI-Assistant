@@ -17,6 +17,14 @@ final class SANRO_AI_Dashboard {
         $pages=array_values(array_unique(array_merge(SANRO_AI_Knowledge::ids($s['kb_pages']??''),SANRO_AI_Knowledge_URL::approved())));
         return ['whatsapp'=>SANRO_AI_Settings::whatsapp()!=='','faq_count'=>count(SANRO_AI_Settings::faqs()),'configured_kb_pages'=>count($pages),'approved_kb_pages'=>count(SANRO_AI_Knowledge::public_page_ids())];
     }
+    static function source_previews(): array {
+        $out=[];
+        foreach (array_slice(SANRO_AI_Knowledge::sources(),0,60) as $source) {
+            if (!is_array($source)||!is_string($source['title']??null)||!is_string($source['source']??null)||!is_string($source['answer']??null)) continue;
+            $out[]=['title'=>$source['title'],'source'=>$source['source'],'excerpt'=>$source['answer']];
+        }
+        return $out;
+    }
     static function overview(): void {
         self::guard(); $s=SANRO_AI_Settings::get();$r=self::readiness();
         echo '<div class="wrap"><h1>SANRO AI Assistant '.esc_html(SANRO_AI_VERSION).'</h1><p>Development only. AI pemilih sumber QA: '.(SANRO_AI_Feature_QA::ranker($s)!==null?'ON':'OFF').'. Public customer AI answer remains gated.</p><p>Widget: '.($s['enabled']?'ON':'OFF').'</p><h2>Setup readiness</h2><p>WhatsApp handover: '.($r['whatsapp']?'configured':'not configured — set a valid store number before enabling the widget').'</p><p>Manual FAQs: '.esc_html((string)$r['faq_count']).'</p><p>Halaman KB: '.esc_html((string)$r['approved_kb_pages']).' publik/tersedia dari '.esc_html((string)$r['configured_kb_pages']).' ID yang dikonfigurasi.</p><p>WooCommerce: '.(function_exists('wc_get_product')?'Terdeteksi':'Tidak terdeteksi').'</p><p>Guest verification: '.(SANRO_AI_Customer::enabled()?'QA ON':'OFF').'</p><p>Tracking cache: internal QA guard only; OFF without explicit constants and budgets. No courier API is connected. AgenWebsite keys/host remain pending verification; delivery status is never inferred from WooCommerce order status.</p><p>Lisensi: hanya fondasi identitas website; penerbitan dan kebijakan komersial pending Owner.</p><p>Riwayat KB server QA default OFF, membutuhkan persetujuan per pertanyaan dan retensi aktif.</p><p><a class="button button-primary" href="'.esc_url(admin_url('admin.php?page=sanro-ai-settings')).'">Pengaturan asisten</a></p></div>';
@@ -27,7 +35,11 @@ final class SANRO_AI_Dashboard {
         if (isset($_GET['imported'],$_GET['rejected'])) echo '<p>Disetujui: '.esc_html((string)absint($_GET['imported'])).'; ditolak: '.esc_html((string)absint($_GET['rejected'])).'.</p>';
         echo '<form action="'.esc_url(admin_url('admin-post.php')).'" method="post"><input type="hidden" name="action" value="sanro_ai_import_urls">';wp_nonce_field('sanro_ai_import_urls');
         $urls=[];foreach (SANRO_AI_Knowledge_URL::approved() as $id) { $url=get_permalink($id); if (is_string($url)&&SANRO_AI_Knowledge_URL::resolve($url)===$id) $urls[]=$url; }
-        echo '<textarea name="urls" rows="10" class="large-text">'.esc_textarea(implode("\n",$urls)).'</textarea>';submit_button('Simpan sumber URL');echo '</form><p>FAQ manual dan ID halaman juga dapat dikelola di Pengaturan.</p></div>';
+        echo '<textarea name="urls" rows="10" class="large-text">'.esc_textarea(implode("\n",$urls)).'</textarea>';submit_button('Simpan sumber URL');echo '</form><h2>Preview sumber aktif</h2><p>Menampilkan cuplikan lokal dari halaman yang saat ini publik dan disetujui. Preview ini tidak mengirim request ke provider atau website eksternal.</p>';
+        $previews=self::source_previews();
+        if (!$previews) echo '<p>Belum ada halaman publik yang dapat digunakan sebagai sumber.</p>';
+        else { echo '<table class="widefat striped"><thead><tr><th>Halaman</th><th>Cuplikan sumber</th></tr></thead><tbody>';foreach ($previews as $item) echo '<tr><td><a href="'.esc_url($item['source']).'">'.esc_html($item['title']).'</a></td><td>'.esc_html($item['excerpt']).'</td></tr>';echo '</tbody></table>'; }
+        echo '<p>FAQ manual dan ID halaman juga dapat dikelola di Pengaturan.</p></div>';
     }
     static function import_urls(): void {
         self::guard();check_admin_referer('sanro_ai_import_urls');

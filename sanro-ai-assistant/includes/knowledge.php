@@ -62,7 +62,9 @@ final class SANRO_AI_Knowledge {
             $id=(int)$p->ID;$plain=trim(wp_strip_all_tags(strip_shortcodes((string)$p->post_content),false));
             if ($plain==='') continue;
             $bounded=self::prefix($plain);
-            $sources[]=['answer'=>self::excerpt($plain,$query),'source'=>get_permalink($id),'title'=>(string)$p->post_title,'search_text'=>$bounded];
+            $source_url=class_exists('SANRO_AI_Catalog')?SANRO_AI_Catalog::public_url(get_permalink($id)):'';
+            if ($source_url==='') continue;
+            $sources[]=['answer'=>self::excerpt($plain,$query),'source'=>$source_url,'title'=>(string)$p->post_title,'search_text'=>$bounded];
         }
         return $sources;
     }

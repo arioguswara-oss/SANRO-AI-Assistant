@@ -6,6 +6,7 @@ function get_posts($args){return [(object)['ID'=>1,'post_type'=>'page','post_sta
 function strip_shortcodes($v){return $v;}function wp_strip_all_tags($v,$b=false){return strip_tags($v);}function wp_trim_words($v,$n,$more='...'){return $v;}function get_permalink($id){return 'https://shop.example/page/'.$id;}function sanitize_text_field($v){return $v;}
 class SANRO_AI_Settings {static function get(){return ['kb_pages'=>'1,2'];}static function faqs(){return [];}}
 class SANRO_AI_Knowledge_URL {static function approved(){return [];}}
+class SANRO_AI_Catalog {static function public_url($url){return str_starts_with((string)$url,'https://shop.example/')?$url:'';}}
 class SANRO_AI_Feature_QA {static function ranker($s){$GLOBALS['ranker_calls']++;return static function(){return '2';};}}
 class SANRO_AI_Metrics {static function record($event){}}
 require __DIR__.'/../sanro-ai-assistant/includes/retrieval.php';require __DIR__.'/../sanro-ai-assistant/includes/grounding.php';require __DIR__.'/../sanro-ai-assistant/includes/response.php';require __DIR__.'/../sanro-ai-assistant/includes/knowledge.php';

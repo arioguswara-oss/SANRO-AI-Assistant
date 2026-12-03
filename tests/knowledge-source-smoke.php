@@ -1,7 +1,7 @@
 <?php
 // Synthetic approved-page fixtures; no WordPress runtime or database.
 define('ABSPATH',__DIR__);
-$GLOBALS['settings']=['kb_pages'=>''];$GLOBALS['approved']=[];$GLOBALS['posts']=[];$GLOBALS['query']=null;
+$GLOBALS['settings']=['kb_pages'=>''];$GLOBALS['approved']=[];$GLOBALS['posts']=[];$GLOBALS['query']=null;$GLOBALS['bad_permalink']=false;
 final class SANRO_AI_Settings {static function get(): array {return $GLOBALS['settings'];}static function faqs(): array {return [];}}
 final class SANRO_AI_Knowledge_URL {static function approved(): array {return $GLOBALS['approved'];}}
 function absint($value){return abs((int)$value);}
@@ -9,7 +9,8 @@ function get_posts($query){$GLOBALS['query']=$query;if(($query['fields']??'')===
 function strip_shortcodes($content){return preg_replace('/\[[^]]*\]/','',$content);}
 function wp_strip_all_tags($content,$remove_breaks=false){return strip_tags($content);}
 function wp_trim_words($text,$count,$more){return $text;}
-function get_permalink($id){return 'https://shop.example/page-'.$id;}
+function get_permalink($id){return $GLOBALS['bad_permalink']?'https://external.example/page-'.$id:'https://shop.example/page-'.$id;}
+final class SANRO_AI_Catalog {static function public_url($url){return is_string($url)&&str_starts_with($url,'https://shop.example/')?$url:'';}}
 require __DIR__.'/../sanro-ai-assistant/includes/retrieval.php';require __DIR__.'/../sanro-ai-assistant/includes/grounding.php';require __DIR__.'/../sanro-ai-assistant/includes/response.php';
 require __DIR__.'/../sanro-ai-assistant/includes/knowledge.php';
 function check($ok,$label){if(!$ok)throw new Exception($label);echo "PASS $label\n";}
@@ -33,6 +34,8 @@ $resolved=SANRO_AI_Response::resolve('hoodie lingkar dada',$long);
 check(is_array($resolved)&&!isset($resolved['search_text'])&&str_contains($resolved['answer'],'Ukuran hoodie berdasarkan lingkar dada'),'retrieval response exposes only its relevant answer, not the internal search context');
 $GLOBALS['posts'][0]->post_content=str_repeat('a',11999).'😀 informasi setelah batas byte.';$boundary=SANRO_AI_Knowledge::sources('informasi batas byte');
 check(strlen($boundary[0]['search_text'])<=12000&&preg_match('//u',$boundary[0]['search_text'])===1,'source byte bound does not split a multibyte character');
+$GLOBALS['posts'][0]->ID=10;$GLOBALS['posts'][0]->post_content='Public content.';$GLOBALS['settings']['kb_pages']='10';$GLOBALS['bad_permalink']=true;
+check(SANRO_AI_Knowledge::sources()===[],'filtered permalink outside the storefront origin is rejected as a public source');
 $GLOBALS['settings']['kb_pages']=implode(',',range(1,80));$GLOBALS['approved']=range(31,60);$GLOBALS['posts']=[];
 SANRO_AI_Knowledge::sources();check(count($GLOBALS['query']['post__in'])===60&&$GLOBALS['query']['posts_per_page']===60,'approved page limit remains 60');
 check(SANRO_AI_Knowledge::public_page_ids()===[]&&$GLOBALS['query']['fields']==='ids'&&$GLOBALS['query']['has_password']===false,'readiness query exposes only published unprotected pages and requests IDs only');

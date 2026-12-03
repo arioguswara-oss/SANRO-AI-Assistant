@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.20-dev — Cycle 45
+- Show escaped title, storefront link and local excerpt for currently usable approved Knowledge Base pages in the admin source screen, without provider/network calls.
+- Recheck filtered page permalinks at source use and omit any source URL that resolves outside the storefront origin.
+
 ## 0.10.19-dev — Cycle 44
 - Search up to 12,000 characters from each approved page so relevant content beyond the opening excerpt can match.
 - Return a bounded, query-relevant sentence as the grounded excerpt; strip internal search context from the REST result and provider ranking payload.
