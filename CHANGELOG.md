@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.0-dev — Cycle 24
+- Reads at most 20 published child variations from WordPress instead of loading the entire child ID list first.
+
 ## 0.9.9-dev — Cycle 23
 - Revalidates/canonicalizes saved WhatsApp phone and message settings whenever a handover URL is built.
 

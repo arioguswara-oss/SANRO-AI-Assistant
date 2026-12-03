@@ -47,7 +47,8 @@ final class SANRO_AI_Catalog {
     static function variations($p): array {
         if (!$p->is_type('variable')) return [];
         $out=[];
-        foreach (array_slice($p->get_children(),0,20) as $id) {
+        $ids=get_posts(['post_type'=>'product_variation','post_status'=>'publish','post_parent'=>(int)$p->get_id(),'posts_per_page'=>20,'fields'=>'ids','orderby'=>'menu_order ID','order'=>'ASC','no_found_rows'=>true,'suppress_filters'=>true,'update_post_meta_cache'=>false,'update_post_term_cache'=>false]);
+        foreach (array_slice((array)$ids,0,20) as $id) {
             $v=wc_get_product($id);
             if (!$v||$v->get_status()!=='publish'||(int)$v->get_parent_id()!==(int)$p->get_id()||!$v->variation_is_visible()) continue;
             $out[]=['attributes'=>$v->get_variation_attributes(),'price'=>html_entity_decode(wp_strip_all_tags($v->get_price_html()),ENT_QUOTES,'UTF-8'),'stock'=>$v->get_stock_status()];

@@ -94,3 +94,6 @@ Development QA build **V0.9.8-dev** adds optional client-side browser-language d
 
 ## Current checkpoint — native cycle 23
 Development QA build **V0.9.9-dev** revalidates the WhatsApp phone and message every time it builds a handover URL. Weighted implementation completion is **64.7%** (65% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 23 checkpoint](docs/checkpoints/native-cycle-23.md).
+
+## Current checkpoint — native cycle 24
+Development QA build **V0.10.0-dev** bounds WooCommerce variation child reads to at most 20 published IDs before loading products. Weighted implementation completion is **65.5%** (66% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 24 checkpoint](docs/checkpoints/native-cycle-24.md).
