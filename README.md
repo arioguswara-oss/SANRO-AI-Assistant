@@ -115,3 +115,6 @@ Development QA build **V0.10.4-dev** adds a default-deny local tracking cache/re
 
 ## Current checkpoint — native cycle 30
 Development QA build **V0.10.5-dev** includes WooCommerce products configured to appear in search and bounds/sanitizes catalog display data. The Studio estimate limits are localized to Indonesian/English. Weighted implementation completion is **68.9%** (69% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 30 checkpoint](docs/checkpoints/native-cycle-30.md).
+
+## Current checkpoint — native cycle 31
+Development QA build **V0.10.6-dev** distinguishes configured Knowledge Base IDs from pages currently available to public source lookup. Weighted implementation completion is **69.15%** (69% rounded); runtime acceptance remains **BLOCKED**. See [Cycle 31 checkpoint](docs/checkpoints/native-cycle-31.md).

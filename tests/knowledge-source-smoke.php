@@ -5,7 +5,7 @@ $GLOBALS['settings']=['kb_pages'=>''];$GLOBALS['approved']=[];$GLOBALS['posts']=
 final class SANRO_AI_Settings {static function get(): array {return $GLOBALS['settings'];}static function faqs(): array {return [];}}
 final class SANRO_AI_Knowledge_URL {static function approved(): array {return $GLOBALS['approved'];}}
 function absint($value){return abs((int)$value);}
-function get_posts($query){$GLOBALS['query']=$query;return $GLOBALS['posts'];}
+function get_posts($query){$GLOBALS['query']=$query;if(($query['fields']??'')==='ids')return array_values(array_map(static fn($p)=>(int)$p->ID,array_filter($GLOBALS['posts'],static fn($p)=>($p->post_type??'')==='page'&&($p->post_status??'')==='publish'&&($p->post_password??'')==='')));return $GLOBALS['posts'];}
 function strip_shortcodes($content){return preg_replace('/\[[^]]*\]/','',$content);}
 function wp_strip_all_tags($content,$remove_breaks=false){return strip_tags($content);}
 function wp_trim_words($text,$count,$more){return $text;}
@@ -27,3 +27,4 @@ check(count($sources)===1&&$sources[0]['title']==='Approved first'&&$sources[0][
 check($sources[0]['answer']==='First  approved source.','shortcodes and markup stripped from excerpt');
 $GLOBALS['settings']['kb_pages']=implode(',',range(1,80));$GLOBALS['approved']=range(31,60);$GLOBALS['posts']=[];
 SANRO_AI_Knowledge::sources();check(count($GLOBALS['query']['post__in'])===60&&$GLOBALS['query']['posts_per_page']===60,'approved page limit remains 60');
+check(SANRO_AI_Knowledge::public_page_ids()===[]&&$GLOBALS['query']['fields']==='ids'&&$GLOBALS['query']['has_password']===false,'readiness query exposes only published unprotected pages and requests IDs only');

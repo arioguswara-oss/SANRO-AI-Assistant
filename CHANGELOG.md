@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.6-dev — Cycle 31
+- Dashboard readiness now distinguishes configured Knowledge Base IDs from published, unprotected pages available to source lookup.
+- Added a bounded ID-only public-page readiness query.
+
 ## 0.10.5-dev — Cycle 30
 - WooCommerce product search now includes `search` visibility and excludes only `exclude-from-search` products.
 - Bounds and strips markup from product/variation display text, validates stock state, and localizes the Studio estimate limits message.

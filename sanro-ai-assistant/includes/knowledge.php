@@ -5,6 +5,14 @@ final class SANRO_AI_Knowledge {
         if (!is_string($value)) return [];
         return array_slice(array_values(array_unique(array_filter(array_map('absint',preg_split('/[\s,]+/',trim($value)))))),0,30);
     }
+    static function configured_ids(): array {
+        return array_slice(array_values(array_unique(array_merge(self::ids(SANRO_AI_Settings::get()['kb_pages']??''),SANRO_AI_Knowledge_URL::approved()))),0,60);
+    }
+    static function public_page_ids(): array {
+        $ids=self::configured_ids(); if (!$ids) return [];
+        $found=get_posts(['post_type'=>'page','post_status'=>'publish','post__in'=>$ids,'posts_per_page'=>count($ids),'fields'=>'ids','orderby'=>'post__in','has_password'=>false,'no_found_rows'=>true,'suppress_filters'=>true,'update_post_meta_cache'=>false,'update_post_term_cache'=>false]);
+        return array_values(array_intersect($ids,array_map('absint',(array)$found)));
+    }
     static function normalize(string $value): string {
         return strtolower(trim(preg_replace('/\s+/',' ',$value)));
     }
@@ -24,7 +32,7 @@ final class SANRO_AI_Knowledge {
         return $result;
     }
     static function sources(): array {
-        $ids=array_slice(array_values(array_unique(array_merge(self::ids(SANRO_AI_Settings::get()['kb_pages']),SANRO_AI_Knowledge_URL::approved()))),0,60);
+        $ids=self::configured_ids();
         if (!$ids) return [];
         $posts=get_posts(['post_type'=>'page','post_status'=>'publish','post__in'=>$ids,'posts_per_page'=>count($ids),'orderby'=>'post__in','has_password'=>false,'no_found_rows'=>true,'suppress_filters'=>true,'update_post_meta_cache'=>false,'update_post_term_cache'=>false]);
         $sources=[];
