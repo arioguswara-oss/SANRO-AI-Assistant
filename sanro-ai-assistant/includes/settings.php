@@ -14,6 +14,17 @@ final class SANRO_AI_Settings {
         if (strpos($v,'08')===0) $v='62'.substr($v,1);
         return preg_match('/\A62[1-9][0-9]{7,12}\z/D',$v) ? $v : '';
     }
+    static function foreground(string $color): string {
+        $hex=sanitize_hex_color($color);
+        if (!$hex) return '#ffffff';
+        $hex=substr($hex,1);
+        if (strlen($hex)===3) $hex=$hex[0].$hex[0].$hex[1].$hex[1].$hex[2].$hex[2];
+        $rgb=array_map(static fn($v)=>hexdec($v)/255,str_split($hex,2));
+        $linear=array_map(static fn($v)=>$v<=0.04045?$v/12.92:(($v+0.055)/1.055)**2.4,$rgb);
+        $luminance=0.2126*$linear[0]+0.7152*$linear[1]+0.0722*$linear[2];
+        $white=1.05/($luminance+0.05); $black=($luminance+0.05)/0.05;
+        return $black>$white?'#000000':'#ffffff';
+    }
     static function clean($input): array {
         $v=is_array($input)?$input:[];
         $d=self::defaults();

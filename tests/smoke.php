@@ -4,6 +4,7 @@ define('ABSPATH',__DIR__.'/');
 class WP_Error {}
 function is_email($v){return filter_var($v,FILTER_VALIDATE_EMAIL);}
 function absint($v){return abs((int)$v);}
+function sanitize_hex_color($v){return is_string($v)&&preg_match('/\A#(?:[a-f0-9]{3}|[a-f0-9]{6})\z/i',$v)?$v:'';}
 function get_current_user_id(){return 7;}
 function wc_get_order($id){return $id===1?new WC_Order(7):new WC_Order(8);}
 class WC_Order {
@@ -25,6 +26,9 @@ function verify($ok,$label){if(!$ok){fwrite(STDERR,"FAIL $label\n");exit(1);}ech
 verify(SANRO_AI_Settings::phone('081234567890')==='6281234567890','phone 08');
 verify(SANRO_AI_Settings::phone('+62 812-3456-7890')==='6281234567890','phone +62');
 verify(SANRO_AI_Settings::phone('invalid')==='','phone invalid');
+verify(SANRO_AI_Settings::foreground('#1a1a1a')==='#ffffff','dark widget color uses white accessible foreground');
+verify(SANRO_AI_Settings::foreground('#fff')==='#000000'&&SANRO_AI_Settings::foreground('#777')==='#000000','light and midtone widget colors use black foreground');
+verify(SANRO_AI_Settings::foreground('invalid')==='#ffffff','invalid color uses safe foreground fallback');
 verify(SANRO_AI_Settings::defaults()['enabled']===false,'widget off');
 verify(SANRO_AI_Actions::registry()['order_status']['public']===false,'order internal');
 verify(SANRO_AI_Actions::owned_order(2) instanceof WP_Error,'foreign order denied');

@@ -41,6 +41,8 @@ mobile.value='120';listeners.get('mobile_offset:input')();assert.equal(style.get
 offset.value='120';listeners.get('desktop:click')();assert.equal(style.get('--sa-preview-offset'),'80px');assert.equal(style.get('--sa-preview-bottom'),'80px');
 side.value='left';listeners.get('side:input')();assert.equal(widget.classes.has('sa-left'),true);assert.equal(widget.classes.has('sa-right'),false);
 color.value='invalid';listeners.get('color:input')();assert.equal(style.get('--sa-preview-color'),'#1a1a1a');
+assert.equal(style.get('--sa-preview-foreground'),'#ffffff');
+color.value='#fff';listeners.get('color:input')();assert.equal(style.get('--sa-preview-foreground'),'#000000');
 name.value='<img src=x onerror=alert(1)>';listeners.get('name:input')();assert.equal(strong.textContent,name.value);assert.equal(strong.children.length,0);
 listeners.get('toggle:click')();assert.equal(panel.hidden,true);assert.equal(attributes['toggle:aria-expanded'],'false');
 listeners.get('launch:click')();assert.equal(panel.hidden,false);assert.equal(attributes['launch:aria-expanded'],'true');

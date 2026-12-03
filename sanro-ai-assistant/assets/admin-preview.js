@@ -5,9 +5,17 @@
   const field=name=>document.getElementById('sa-setting-'+name);
   const panel=widget.querySelector('.sa-admin-preview-panel'),launch=widget.querySelector('.sa-admin-preview-launch'),toggle=document.querySelector('[data-preview-toggle]');
   const bounded=(name,min,max,fallback)=>{const n=Number.parseInt(field(name)?.value??'',10);return Number.isFinite(n)?Math.max(min,Math.min(max,n)):fallback;};
+  const foreground=color=>{
+    let hex=/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(color)?color.slice(1):'1a1a1a';
+    if(hex.length===3)hex=hex.split('').map(x=>x+x).join('');
+    const rgb=hex.match(/../g).map(x=>parseInt(x,16)/255),linear=rgb.map(x=>x<=0.04045?x/12.92:((x+0.055)/1.055)**2.4);
+    const lum=0.2126*linear[0]+0.7152*linear[1]+0.0722*linear[2];
+    return (lum+0.05)/0.05>1.05/(lum+0.05)?'#000000':'#ffffff';
+  };
   const refresh=()=>{
     const color=field('color')?.value??'';
     stage.style.setProperty('--sa-preview-color',/^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i.test(color)?color:'#1a1a1a');
+    stage.style.setProperty('--sa-preview-foreground',foreground(color));
     stage.style.setProperty('--sa-preview-size',bounded('size',40,72,50)+'px');
     stage.style.setProperty('--sa-preview-radius',bounded('radius',0,36,14)+'px');
     const desktopOffset=bounded('offset',8,80,15),mobileOffset=bounded('mobile_offset',8,150,15);

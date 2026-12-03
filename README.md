@@ -133,3 +133,6 @@ Development QA build **V0.10.10-dev** shows admin readiness for the gated OpenAI
 
 ## Current checkpoint — native cycle 36
 Development QA build **V0.10.11-dev** keeps public Knowledge Base AI ranking locked until explicit provider privacy and zero-cost verification gates are present. Weighted implementation completion remains **70.45%**; runtime acceptance remains **BLOCKED**. See [Cycle 36 checkpoint](docs/checkpoints/native-cycle-36.md).
+
+## Current checkpoint — native cycle 37
+Development QA build **V0.10.12-dev** selects a contrasting foreground for accent-colored widget controls and mirrors it in the local admin preview. Weighted implementation completion is **70.95%**; runtime acceptance remains **BLOCKED**. See [Cycle 37 checkpoint](docs/checkpoints/native-cycle-37.md).
