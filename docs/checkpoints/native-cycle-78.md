@@ -1,0 +1,11 @@
+# Cycle 78 checkpoint — searchable Knowledge Base page picker
+
+- Previous implementation estimate: **82.20%** (Cycle 77). Current: **82.45%** (**82% rounded**, +0.25 percentage points). The Knowledge Base row (weight 10) advances from 97.5% to 100%, adding 0.25 weighted points.
+- Runtime acceptance: **BLOCKED**. Admin AJAX and picker interactions used synthetic PHP/Node fixtures only.
+- Feature work: Admins can search beyond the initial 100 page titles through a same-origin `admin-ajax.php` endpoint protected by `manage_options` and a nonce. Search is sanitized and character-bounded; it queries only published password-free pages, returns at most 20 ID/title pairs, and escapes titles as text in the picker. Client requests are debounced and stale result responses are ignored; selected page options remain selected.
+- Source changes: new `assets/admin-kb-picker.js`, admin AJAX handler and enqueue/localization in `includes/settings.php`, plugin hook; `tests/settings-kb-search-smoke.php`, `tests/admin-kb-picker-smoke.cjs`, admin markup fixture; version/changelog, feature matrix, install guide and standalone QA package updated.
+- Branch: `develop`; local source commit **211b24e0f16e3ed910166d3872d8c796dafefc0b**; GitHub source commit **a5a630f24ea5f4d5facef1d5d3a7867260e922d4**. The checkpoint commit follows the source update.
+- QA evidence: PHP lint passed for settings, plugin entry and server fixture; `settings-kb-search-smoke.php` passed admin denial, public-only bounded query and sanitized text checks; Node syntax and `admin-kb-picker-smoke.cjs` passed query cap, text-node insertion and selected-result retention; admin section fixture and `git diff --check` passed. Python standard-library `zipfile` build and integrity check passed.
+- QA ZIP: `dist/sanro-ai-assistant-0.10.53-dev-qa.zip`; SHA-256: `a93b86f4e89735e1502c6f05e22502c9711d213c0c869348b5bf35a5f9e3ff01`.
+- Material blockers: Isolated WP/Woo runtime/browser remains unavailable. Provider privacy/no-cost verification remains unset; actual carrier mapping/API is not approved; license server and commercial terms remain pending Owner. No provider/courier API request or additional cost occurred.
+- Next: Continue implementation closure toward 90%; comprehensive audit follows the 90% threshold. Runtime acceptance remains separately blocked. Owner action: **DIAM**.
