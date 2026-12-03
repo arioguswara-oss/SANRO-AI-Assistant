@@ -2,13 +2,13 @@
 /**
  * Plugin Name: SANRO AI Assistant
  * Description: Native storefront assistant, deterministic actions and WhatsApp.
- * Version: 0.9.0-dev
+ * Version: 0.9.1-dev
  * Requires PHP: 8.0
  * Author: SANRO
  */
 defined('ABSPATH') || exit;
 define('SANRO_AI_FILE', __FILE__);
-define('SANRO_AI_VERSION', '0.9.0-dev');
+define('SANRO_AI_VERSION', '0.9.1-dev');
 require_once __DIR__.'/includes/settings.php';
 require_once __DIR__.'/includes/actions.php';
 require_once __DIR__.'/includes/catalog.php';
@@ -30,10 +30,13 @@ require_once __DIR__.'/includes/experience.php';
 require_once __DIR__.'/includes/conversation.php';
 require_once __DIR__.'/includes/customer-session.php';
 require_once __DIR__.'/includes/provider-plan.php';
+require_once __DIR__.'/includes/schema.php';
+require_once __DIR__.'/includes/tracking-link.php';
 require_once __DIR__.'/includes/widget.php';
-register_activation_hook(__FILE__, static function(){ SANRO_AI_Actions::install(); SANRO_AI_Customer::install(); SANRO_AI_Conversation::setup(); });
+register_activation_hook(__FILE__,[SANRO_AI_Schema::class,'setup']);
 register_deactivation_hook(__FILE__,static function(){wp_clear_scheduled_hook(SANRO_AI_Conversation::CRON);});
-add_action('admin_init',[SANRO_AI_Conversation::class,'setup']);
+add_action('admin_init',[SANRO_AI_Schema::class,'setup']);
+add_action('admin_notices',[SANRO_AI_Schema::class,'notice']);
 add_action(SANRO_AI_Conversation::CRON,[SANRO_AI_Conversation::class,'cleanup']);
 add_action('admin_post_sanro_ai_delete_conversation',[SANRO_AI_Conversation::class,'delete']);
 add_action('wp_ajax_sanro_ai_session',[SANRO_AI_Customer_Session::class,'nonce']);

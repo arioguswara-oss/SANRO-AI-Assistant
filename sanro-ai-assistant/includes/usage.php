@@ -21,7 +21,7 @@ final class SANRO_AI_Usage {
     }
     static function reserve_period(string $period,int $cap): bool {
         global $wpdb;
-        if ($cap<1) return false;
+        if ($cap<1||(class_exists('SANRO_AI_Schema')&&!SANRO_AI_Schema::ready())) return false;
         [$key,$expires]=self::bucket($period); $table=SANRO_AI_Actions::table();
         $ok=$wpdb->query($wpdb->prepare("INSERT IGNORE INTO $table (digest,expires,attempts) VALUES (%s,%d,0)",$key,$expires));
         if ($ok===false) return false;

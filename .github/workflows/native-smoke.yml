@@ -28,3 +28,5 @@ jobs:
       - run: php tests/feature-qa-smoke.php
       - run: php tests/experience-smoke.php
       - run: php tests/conversation-session-router-smoke.php
+      - run: php tests/otp-flow-smoke.php
+      - run: php tests/schema-tracking-smoke.php

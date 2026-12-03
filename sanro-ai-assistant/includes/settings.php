@@ -6,7 +6,7 @@ final class SANRO_AI_Settings {
         return ['enabled'=>false,'name'=>'SANRO Assistant','greeting'=>'Halo! Ada yang bisa kami bantu?',
             'side'=>'right','size'=>50,'radius'=>14,'offset'=>15,'mobile_offset'=>15,'color'=>'#1a1a1a',
             'avatar'=>0,'phone'=>'','wa_message'=>'Halo, saya membutuhkan bantuan.',
-            'faq'=>'','kb_pages'=>'','model'=>'','fallback_model'=>'','provider_test'=>false,'ai_daily'=>3,'ai_monthly'=>30,'metrics_enabled'=>false,'gemini_model'=>'','ai_public_qa'=>false,'shipment_verified'=>false,'shipment_awb'=>'','shipment_carrier'=>'','conversation_qa'=>false,'qa_provider_order'=>'openrouter']+(class_exists('SANRO_AI_Experience')?SANRO_AI_Experience::defaults():[]);
+            'faq'=>'','kb_pages'=>'','model'=>'','fallback_model'=>'','provider_test'=>false,'ai_daily'=>3,'ai_monthly'=>30,'metrics_enabled'=>false,'gemini_model'=>'','ai_public_qa'=>false,'shipment_verified'=>false,'shipment_awb'=>'','shipment_carrier'=>'','shipment_url_key'=>'','shipment_url_host'=>'','conversation_qa'=>false,'qa_provider_order'=>'openrouter']+(class_exists('SANRO_AI_Experience')?SANRO_AI_Experience::defaults():[]);
     }
     static function get(): array { return array_replace(self::defaults(), (array)get_option(self::OPTION,[])); }
     static function phone(string $value): string {
@@ -38,6 +38,8 @@ final class SANRO_AI_Settings {
         $s['gemini_model']=SANRO_AI_Gemini::valid_model($gm)?$gm:'';
         $s['shipment_awb']=SANRO_AI_Feature_QA::meta_key($v['shipment_awb']??null,'awb');
         $s['shipment_carrier']=SANRO_AI_Feature_QA::meta_key($v['shipment_carrier']??null,'carrier');
+        $s['shipment_url_key']=SANRO_AI_Feature_QA::meta_key($v['shipment_url_key']??null,'url');
+        $s['shipment_url_host']=SANRO_AI_Tracking_Link::host($v['shipment_url_host']??null);
         $s['qa_provider_order']=($v['qa_provider_order']??'')==='openrouter_gemini'?'openrouter_gemini':'openrouter';
         return array_replace($s,SANRO_AI_Experience::clean($v));
     }
@@ -52,7 +54,7 @@ final class SANRO_AI_Settings {
             echo '<p><label><input type="checkbox" name="'.esc_attr($o.'['.$k.']').'" value="1" '.checked($s[$k],true,false).'> '.esc_html($label).'</label></p>';
         }
         echo '<p><label>Posisi <select name="'.esc_attr($o.'[side]').'"><option value="right" '.selected($s['side'],'right',false).'>Kanan</option><option value="left" '.selected($s['side'],'left',false).'>Kiri</option></select></label></p>';
-        foreach (['name'=>'Nama','greeting'=>'Salam','color'=>'Warna HEX','avatar'=>'ID attachment logo','size'=>'Ukuran launcher','radius'=>'Radius','offset'=>'Offset desktop','mobile_offset'=>'Offset mobile','phone'=>'WhatsApp Indonesia','wa_message'=>'Pesan WhatsApp','kb_pages'=>'ID halaman publik Knowledge Base (pisahkan koma)','model'=>'OpenRouter model utama (:free)','fallback_model'=>'OpenRouter model cadangan (:free)','gemini_model'=>'Gemini model (QA saja)','shipment_awb'=>'Meta key resi terverifikasi','shipment_carrier'=>'Meta key kurir terverifikasi','ai_daily'=>'Batas percobaan AI per hari (UTC)','ai_monthly'=>'Batas percobaan AI per bulan (UTC)'] as $k=>$label) {
+        foreach (['name'=>'Nama','greeting'=>'Salam','color'=>'Warna HEX','avatar'=>'ID attachment logo','size'=>'Ukuran launcher','radius'=>'Radius','offset'=>'Offset desktop','mobile_offset'=>'Offset mobile','phone'=>'WhatsApp Indonesia','wa_message'=>'Pesan WhatsApp','kb_pages'=>'ID halaman publik Knowledge Base (pisahkan koma)','model'=>'OpenRouter model utama (:free)','fallback_model'=>'OpenRouter model cadangan (:free)','gemini_model'=>'Gemini model (QA saja)','shipment_awb'=>'Meta key resi terverifikasi','shipment_carrier'=>'Meta key kurir terverifikasi','shipment_url_key'=>'Meta key link tracking (opsional)','shipment_url_host'=>'Hostname HTTPS link tracking terverifikasi (opsional)','ai_daily'=>'Batas percobaan AI per hari (UTC)','ai_monthly'=>'Batas percobaan AI per bulan (UTC)'] as $k=>$label) {
             echo '<p><label>'.esc_html($label).'<br><input class="regular-text" name="'.esc_attr($o.'['.$k.']').'" value="'.esc_attr((string)$s[$k]).'"></label></p>';
         }
         echo '<p><label>FAQ publik (satu baris per pertanyaan | jawaban)<br><textarea rows="6" class="large-text" name="'.esc_attr($o.'[faq]').'">'.esc_textarea($s['faq']).'</textarea></label></p>';

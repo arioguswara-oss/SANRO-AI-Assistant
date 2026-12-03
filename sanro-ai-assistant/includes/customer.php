@@ -40,7 +40,7 @@ final class SANRO_AI_Customer {
         return $order && is_a($order,'WC_Order') && $order->get_type()==='shop_order'?$order:null;
     }
     static function gate() {
-        if (!self::enabled()) return SANRO_AI_Actions::denied();
+        if (!self::enabled()||(class_exists('SANRO_AI_Schema')&&!SANRO_AI_Schema::ready())) return SANRO_AI_Actions::denied();
         return true;
     }
     static function routes(): void {

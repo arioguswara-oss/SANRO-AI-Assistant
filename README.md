@@ -57,3 +57,6 @@ V0.8.0-dev: configurable widget experience, strict scope and optional review ret
 
 ## Current checkpoint — native cycle 11
 V0.9.0-dev: consented KB review capture, scheduled cleanup, logged-in owned-order QA and synthetic cross-provider plan. [Cycle 11](docs/checkpoints/native-cycle-11.md). 113/113 isolated assertions PASS; production NO-GO.
+
+## Current checkpoint — native cycle 12
+V0.9.1-dev: schema migration, tracking link and OTP lifecycle tests. [Cycle 12](docs/checkpoints/native-cycle-12.md). 142/142 isolated assertions PASS; production NO-GO.

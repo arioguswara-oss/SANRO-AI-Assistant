@@ -38,6 +38,7 @@ final class SANRO_AI_Conversation {
         return $wpdb->insert(self::table(),['created'=>$now,'expires'=>$now+self::days($s)*86400,'question'=>$q,'answer'=>$answer],['%d','%d','%s','%s'])===1;
     }
     static function cleanup(): void {
+        if (class_exists('SANRO_AI_Schema')&&!SANRO_AI_Schema::ready()) return;
         global $wpdb; $now=time(); $table=self::table(); $days=self::days(SANRO_AI_Settings::get());
         if ($days>0) $wpdb->query($wpdb->prepare("DELETE FROM $table WHERE expires<=%d OR created<%d",$now,$now-$days*86400));
         else $wpdb->query($wpdb->prepare("DELETE FROM $table WHERE expires<=%d",$now));
@@ -55,6 +56,7 @@ final class SANRO_AI_Conversation {
     }
     static function render(): void {
         if (!current_user_can('manage_options')) return;
+        if (class_exists('SANRO_AI_Schema')&&!SANRO_AI_Schema::ready()) { echo '<p>Database belum siap.</p>'; return; }
         self::cleanup(); global $wpdb; $table=self::table();
         $rows=$wpdb->get_results("SELECT id,created,question,answer FROM $table ORDER BY id DESC LIMIT 100",ARRAY_A);
         echo '<h2>Interaksi Knowledge Base yang disetujui pelanggan</h2><p>QA default OFF. Satu pertanyaan umum dan jawaban sumber per catatan; tanpa identitas sesi, pesanan atau OTP. Maksimal 100 catatan terbaru. Retensi melalui WP-Cron (bergantung pada eksekusi cron website). Jangan masukkan data pribadi.</p>';

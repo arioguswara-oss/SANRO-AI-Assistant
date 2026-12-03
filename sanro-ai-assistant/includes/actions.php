@@ -17,6 +17,7 @@ final class SANRO_AI_Actions {
     }
     // Atomic fixed window; adapted from Customer Access Bridge V0.1.4-reference.
     static function rate(string $bucket,string $subject,int $max,int $seconds=60): bool {
+        if (class_exists('SANRO_AI_Schema')&&!SANRO_AI_Schema::ready()) return false;
         global $wpdb;
         $w=intdiv(time(),$seconds); $table=self::table();
         $key=hash_hmac('sha256',$bucket.':'.$subject.':'.$w,wp_salt('auth'));

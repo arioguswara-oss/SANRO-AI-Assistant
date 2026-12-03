@@ -6,7 +6,7 @@ final class SANRO_AI_Feature_QA {
     }
     static function meta_key($value,string $kind): string {
         if (!is_string($value)||!preg_match('/\A[a-zA-Z0-9_.-]{1,100}\z/D',$value)) return '';
-        $pattern=$kind==='awb'?'/awb|resi|track/i':'/courier|kurir|carrier/i';
+        $pattern=$kind==='awb'?'/awb|resi|track/i':($kind==='url'?'/track.*(?:url|link)|(?:url|link).*track/i':'/courier|kurir|carrier/i');
         if (preg_match('/billing|address|phone|email|token|secret|password|customer/i',$value)||!preg_match($pattern,$value)) return '';
         return $value;
     }
@@ -18,7 +18,10 @@ final class SANRO_AI_Feature_QA {
         if ($a===''||$c===''||$a===$c) return null;
         $awb=$order->get_meta($a,true); $carrier=$order->get_meta($c,true);
         if (!is_string($awb)||!is_string($carrier)||!preg_match('/\A[A-Za-z0-9][A-Za-z0-9-]{5,63}\z/D',$awb)||!preg_match('/\A[A-Za-z0-9][A-Za-z0-9 ._-]{0,59}\z/D',$carrier)) return null;
-        return ['awb'=>$awb,'carrier'=>$carrier,'status'=>null];
+        $result=['awb'=>$awb,'carrier'=>$carrier,'status'=>null];
+        $url=class_exists('SANRO_AI_Tracking_Link')?SANRO_AI_Tracking_Link::metadata($order,$s):null;
+        if ($url!==null) $result['tracking_url']=$url;
+        return $result;
     }
     static function ranker(array $s): ?callable {
         if (!self::enabled('SANRO_AI_PUBLIC_AI_QA')||empty($s['ai_public_qa'])||empty($s['enabled'])||!defined('SANRO_AI_OPENROUTER_KEY')||!is_ssl()) return null;
