@@ -1,12 +1,13 @@
 <?php
 // Rendered admin markup fixture; WordPress runtime and provider transports are not used.
 define('ABSPATH',__DIR__);define('SANRO_AI_FILE',__FILE__);define('SANRO_AI_VERSION','test');
-$GLOBALS['options']=[];
+$GLOBALS['options']=[];$GLOBALS['tracking_limits']=null;
 class SANRO_AI_Experience {static function defaults(){return ['language'=>'id','show_faq_buttons'=>true,'retention_days'=>30,'refusal'=>''];}static function clean($v){return [];}static function fields($s,$o){echo '<input name="'.htmlspecialchars($o.'[strict_context]',ENT_QUOTES).'">';}static function label($s,$id,$en){return $id;}}
 class SANRO_AI_Feature_QA {static function public_ai_ready($s){return false;}}
 class SANRO_AI_Provider_Plan {static function openai_ready($s){return false;}}
 class SANRO_AI_Gemini {static function admin_ready($s){return false;}}
 class SANRO_AI_Usage {static function count($p){return 0;}}
+class SANRO_AI_Tracking_Cache {static function limits(){return $GLOBALS['tracking_limits'];}}
 function current_user_can($cap){return $cap==='manage_options';}
 function get_option($name,$default=false){return $GLOBALS['options'][$name]??$default;}
 function settings_fields($name){echo '<input type="hidden" name="_settings_group" value="'.htmlspecialchars($name,ENT_QUOTES).'">';}
@@ -28,4 +29,6 @@ $positions=[];foreach($groups as $group){$positions[]=strpos($html,'<h2'.(str_co
 check(!in_array(false,$positions,true)&&$positions===array_values(array_sort_for_test($positions)),'settings form renders all feature groups in intended order');
 foreach(['enabled','kb_pages','model','ai_daily','metrics_enabled','conversation_qa','shipment_awb','shipment_url_host','strict_context'] as $field)check(str_contains($html,'name="sanro_ai_settings_v1['.$field.']"'),'field remains rendered: '.$field);
 check(str_contains($html,'id="sa-setting-qa-provider-order"')&&str_contains($html,'OFF / verifikasi belum lengkap'),'provider selector and default-deny readiness remain visible');
+check(str_contains($html,'Budget cache tracking: <strong>OFF')&&str_contains($html,'tidak membaca pesanan atau memanggil kurir'),'tracking budget state is visible without order reads or external refresh');
+$GLOBALS['tracking_limits']=[2,30];ob_start();SANRO_AI_Settings::page();$readyHtml=ob_get_clean();check(str_contains($readyHtml,'Maksimum 2 reservasi per hari UTC dan 30 per bulan kalender UTC'),'valid tracking limits are displayed as read-only effective caps');
 function array_sort_for_test($values){sort($values);return $values;}

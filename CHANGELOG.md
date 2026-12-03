@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.39-dev — Cycle 64
+- Show effective tracking QA budget configuration and UTC caps beside shipment settings without order access or external requests.
+
 ## 0.10.38-dev — Cycle 63
 - Localize displayed cached tracking event timestamps to the selected widget language and visitor locale.
 
