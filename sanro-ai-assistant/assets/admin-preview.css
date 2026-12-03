@@ -4,7 +4,7 @@
 .sa-admin-preview-stage{--sa-preview-color:#1a1a1a;--sa-preview-size:50px;--sa-preview-radius:14px;--sa-preview-offset:15px;position:relative;box-sizing:border-box;width:100%;height:460px;overflow:hidden;border:1px solid #c3c4c7;border-radius:8px;background:linear-gradient(135deg,#f6f7f7,#e9edef)}
 .sa-admin-preview-stage[data-viewport=mobile]{width:min(375px,100%);height:667px;max-height:75vh;margin:0 auto}
 .sa-admin-preview-store{position:absolute;top:14px;left:14px;color:#50575e;font-size:12px}
-.sa-admin-preview-widget{position:absolute;z-index:2;bottom:var(--sa-preview-offset);font:14px/1.45 system-ui,sans-serif;color:#202124}
+.sa-admin-preview-widget{position:absolute;z-index:2;bottom:var(--sa-preview-bottom,var(--sa-preview-offset));font:14px/1.45 system-ui,sans-serif;color:#202124}
 .sa-admin-preview-widget.sa-left{left:var(--sa-preview-offset)}.sa-admin-preview-widget.sa-right{right:var(--sa-preview-offset)}
 .sa-admin-preview-widget button{font:inherit;cursor:pointer}
 .sa-admin-preview-launch{display:block;width:var(--sa-preview-size);height:var(--sa-preview-size);padding:0;border:0;border-radius:var(--sa-preview-radius);background:var(--sa-preview-color);color:white;font-size:24px;box-shadow:0 3px 14px #0003}

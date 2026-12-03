@@ -79,3 +79,6 @@ Development candidate **V0.9.3-dev** adds an admin setup-readiness summary for W
 
 ## Current checkpoint — native cycle 18
 Development QA build **V0.9.4-dev** adds local FAQ quick actions. A transparent weighted matrix estimates implementation completion at 62.4% (62% rounded); runtime acceptance remains BLOCKED with zero runtime gates verified. The [QA install guide](docs/install-qa.md), [feature matrix](docs/feature-matrix-v1.md), package SHA-256 and limitations are recorded in [Cycle 18 checkpoint](docs/checkpoints/native-cycle-18.md). This is not a release candidate or production approval.
+
+## Current checkpoint — native cycle 19
+Development QA build **V0.9.5-dev** corrects admin preview parity between mobile vertical offset and horizontal placement. Weighted implementation completion is **63.0%**; runtime acceptance remains **BLOCKED**. See [Cycle 19 checkpoint](docs/checkpoints/native-cycle-19.md) for updated QA ZIP, SHA-256, evidence and blockers.

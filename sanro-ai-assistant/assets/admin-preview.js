@@ -12,7 +12,8 @@
     stage.style.setProperty('--sa-preview-radius',bounded('radius',0,36,14)+'px');
     const desktopOffset=bounded('offset',8,80,15),mobileOffset=bounded('mobile_offset',8,150,15);
     stage.style.setProperty('--sa-preview-mobile',mobileOffset+'px');
-    stage.style.setProperty('--sa-preview-offset',(stage.dataset.viewport==='mobile'?mobileOffset:desktopOffset)+'px');
+    stage.style.setProperty('--sa-preview-offset',desktopOffset+'px');
+    stage.style.setProperty('--sa-preview-bottom',(stage.dataset.viewport==='mobile'?mobileOffset:desktopOffset)+'px');
     widget.classList.toggle('sa-left',field('side')?.value==='left');
     widget.classList.toggle('sa-right',field('side')?.value!=='left');
     const name=field('name')?.value?.trim();

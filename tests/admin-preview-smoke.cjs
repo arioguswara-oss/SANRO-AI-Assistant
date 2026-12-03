@@ -36,9 +36,9 @@ const document={
 const source=fs.readFileSync(require.resolve('../sanro-ai-assistant/assets/admin-preview.js'),'utf8');
 vm.runInNewContext(source,{document});
 name.value='SANRO Assistant';greeting.value='Halo';listeners.get('mobile:click')();
-assert.equal(stage.dataset.viewport,'mobile');assert.equal(attributes['mobile:aria-pressed'],'true');assert.equal(style.get('--sa-preview-offset'),'85px');
-mobile.value='120';listeners.get('mobile_offset:input')();assert.equal(style.get('--sa-preview-offset'),'120px');assert.equal(style.get('--sa-preview-mobile'),'120px');
-offset.value='120';listeners.get('desktop:click')();assert.equal(style.get('--sa-preview-offset'),'80px');
+assert.equal(stage.dataset.viewport,'mobile');assert.equal(attributes['mobile:aria-pressed'],'true');assert.equal(style.get('--sa-preview-offset'),'15px');assert.equal(style.get('--sa-preview-bottom'),'85px');
+mobile.value='120';listeners.get('mobile_offset:input')();assert.equal(style.get('--sa-preview-offset'),'15px');assert.equal(style.get('--sa-preview-bottom'),'120px');assert.equal(style.get('--sa-preview-mobile'),'120px');
+offset.value='120';listeners.get('desktop:click')();assert.equal(style.get('--sa-preview-offset'),'80px');assert.equal(style.get('--sa-preview-bottom'),'80px');
 side.value='left';listeners.get('side:input')();assert.equal(widget.classes.has('sa-left'),true);assert.equal(widget.classes.has('sa-right'),false);
 color.value='invalid';listeners.get('color:input')();assert.equal(style.get('--sa-preview-color'),'#1a1a1a');
 name.value='<img src=x onerror=alert(1)>';listeners.get('name:input')();assert.equal(strong.textContent,name.value);assert.equal(strong.children.length,0);

@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.9.5-dev — Cycle 19
+- Corrected admin preview parity: the mobile vertical offset no longer changes the horizontal placement preview.
+
 ## 0.9.4-dev — Cycle 18
 - Added configured FAQ quick actions that answer locally without a KB or AI request.
 - Added weighted V1 implementation/runtime acceptance matrix and isolated QA installation guide.
