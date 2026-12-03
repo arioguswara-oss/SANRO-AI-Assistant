@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.10.35-dev — Cycle 60
+- Require one normally completed Gemini model candidate and one bounded non-thought part for grounded synthetic QA.
+
 ## 0.10.34-dev — Cycle 59
 - Reject sanitized-empty and overlong native catalog queries before running WooCommerce product search.
 
