@@ -1,6 +1,6 @@
 # Native cycle 27 — 2026-12-03
 
-Baseline: verified GitHub `develop` at `ea677ba3e3e3ff535a2e15bb5a5425900cf7ee87`, containing Cycle 26 source, package and checkpoint. This cycle clarifies status evidence in the V1 matrix; it makes no plugin source or ZIP changes.
+Baseline: verified GitHub `develop` at `ea677ba3e3e3ff535a2e15bb5a5425900cf7ee87`, containing Cycle 26 source, package and checkpoint. Cycle 27 documentation is on `develop` at `ccfdddf3c6c022049ddf67186f0f0fb66703234d`, tree `b27e93427e1ac60aaeabd79cbc80a7ba320bac46`; local commit `d25eddff1c63770e96639b5fc89e26bbeaf4776b` matches its documentation content.
 
 ## Completed
 
