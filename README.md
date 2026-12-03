@@ -33,3 +33,6 @@ Implementation baseline: 0%. Documentation only; no plugin code, tests, deployme
 
 ## Current checkpoint — 2026-12-03
 Native development cycle 01 candidate: [checkpoint](docs/checkpoints/native-cycle-01.md). Development plugin source is in `sanro-ai-assistant/`. Widget, native catalog, public FAQ, and admin-only synthetic OpenRouter adapter foundation added. Historical 0% entries above are prior baselines, not current implementation status. Targeted CI added; runtime acceptance remains pending. No production deployment or release.
+
+## Current checkpoint — native cycle 02
+Development candidate V0.2.0-dev: gated customer OTP flow and approved WordPress page lookup, with widget integration. See [checkpoint](docs/checkpoints/native-cycle-02.md). Guest QA requires explicit server constant and HTTPS; do not enable before schema installation and QA. No release or production authorization.

@@ -11,7 +11,7 @@ final class SANRO_AI_Widget {
         if (!self::visible()) return;
         wp_enqueue_style('sanro-ai-widget',plugins_url('assets/widget.css',SANRO_AI_FILE),[],SANRO_AI_VERSION);
         wp_enqueue_script('sanro-ai-widget',plugins_url('assets/widget.js',SANRO_AI_FILE),[],SANRO_AI_VERSION,true);
-        wp_localize_script('sanro-ai-widget','SANRO_AI_PUBLIC',['catalog'=>rest_url(SANRO_AI_Actions::NS.'/catalog'),'faqs'=>SANRO_AI_Settings::faqs()]);
+        wp_localize_script('sanro-ai-widget','SANRO_AI_PUBLIC',['catalog'=>rest_url(SANRO_AI_Actions::NS.'/catalog'),'knowledge'=>rest_url(SANRO_AI_Actions::NS.'/knowledge'),'orderStart'=>SANRO_AI_Customer::enabled()?rest_url(SANRO_AI_Actions::NS.'/order/start'):'','orderVerify'=>SANRO_AI_Customer::enabled()?rest_url(SANRO_AI_Actions::NS.'/order/verify'):'','faqs'=>SANRO_AI_Settings::faqs()]);
     }
     static function render(): void {
         if (!self::visible()) return;
@@ -26,6 +26,7 @@ final class SANRO_AI_Widget {
         if ($wa) echo '<a href="'.esc_url($wa).'" target="_blank" rel="noopener noreferrer">WhatsApp</a>';
         echo '<button type="button" class="sa-close" aria-label="Tutup bantuan">×</button></header><div class="sa-messages" role="log" aria-live="polite"><p>'.esc_html($s['greeting']).'</p></div><div class="sa-quick">';
         foreach (SANRO_AI_Settings::faqs() as $i=>$faq) echo '<button type="button" data-faq="'.esc_attr((string)$i).'">'.esc_html($faq['q']).'</button>';
+        if (SANRO_AI_Customer::enabled()) echo '<button type="button" class="sa-order">Cek pesanan</button>';
         echo '<button type="button" class="sa-search">Cari produk</button></div><form class="sa-form"><input type="text" maxlength="160" aria-label="Pertanyaan atau nama produk" placeholder="Tulis pertanyaan…" required><button type="submit">Kirim</button></form><small>Powered by Sanrotech.com</small></section></aside>';
     }
 }

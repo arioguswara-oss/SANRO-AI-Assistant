@@ -2,6 +2,8 @@
 // Isolated unit smoke test; no WordPress installation, network or real customer data.
 define('ABSPATH',__DIR__.'/');
 class WP_Error {}
+function is_email($v){return filter_var($v,FILTER_VALIDATE_EMAIL);}
+function absint($v){return abs((int)$v);}
 function get_current_user_id(){return 7;}
 function wc_get_order($id){return $id===1?new WC_Order(7):new WC_Order(8);}
 class WC_Order {
@@ -17,6 +19,8 @@ class WC_Order {
 require __DIR__.'/../sanro-ai-assistant/includes/settings.php';
 require __DIR__.'/../sanro-ai-assistant/includes/actions.php';
 require __DIR__.'/../sanro-ai-assistant/includes/providers.php';
+require __DIR__.'/../sanro-ai-assistant/includes/customer.php';
+require __DIR__.'/../sanro-ai-assistant/includes/knowledge.php';
 function verify($ok,$label){if(!$ok){fwrite(STDERR,"FAIL $label\n");exit(1);}echo "PASS $label\n";}
 verify(SANRO_AI_Settings::phone('081234567890')==='6281234567890','phone 08');
 verify(SANRO_AI_Settings::phone('+62 812-3456-7890')==='6281234567890','phone +62');
@@ -27,3 +31,11 @@ verify(SANRO_AI_Actions::owned_order(2) instanceof WP_Error,'foreign order denie
 $s=SANRO_AI_Actions::owned_order(1);
 verify($s['payment_status']==='payment_recorded'&&$s['shipment']===null,'owned snapshot without invented shipment');
 verify(!(new SANRO_AI_OpenRouter('vendor/paid','synthetic'))->test_connection(),'paid model rejected');
+verify(!SANRO_AI_Customer::enabled(),'guest QA off by default');
+verify(SANRO_AI_Customer::matches('081234567890','buyer@example.test','+6281234567890'),'billing phone normalized');
+verify(SANRO_AI_Customer::matches('BUYER@example.test','buyer@example.test','081234567890'),'billing email normalized');
+verify(!SANRO_AI_Customer::matches('other@example.test','buyer@example.test','081234567890'),'wrong identifier denied');
+verify(!SANRO_AI_Customer::matches('','',''),'empty identifier denied');
+verify(SANRO_AI_Knowledge::ids('4, 4, 7, 0')===[4,7],'KB allowlist');
+verify(SANRO_AI_Knowledge::matches('Panduan Ukuran','Panduan Ukuran Kaos'),'KB title match');
+verify(!SANRO_AI_Knowledge::matches('cuaca','Panduan Ukuran Kaos'),'unrelated query denied');

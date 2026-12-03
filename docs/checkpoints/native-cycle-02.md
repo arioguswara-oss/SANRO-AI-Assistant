@@ -1,0 +1,7 @@
+# Native cycle 02 — 2026-12-03
+Parent 20889dfdd82090fecffaf01d37233812c200b884. Prior CI run 47032379228 failed without readable job logs; root cause unverified. 
+- Added Customer Access Bridge candidate: order ID + billing email or Indonesian phone, email OTP (5 minutes, five atomic attempts per challenge), HMAC, single-use atomic delete, aggregate/IP/order/email limits, generic start result, read-only minimal snapshot. No billing information returned. Default guest QA OFF; requires SANRO_AI_GUEST_QA=true, HTTPS and enabled widget. Reactivate development plugin to install new table; no automatic migration yet. No live email sent.
+- Added admin-approved public page ID allowlist, conservative title match, plain-text excerpt and source, live public-status checks; exact FAQ first. No URL crawler or semantic retrieval yet.
+- Native widget adds isolated OTP form (no transcript identifiers/OTP, no AI), deterministic KB lookup. Shipment remains unknown; Studio custom pricing not wired.
+- Known limitations: timing differences on mail issuance need anti-enumeration review; database concurrency, delivery, replay, expiry, endpoint/cache and mobile behavior need runtime tests. QA switch is not production approval. No Google login integration changes, no external tracking or provider requests.
+- Added targeted smoke assertions. CI outcome recorded separately; no full audit or release.

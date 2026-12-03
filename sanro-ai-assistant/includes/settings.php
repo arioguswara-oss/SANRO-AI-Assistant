@@ -6,7 +6,7 @@ final class SANRO_AI_Settings {
         return ['enabled'=>false,'name'=>'SANRO Assistant','greeting'=>'Halo! Ada yang bisa kami bantu?',
             'side'=>'right','size'=>50,'radius'=>14,'offset'=>15,'mobile_offset'=>15,'color'=>'#1a1a1a',
             'avatar'=>0,'phone'=>'','wa_message'=>'Halo, saya membutuhkan bantuan.',
-            'faq'=>'','model'=>'','provider_test'=>false];
+            'faq'=>'','kb_pages'=>'','model'=>','provider_test'=>false];
     }
     static function get(): array { return array_replace(self::defaults(), (array)get_option(self::OPTION,[])); }
     static function phone(string $value): string {
@@ -29,6 +29,7 @@ final class SANRO_AI_Settings {
         $s['phone']=self::phone(is_string($v['phone']??null)?$v['phone']:'');
         $s['faq']=is_string($v['faq']??null)?substr(sanitize_textarea_field($v['faq']),0,12000):'';
         $model=is_string($v['model']??null)?trim($v['model']):'';
+        $s['kb_pages']=implode(',',SANRO_AI_Knowledge::ids($v['kb_pages']??''));
         $s['model']=preg_match('~\A[a-z0-9._-]+/[a-z0-9._-]+:free\z~D',$model)?$model:'';
         return $s;
     }
@@ -37,13 +38,13 @@ final class SANRO_AI_Settings {
     static function page(): void {
         if (!current_user_can('manage_options')) wp_die('Forbidden');
         $s=self::get(); $o=self::OPTION;
-        echo '<div class="wrap"><h1>SANRO AI Assistant — Development</h1><p>Widget OFF secara default. AI pelanggan dan guest order belum aktif.</p><form method="post" action="options.php">';
+        echo '<div class="wrap"><h1>SANRO AI Assistant — Development</h1><p>Widget OFF secara default. AI pelanggan OFF. Guest order hanya untuk QA HTTPS dengan konstanta SANRO_AI_GUEST_QA.</p><form method="post" action="options.php">';
         settings_fields('sanro_ai');
         foreach (['enabled'=>'Aktifkan widget','provider_test'=>'Izinkan uji model gratis (admin saja)'] as $k=>$label) {
             echo '<p><label><input type="checkbox" name="'.esc_attr($o.'['.$k.']').'" value="1" '.checked($s[$k],true,false).'> '.esc_html($label).'</label></p>';
         }
         echo '<p><label>Posisi <select name="'.esc_attr($o.'[side]').'"><option value="right" '.selected($s['side'],'right',false).'>Kanan</option><option value="left" '.selected($s['side'],'left',false).'>Kiri</option></select></label></p>';
-        foreach (['name'=>'Nama','greeting'=>'Salam','color'=>'Warna HEX','avatar'=>'ID attachment logo','size'=>'Ukuran launcher','radius'=>'Radius','offset'=>'Offset desktop','mobile_offset'=>'Offset mobile','phone'=>'WhatsApp Indonesia','wa_message'=>'Pesan WhatsApp','model'=>'OpenRouter model ID (:free)'] as $k=>$label) {
+        foreach (['name'=>'Nama','greeting'=>'Salam','color'=>'Warna HEX','avatar'=>'ID attachment logo','size'=>'Ukuran launcher','radius'=>'Radius','offset'=>'Offset desktop','mobile_offset'=>'Offset mobile','phone'=>'WhatsApp Indonesia','wa_message'=>'Pesan WhatsApp','kb_pages'=>'ID halaman publik Knowledge Base (pisahkan koma)','model'=>'OpenRouter model ID (:free)'] as $k=>$label) {
             echo '<p><label>'.esc_html($label).'<br><input class="regular-text" name="'.esc_attr($o.'['.$k.']').'" value="'.esc_attr((string)$s[$k]).'"></label></p>';
         }
         echo '<p><label>FAQ publik (satu baris per pertanyaan | jawaban)<br><textarea rows="6" class="large-text" name="'.esc_attr($o.'[faq]').'">'.esc_textarea($s['faq']).'</textarea></label></p>';

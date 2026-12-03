@@ -2,22 +2,26 @@
 /**
  * Plugin Name: SANRO AI Assistant
  * Description: Native storefront assistant, deterministic actions and WhatsApp.
- * Version: 0.1.0-dev
+ * Version: 0.2.0-dev
  * Requires PHP: 8.0
  * Author: SANRO
  */
 defined('ABSPATH') || exit;
 define('SANRO_AI_FILE', __FILE__);
-define('SANRO_AI_VERSION', '0.1.0-dev');
+define('SANRO_AI_VERSION', '0.2.0-dev');
 require_once __DIR__.'/includes/settings.php';
 require_once __DIR__.'/includes/actions.php';
 require_once __DIR__.'/includes/providers.php';
+require_once __DIR__.'/includes/customer.php';
+require_once __DIR__.'/includes/knowledge.php';
 require_once __DIR__.'/includes/widget.php';
-register_activation_hook(__FILE__, [SANRO_AI_Actions::class,'install']);
+register_activation_hook(__FILE__, static function(){ SANRO_AI_Actions::install(); SANRO_AI_Customer::install(); });
 add_action('admin_menu', [SANRO_AI_Settings::class,'menu']);
 add_action('admin_init', [SANRO_AI_Settings::class,'register']);
 add_action('admin_post_sanro_ai_test', [SANRO_AI_Providers::class,'test']);
 add_action('rest_api_init', [SANRO_AI_Actions::class,'routes']);
+add_action('rest_api_init', [SANRO_AI_Customer::class,'routes']);
+add_action('rest_api_init', [SANRO_AI_Knowledge::class,'routes']);
 add_action('wp_enqueue_scripts', [SANRO_AI_Widget::class,'assets']);
 add_action('wp_footer', [SANRO_AI_Widget::class,'render']);
 add_filter('rest_post_dispatch', [SANRO_AI_Actions::class,'no_cache'],10,3);
