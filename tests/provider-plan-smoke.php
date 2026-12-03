@@ -28,6 +28,8 @@ final class SANRO_AI_Gemini {
     function __construct(private string $model,private string $key){}
     static function valid_model(string $m): bool {return preg_match('/\Agemini-[a-z0-9][a-z0-9.-]{1,80}\z/D',$m)===1;}
     static function eligible(string $m,string $k): bool {return defined('SANRO_AI_GEMINI_FREE_QA')&&SANRO_AI_GEMINI_FREE_QA===true&&defined('SANRO_AI_GEMINI_NO_COST_VERIFIED')&&SANRO_AI_GEMINI_NO_COST_VERIFIED===true&&current_user_can('manage_options')&&self::valid_model($m)&&$k!=='';}
+    static function test_ready(array $s,string $k): bool {return !empty($s['provider_test'])&&self::eligible((string)($s['gemini_model']??''),$k);}
+    static function admin_ready(array $s): bool {return defined('SANRO_AI_GEMINI_KEY')&&self::test_ready($s,(string)SANRO_AI_GEMINI_KEY);}
     function test_connection(): bool {$GLOBALS['calls'][]='gemini:'.$this->model;return (bool)array_shift($GLOBALS['outcomes']);}
 }
 final class SANRO_AI_OpenAI_Compatible {
@@ -52,6 +54,7 @@ $GLOBALS['budget']=true;$GLOBALS['admin']=false;$settings['qa_provider_order']='
 check(SANRO_AI_Provider_Plan::run($settings,'synthetic-key')==='provider_ok'&&$GLOBALS['calls']===['openrouter:vendor/main:free'],'Gemini excluded without admin authorization');
 $GLOBALS['admin']=true;$GLOBALS['outcomes']=[false,true];$GLOBALS['calls']=[];
 check(SANRO_AI_Provider_Plan::run($settings,'synthetic-key')==='gemini_ok'&&$GLOBALS['calls']===['openrouter:vendor/main:free','gemini:gemini-test'],'cross-provider fallback is explicit and bounded');
+check(SANRO_AI_Gemini::admin_ready($settings),'Gemini admin readiness reflects both explicit verification gates');
 $GLOBALS['calls']=[];$GLOBALS['transients']=[];$GLOBALS['outcomes']=[false,true];$settings['qa_provider_order']='openrouter_openai';$settings['openai_model']='synthetic-model';
 check(SANRO_AI_Provider_Plan::run($settings,'synthetic-key')==='openai_ok'&&$GLOBALS['calls']===['openrouter:vendor/main:free','openai:synthetic-model'],'OpenAI-compatible QA follows only explicit bounded fallback plan');
 check(SANRO_AI_Provider_Plan::openai_ready($settings),'admin readiness reflects all configured OpenAI-compatible QA gates');

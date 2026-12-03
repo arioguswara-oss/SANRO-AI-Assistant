@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.10.15-dev — Cycle 40
+- Added a no-request Gemini readiness status to admin settings, using the same provider-test, model/key, admin and explicit no-cost gates as the Router.
+- Reused the readiness helper in the admin test handler and cross-provider Router plan to prevent gate drift.
+
 ## 0.10.14-dev — Cycle 39
 - Order snapshots now distinguish a positive WooCommerce refund total as `partially_refunded` without exposing the amount; fully refunded and unknown states keep their existing handling.
 - Localized the partial-refund status in the customer widget and added a synthetic order snapshot case.

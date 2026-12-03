@@ -142,3 +142,6 @@ Development QA build **V0.10.13-dev** adds an explicit no-cost verification gate
 
 ## Current checkpoint — native cycle 39
 Development QA build **V0.10.14-dev** reports positive WooCommerce refunds as a partial-refund state without disclosing amounts. Weighted implementation completion is **71.25%**; runtime acceptance remains **BLOCKED**. See [Cycle 39 checkpoint](docs/checkpoints/native-cycle-39.md).
+
+## Current checkpoint — native cycle 40
+Development QA build **V0.10.15-dev** shows Gemini synthetic-QA readiness in admin without a request and shares gate logic with the Router. Weighted implementation completion is **71.45%**; runtime acceptance remains **BLOCKED**. See [Cycle 40 checkpoint](docs/checkpoints/native-cycle-40.md).

@@ -20,7 +20,7 @@ final class SANRO_AI_Provider_Plan {
     }
     static function run(array $s,string $key): string {
         if (empty($s['provider_test'])) return 'provider_denied';
-        $g=defined('SANRO_AI_CROSS_PROVIDER_QA')&&SANRO_AI_CROSS_PROVIDER_QA===true&&defined('SANRO_AI_GEMINI_KEY')&&SANRO_AI_Gemini::eligible((string)($s['gemini_model']??''),(string)SANRO_AI_GEMINI_KEY);
+        $g=defined('SANRO_AI_CROSS_PROVIDER_QA')&&SANRO_AI_CROSS_PROVIDER_QA===true&&defined('SANRO_AI_GEMINI_KEY')&&SANRO_AI_Gemini::test_ready($s,(string)SANRO_AI_GEMINI_KEY);
         $gkey=$g?(string)SANRO_AI_GEMINI_KEY:'';
         $o=self::openai_ready($s);
         $okey=$o?(string)SANRO_AI_OPENAI_KEY:''; $o=$o&&$okey!==''&&!preg_match('/[\r\n]/',$okey);

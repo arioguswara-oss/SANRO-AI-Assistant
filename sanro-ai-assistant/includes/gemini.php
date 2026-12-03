@@ -7,6 +7,12 @@ final class SANRO_AI_Gemini implements SANRO_AI_Provider {
     static function eligible(string $model,string $key): bool {
         return defined('SANRO_AI_GEMINI_FREE_QA')&&SANRO_AI_GEMINI_FREE_QA===true&&defined('SANRO_AI_GEMINI_NO_COST_VERIFIED')&&SANRO_AI_GEMINI_NO_COST_VERIFIED===true&&function_exists('current_user_can')&&current_user_can('manage_options')&&self::valid_model($model)&&$key!==''&&!preg_match('/[\r\n]/',$key);
     }
+    static function test_ready(array $s,string $key): bool {
+        return !empty($s['provider_test'])&&self::eligible((string)($s['gemini_model']??''),$key);
+    }
+    static function admin_ready(array $s): bool {
+        return defined('SANRO_AI_GEMINI_KEY')&&self::test_ready($s,(string)SANRO_AI_GEMINI_KEY);
+    }
     function test_connection(): bool {
         // The API has no request-level zero-price cap; both explicit admin gates are required.
         if (!self::eligible($this->model,$this->key)) return false;
@@ -28,7 +34,7 @@ final class SANRO_AI_Gemini implements SANRO_AI_Provider {
         check_admin_referer('sanro_ai_gemini_test');
         $s=SANRO_AI_Settings::get();$key=defined('SANRO_AI_GEMINI_KEY')?(string)SANRO_AI_GEMINI_KEY:'';
         $model=(string)$s['gemini_model'];
-        if (empty($s['provider_test'])||!self::eligible($model,$key)) $event='provider_denied';
+        if (!self::test_ready($s,$key)) $event='provider_denied';
         elseif (!SANRO_AI_Usage::reserve($s)) $event='provider_rate';
         else $event=(new self($model,$key))->test_connection()?'gemini_ok':'gemini_failed';
         SANRO_AI_Actions::diagnostic($event);
