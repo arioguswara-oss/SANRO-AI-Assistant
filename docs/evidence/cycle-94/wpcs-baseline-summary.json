@@ -1,0 +1,22 @@
+{
+  "baseline": "83b4e31c82a311234e1c621cb322c40fdf125dcc",
+  "package": "dist/sanro-ai-assistant-0.11.4-dev-qa.zip",
+  "standard": "WordPress",
+  "totals": {
+    "errors": 16263,
+    "warnings": 684,
+    "fixable": 16117
+  },
+  "files_scanned": 33,
+  "current": {
+    "errors": 16596,
+    "warnings": 703,
+    "fixable": 16447
+  },
+  "delta": {
+    "errors": 333,
+    "warnings": 19,
+    "fixable": 330
+  },
+  "fixes_applied": false
+}

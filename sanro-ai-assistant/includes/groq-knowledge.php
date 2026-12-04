@@ -1,6 +1,6 @@
 <?php
 defined('ABSPATH') || exit;
-/** Controlled customer-question QA. Never registered as a public REST/provider factory. */
+/** Grounded source selector. Public wiring is separately gated and defaults OFF. */
 final class SANRO_AI_Groq_Knowledge {
     const MODEL='openai/gpt-oss-20b';
     const ENDPOINT='https://api.groq.com/openai/v1/chat/completions';
@@ -8,8 +8,23 @@ final class SANRO_AI_Groq_Knowledge {
     private array $settings;
     private string $key;
     private $transport;
+    private bool $public_mode=false;
     public function __construct(array $settings,string $key,?callable $transport=null) {
         $this->settings=$settings;$this->key=$key;$this->transport=$transport;
+    }
+    private static function public_selector(array $settings): self {
+        $key=defined('SANRO_AI_GROQ_KEY')&&is_string(SANRO_AI_GROQ_KEY)?SANRO_AI_GROQ_KEY:'';
+        $selector=new self($settings,$key,'wp_safe_remote_post');
+        $selector->public_mode=true;
+        return $selector;
+    }
+    /** Readiness used by existing widget consent controls; never reserves or sends. */
+    public static function public_ready(array $settings): bool {
+        return self::public_selector($settings)->ready();
+    }
+    /** Uses WordPress safe HTTP only; no key-file access, runtime gate changes or retries. */
+    public static function public_answer(string $query,$consent=false): array {
+        return self::public_selector(SANRO_AI_Settings::get())->answer($query,$consent);
     }
     private static function instruction(string $text): bool {
         return preg_match('/\b(?:ignore|abaikan|prompt|system|developer|jailbreak|override)\b/iu',$text)===1;
@@ -19,12 +34,14 @@ final class SANRO_AI_Groq_Knowledge {
             &&!self::instruction($text)&&!preg_match('/\b(?:email|alamat|password|sandi|otp|token|nomor|telepon|rekening|resi|pesanan|order|wa|whatsapp|secret|rahasia)\b/iu',$text);
     }
     private function ready(): bool {
-        foreach (['SANRO_AI_GROQ_KB_QA','SANRO_AI_GROQ_QA','SANRO_AI_GROQ_PRIVACY_VERIFIED','SANRO_AI_GROQ_NO_COST_VERIFIED'] as $gate) {
-            if (!defined($gate)||constant($gate)!==true) return false;
-        }
+        $gates=$this->public_mode
+            ?['SANRO_AI_PUBLIC_AI_QA','SANRO_AI_PUBLIC_GROQ_QA','SANRO_AI_GROQ_PRIVACY_VERIFIED','SANRO_AI_GROQ_NO_COST_VERIFIED']
+            :['SANRO_AI_GROQ_KB_QA','SANRO_AI_GROQ_QA','SANRO_AI_GROQ_PRIVACY_VERIFIED','SANRO_AI_GROQ_NO_COST_VERIFIED'];
+        foreach ($gates as $gate) if (!defined($gate)||constant($gate)!==true) return false;
         $s=$this->settings;
-        return function_exists('current_user_can')&&current_user_can('manage_options')&&is_ssl()
-            &&($s['enabled']??false)===true&&($s['provider_test']??false)===true&&empty($s['ai_public_qa'])
+        $mode=$this->public_mode?($s['ai_public_qa']??false)===true
+            :(function_exists('current_user_can')&&current_user_can('manage_options')&&empty($s['ai_public_qa']));
+        return $mode&&is_ssl()&&($s['enabled']??false)===true&&($s['provider_test']??false)===true
             &&is_int($s['ai_daily']??null)&&$s['ai_daily']>=1&&$s['ai_daily']<=3
             &&is_int($s['ai_monthly']??null)&&$s['ai_monthly']>=1&&$s['ai_monthly']<=30
             &&$this->key!==''&&strlen($this->key)<=512&&!preg_match('/[\x00-\x20\x7f]/',$this->key)

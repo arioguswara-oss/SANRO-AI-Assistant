@@ -88,6 +88,12 @@ final class SANRO_AI_Knowledge {
         return ['answer'=>null,'source'=>null];
     }
     static function answer(string $q,bool $ai_consent=false): array {
+        // A selected Groq lane fails closed; never falls through to another provider.
+        if (class_exists('SANRO_AI_Groq_Knowledge')&&SANRO_AI_Feature_QA::enabled('SANRO_AI_PUBLIC_GROQ_QA')) {
+            $result=SANRO_AI_Groq_Knowledge::public_answer($q,$ai_consent);
+            if ($result['answer']===null) SANRO_AI_Metrics::record('no_match');
+            return $result;
+        }
         $sources=[];$answer=self::native_answer($q,$sources);
         if ($answer['answer']!==null) return $answer;
         $ranker=$ai_consent?SANRO_AI_Feature_QA::ranker(SANRO_AI_Settings::get()):null;

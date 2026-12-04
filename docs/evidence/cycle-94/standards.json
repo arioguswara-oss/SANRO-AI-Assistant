@@ -1,0 +1,27 @@
+{
+  "scans": [
+    {
+      "name": "wpcs",
+      "exit_code": 2,
+      "totals": {
+        "errors": 16596,
+        "warnings": 703,
+        "fixable": 16447
+      },
+      "files_scanned": 33
+    },
+    {
+      "name": "compatibility",
+      "exit_code": 0,
+      "totals": {
+        "errors": 0,
+        "warnings": 0,
+        "fixable": 0
+      },
+      "files_scanned": 33
+    }
+  ],
+  "fixes_applied": false,
+  "exclusions": [],
+  "runtime_changed": false
+}

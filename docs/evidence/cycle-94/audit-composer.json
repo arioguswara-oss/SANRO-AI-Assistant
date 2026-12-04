@@ -1,0 +1,9 @@
+{
+  "require-dev": {
+    "wp-coding-standards/wpcs": "3.4.1",
+    "phpcompatibility/phpcompatibility-wp": "*"
+  },
+  "config": {
+    "allow-plugins": false
+  }
+}

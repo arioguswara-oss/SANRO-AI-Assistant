@@ -1,0 +1,17 @@
+{
+  "cycle": 94,
+  "scope": "read-only existing QA WP-CLI usage/gates; candidate not installed this cycle",
+  "version": "0.11.0-dev",
+  "usage": {
+    "day": 3,
+    "month": 3
+  },
+  "public_ai": false,
+  "external_blocked": true,
+  "allowlist_present": false,
+  "public_groq_gate": false,
+  "actual_api_requests": 0,
+  "actual_key_read": false,
+  "budget_or_circuit_reset": false,
+  "runtime_changes": false
+}

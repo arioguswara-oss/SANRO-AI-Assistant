@@ -4,7 +4,7 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 
 ## Package and environment
 
-- Use `dist/sanro-ai-assistant-0.11.4-dev-qa.zip` and verify its SHA-256 against the Cycle93 checkpoint before upload. Historical packages remain immutable.
+- Use `dist/sanro-ai-assistant-0.11.5-dev-qa.zip` and verify its SHA-256 against the Cycle94 checkpoint before upload. Historical packages remain immutable.
 - The plugin header requires PHP 8.0 or later. WordPress/WooCommerce minimum supported versions have not yet been established by runtime testing.
 - A working PHP MySQL driver (`mysqli` or `pdo_mysql`) and a disposable MariaDB/MySQL database are required for plugin activation/schema setup. Do not use customer or production data.
 - Scoped runtime acceptance now exists on the reused isolated WP 7.1.5/Woo 11.3.1 installation. See [Cycle 85](acceptance-cycle-85.md) and [Cycle 86](checkpoints/native-cycle-86.md). Do not repeat provisioning or already-valid checks. Release acceptance remains NO-GO.
@@ -114,3 +114,12 @@ Use [before/after review](uat/cycle-92/owner-preview.md). Browser keyboard/inset
 Use `php tests/groq-knowledge-smoke.php` for synthetic offline end-to-end customer fixtures; no credential/network. Real outbound/credential use requires new Owner authorization and a separately approved transport. Do not copy the existing Groq key to tests, options, ZIP, logs or environment. Fixed model,1536-byte body and128 completion tokens constrain size; byte count is not an exact input-token measurement. API response can only choose a source; it cannot author business facts. WhatsApp fallback uses the native configured target, unavailable when absent. Context is conservative lexical approved-source matching, not an unrestricted chatbot/classifier.
 
 [Cycle93 acceptance](acceptance-cycle-93.md), [runtime cases](evidence/cycle-93/customer-cases.json), [checkpoint](checkpoints/native-cycle-93.md). Latest ZIP40files SHA-256 `4c1437c7eb6cd80e3f154407be5d3660c70131b8c1a9ed409b82351632444283`. QA was restored; provider counters remain3/3 and public inference OFF. Visual Baseline V1/source Studio unchanged. Do not reset counters/circuits or repeat earlier provisioning/quota/cURL/Groq wire checks.
+
+
+## Cycle94 public Groq wiring — keep OFF
+
+The existing KB endpoint and existing consent readiness recognize Groq only behind `SANRO_AI_PUBLIC_GROQ_QA` and `SANRO_AI_PUBLIC_AI_QA`, both exact true, plus strict Groq privacy/no-cost/TLS/key/settings/context/consent/rate/circuit/budget gates. No flags or credentials are enabled by this package. The public factory uses official WordPress safe HTTP; a selected failing Groq lane never falls through to another provider. Native resolution remains first. The shared QA budget stays3/day,30/month maximum; existing observed usage3/day3/month is not reset. Actual public/provider acceptance still needs fresh authorization. Do not copy fixture credentials or activate these flags for installation.
+
+Offline license candidate validation requires a trusted explicit public key and signed bounded canonical envelope; no production key, issuer, activation or enforcement is configured. Owner policy/authority decisions remain pending. Metadata placeholders in AgenWebsite email docs are not verified WooCommerce keys: leave shipment mapping OFF until a matching authoritative source contract is supplied.
+
+[Cycle94 acceptance](acceptance-cycle-94.md), [audit gaps](audit-cycle-94.md), [checkpoint](checkpoints/native-cycle-94.md). WPCS now executes and FAILS; zero findings from the older PHPCompatibility engine do not certify all PHP versions. Latest40-file ZIP SHA-256 `e33f9825cbbd283974e9b74d73a20c8743fb36584e9bec588a3ed1b10aab7540`. No QA installation, actual provider request, visual/Studio change, cost or LIVE deployment occurred this cycle.

@@ -18,3 +18,23 @@ $adapter->result['site']='foreign.example';check(SANRO_AI_License::inspect($adap
 $adapter->result=['status'=>'valid','site'=>'shop.example/store','expires_at'=>time()+600,'token'=>'secret'];check(SANRO_AI_License::inspect($adapter)===['status'=>'unavailable'],'unexpected license payload is never exposed');
 $adapter->result=new RuntimeException('synthetic secret');check(SANRO_AI_License::inspect($adapter)===['status'=>'unavailable'],'adapter outage fails closed without exception detail');
 $GLOBALS['home']='file://shop.example/store';check(SANRO_AI_License::site()==='','non-web website identity rejected');
+
+// Ephemeral in-memory issuer for the offline protocol fixture, never persisted or logged.
+$key=openssl_pkey_new(['private_key_bits'=>2048,'private_key_type'=>OPENSSL_KEYTYPE_RSA]);
+$public=openssl_pkey_get_details($key)['key'];
+$data=['version'=>1,'site'=>'shop.example/store','expires_at'=>time()+600];
+$sign=static function($payload)use($key){openssl_sign($payload,$signature,$key,OPENSSL_ALGO_SHA256);return base64_encode($signature);};
+$payload=json_encode($data,JSON_UNESCAPED_SLASHES);$signature=$sign($payload);
+$GLOBALS['home']='https://shop.example/store/';
+$offline=new SANRO_AI_Offline_License($payload,$signature,$public);
+check(SANRO_AI_License::inspect($offline)['status']==='valid','offline signed candidate verifies pinned RSA public key site and expiry');
+check($offline->verify('foreign.example')===['status'=>'invalid'],'signed license remains site bound');
+check((new SANRO_AI_Offline_License($payload.' ', $signature,$public))->verify($data['site'])===['status'=>'invalid'],'tampered signed bytes rejected');
+$other=openssl_pkey_new(['private_key_bits'=>2048,'private_key_type'=>OPENSSL_KEYTYPE_RSA]);
+check((new SANRO_AI_Offline_License($payload,$signature,openssl_pkey_get_details($other)['key']))->verify($data['site'])===['status'=>'invalid'],'untrusted signer rejected');
+foreach([array_replace($data,['expires_at'=>time()-1]),array_replace($data,['expires_at'=>'9999999999']),array_replace($data,['version'=>2]),$data+['token'=>'synthetic-secret']] as $bad){$raw=json_encode($bad,JSON_UNESCAPED_SLASHES);check((new SANRO_AI_Offline_License($raw,$sign($raw),$public))->verify($data['site'])===['status'=>'invalid'],'signed malformed expired or unknown protocol fields rejected');}
+foreach(['{bad',str_repeat('x',2049),str_replace('"version":1','"version":1,"version":1',$payload),json_encode($data,JSON_PRETTY_PRINT|JSON_UNESCAPED_SLASHES)] as $raw){check((new SANRO_AI_Offline_License($raw,$sign($raw),$public))->verify($data['site'])===['status'=>'invalid'],'signed invalid oversized duplicate or noncanonical payload rejected');}
+foreach(['bad===',str_repeat('x',1401)] as $sig){check((new SANRO_AI_Offline_License($payload,$sig,$public))->verify($data['site'])===['status'=>'invalid'],'invalid bounded base64 signature rejected');}
+check((new SANRO_AI_Offline_License($payload,$signature,'invalid-public-key'))->verify($data['site'])===['status'=>'invalid'],'invalid pinned public key fails closed');
+$weak=openssl_pkey_new(['private_key_bits'=>1024,'private_key_type'=>OPENSSL_KEYTYPE_RSA]);openssl_sign($payload,$weak_signature,$weak,OPENSSL_ALGO_SHA256);
+check((new SANRO_AI_Offline_License($payload,base64_encode($weak_signature),openssl_pkey_get_details($weak)['key']))->verify($data['site'])===['status'=>'invalid'],'weak RSA key rejected');

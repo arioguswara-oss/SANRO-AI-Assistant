@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.5-dev — Cycle94 final integration closure
+- Wire the existing public knowledge callback and consent readiness to separately gated Groq; all runtime/public defaults stay OFF. Keep native resolution first and strict source-only context, request/token/rate/budget/circuit guards; no alternate provider fallback.
+- Add offline signed site-bound license candidate verification using an explicit pinned public key, strict canonical bounded payload, expiry and schema validation. No issuer, activation, remote call, persistence or enforcement.
+- Add synthetic public callback/transport regression and license signature fixtures; reuse prior runtime/visual evidence.
+- Execute full WPCS and compatibility scans with isolated locked tooling; record standards failure, security/DB triage and compatibility gaps without source suppression or mass formatting. Document authoritative AgenWebsite review and unresolved metadata contract.
+
 ## 0.11.4-dev — Cycle93 controlled Groq customer KB intelligence
 - Resolve native FAQ/exact title/unique KB relevance before any provider gate/reservation; reuse grounded response engine for controlled Groq title selection.
 - Require dedicated admin/TLS/privacy/no-cost/test/consent gates and explicit injected transport; no default/public customer HTTP route. Send bounded matched vocabulary and approved public titles only, never raw question/excerpt/order/PII.

@@ -1,0 +1,25 @@
+{
+  "cycle": 94,
+  "targeted_programs": 10,
+  "targeted_assertions": 239,
+  "broad_commands": 125,
+  "broad_assertions": 635,
+  "regression": "PASS",
+  "public_groq": "wired, runtime OFF, synthetic callback transport only",
+  "actual_api_requests": 0,
+  "actual_key_read": false,
+  "runtime_changes": false,
+  "budget_or_circuit_reset": false,
+  "usage_observed": {
+    "day": 3,
+    "month": 3
+  },
+  "public_inference": false,
+  "paid_fallback": false,
+  "visual_source_unchanged": true,
+  "studio_changes": false,
+  "wpcs": "FAIL:16596 errors/703 warnings",
+  "compatibility": "0 scanner findings; modern PHP engine coverage and version execution gaps remain",
+  "implementation_percent": 89.15,
+  "release": "NO-GO"
+}

@@ -1,0 +1,20 @@
+{
+  "version": "0.11.5-dev",
+  "zip": "dist/sanro-ai-assistant-0.11.5-dev-qa.zip",
+  "sha256": "e33f9825cbbd283974e9b74d73a20c8743fb36584e9bec588a3ed1b10aab7540",
+  "files": 40,
+  "source_bytes_match": true,
+  "previous_zip_unchanged": true,
+  "locked_visual_files_unchanged": [
+    "assets/widget.css",
+    "assets/widget.js",
+    "assets/admin-preview.css",
+    "assets/admin-preview.js",
+    "includes/widget.php",
+    "includes/settings.php",
+    "includes/icons.php"
+  ],
+  "studio_changed": false,
+  "schema_changed": false,
+  "public_inference_activated": false
+}

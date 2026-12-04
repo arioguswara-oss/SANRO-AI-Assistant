@@ -1,0 +1,28 @@
+{
+  "cycle": 94,
+  "review_date": "2026-12-04",
+  "sources": [
+    {
+      "url": "https://www.agenwebsite.com/documentation/agenwebsite-shipping/tracking-pengiriman/",
+      "finding": "Email template placeholders documented; not a versioned database metadata contract."
+    },
+    {
+      "url": "https://www.agenwebsite.com/documentation/agenwebsite-shipping/generate-resi/",
+      "finding": "AWB callback/order completion behavior documented; exact WooCommerce metadata schema not published in reviewed page."
+    },
+    {
+      "url": "https://www.agenwebsite.com/documentation/agenwebsite-shipping/auto-refresh-tracking/",
+      "finding": "Behavioral tracking guide; required versioned key/host contract not supplied."
+    },
+    {
+      "url": "https://www.agenwebsite.com/documentation/agenwebsite-shipping/diagnostic/",
+      "finding": "User diagnostic guide; required metadata contract not supplied."
+    }
+  ],
+  "qa_vendor_package_present": false,
+  "verified_metadata_keys": [],
+  "mapping_configured": false,
+  "customer_metadata_accessed": false,
+  "vendor_or_courier_requests": 0,
+  "status": "BLOCKED: matching authoritative vendor source/developer contract required"
+}
