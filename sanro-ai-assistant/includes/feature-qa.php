@@ -41,6 +41,10 @@ final class SANRO_AI_Feature_QA {
 		}
 		$a = self::meta_key( $s['shipment_awb'] ?? null, 'awb' );
 		$c = self::meta_key( $s['shipment_carrier'] ?? null, 'carrier' );
+		// Select the verified vendor contract without duplicating courier settings.
+		if ( ( $s['shipment_awb'] ?? '' ) === '' && ( $s['shipment_carrier'] ?? '' ) === '' && defined( 'AW_SHIPPING_VERSION' ) && AW_SHIPPING_VERSION === '9.3.0' ) {
+			return SANRO_AI_AgenWebsite_Tracking::read( $order, $s );
+		}
 		if ( $a === '' || $c === '' || $a === $c ) {
 			return null;
 		}

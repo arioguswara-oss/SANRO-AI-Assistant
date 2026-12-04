@@ -2,13 +2,13 @@
 /**
  * Plugin Name: SANRO AI Assistant
  * Description: Native storefront assistant, deterministic actions and WhatsApp.
- * Version: 0.11.10-dev
+ * Version: 0.11.11-dev
  * Requires PHP: 8.0
  * Author: SANRO
  */
 defined( 'ABSPATH' ) || exit;
 define( 'SANRO_AI_FILE', __FILE__ );
-define( 'SANRO_AI_VERSION', '0.11.10-dev' );
+define( 'SANRO_AI_VERSION', '0.11.11-dev' );
 require_once __DIR__ . '/includes/settings.php';
 require_once __DIR__ . '/includes/input.php';
 require_once __DIR__ . '/includes/actions.php';
