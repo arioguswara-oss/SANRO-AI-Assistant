@@ -1,0 +1,29 @@
+{
+    "cycle": 88,
+    "phase": "baseline",
+    "checks": [
+        {
+            "check": "reuse ready existing schema without provisioning",
+            "pass": true
+        },
+        {
+            "check": "authorized single request not yet consumed",
+            "pass": true
+        },
+        {
+            "check": "HTTP credentials cannot enter WordPress debug log",
+            "pass": true
+        }
+    ],
+    "passed": 3,
+    "error": null,
+    "plan_result": null,
+    "usage_before": null,
+    "usage_after": null,
+    "http": {
+        "allowed": 0,
+        "blocked": 0
+    },
+    "request": null,
+    "response": null
+}

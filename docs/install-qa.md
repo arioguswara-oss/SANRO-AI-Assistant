@@ -4,7 +4,7 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 
 ## Package and environment
 
-- Use `dist/sanro-ai-assistant-0.11.1-dev-qa.zip` and verify its SHA-256 against the Cycle 86 checkpoint before upload. Historical packages remain immutable.
+- Use `dist/sanro-ai-assistant-0.11.2-dev-qa.zip` and verify its SHA-256 against the Cycle 88 checkpoint before upload. Historical packages remain immutable.
 - The plugin header requires PHP 8.0 or later. WordPress/WooCommerce minimum supported versions have not yet been established by runtime testing.
 - A working PHP MySQL driver (`mysqli` or `pdo_mysql`) and a disposable MariaDB/MySQL database are required for plugin activation/schema setup. Do not use customer or production data.
 - Scoped runtime acceptance now exists on the reused isolated WP 7.1.5/Woo 11.3.1 installation. See [Cycle 85](acceptance-cycle-85.md) and [Cycle 86](checkpoints/native-cycle-86.md). Do not repeat provisioning or already-valid checks. Release acceptance remains NO-GO.
@@ -23,6 +23,10 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 - When public AI gates are ready, the widget shows separate per-question consent before the external source ranker can run. Only matched keywords and approved public page titles are sent; raw question and order details are not part of that provider request. Unconsented ambiguous matches abstain.
 
 ## Install
+
+Groq admin QA is isolated from public inference. Its default transport is `wp_safe_remote_post` to the fixed Groq Chat Completions endpoint only after explicit cross-provider/Groq QA, privacy/no-cost verification, server-only key, admin capability, selected `writer_free` plan, provider-test switch and existing budget/circuit gates. The model is fixed to `openai/gpt-oss-20b`, with `reasoning_effort=low`, `include_reasoning=false`, at most 128 completion tokens, eight-second timeout, TLS verification and no redirects. Normal plugin operation does not read the Owner's QA key file; the one-shot private test harness does. Cloudflare still has no default transport and must remain OFF until independently verified. Public Groq routing is not installed.
+
+Cycle 88 consumed its one authorized WordPress attempt and got WP_Error/no HTTP status. A persistent marker prevents accidental retry; do not remove it or run another live inference without new Owner authorization. Daily/monthly reservation remains 1/1 after package restoration. Local URL/DNS validation passes, PHP cURL is absent and SSL streams are available; the exact transport failure cause was not retained. Do not weaken TLS/URL checks or reuse the failed urllib method. See [Cycle 88 report](acceptance-cycle-88.md).
 
 1. Back up the disposable QA site and database.
 2. In WordPress Admin, open **Plugins → Add New Plugin → Upload Plugin**, select the verified ZIP, install it, then activate **SANRO AI Assistant**.

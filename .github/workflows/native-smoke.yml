@@ -49,3 +49,4 @@ jobs:
       - run: php tests/catalog-variations-smoke.php
       - run: php tests/whatsapp-safety-smoke.php
       - run: php tests/writer-providers-smoke.php
+      - run: php tests/groq-wordpress-smoke.php

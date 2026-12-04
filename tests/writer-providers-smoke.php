@@ -28,6 +28,7 @@ $GLOBALS['responses']=[['code'=>429],reply('2')];check(SANRO_AI_Writer_Providers
 check(count($GLOBALS['calls'])===2&&$GLOBALS['reserved']===2,'one reservation per attempt');
 check($GLOBALS['calls'][0][0]==='https://api.groq.com/openai/v1/chat/completions'&&$GLOBALS['calls'][1][0]==='https://api.cloudflare.com/client/v4/accounts/'.str_repeat('a',32).'/ai/v1/chat/completions','fixed endpoints');
 $b=json_decode($GLOBALS['calls'][0][1]['body'],true);check($b['model']==='openai/gpt-oss-20b'&&$b['max_completion_tokens']===128&&!isset($b['tools']),'bounded payload without tools');
+check($b['reasoning_effort']==='low'&&$b['include_reasoning']===false&&!isset($b['reasoning_format']),'Groq low effort excludes reasoning without incompatible format');
 check($GLOBALS['calls'][0][1]['sslverify']===true&&$GLOBALS['calls'][0][1]['redirection']===0,'TLS no redirect');
 $GLOBALS['calls']=[];$GLOBALS['responses']=[reply('2')];check(SANRO_AI_Writer_Providers::run($s)==='cloudflare_ok'&&count($GLOBALS['calls'])===1,'circuit skips first provider');
 $GLOBALS['transients']=[];$GLOBALS['calls']=[];$GLOBALS['responses']=[reply('0')];check(SANRO_AI_Writer_Providers::run($s)==='provider_failed'&&count($GLOBALS['calls'])===1,'abstention stops fallback');

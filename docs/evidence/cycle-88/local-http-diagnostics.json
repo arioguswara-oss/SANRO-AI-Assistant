@@ -1,0 +1,18 @@
+{
+  "method": "Post-attempt read-only WordPress configuration and URL/DNS validation; no HTTP inference or quota request",
+  "wp_proxy_enabled": false,
+  "https_proxy_environment_present": false,
+  "curl_available_in_php": false,
+  "streams_ssl_available": true,
+  "environment_ca_present": false,
+  "wordpress_bundled_ca_present": true,
+  "safe_url_validator_passes": true,
+  "dns_resolves": true,
+  "dns_all_public": true,
+  "groq_circuit_observed_open_after_failure": true,
+  "usage_day": 1,
+  "usage_month": 1,
+  "restored_version": "0.11.0-dev",
+  "public_ai": false,
+  "conclusion": "Official WordPress attempt produced WP_Error with no HTTP status. Exact error cause was not retained by the deliberately minimal observer; local configuration observations do not prove a specific TLS/network cause or a remote Groq rejection. No retry performed."
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.2-dev — Cycle 88 Groq WordPress integration
+- Consolidate Cycle 87's gated Writer Free First candidates; add official WordPress safe HTTP as the default transport only for verified Groq admin QA.
+- Set Groq reasoning_effort low and include_reasoning false; retain fixed model, synthetic titles/vocabulary, strict parser, 128 completion-token ceiling, two-step plan, existing budgets and five-minute circuits.
+- Add offline official-helper/gate/grounding/failure tests. One authorized actual WordPress attempt failed with WP_Error/no HTTP status; no retry or unverified fallback. Keep real budget reservation and public inference OFF.
+- Cloudflare remains injected-only and all other providers unverified/OFF in runtime. No key copying, quota/curl reprobe or LIVE deployment.
+
 ## 0.11.1-dev — Cycle 86 runtime correction
 - Fix a shared fixed-window/calendar-month rate race: reserve admitted slots with a conditional atomic SQL increment instead of reading a counter another connection can advance.
 - Eight simultaneous connections now receive exactly three fixed-window and two monthly slots; OTP still discloses once and tracking grants one lease.

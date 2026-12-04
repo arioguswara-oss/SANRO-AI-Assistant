@@ -1,0 +1,14 @@
+{
+  "authority": "Owner instruction for Cycle 88; reused without an account, quota or curl probe",
+  "provider": "groq",
+  "tier": "Free Tier $0",
+  "privacy": "Inference APIs ZDR Enabled",
+  "model": "openai/gpt-oss-20b",
+  "organization_limits": {"rpm": 30, "rpd": 1000, "tpm": 8000, "tpd": 200000},
+  "prior_owner_curl": {"http_status": 200, "correct_response": true, "tokens": 102, "repeated": false},
+  "prior_owner_python_urllib": {"http_status": 403, "error": "1010", "repeated": false},
+  "key_source": "Owner-provided private QA secret file; contents never copied to evidence",
+  "groq_reasoning_parameter_reference": "https://console.groq.com/docs/reasoning",
+  "api_parameter_reference": "https://console.groq.com/docs/api-reference",
+  "scope": "One synthetic admin WordPress attempt only; not public/customer inference authorization"
+}

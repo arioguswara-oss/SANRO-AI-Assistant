@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "command": [
+        "php",
+        "-l",
+        "scripts/qa-cycle-88-runtime.php"
+      ],
+      "exit_code": 0,
+      "output": "No syntax errors detected in scripts/qa-cycle-88-runtime.php\n"
+    },
+    {
+      "command": [
+        "php",
+        "-l",
+        "scripts/qa-cycle-88-guard.php"
+      ],
+      "exit_code": 0,
+      "output": "No syntax errors detected in scripts/qa-cycle-88-guard.php\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "python_syntax": "PASS",
+  "private_key_absent_from_changed_files": true,
+  "provider_retry_performed": false
+}

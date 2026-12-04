@@ -2,13 +2,13 @@
 
 Standalone WordPress & WooCommerce customer service plugin. Slug: `sanro-ai-assistant`. Target V1.0.0; initial development V0.1.0-dev. First deployment candidate: KaosCetak.id (staging first).
 
-## Current milestone — Cycles 85–86
+## Current milestone — Cycle 88
 
-**V0.11.1-dev — 89.15% weighted implementation; scoped local runtime PASS; release NO-GO.**
+**V0.11.2-dev — 89.15% weighted implementation; prior scoped local runtime PASS; Groq WordPress wire acceptance BLOCKED; release NO-GO.**
 
-Existing QA now verifies real WordPress theme/HTTP/HTTPS/REST, customer cookies/logout, separate-connection OTP/tracking locks/budgets, retention cleanup, HPOS and matched database/package rollback. Cycle 86 fixes a rate-counter race that could reject every concurrent request despite available slots. Real provider/courier calls, public inference, license activation and production remain disabled.
+Prior theme/session/concurrency/privacy/HPOS/rollback evidence remains valid. Cycle 88 consolidates Cycle 87's provider candidates and adds gated Groq synthetic admin QA through official WordPress HTTP with low reasoning effort and reasoning excluded. The one authorized WordPress attempt returned WP_Error without an HTTP status; it was not retried. Cloudflare/other providers, public inference, license activation and production stay OFF.
 
-Use the [feature matrix](docs/feature-matrix-v1.md), [Cycle 86 checkpoint](docs/checkpoints/native-cycle-86.md), [Cycle 85 runtime/rollback report](docs/acceptance-cycle-85.md), [source audit](docs/audit-cycle-83.md) and [QA instructions](docs/install-qa.md). Latest standalone package: `dist/sanro-ai-assistant-0.11.1-dev-qa.zip`. The QA runtime was restored to its original V0.11.0-dev after testing; historical entries below describe prior states.
+Use the [Cycle 88 checkpoint](docs/checkpoints/native-cycle-88.md), [provider acceptance report](docs/acceptance-cycle-88.md), [feature matrix](docs/feature-matrix-v1.md) and [QA instructions](docs/install-qa.md). Latest standalone package: `dist/sanro-ai-assistant-0.11.2-dev-qa.zip`. QA was restored to V0.11.0-dev; the actual attempt's daily/monthly reservations were retained. Historical entries below describe prior states.
 
 ## Scope V1
 - Floating responsive chat, minimized icon bottom right, expand/minimize without losing session, no automatic popup by default; configurable page visibility, name, avatar, colors, greeting, tone, language and optional language detection.

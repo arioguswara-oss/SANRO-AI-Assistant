@@ -1,0 +1,54 @@
+{
+  "baseline_github": "83d7a39b3e9aac4ffd56677d37af349036d9974b",
+  "previous_github": "bc7b55c5889bc414e3eedcc60cd8c78af17ffafb",
+  "local_sync_commit": "09ea03f",
+  "prior_local_changes": [],
+  "mode": "exact GitHub blobs verified before Cycle 88 edits; local history retained",
+  "files": [
+    {
+      "path": ".github/workflows/native-smoke.yml",
+      "git_blob_sha": "7555190d17c02895230ff3717d144801dd058f31",
+      "matches": true
+    },
+    {
+      "path": "README.md",
+      "git_blob_sha": "e02e073e9c450cbe82b52919f2ce0e070ccd8a87",
+      "matches": true
+    },
+    {
+      "path": "docs/checkpoints/native-cycle-87.md",
+      "git_blob_sha": "2c42882e65dfa295288aa0ddb9dee2969be63004",
+      "matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/includes/actions.php",
+      "git_blob_sha": "fa6876eed92d1f14e6c1953da4b0f08034b85363",
+      "matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/includes/provider-plan.php",
+      "git_blob_sha": "98ad170cad7128ac004f71a1795a8d9981003f3e",
+      "matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/includes/settings.php",
+      "git_blob_sha": "495a355923e8330c2ba683c96d4c3e2bf0268673",
+      "matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/includes/writer-providers.php",
+      "git_blob_sha": "5644169aa3e29605f0b77e3b8b63382306b6f053",
+      "matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/sanro-ai-assistant.php",
+      "git_blob_sha": "1d96be78f7377bc51e8de4f13d245ae681c6b4f5",
+      "matches": true
+    },
+    {
+      "path": "tests/writer-providers-smoke.php",
+      "git_blob_sha": "02f0cd762faa25b0864fcb68ec1230c8182cafe1",
+      "matches": true
+    }
+  ]
+}
