@@ -1,0 +1,13 @@
+{
+  "cycle": 108,
+  "source_commit": "558249e55d4a87de8ffa2780ce0e6be5ed99369e",
+  "run_id": 47363053520,
+  "job_id": 145145435385,
+  "conclusion": "failure",
+  "runner_id": 0,
+  "steps": [],
+  "logs": "GitHub job log endpoint returned 404 BlobNotFound",
+  "interpretation": "The hosted job did not execute test steps; runner allocation remained zero. Exact service/account cause is not established by available evidence. This is not a hosted test PASS.",
+  "local_validation": "101 targeted assertions, 43 lint/syntax/locked-widget checks, 66 runtime/orchestration checks and 247 Chromium checks PASS",
+  "retry_performed": false
+}

@@ -22,5 +22,7 @@
   "public_inference": false,
   "live_deployment": false,
   "owner_visual_acceptance": "pending",
-  "evidence_reuse": "Cycle106 native order/OTP/tracking, previous Groq acceptance, Cycle108 completed before/viewport/form captures"
+  "evidence_reuse": "Cycle106 native order/OTP/tracking, previous Groq acceptance, Cycle108 completed before/viewport/form captures",
+  "source_commit": "558249e55d4a87de8ffa2780ce0e6be5ed99369e",
+  "github_ci": "No runner allocated / no test steps; hosted PASS not established"
 }

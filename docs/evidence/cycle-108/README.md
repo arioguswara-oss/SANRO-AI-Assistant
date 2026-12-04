@@ -35,3 +35,5 @@ Runtime source is the exact packaged candidate. [Browser matrix/form report](bro
 QA harness expectations were corrected for existing WooCommerce subscriber login redirects. The completed viewport/form evidence is reused; the final runner completes security and rollback separately. No fresh Groq request or positive live-connection claim. Existing order ownership / OTP / tracking acceptance from Cycle106 is reused because these routes were unchanged. Physical Android/iOS device acceptance and Owner visual acceptance remain outside these Chromium checks.
 
 Lisensi komersial DEFERRED. Visual widget Sandra LOCKED. Aksita cutover HOLD.
+
+Source/artifact commit: `558249e55d4a87de8ffa2780ce0e6be5ed99369e`. [Hosted CI](github-ci.json) did not execute steps (runner0, no logs); hosted CI is not claimed PASS. Local targeted/runtime/Chromium results above are independently recorded.
