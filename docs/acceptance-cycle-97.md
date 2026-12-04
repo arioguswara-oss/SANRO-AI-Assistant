@@ -1,0 +1,15 @@
+# Cycle97 — automatic standards formatting continuation
+
+2026-12-04. Baseline develop `b5d4bf00d27fbe3e8b75ff8ec848f4b7f4d3cf2e`, V0.11.7-dev. Candidate **V0.11.8-dev**. Five task groups: formatting scope/control, small batches, impacted regression/scan, minimal candidate runtime/restoration, package/checkpoint.
+
+Eleven3-file batches cover all33 plugin PHP files, using only selected whitespace/spacing/indentation rules. Every executable token and literal, including markup, strings, array values, SQL/arguments and gate conditions, is identical before/after each formatting batch. No batch needed fallback or suppression. Version metadata bump is separate. Build script now accepts whitespace around the version define, fixing its old formatting-dependent regex; final ZIP/runtime version validates the fix.
+
+**37 unique affected programs /687 assertions PASS**; reports retain every per-batch run and deduplicate the final summary. Prior successful provider/OTP/TLS/concurrency/browser/retention/HPOS/rollback evidence reused; no real API or broad repeat of unaffected browser/device tests.
+
+**WPCS9,575errors/407warnings→2,003/97**, still FAIL.111 security/DB messages remain counted under Cycle95's119-location source-flow review. Full standard unchanged; no exclusions or sanitizer/false-positive suppression. PHPCompatibility zero findings with old-engine limits unchanged. [Comparison](evidence/cycle-97/wpcs-comparison.json), [full scan](evidence/cycle-97/final/wpcs-full.json.gz), [targeted](evidence/cycle-97/targeted.json).
+
+Visual Baseline V1 design is unchanged. CSS/JS are byte-identical; widget/settings/icons PHP source formatting changes only, with identical executable/control-flow/markup literal fingerprints in [batch11](evidence/cycle-97/format-batch-11.json). No logo/color/size/position/function change or Studio edit. Existing screenshot/Owner acceptance evidence remains applicable; no redesign or new visual acceptance claimed.
+
+Exact40-file ZIP temporarily loaded on existing isolated WordPress: **14 minimal smoke checks PASS** for formatted classes/schema, synthetic native FAQ through in-process REST and budget/circuit preservation. Original package/settings/cron/HPOS restored, guard removed, usage day3/month3 and circuit unchanged. No recreated customer/order/OTP fixtures; prior functional behavior is unchanged by the proven token identity. No actual provider/mail/key access/customer data, listener, provisioning, sudo, cost, merge or LIVE. [Runtime](evidence/cycle-97/report-fixtures.json), [restore](evidence/cycle-97/report-restored.json), [orchestrator](evidence/cycle-97/orchestrator.json).
+
+ZIP `dist/sanro-ai-assistant-0.11.8-dev-qa.zip`, SHA-256 **ab01036b3df755a1fc9092bf276145531b85c34a02dea9ade7ec695806ef90e5**. [Integrity](evidence/cycle-97/package-integrity.json), [checkpoint](checkpoints/native-cycle-97.md). Conservative implementation89.15%, public/paid inference OFF, release NO-GO. Remaining structural/doc standards require separate guarded batches; vendor/license/compatibility/Owner acceptance gaps retained.

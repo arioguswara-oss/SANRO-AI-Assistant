@@ -1,57 +1,75 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 final class SANRO_AI_Feature_QA {
-	static function enabled(string $constant): bool {
+	static function enabled( string $constant ): bool {
 		return defined( $constant ) && constant( $constant ) === true;
 	}
-	static function public_ai_ready(array $s): bool {
+	static function public_ai_ready( array $s ): bool {
 		if (class_exists( 'SANRO_AI_Groq_Knowledge' ) && self::enabled( 'SANRO_AI_PUBLIC_GROQ_QA' )) return SANRO_AI_Groq_Knowledge::public_ready( $s );
 		return self::enabled( 'SANRO_AI_PUBLIC_AI_QA' ) && self::enabled( 'SANRO_AI_OPENROUTER_PRIVACY_VERIFIED' ) && self::enabled( 'SANRO_AI_OPENROUTER_NO_COST_VERIFIED' ) && ! empty( $s['ai_public_qa'] ) && ! empty( $s['enabled'] ) && defined( 'SANRO_AI_OPENROUTER_KEY' ) && is_ssl() && SANRO_AI_Usage::models( $s ) !== [] && SANRO_AI_Input::credential( SANRO_AI_OPENROUTER_KEY );
 	}
-	static function meta_key($value,string $kind): string {
+	static function meta_key( $value, string $kind ): string {
 		if ( ! is_string( $value ) || ! preg_match( '/\A[a-zA-Z0-9_.-]{1,100}\z/D', $value )) return '';
-		$pattern = $kind === 'awb' ? '/awb|resi|track/i' : ($kind === 'url' ? '/track.*(?:url|link)|(?:url|link).*track/i' : '/courier|kurir|carrier/i');
+		$pattern = $kind === 'awb' ? '/awb|resi|track/i' : ( $kind === 'url' ? '/track.*(?:url|link)|(?:url|link).*track/i' : '/courier|kurir|carrier/i' );
 		if (preg_match( '/billing|address|phone|email|token|secret|password|customer/i', $value ) || ! preg_match( $pattern, $value )) return '';
 		return $value;
 	}
-	static function response_index(string $raw,int $labels): ?string {
+	static function response_index( string $raw, int $labels ): ?string {
 		if ($labels < 2 || $labels > 3) return null;
 		$text = SANRO_AI_Chat_Completion::content( $raw );
 		if ($text === null) return null;
-		return $text === '0' || (preg_match( '/\A[1-3]\z/D', $text ) && (int)$text <= $labels) ? $text : null;
+		return $text === '0' || ( preg_match( '/\A[1-3]\z/D', $text ) && (int)$text <= $labels ) ? $text : null;
 	}
-	static function shipment($order): ?array {
+	static function shipment( $order ): ?array {
 		if ( ! self::enabled( 'SANRO_AI_SHIPMENT_QA' )) return null;
 		$s = SANRO_AI_Settings::get();
 		if (empty( $s['shipment_verified'] ) || ! is_object( $order ) || ! method_exists( $order, 'get_meta' )) return null;
-		$a = self::meta_key( $s['shipment_awb'] ?? null, 'awb' ); $c = self::meta_key( $s['shipment_carrier'] ?? null, 'carrier' );
+		$a = self::meta_key( $s['shipment_awb'] ?? null, 'awb' );
+$c         = self::meta_key( $s['shipment_carrier'] ?? null, 'carrier' );
 		if ($a === '' || $c === '' || $a === $c) return null;
-		$awb = $order->get_meta( $a, true ); $carrier = $order->get_meta( $c, true );
+		$awb = $order->get_meta( $a, true );
+$carrier     = $order->get_meta( $c, true );
 		if ( ! is_string( $awb ) || ! is_string( $carrier ) || ! preg_match( '/\A[A-Za-z0-9][A-Za-z0-9-]{5,63}\z/D', $awb ) || ! preg_match( '/\A[A-Za-z0-9][A-Za-z0-9 ._-]{0,59}\z/D', $carrier )) return null;
-		$result                                    = [ 'awb' => $awb, 'carrier' => $carrier, 'status' => null ];
+		$result                                    = [
+			'awb'     => $awb,
+			'carrier' => $carrier,
+			'status'  => null
+		];
 		$url                                       = class_exists( 'SANRO_AI_Tracking_Link' ) ? SANRO_AI_Tracking_Link::metadata( $order, $s ) : null;
 		if ($url !== null) $result['tracking_url'] = $url;
 		$cached                                    = class_exists( 'SANRO_AI_Tracking_Cache' ) && method_exists( $order, 'get_id' ) ? SANRO_AI_Tracking_Cache::for_order( (int)$order->get_id(), $result ) : null;
-		if ($cached !== null) { $result['status'] = $cached['status']; $result['history'] = $cached['events']; }
+		if ( $cached !== null ) { $result['status'] = $cached['status'];
+$result['history']                                  = $cached['events']; }
 		return $result;
 	}
-	static function ranker(array $s): ?callable {
+	static function ranker( array $s ): ?callable {
 		// Groq owns its context/privacy/rate gates in Knowledge; never create an alternate lane.
 		if (self::enabled( 'SANRO_AI_PUBLIC_GROQ_QA' )) return null;
 		if ( ! self::public_ai_ready( $s )) return null;
-		$key   = (is_string( SANRO_AI_OPENROUTER_KEY ) ? SANRO_AI_OPENROUTER_KEY : '');
+		$key   = ( is_string( SANRO_AI_OPENROUTER_KEY ) ? SANRO_AI_OPENROUTER_KEY : '' );
 		$steps = [];
-		foreach (SANRO_AI_Usage::models( $s ) as $model) {
+		foreach ( SANRO_AI_Usage::models( $s ) as $model ) {
 			$adapter = new SANRO_AI_OpenRouter( $model, $key );
-			$steps[] = [ 'id' => $model, 'select' => [ $adapter, 'rank_source' ] ];
+			$steps[] = [
+				'id'     => $model,
+				'select' => [ $adapter, 'rank_source' ]
+			];
 		}
 		$router = new SANRO_AI_Router(
 			$steps,
 			static fn()=>SANRO_AI_Usage::reserve( $s ),
-			static fn($id)=>(bool)get_transient( SANRO_AI_Usage::circuit( $id ) ),
-			static function($id): void { set_transient( SANRO_AI_Usage::circuit( $id ), 1, 300 ); }
+			static fn( $id )=> (bool)get_transient( SANRO_AI_Usage::circuit( $id ) ),
+			static function ( $id ): void {
+			set_transient( SANRO_AI_Usage::circuit( $id ), 1, 300 ); }
 		);
 		// Creation is already gated. Consent remains per-turn in Knowledge::answer.
-		return $router->ranker( [ 'enabled' => true,'privacy' => true,'no_cost' => true,'consent' => true ] );
+		return $router->ranker(
+			[
+				'enabled' => true,
+				'privacy' => true,
+				'no_cost' => true,
+				'consent' => true
+			]
+		);
 	}
 }

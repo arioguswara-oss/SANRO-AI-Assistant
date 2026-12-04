@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.8-dev — Cycle97 automatic controlled standards formatting
+- Complete eleven3-file whitespace/spacing batches across33 PHP files with exact executable/literal token identity and scoped regression after each batch.
+- Preserve approved visual design: CSS/JS untouched; renderer/settings/icons PHP formatting only with identical control-flow and markup literals; no Studio change.
+- Make ZIP version parsing tolerate standard define whitespace. Verify exact package load/native smoke/restoration; retain public/paid OFF and real budget/circuit.
+- Reduce WPCS to2,003errors/97warnings without suppression; retain security dispositions and explicit standards/compatibility gaps.
+
 ## 0.11.7-dev — Cycle96 automatic SQL/locking standards remediation
 - Apply two controlled3-file whitespace batches with executable-token/literal identity proof; keep atomic SQL/lease/rate/OTP/schema algorithms unchanged.
 - Run only affected SQL/lock regression and minimal exact-package runtime smoke/restoration, reusing valid prior provider/auth/browser/concurrency evidence.

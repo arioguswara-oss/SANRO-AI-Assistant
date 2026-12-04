@@ -1,0 +1,42 @@
+{
+  "files": [
+    "sanro-ai-assistant/includes/widget.php",
+    "sanro-ai-assistant/includes/settings.php",
+    "sanro-ai-assistant/includes/icons.php"
+  ],
+  "sniffs": [
+    "Generic.Formatting.DisallowMultipleStatements",
+    "Generic.Formatting.MultipleStatementAlignment",
+    "Generic.Functions.FunctionCallArgumentSpacing",
+    "Generic.WhiteSpace.ArbitraryParenthesesSpacing",
+    "Generic.WhiteSpace.DisallowSpaceIndent",
+    "NormalizedArrays.Arrays.ArrayBraceSpacing",
+    "PEAR.Functions.FunctionCallSignature",
+    "Squiz.Commenting.FileComment",
+    "Squiz.Functions.FunctionDeclarationArgumentSpacing",
+    "Squiz.Functions.MultiLineFunctionDeclaration",
+    "Squiz.Strings.ConcatenationSpacing",
+    "Universal.WhiteSpace.CommaSpacing",
+    "WordPress.Arrays.ArrayDeclarationSpacing",
+    "WordPress.Arrays.ArrayIndentation",
+    "WordPress.Arrays.ArrayKeySpacingRestrictions",
+    "WordPress.Arrays.MultipleStatementAlignment",
+    "WordPress.WhiteSpace.CastStructureSpacing",
+    "WordPress.WhiteSpace.ControlStructureSpacing",
+    "WordPress.WhiteSpace.OperatorSpacing"
+  ],
+  "fallback_to_narrow_sniffs": false,
+  "pre_tokens": {
+    "sanro-ai-assistant/includes/widget.php": "811e5475ac53703274dbddb29ff736ef48965b64f50aa2c5724f613bd510da47",
+    "sanro-ai-assistant/includes/settings.php": "7ae3bd4ef32c179ccc2229380f6c033d10328c79cd24d1f36defe6925ad67d4a",
+    "sanro-ai-assistant/includes/icons.php": "4c1df6bf82161ec95f9956f297c3e3649b1f2a6284ddb362a309c8b31202d163"
+  },
+  "post_tokens": {
+    "sanro-ai-assistant/includes/widget.php": "811e5475ac53703274dbddb29ff736ef48965b64f50aa2c5724f613bd510da47",
+    "sanro-ai-assistant/includes/settings.php": "7ae3bd4ef32c179ccc2229380f6c033d10328c79cd24d1f36defe6925ad67d4a",
+    "sanro-ai-assistant/includes/icons.php": "4c1df6bf82161ec95f9956f297c3e3649b1f2a6284ddb362a309c8b31202d163"
+  },
+  "executable_tokens_and_literals_identical": true,
+  "phpcbf_exit_code": 1,
+  "output": "\nPHPCBF RESULT SUMMARY\n--------------------------------------------------------------------------------\nFILE                                                            FIXED  REMAINING\n--------------------------------------------------------------------------------\n...o-ai-c13.sAFRQA/work/sanro-ai-assistant/includes/widget.php  435    1\n...ai-c13.sAFRQA/work/sanro-ai-assistant/includes/settings.php  1817   1\n...ro-ai-c13.sAFRQA/work/sanro-ai-assistant/includes/icons.php  29     1\n--------------------------------------------------------------------------------\nA TOTAL OF 2281 ERRORS WERE FIXED IN 3 FILES\n--------------------------------------------------------------------------------\n\nTime: 1.38 secs; Memory: 20MB\n\n\n"
+}

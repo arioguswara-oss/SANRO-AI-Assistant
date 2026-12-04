@@ -1,0 +1,27 @@
+{
+    "cycle": 97,
+    "phase": "cleanup",
+    "checks": [
+        {
+            "check": "external deny policy unchanged",
+            "pass": true
+        },
+        {
+            "check": "public inference OFF",
+            "pass": true
+        },
+        {
+            "check": "provider budgets and circuit preserved",
+            "pass": true
+        }
+    ],
+    "passed": 3,
+    "error": null,
+    "usage": {
+        "day": 3,
+        "month": 3
+    },
+    "actual_provider_requests": 0,
+    "http_attempts_blocked": 0,
+    "scope": "minimal in-process load/native smoke; prior functional/concurrency evidence reused with executable-token identity"
+}

@@ -1,0 +1,42 @@
+{
+  "files": [
+    "sanro-ai-assistant/includes/usage.php",
+    "sanro-ai-assistant/includes/provider-plan.php",
+    "sanro-ai-assistant/includes/writer-providers.php"
+  ],
+  "sniffs": [
+    "Generic.Formatting.DisallowMultipleStatements",
+    "Generic.Formatting.MultipleStatementAlignment",
+    "Generic.Functions.FunctionCallArgumentSpacing",
+    "Generic.WhiteSpace.ArbitraryParenthesesSpacing",
+    "Generic.WhiteSpace.DisallowSpaceIndent",
+    "NormalizedArrays.Arrays.ArrayBraceSpacing",
+    "PEAR.Functions.FunctionCallSignature",
+    "Squiz.Commenting.FileComment",
+    "Squiz.Functions.FunctionDeclarationArgumentSpacing",
+    "Squiz.Functions.MultiLineFunctionDeclaration",
+    "Squiz.Strings.ConcatenationSpacing",
+    "Universal.WhiteSpace.CommaSpacing",
+    "WordPress.Arrays.ArrayDeclarationSpacing",
+    "WordPress.Arrays.ArrayIndentation",
+    "WordPress.Arrays.ArrayKeySpacingRestrictions",
+    "WordPress.Arrays.MultipleStatementAlignment",
+    "WordPress.WhiteSpace.CastStructureSpacing",
+    "WordPress.WhiteSpace.ControlStructureSpacing",
+    "WordPress.WhiteSpace.OperatorSpacing"
+  ],
+  "fallback_to_narrow_sniffs": false,
+  "pre_tokens": {
+    "sanro-ai-assistant/includes/usage.php": "f3d99a64dd4ea57f2ff20600d336e651f09d56d32f738b9f17d632f0fc017cd2",
+    "sanro-ai-assistant/includes/provider-plan.php": "0c72a79be04ddd56d456004934b2793b1593c842424a107397baf6a135c7cfe8",
+    "sanro-ai-assistant/includes/writer-providers.php": "e35e86d380db1c981ada484caa22f829f6affb48c7088f74fd79fd6320b070ac"
+  },
+  "post_tokens": {
+    "sanro-ai-assistant/includes/usage.php": "f3d99a64dd4ea57f2ff20600d336e651f09d56d32f738b9f17d632f0fc017cd2",
+    "sanro-ai-assistant/includes/provider-plan.php": "0c72a79be04ddd56d456004934b2793b1593c842424a107397baf6a135c7cfe8",
+    "sanro-ai-assistant/includes/writer-providers.php": "e35e86d380db1c981ada484caa22f829f6affb48c7088f74fd79fd6320b070ac"
+  },
+  "executable_tokens_and_literals_identical": true,
+  "phpcbf_exit_code": 1,
+  "output": "\nPHPCBF RESULT SUMMARY\n--------------------------------------------------------------------------------\nFILE                                                            FIXED  REMAINING\n--------------------------------------------------------------------------------\n...ro-ai-c13.sAFRQA/work/sanro-ai-assistant/includes/usage.php  40     1\n...3.sAFRQA/work/sanro-ai-assistant/includes/provider-plan.php  86     1\n...AFRQA/work/sanro-ai-assistant/includes/writer-providers.php  57     1\n--------------------------------------------------------------------------------\nA TOTAL OF 183 ERRORS WERE FIXED IN 3 FILES\n--------------------------------------------------------------------------------\n\nTime: 557ms; Memory: 14MB\n\n\n"
+}

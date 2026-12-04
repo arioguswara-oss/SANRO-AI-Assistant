@@ -1,0 +1,55 @@
+{
+  "cycle": 97,
+  "batch": 7,
+  "scope": "affected source dependencies only; all transports/data synthetic",
+  "programs": 5,
+  "assertions": 54,
+  "failed": 0,
+  "checks": [
+    {
+      "command": [
+        "php",
+        "tests/catalog-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 10,
+      "output": "PASS Studio price\nPASS catalog byte bound never emits a partial UTF-8 character\nPASS active invalid no fallback\nPASS native quote total\nPASS invalid category\nPASS invalid size\nPASS empty sides\nPASS quantity limit\nPASS password protected\nPASS invalid config\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/catalog-variations-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 4,
+      "output": "PASS only published visible variations with matching parent are returned from the bounded query\nPASS database query is bounded to 20 published variations\nPASS variation attributes use bounded Woo display labels and public term names\nPASS non-variable product has no variations\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/catalog-action-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 9,
+      "output": "PASS search includes visible and search-only products; excludes catalog-only products\nPASS native product query remains bounded and ID-only\nPASS search excludes only the WooCommerce exclude-from-search visibility term\nPASS product labels return bounded plain text\nPASS stock and same-site permalink retained\nPASS external permalink is not exposed as a storefront product URL\nPASS unknown stock status is normalized\nPASS input empty after sanitization is denied before an empty WooCommerce query\nPASS overlong native catalog query is denied before WooCommerce search\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/retrieval-response-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 15,
+      "output": "PASS unique native match\nPASS approved page excerpt keyword match\nPASS knowledge tokens preserve UTF-8 letters\nPASS accented query retrieves approved content\nPASS unmatched excerpt term rejected\nPASS outside scope\nPASS single word uncertain\nPASS unmatched token rejected\nPASS ambiguous native abstains\nPASS grounded source selection\nPASS model text rejected\nPASS invalid source rejected\nPASS ambiguous excerpt matches abstain\nPASS unique title relevance selects grounded source independent of input order\nPASS equal title relevance remains ambiguous\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/provider-router-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 16,
+      "output": "PASS synthetic source selection accepted\nPASS fixed provider endpoint\nPASS bounded verified HTTP request\nPASS bounded synthetic request\nPASS zero-price and no provider fallback request\nPASS privacy and constrained-parameter request\nPASS only fixed synthetic source fixture sent\nPASS one completed assistant response selects a grounded source\nPASS multiple OpenRouter choices rejected\nPASS OpenRouter refusal rejected\nPASS truncated OpenRouter result rejected\nPASS unexpected tool-call payload rejected by shared parser\nPASS unknown choice fields fail closed\nPASS free text answer rejected\nPASS paid model rejected before request\nPASS invalid credential rejected before request\n"
+    }
+  ]
+}

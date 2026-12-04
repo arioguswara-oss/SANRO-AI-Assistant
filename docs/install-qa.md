@@ -4,7 +4,7 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 
 ## Package and environment
 
-- Use `dist/sanro-ai-assistant-0.11.7-dev-qa.zip` and verify its SHA-256 against the Cycle96 checkpoint before upload. Historical packages remain immutable.
+- Use `dist/sanro-ai-assistant-0.11.8-dev-qa.zip` and verify its SHA-256 against the Cycle97 checkpoint before upload. Historical packages remain immutable.
 - The plugin header requires PHP 8.0 or later. WordPress/WooCommerce minimum supported versions have not yet been established by runtime testing.
 - A working PHP MySQL driver (`mysqli` or `pdo_mysql`) and a disposable MariaDB/MySQL database are required for plugin activation/schema setup. Do not use customer or production data.
 - Scoped runtime acceptance now exists on the reused isolated WP 7.1.5/Woo 11.3.1 installation. See [Cycle 85](acceptance-cycle-85.md) and [Cycle 86](checkpoints/native-cycle-86.md). Do not repeat provisioning or already-valid checks. Release acceptance remains NO-GO.
@@ -135,3 +135,8 @@ Use the V0.11.6-dev package/checksum in [Cycle95 checkpoint](checkpoints/native-
 ## Cycle96 minimal SQL-formatting runtime check
 
 [Cycle96 checkpoint](checkpoints/native-cycle-96.md) identifies the latest V0.11.7-dev ZIP/hash. `scripts/qa-cycle-96.py` temporarily loads that exact candidate on existing isolated QA with HTTP/mail blocked, one synthetic FAQ/native REST smoke and finally-based package/settings restoration. It does not reset provider/circuit/rate counters or recreate prior OTP/orders; SQL executable-token identity and existing functional/concurrency evidence justify that reuse. WPCS remains FAIL; all public/provider gates remain OFF.
+
+
+## Cycle97 standards-format candidate
+
+[Cycle97 checkpoint](checkpoints/native-cycle-97.md) identifies V0.11.8-dev. The builder now accepts standard spacing in the version define; package source bytes are verified. `scripts/qa-cycle-97.py` uses the established existing-QA lock, temporary HTTP/mail deny guard, native synthetic smoke and finally-based restoration. No budget/circuit reset or new provider test. All PHP formatting batches preserve executable tokens/literals; CSS/JS/design unchanged. WPCS remains FAIL; reviewed111 security/DB messages are still counted. No public activation or RC claim.

@@ -1,0 +1,16 @@
+{
+  "version": "0.11.8-dev",
+  "zip": "dist/sanro-ai-assistant-0.11.8-dev-qa.zip",
+  "sha256": "ab01036b3df755a1fc9092bf276145531b85c34a02dea9ade7ec695806ef90e5",
+  "files": 40,
+  "source_bytes_match": true,
+  "css_js_byte_unchanged": [
+    "assets/widget.css",
+    "assets/widget.js",
+    "assets/admin-preview.css",
+    "assets/admin-preview.js"
+  ],
+  "renderer_php_tokens_and_markup_literals_unchanged": "format-batch-11.json",
+  "studio_changed": false,
+  "root_metadata_version_bump_separate_from_formatting": true
+}

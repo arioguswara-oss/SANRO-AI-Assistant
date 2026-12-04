@@ -1,0 +1,42 @@
+{
+  "files": [
+    "sanro-ai-assistant/includes/experience.php",
+    "sanro-ai-assistant/includes/woocommerce.php",
+    "sanro-ai-assistant/sanro-ai-assistant.php"
+  ],
+  "sniffs": [
+    "Generic.Formatting.DisallowMultipleStatements",
+    "Generic.Formatting.MultipleStatementAlignment",
+    "Generic.Functions.FunctionCallArgumentSpacing",
+    "Generic.WhiteSpace.ArbitraryParenthesesSpacing",
+    "Generic.WhiteSpace.DisallowSpaceIndent",
+    "NormalizedArrays.Arrays.ArrayBraceSpacing",
+    "PEAR.Functions.FunctionCallSignature",
+    "Squiz.Commenting.FileComment",
+    "Squiz.Functions.FunctionDeclarationArgumentSpacing",
+    "Squiz.Functions.MultiLineFunctionDeclaration",
+    "Squiz.Strings.ConcatenationSpacing",
+    "Universal.WhiteSpace.CommaSpacing",
+    "WordPress.Arrays.ArrayDeclarationSpacing",
+    "WordPress.Arrays.ArrayIndentation",
+    "WordPress.Arrays.ArrayKeySpacingRestrictions",
+    "WordPress.Arrays.MultipleStatementAlignment",
+    "WordPress.WhiteSpace.CastStructureSpacing",
+    "WordPress.WhiteSpace.ControlStructureSpacing",
+    "WordPress.WhiteSpace.OperatorSpacing"
+  ],
+  "fallback_to_narrow_sniffs": false,
+  "pre_tokens": {
+    "sanro-ai-assistant/includes/experience.php": "8ca1eb5bd495f1134f1e681b3f20b26ccbd1576e814850b32c8f551a70594e03",
+    "sanro-ai-assistant/includes/woocommerce.php": "e8d0de19fa9acb8a6247559182dd2b6ec616a4bab78cc9ebe94009ea8501539e",
+    "sanro-ai-assistant/sanro-ai-assistant.php": "eb0637c5c3055d806bfd7619bffc0ae8e66f72ef786b02ad9537f0cf13e01039"
+  },
+  "post_tokens": {
+    "sanro-ai-assistant/includes/experience.php": "8ca1eb5bd495f1134f1e681b3f20b26ccbd1576e814850b32c8f551a70594e03",
+    "sanro-ai-assistant/includes/woocommerce.php": "e8d0de19fa9acb8a6247559182dd2b6ec616a4bab78cc9ebe94009ea8501539e",
+    "sanro-ai-assistant/sanro-ai-assistant.php": "eb0637c5c3055d806bfd7619bffc0ae8e66f72ef786b02ad9537f0cf13e01039"
+  },
+  "executable_tokens_and_literals_identical": true,
+  "phpcbf_exit_code": 1,
+  "output": "\nPHPCBF RESULT SUMMARY\n--------------------------------------------------------------------------------\nFILE                                                            FIXED  REMAINING\n--------------------------------------------------------------------------------\n...-c13.sAFRQA/work/sanro-ai-assistant/includes/experience.php  624    1\n...c13.sAFRQA/work/sanro-ai-assistant/includes/woocommerce.php  28     1\n...i-c13.sAFRQA/work/sanro-ai-assistant/sanro-ai-assistant.php  157    2\n--------------------------------------------------------------------------------\nA TOTAL OF 809 ERRORS WERE FIXED IN 3 FILES\n--------------------------------------------------------------------------------\n\nTime: 424ms; Memory: 14MB\n\n\n"
+}

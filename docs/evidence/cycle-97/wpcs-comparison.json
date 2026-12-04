@@ -1,0 +1,23 @@
+{
+  "baseline": "b5d4bf00d27fbe3e8b75ff8ec848f4b7f4d3cf2e",
+  "before": {
+    "errors": 9575,
+    "warnings": 407,
+    "fixable": 9148
+  },
+  "after": {
+    "errors": 2003,
+    "warnings": 97,
+    "fixable": 1268
+  },
+  "delta": {
+    "errors": -7572,
+    "warnings": -310,
+    "fixable": -7880
+  },
+  "security_db_before": 111,
+  "security_db_after": 111,
+  "scanner_exclusions": [],
+  "blanket_suppression": false,
+  "executable_tokens_and_literals_identical_in_11_batches": true
+}

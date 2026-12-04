@@ -5,7 +5,7 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import hashlib, re
 root=Path(__file__).resolve().parents[1]
 plugin=root/'sanro-ai-assistant'
-version=re.search(r"define\('SANRO_AI_VERSION', '([0-9]+\.[0-9]+\.[0-9]+-dev)'\);",(plugin/'sanro-ai-assistant.php').read_text()).group(1)
+version=re.search(r"define\(\s*'SANRO_AI_VERSION'\s*,\s*'([0-9]+\.[0-9]+\.[0-9]+-dev)'\s*\);",(plugin/'sanro-ai-assistant.php').read_text()).group(1)
 (root/'dist').mkdir(exist_ok=True)
 out=root/f'dist/sanro-ai-assistant-{version}-qa.zip'
 with ZipFile(out,'w',ZIP_DEFLATED,compresslevel=9) as archive:

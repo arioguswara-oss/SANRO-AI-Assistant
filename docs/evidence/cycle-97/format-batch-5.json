@@ -1,0 +1,42 @@
+{
+  "files": [
+    "sanro-ai-assistant/includes/schema.php",
+    "sanro-ai-assistant/includes/tracking-cache.php",
+    "sanro-ai-assistant/includes/tracking-engine.php"
+  ],
+  "sniffs": [
+    "Generic.Formatting.DisallowMultipleStatements",
+    "Generic.Formatting.MultipleStatementAlignment",
+    "Generic.Functions.FunctionCallArgumentSpacing",
+    "Generic.WhiteSpace.ArbitraryParenthesesSpacing",
+    "Generic.WhiteSpace.DisallowSpaceIndent",
+    "NormalizedArrays.Arrays.ArrayBraceSpacing",
+    "PEAR.Functions.FunctionCallSignature",
+    "Squiz.Commenting.FileComment",
+    "Squiz.Functions.FunctionDeclarationArgumentSpacing",
+    "Squiz.Functions.MultiLineFunctionDeclaration",
+    "Squiz.Strings.ConcatenationSpacing",
+    "Universal.WhiteSpace.CommaSpacing",
+    "WordPress.Arrays.ArrayDeclarationSpacing",
+    "WordPress.Arrays.ArrayIndentation",
+    "WordPress.Arrays.ArrayKeySpacingRestrictions",
+    "WordPress.Arrays.MultipleStatementAlignment",
+    "WordPress.WhiteSpace.CastStructureSpacing",
+    "WordPress.WhiteSpace.ControlStructureSpacing",
+    "WordPress.WhiteSpace.OperatorSpacing"
+  ],
+  "fallback_to_narrow_sniffs": false,
+  "pre_tokens": {
+    "sanro-ai-assistant/includes/schema.php": "c0918ac29db84e9e1e5f4cdd250aac81ac6b59c064cf50a663cadd56bed6184b",
+    "sanro-ai-assistant/includes/tracking-cache.php": "bdda8a23978550b8aa62ccb0600050958def4e8ea0eceabc180c6f3baf8a1e7b",
+    "sanro-ai-assistant/includes/tracking-engine.php": "25933b90a544ce09b8f8fde5ead4622d3417552cd4452fc182d105f95869a062"
+  },
+  "post_tokens": {
+    "sanro-ai-assistant/includes/schema.php": "c0918ac29db84e9e1e5f4cdd250aac81ac6b59c064cf50a663cadd56bed6184b",
+    "sanro-ai-assistant/includes/tracking-cache.php": "bdda8a23978550b8aa62ccb0600050958def4e8ea0eceabc180c6f3baf8a1e7b",
+    "sanro-ai-assistant/includes/tracking-engine.php": "25933b90a544ce09b8f8fde5ead4622d3417552cd4452fc182d105f95869a062"
+  },
+  "executable_tokens_and_literals_identical": true,
+  "phpcbf_exit_code": 1,
+  "output": "\nPHPCBF RESULT SUMMARY\n--------------------------------------------------------------------------------\nFILE                                                            FIXED  REMAINING\n--------------------------------------------------------------------------------\n...o-ai-c13.sAFRQA/work/sanro-ai-assistant/includes/schema.php  19     1\n....sAFRQA/work/sanro-ai-assistant/includes/tracking-cache.php  85     1\n...sAFRQA/work/sanro-ai-assistant/includes/tracking-engine.php  12     1\n--------------------------------------------------------------------------------\nA TOTAL OF 116 ERRORS WERE FIXED IN 3 FILES\n--------------------------------------------------------------------------------\n\nTime: 529ms; Memory: 16MB\n\n\n"
+}

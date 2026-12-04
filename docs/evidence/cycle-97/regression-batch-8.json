@@ -1,0 +1,37 @@
+{
+  "cycle": 97,
+  "batch": 8,
+  "scope": "affected source dependencies only; all transports/data synthetic",
+  "programs": 3,
+  "assertions": 13,
+  "failed": 0,
+  "checks": [
+    {
+      "command": [
+        "php",
+        "tests/dashboard-readiness-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 6,
+      "output": "PASS missing WhatsApp is reported\nPASS manual FAQ count reported\nPASS published public KB pages counted independently of stale configured IDs\nPASS configured page count is separate from public page readiness\nPASS admin KB preview exposes only display fields, not internal search context\nPASS configured WhatsApp is ready\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/review-retention-gate-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 3,
+      "output": "PASS manual review intake disabled at zero retention\nPASS server rejects manual record storage at zero retention\nPASS manual review intake can be enabled with positive retention\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/admin-schema-readiness-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 4,
+      "output": "PASS unready schema returns safe zero usage and metric values\nPASS unready schema performs no SQL reads or writes\nPASS ready schema exposes bounded aggregate count queries\nPASS ready schema records enabled aggregate metrics\n"
+    }
+  ]
+}
