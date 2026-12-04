@@ -1,0 +1,221 @@
+{
+  "cycle": 114,
+  "baseline": "77524e4aba290a304c311f8ef43dbec4d8b2f918",
+  "release_commit": "1a13458e7936ea9d673e55e757e9611a2f9d86bb",
+  "branch": "develop",
+  "expected_parent_lease_verified": true,
+  "published_files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha": "3a19fb91ca14281de374b87222163c9d3f6ea233",
+      "sha256": "d82a3a4610451fe7067b17ab340242055f9fbb6b0a03c3c3e9425a1c213df159",
+      "size": 28282
+    },
+    {
+      "path": "README.md",
+      "sha": "f7b9ade6488ddd9c52988f8ba47d9296f191bd29",
+      "sha256": "61f867164fd700d94d9c85b1229d6090d927f012dbd785ec7a259e9d3121b7fd",
+      "size": 36017
+    },
+    {
+      "path": "dist/SHA256SUMS",
+      "sha": "b1adbcdc04b40a62897db53e05b9c7c0b437cc8a",
+      "sha256": "e300926a3dd7b90d62fd9e9c95973f1882c286b9e5734778405a84de399f15b6",
+      "size": 9375
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.11.16-dev-personal-use-rc6.zip",
+      "sha": "3d007daed5fb6eae6bf8898db45c6b5201323b4d",
+      "sha256": "a236a707231d0166faf4e86e27fefeff14c6399f885cdf84989f067544858446",
+      "size": 107602
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.11.16-dev-qa.zip",
+      "sha": "3d007daed5fb6eae6bf8898db45c6b5201323b4d",
+      "sha256": "a236a707231d0166faf4e86e27fefeff14c6399f885cdf84989f067544858446",
+      "size": 107602
+    },
+    {
+      "path": "docs/checkpoints/native-cycle-114.md",
+      "sha": "c472c95c83cf8d139cc5abe3dc4a54e8557441b4",
+      "sha256": "097397be2b9be7656d1a870cb21ba60f1814c1b00fec6ec963a7e49cd954a96e",
+      "size": 5154
+    },
+    {
+      "path": "docs/evidence/cycle-114/README.md",
+      "sha": "7d5cc285632f58e55c95fb96309164a82cf02dfc",
+      "sha256": "5e20ec1b49910c9ad5b3e110f7ed8cb34f6d879f6892fc99a1824277e380ee95",
+      "size": 2848
+    },
+    {
+      "path": "docs/evidence/cycle-114/browser.json",
+      "sha": "d580e373dc93d2a76e67aa875666080215ea5410",
+      "sha256": "0ad4d6216906b12dccdedb05d740803c32f58329e1c38d9a8b0695e09a6185b0",
+      "size": 6829
+    },
+    {
+      "path": "docs/evidence/cycle-114/buyer-rc6-1440.jpg",
+      "sha": "186ff6b8fadffc06c79097db3a6635b018d737e5",
+      "sha256": "ce1b8dafb0640bbb6c98511ac7c9e8448fc490e15d5ac7037369bc55e2f49902",
+      "size": 67833
+    },
+    {
+      "path": "docs/evidence/cycle-114/buyer-rc6-320.jpg",
+      "sha": "79a3a4fcb5e65928cee8ed8cb5453802c39b86bd",
+      "sha256": "ef28c3ff559b13bbaa0f17eb6e3cc00683ed324f1f7819d0f371b937b684b730",
+      "size": 30635
+    },
+    {
+      "path": "docs/evidence/cycle-114/buyer-rc6-360.jpg",
+      "sha": "1f8a711c95939111bc13d413db2d2936034242bd",
+      "sha256": "27eb19024fefca1f0085e89ad99d474e212057605fbecb58238836f61128901d",
+      "size": 29997
+    },
+    {
+      "path": "docs/evidence/cycle-114/buyer-rc6-390.jpg",
+      "sha": "ee996095e26ebdc48314348de350b49e23152a40",
+      "sha256": "3cdc11d1e628f3ce9521fc57e4efeafa668461021a0a488bef89d0916fc26858",
+      "size": 30937
+    },
+    {
+      "path": "docs/evidence/cycle-114/cleanup-independent.json",
+      "sha": "2b0af4a6db3d4d1e01d5449f3166d8c8e1249784",
+      "sha256": "0644a7365af15f9e2aa1891448e2e1753e5a208ec8679c6fed777116fddf429b",
+      "size": 251
+    },
+    {
+      "path": "docs/evidence/cycle-114/orchestrator.json",
+      "sha": "ee68355f936ae884df94d3463799f5a8c4dc4c0d",
+      "sha256": "6b24481d8d837bbcdc98d813eee602fa1fe86638f34a218bb42f3656b44ff0da",
+      "size": 906
+    },
+    {
+      "path": "docs/evidence/cycle-114/release-validation.json",
+      "sha": "ac9dcd07c200ea228d1155e99c5a0bcfa5982dfb",
+      "sha256": "aecae9cfd4ba85ab8a5333f935f7cd43b313f91f330b1ae5599612e62ce59b71",
+      "size": 1841
+    },
+    {
+      "path": "docs/evidence/cycle-114/report-after-browser.json",
+      "sha": "067a75518acecb5fd98360cb28d095e91bdc25a5",
+      "sha256": "23e8c36457923cdf431e906437037dc3dc747f12980950038e13a15df9ca4cd8",
+      "size": 649
+    },
+    {
+      "path": "docs/evidence/cycle-114/report-baseline.json",
+      "sha": "df34109088a2cd7f708abd9449b9da093459b4cc",
+      "sha256": "d25c81971cba592e85db7df1e7df9a0b36becbf2de9927b346aae7891db3e4c0",
+      "size": 283
+    },
+    {
+      "path": "docs/evidence/cycle-114/report-candidate.json",
+      "sha": "7c8f17f8be20941ad991a92adf2a33b3ccdebc44",
+      "sha256": "4f9e8bc2021b8e14ad89c53e277d9dbce18ad0e01e448865cfa51d6bdb3d7ad9",
+      "size": 737
+    },
+    {
+      "path": "docs/evidence/cycle-114/report-cleanup.json",
+      "sha": "e5756d7cbfe1ae8c6b8d928a39327469967d4351",
+      "sha256": "53b3f8aa7a79858314d6a456339375f054e74ab60cafd5ec69fc7d33a97f8116",
+      "size": 518
+    },
+    {
+      "path": "docs/evidence/cycle-114/report-fixtures.json",
+      "sha": "7b9ccf5d244cf2847f46140642c62ee86b5dfc40",
+      "sha256": "9eda50d86048b57205eb789511b38fec8b35870a48d67fd18e8b9a3e0d9e5dd1",
+      "size": 480
+    },
+    {
+      "path": "docs/evidence/cycle-114/report-restored.json",
+      "sha": "bf846c039274df7aa7cc8c8c23e1386f995c6f7f",
+      "sha256": "7bae0e9ad730ef8c677d6f3460b77c3f6f92b50465218355dba556e646500526",
+      "size": 911
+    },
+    {
+      "path": "docs/evidence/cycle-114/report-rollback.json",
+      "sha": "ee21e22986b8e526e6460c520c6fd087b4260e2f",
+      "sha256": "d6c27cdb528ad2405593bc5c9a4c3843f7907b4379adf794c13ff3c55e0086da",
+      "size": 496
+    },
+    {
+      "path": "docs/evidence/cycle-114/source-preservation.json",
+      "sha": "3f785b898e1f73ff5645688c70b8a49b202d3709",
+      "sha256": "da3ad8c7f59e3a8007b06bae245fdbc8409bc3b61968bd69744ab722df9a838f",
+      "size": 9704
+    },
+    {
+      "path": "docs/evidence/cycle-114/sync.json",
+      "sha": "c7a2cb30107d31b648d1bb29f43817fb91941f39",
+      "sha256": "e840b39a4a9f2e929fa32719ef55d69c8b0a18ed91133e50087a50303ffaacb9",
+      "size": 233
+    },
+    {
+      "path": "docs/evidence/cycle-114/targeted-tests.json",
+      "sha": "2c5e9fa582d081035db872962e456ac3244f97b5",
+      "sha256": "25e80e78123ed48aa06d67a51a73a11055e9dbe10722f34ddbe1be298c97a717",
+      "size": 1670
+    },
+    {
+      "path": "docs/evidence/cycle-114/transport.json",
+      "sha": "6474b3d35f81919db730ae75558a62047607cf1e",
+      "sha256": "fba5c3bb31b53746054d93c48df73292e348366fe2178e683ffff4345633b9f5",
+      "size": 314
+    },
+    {
+      "path": "docs/feature-matrix-v1.md",
+      "sha": "b28c6a63747b9557682f9115a63b446ecad707c9",
+      "sha256": "8641e6c42823dc45aa045e8d5a24398d21fe0dc139fb994d07a5af1801894f5a",
+      "size": 31079
+    },
+    {
+      "path": "docs/releases/personal-use-rc6-rollback.md",
+      "sha": "b875fa728783c201ea03c2459b499f5e73cd2106",
+      "sha256": "924c93c35be1c558e181b63e077c8b16370ec9a22f5c5194392ab6469ac92ef9",
+      "size": 1691
+    },
+    {
+      "path": "docs/releases/personal-use-rc6.md",
+      "sha": "9ed4b44e4bc4e764e63b5d4cf49cb6fd18ccd196",
+      "sha256": "e0911a6b08984f37421696b7229fd4293695a22462bb0d6368a62d2f1932de45",
+      "size": 2310
+    },
+    {
+      "path": "scripts/qa-cycle-114-browser.cjs",
+      "sha": "fcadca9b157be4bbdc2bda6b7dabd824f5fb1cac",
+      "sha256": "74b14b065da313ce04140f115171d18ed1ff7365ee278b22bd4b918f42f69eba",
+      "size": 6295
+    },
+    {
+      "path": "scripts/qa-cycle-114-guard.php",
+      "sha": "86f4351be9c1883f6383922571f3a0063c66fbe6",
+      "sha256": "0fd15b3ccbff116264f1f9d340d15c485e59000f1b953850ee0877f769266fef",
+      "size": 1264
+    },
+    {
+      "path": "scripts/qa-cycle-114-router.php",
+      "sha": "c692abcd85d32b7117e576799a81080dab080962",
+      "sha256": "3741206266feee4b13b96b17f47208dc71cf4836dcbec815745242f4a4cb083f",
+      "size": 1065
+    },
+    {
+      "path": "scripts/qa-cycle-114-runtime.php",
+      "sha": "cf1fb9b95cfd0808e0e991e1b446fed2e2584c18",
+      "sha256": "92b1f7f391d73477b40477f3f6b09187aeb1945bcf5e89799f1e22a489c2e44d",
+      "size": 6328
+    },
+    {
+      "path": "scripts/qa-cycle-114.py",
+      "sha": "fe4230b2499b228c3e6f2192b90876b6a3bc161b",
+      "sha256": "2f61a6ccc23cb1d2c22ae0d182922d4536f1280abb28291b81f86c48d287a1aa",
+      "size": 9651
+    }
+  ],
+  "remote_tree_verified_paths": 84,
+  "plugin_files_exact_to_owner_head": 50,
+  "source_modified_during_finalization": false,
+  "sha256": "a236a707231d0166faf4e86e27fefeff14c6399f885cdf84989f067544858446",
+  "hosted_ci": {
+    "push_runs_observed": 0,
+    "interpretation": "Release commit changes only documentation, scripts and artifacts. Existing workflow push paths include only plugin source, tests and workflow itself, so this release-only commit is outside its trigger. No hosted CI PASS claimed. Targeted local/runtime/browser acceptance PASS."
+  }
+}
