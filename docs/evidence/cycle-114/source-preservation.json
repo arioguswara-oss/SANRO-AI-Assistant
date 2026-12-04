@@ -1,0 +1,262 @@
+{
+  "cycle": 114,
+  "changed_files": [
+    "sanro-ai-assistant/assets/widget.js",
+    "sanro-ai-assistant/includes/widget.php",
+    "sanro-ai-assistant/sanro-ai-assistant.php"
+  ],
+  "unchanged_files": 47,
+  "checks": [
+    {
+      "file": "sanro-ai-assistant/assets/NOTICE-icons.txt",
+      "sha256": "7eac796b310bf02c5b19158fbb5d7b2938d0f597ad1ec116430238a798fe73fc",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/assets/admin-kb-picker.js",
+      "sha256": "59c5980e0eb811922b7f82233972738bddc884d1b16ba7df13de90b0e872d4de",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/assets/admin-preview.css",
+      "sha256": "cabf0e9d552c4568dd9804e3f9951002b258c18319cd8d2564432843e9779934",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/assets/admin-preview.js",
+      "sha256": "d599ccd05dc43c2f6f52a6558bb84125ae073d1fb805f3e4741c6c0f40b03292",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/assets/admin-ui.css",
+      "sha256": "2ccac7a27be833517b7619495410d42b44c558855a16a7cbce6cca4844d0af1c",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/assets/admin-ui.js",
+      "sha256": "c17031673910c5b1cb34d3643a0ecfb48f2f429513ece42697b786d9c30c2738",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/assets/private-chat.css",
+      "sha256": "eb62de4223e1fc975f706c78fa95009f1fa1d129a6ee8f1cd64be50a7cb581bb",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/assets/private-chat.js",
+      "sha256": "43f47a72e178f1c665b15e1a0e6f19a31b03574a2fe1a6155b2b351e613c253b",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/assets/widget.css",
+      "sha256": "e5e13f0e44d28d55aa86c82791550cb58575bf38c0ce96940088ce98c72f50c2",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/assets/widget.js",
+      "sha256": "1fd29cce883cd264c01f3d1ec5c8d6fb4184a1cd28fa54417634f8727f0d0481",
+      "identical_to_RC5": false
+    },
+    {
+      "file": "sanro-ai-assistant/includes/actions.php",
+      "sha256": "58ccc08729d36f8e62ef5e9a242c8a42b8823a26f0c475d3880024d13a5dc59d",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/admin-ui.php",
+      "sha256": "18be68d2571fbf8f21c2e5405df4d86588ef423d27fe4f1632ee7083b1be2035",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/agenwebsite-tracking.php",
+      "sha256": "d7debbfdfa88e2a8c88cb590d5009a690933c3e1fc0270c5d4065e51571a2f5d",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/catalog.php",
+      "sha256": "83b25ad3e25b6d0a633f7526419c47a24d26c18dc070887bd3b49a68839eacf9",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/chat.php",
+      "sha256": "554c865bc101fd732666eea46ffec138df4e540d9585b0935c88ca60d0bf310c",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "sha256": "33939c87e539769d6cd0acd7e7a0b8d6cf87686d1a57a9546d3829c1c3925cf3",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/credential-vault.php",
+      "sha256": "28ed8c3dabd27d15a2e4ae0104b3543ba6f9e255a08eba94be70fd31468f0ef7",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer-session.php",
+      "sha256": "1f8e250a082ce1c065f009cd4eb291fe8c974bb0cf2d0acdcd702fe39cce2c9c",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer.php",
+      "sha256": "700717d3866c71e3d66c0e623196a36ea8c9cb81147c37f75db44ff56cc4a489",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/dashboard.php",
+      "sha256": "0da086fd251752600505236198f02270a2f1cb343f32d52374671126a9803381",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/experience.php",
+      "sha256": "c93dbacd69de5d633a30939b0704defaeb16ea140071efa21d1d510f2d16c29f",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/feature-qa.php",
+      "sha256": "39a16efc03e117335ecad3cea5f2c1348e40630726af3c6e97e4489e3009aa14",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/gemini.php",
+      "sha256": "098c53dd1b196433e3af82eadd3227d09041fc4e1eeb5c1223e9669a4b7bc845",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/groq-knowledge.php",
+      "sha256": "35976a0922b217ccf3417e22d69ea2b77fac57110abc13d188a5e67e08dca0b1",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/grounding.php",
+      "sha256": "e6b2775fa1533e7b1a652da5f86063142322a930b2f57740d1800003c5d4b762",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/icons.php",
+      "sha256": "8585f9414440ca53d69cb3093fb0860eb659d75b4975469c26271676da272155",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/input.php",
+      "sha256": "ca8c1ea782bf58e3da7630d9e3b529488f5f9ddcf20f3ca9aa86648fd1cf09a5",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/knowledge-url.php",
+      "sha256": "5104af952ab39dbff499d403578fbed84810c17a330295d19c485ea83e62e068",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/knowledge.php",
+      "sha256": "d6b6d144dc436976d3050e446834732e2728eacbab0ac05924e76529574d496d",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/license.php",
+      "sha256": "5cd977952e224325ba7a65b5a974314481d4505c803b3d584ae04424de74fc48",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/metrics.php",
+      "sha256": "92649894327bbae7ee14a45534480be93da87674721eff57fe398d334eba4437",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/private-chat.php",
+      "sha256": "5e7a58f18fb0d47f5505a0be8b79f71d620c9ea7eb2c3612edbf3a1a40082919",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/provider-plan.php",
+      "sha256": "74773e0575c047754b7d8a52b7d4a82e70e104ae4cbdc3dc0e088642053588df",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/providers.php",
+      "sha256": "2ee53743f8d726d0404c14910f7397ca223c7e36f41b7603f4bf74eec845b245",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/response.php",
+      "sha256": "fd8a163551be9e73d75746860b43280022fc31c625e2299d0723965fbf32a415",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/retrieval.php",
+      "sha256": "870de2c8c87941f9a73eba17f2bb9ea56ce2b14c38d58e02a515f2c481641f0c",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/review.php",
+      "sha256": "92efc63a35c87266847f9e60f74cda65a6a77f1bde696f16d0943712698c463f",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/router.php",
+      "sha256": "422c512d70f22d82eea4a566731d6599988b121833ffc5632da9539468dd75bf",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/schema.php",
+      "sha256": "6440c3a735597856723583202a49b89dd91d8a82fbf750e503b88789659c1528",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/settings.php",
+      "sha256": "42db9ceda52056bcc389955f7943a74dbab56914b85f0dde72a43d3a34b9ead9",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/standalone.php",
+      "sha256": "6fab4107e2d89f7ec476523b5a5e55e1da564f0b9192c942b98b420f2b0a5aa1",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/tracking-cache.php",
+      "sha256": "77e3388103cca317be7fe15ceffbcaf4ede181fa2fb943efe3b120f2f8a8b47b",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/tracking-engine.php",
+      "sha256": "b09d036b8dfffce0455dd7359f85bbb87597507235e411d49b4e2d154fb62a19",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/tracking-link.php",
+      "sha256": "47657b09b18abd795a9c7bbb3b0881b7ca624a37b568f924f4d944ed506708e6",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/usage.php",
+      "sha256": "17a90d4a504776d64e353344f39c71704d3cdc66a31e0e3d176b577d7e3b13f7",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/widget.php",
+      "sha256": "4cc6136be743ea682dff31e679e2da4191493b675a65efe0ac73b89712f6e0da",
+      "identical_to_RC5": false
+    },
+    {
+      "file": "sanro-ai-assistant/includes/woocommerce.php",
+      "sha256": "0b264e01b8ea227534706451605e5c1a32f617c5c5c4636cc2450ff3f4080615",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/includes/writer-providers.php",
+      "sha256": "9727b40fa1649791390bcb34d3717564418b77ce17e393f1e78b7abdc9b68ff7",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/readme.txt",
+      "sha256": "be08b93e773a0aff2041fe01a48725dd733e3079c7fa852018af541d4e3845ac",
+      "identical_to_RC5": true
+    },
+    {
+      "file": "sanro-ai-assistant/sanro-ai-assistant.php",
+      "sha256": "8b4c8746bd68fcf77aa0d2154ade20054129fc8f0427f8c5caf3ff5e94891643",
+      "identical_to_RC5": false
+    }
+  ],
+  "scope": "AI, customer verification, security, provider, settings, private chat, CSS and icons byte-identical to RC5"
+}

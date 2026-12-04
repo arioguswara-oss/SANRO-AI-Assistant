@@ -1,0 +1,40 @@
+{
+    "cycle": 114,
+    "phase": "restored",
+    "checks": [
+        {
+            "check": "external deny remains unchanged",
+            "pass": true
+        },
+        {
+            "check": "original QA package restored",
+            "pass": true
+        },
+        {
+            "check": "original settings vault and connection records unchanged",
+            "pass": true
+        },
+        {
+            "check": "real budget and circuit exactly retained",
+            "pass": true
+        },
+        {
+            "check": "cron HPOS and theme unchanged",
+            "pass": true
+        },
+        {
+            "check": "existing review rows retained",
+            "pass": true
+        },
+        {
+            "check": "fixture page removed",
+            "pass": true
+        }
+    ],
+    "error": null,
+    "actual_provider_requests": 0,
+    "usage": {
+        "day": 3,
+        "month": 3
+    }
+}

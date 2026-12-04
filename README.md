@@ -1,6 +1,6 @@
 # SANRO AI Assistant
 
-Cycle112 Personal Use RC5 (0.11.15-dev): administrator-controlled private/public AI, automatic native-first Sandra chat and no per-question operational checkbox. **RC5 READY for Owner functional review**; LIVE remains Owner-reported RC4. [Actual preview](docs/evidence/cycle-112/README.md), [release](docs/releases/personal-use-rc5.md), [checkpoint](docs/checkpoints/native-cycle-112.md), [rollback](docs/releases/personal-use-rc5-rollback.md). New AI grants default OFF; existing stored gates are preserved, not silently enabled. No actual provider request or LIVE deployment.
+Cycle114 Personal Use RC6 (0.11.16-dev): standard administrator WhatsApp message only; FAQ-summary checkbox removed. **RC6 READY for Owner review**; LIVE remains Cycle113 RC5. [Actual preview/evidence](docs/evidence/cycle-114/README.md),[release](docs/releases/personal-use-rc6.md),[checkpoint](docs/checkpoints/native-cycle-114.md),[rollback](docs/releases/personal-use-rc6-rollback.md). Source finalized exactly as approved; no actual AI request or LIVE deployment.
 
 Standalone WordPress & WooCommerce customer service plugin. Slug: `sanro-ai-assistant`. Target V1.0.0; initial development V0.1.0-dev. First deployment candidate: KaosCetak.id (staging first).
 

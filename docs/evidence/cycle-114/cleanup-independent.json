@@ -1,0 +1,11 @@
+{
+    "cycle": 114,
+    "checks": [
+        {
+            "check": "independent read-only check: no Cycle114 disposable REST rate table remains",
+            "pass": true
+        }
+    ],
+    "remaining_tables": 0,
+    "actual_provider_requests": 0
+}

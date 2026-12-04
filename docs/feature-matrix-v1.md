@@ -1,5 +1,9 @@
 # SANRO AI Assistant V1 feature matrix
 
+Current Cycle114: **Personal Use RC6 READY** (0.11.16-dev), standard administrator-configured WhatsApp message only, optional buyer FAQ-summary checkbox removed. Exact Owner source finalized without additional plugin edits;47/50 plugin files unchanged from RC5. Targeted lint/FAQ/visibility,62 Chromium desktop/mobile checks,26 runtime+5 orchestration+1 independent cleanup PASS. AI/security/customer verification acceptance reused from Cycle112. Original quota3/3 and circuits unchanged; LIVE remains RC5. [Release](releases/personal-use-rc6.md),[evidence](evidence/cycle-114/README.md),[checkpoint](checkpoints/native-cycle-114.md). Historical89.15% commercial estimate unchanged; license DEFERRED.
+
+The following Cycle112 and earlier status entries are historical snapshots.
+
 Current Cycle112: **Personal Use RC5 READY** (0.11.15-dev) for Owner review, administrator-owned separate private/public grants and automatic native-first chat. 15 targeted programs/324 assertions, 105 lint/identity checks, 78 actual existing QA phase checks, 5 orchestration checks, independent table cleanup, 80 Chromium checks and 12 actual screenshots PASS. Original budget3/3/circuits, settings/vault, theme/HPOS/cron and QA package preserved. No actual provider request or LIVE change. [Release](releases/personal-use-rc5.md), [evidence](evidence/cycle-112/README.md), [checkpoint](checkpoints/native-cycle-112.md). Prior per-question operational consent requirements are superseded; separate purpose-specific customer-data consent remains. Historical89.15% commercial estimate is unchanged; license DEFERRED.
 
 The following Cycle106 status and weighted table are historical snapshots, not the current release gate.

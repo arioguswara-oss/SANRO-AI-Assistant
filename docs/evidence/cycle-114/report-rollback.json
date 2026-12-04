@@ -1,0 +1,24 @@
+{
+    "cycle": 114,
+    "phase": "rollback",
+    "checks": [
+        {
+            "check": "external deny remains unchanged",
+            "pass": true
+        },
+        {
+            "check": "package rollback to RC5 loaded",
+            "pass": true
+        },
+        {
+            "check": "RC5 rollback preserves settings and vault",
+            "pass": true
+        }
+    ],
+    "error": null,
+    "actual_provider_requests": 0,
+    "usage": {
+        "day": 0,
+        "month": 0
+    }
+}

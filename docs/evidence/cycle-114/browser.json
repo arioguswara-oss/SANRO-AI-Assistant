@@ -1,0 +1,264 @@
+{
+  "cycle": 114,
+  "completed": true,
+  "checks": [
+    {
+      "check": "1440px exact administrator message including special characters",
+      "pass": true
+    },
+    {
+      "check": "1440px no FAQ summary or operational AI checkbox",
+      "pass": true
+    },
+    {
+      "check": "1440px separate review consent retained and unchecked",
+      "pass": true
+    },
+    {
+      "check": "1440px typed FAQ, FAQ button and quick action work",
+      "pass": true
+    },
+    {
+      "check": "1440px FAQ interactions remain local with no REST/AI request",
+      "pass": true
+    },
+    {
+      "check": "1440px after FAQ header and fallback retain exact standard URL",
+      "pass": true
+    },
+    {
+      "check": "1440px local FAQ history stores indexes/fingerprints only",
+      "pass": true
+    },
+    {
+      "check": "1440px FAQ history survives reload",
+      "pass": true
+    },
+    {
+      "check": "1440px after reload header and fallback retain exact standard URL",
+      "pass": true
+    },
+    {
+      "check": "1440px clear removes local FAQ history",
+      "pass": true
+    },
+    {
+      "check": "1440px after clear header and fallback retain exact standard URL",
+      "pass": true
+    },
+    {
+      "check": "1440px actual REST unsupported query uses local WhatsApp fallback",
+      "pass": true
+    },
+    {
+      "check": "1440px after fallback header and fallback retain exact standard URL",
+      "pass": true
+    },
+    {
+      "check": "1440px no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "390px exact administrator message including special characters",
+      "pass": true
+    },
+    {
+      "check": "390px no FAQ summary or operational AI checkbox",
+      "pass": true
+    },
+    {
+      "check": "390px separate review consent retained and unchecked",
+      "pass": true
+    },
+    {
+      "check": "390px typed FAQ, FAQ button and quick action work",
+      "pass": true
+    },
+    {
+      "check": "390px FAQ interactions remain local with no REST/AI request",
+      "pass": true
+    },
+    {
+      "check": "390px after FAQ header and fallback retain exact standard URL",
+      "pass": true
+    },
+    {
+      "check": "390px local FAQ history stores indexes/fingerprints only",
+      "pass": true
+    },
+    {
+      "check": "390px FAQ history survives reload",
+      "pass": true
+    },
+    {
+      "check": "390px after reload header and fallback retain exact standard URL",
+      "pass": true
+    },
+    {
+      "check": "390px clear removes local FAQ history",
+      "pass": true
+    },
+    {
+      "check": "390px after clear header and fallback retain exact standard URL",
+      "pass": true
+    },
+    {
+      "check": "390px actual REST unsupported query uses local WhatsApp fallback",
+      "pass": true
+    },
+    {
+      "check": "390px after fallback header and fallback retain exact standard URL",
+      "pass": true
+    },
+    {
+      "check": "390px no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "360px exact administrator message including special characters",
+      "pass": true
+    },
+    {
+      "check": "360px no FAQ summary or operational AI checkbox",
+      "pass": true
+    },
+    {
+      "check": "360px separate review consent retained and unchecked",
+      "pass": true
+    },
+    {
+      "check": "360px typed FAQ, FAQ button and quick action work",
+      "pass": true
+    },
+    {
+      "check": "360px FAQ interactions remain local with no REST/AI request",
+      "pass": true
+    },
+    {
+      "check": "360px after FAQ header and fallback retain exact standard URL",
+      "pass": true
+    },
+    {
+      "check": "360px local FAQ history stores indexes/fingerprints only",
+      "pass": true
+    },
+    {
+      "check": "360px FAQ history survives reload",
+      "pass": true
+    },
+    {
+      "check": "360px after reload header and fallback retain exact standard URL",
+      "pass": true
+    },
+    {
+      "check": "360px clear removes local FAQ history",
+      "pass": true
+    },
+    {
+      "check": "360px after clear header and fallback retain exact standard URL",
+      "pass": true
+    },
+    {
+      "check": "360px actual REST unsupported query uses local WhatsApp fallback",
+      "pass": true
+    },
+    {
+      "check": "360px after fallback header and fallback retain exact standard URL",
+      "pass": true
+    },
+    {
+      "check": "360px no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "320px exact administrator message including special characters",
+      "pass": true
+    },
+    {
+      "check": "320px no FAQ summary or operational AI checkbox",
+      "pass": true
+    },
+    {
+      "check": "320px separate review consent retained and unchecked",
+      "pass": true
+    },
+    {
+      "check": "320px typed FAQ, FAQ button and quick action work",
+      "pass": true
+    },
+    {
+      "check": "320px FAQ interactions remain local with no REST/AI request",
+      "pass": true
+    },
+    {
+      "check": "320px after FAQ header and fallback retain exact standard URL",
+      "pass": true
+    },
+    {
+      "check": "320px local FAQ history stores indexes/fingerprints only",
+      "pass": true
+    },
+    {
+      "check": "320px FAQ history survives reload",
+      "pass": true
+    },
+    {
+      "check": "320px after reload header and fallback retain exact standard URL",
+      "pass": true
+    },
+    {
+      "check": "320px clear removes local FAQ history",
+      "pass": true
+    },
+    {
+      "check": "320px after clear header and fallback retain exact standard URL",
+      "pass": true
+    },
+    {
+      "check": "320px actual REST unsupported query uses local WhatsApp fallback",
+      "pass": true
+    },
+    {
+      "check": "320px after fallback header and fallback retain exact standard URL",
+      "pass": true
+    },
+    {
+      "check": "320px no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "purpose-specific review consent remains separate from operational AI permission",
+      "pass": true
+    },
+    {
+      "check": "review consent resets after submit",
+      "pass": true
+    },
+    {
+      "check": "after separate review submission header and fallback retain exact standard URL",
+      "pass": true
+    },
+    {
+      "check": "no-JavaScript WhatsApp fallback retains exact standard administrator message",
+      "pass": true
+    },
+    {
+      "check": "no Chromium page errors",
+      "pass": true
+    },
+    {
+      "check": "no external browser request attempted",
+      "pass": true
+    }
+  ],
+  "captures": [
+    "buyer-rc6-1440.jpg",
+    "buyer-rc6-390.jpg",
+    "buyer-rc6-360.jpg",
+    "buyer-rc6-320.jpg"
+  ],
+  "errors": [],
+  "external_blocked": [],
+  "actual_provider_requests": 0,
+  "scope": "Actual Chromium existing WP/WC HTTPS, synthetic fixture, provider blocked, no public listener"
+}

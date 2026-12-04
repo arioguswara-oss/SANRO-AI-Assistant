@@ -1,0 +1,84 @@
+{
+  "cycle": 114,
+  "version": "0.11.16-dev",
+  "sha256": "a236a707231d0166faf4e86e27fefeff14c6399f885cdf84989f067544858446",
+  "checks": [
+    {
+      "check": "RC6 and reproducibly rebuilt QA ZIP byte-identical",
+      "pass": true
+    },
+    {
+      "check": "all 50 packaged files equal exact HEAD source",
+      "pass": true
+    },
+    {
+      "check": "ZIP CRC integrity",
+      "pass": true
+    },
+    {
+      "check": "qa-cycle-114-runtime.php syntax",
+      "pass": true
+    },
+    {
+      "check": "qa-cycle-114-guard.php syntax",
+      "pass": true
+    },
+    {
+      "check": "qa-cycle-114-router.php syntax",
+      "pass": true
+    },
+    {
+      "check": "targeted browser harness syntax",
+      "pass": true
+    },
+    {
+      "check": "targeted runtime orchestrator syntax",
+      "pass": true
+    },
+    {
+      "check": "62 browser checks completed PASS",
+      "pass": true
+    },
+    {
+      "check": "report-after-browser.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "report-baseline.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "report-candidate.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "report-cleanup.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "report-fixtures.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "report-restored.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "report-rollback.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "QA restored and temporary guard removed",
+      "pass": true
+    },
+    {
+      "check": "independent disposable REST rate table cleanup",
+      "pass": true
+    },
+    {
+      "check": "targeted lint and FAQ/visibility programs PASS",
+      "pass": true
+    }
+  ],
+  "real_provider_requests": 0
+}

@@ -1,5 +1,10 @@
 # Changelog
 
+## Personal Use RC6 — Cycle114 / source 0.11.16-dev
+- Finalize Owner-patched buyer WhatsApp simplification: remove optional FAQ-summary checkbox and click-time URL rewriting; use only the administrator-configured standard message.
+- Preserve local FAQ answers/history/clear, quick actions, separate review consent and privacy notice. AI, customer verification/security, settings/vault, locked CSS/icons unchanged from RC5.
+- Verify exact HEAD source, targeted lint/FAQ/visibility, actual desktop/mobile WhatsApp invariance, RC5 upgrade/rollback and QA restoration; package deterministic RC6. No actual provider request, budget reset or LIVE install.
+
 ## Personal Use RC5 — Cycle112 / source 0.11.15-dev
 - Move operational AI permission to administrator-owned independent private/public switches, default OFF; separate Test Connection authorization and customer-data consent policy. Preserve existing configuration, vault, budget and circuit.
 - Remove per-question operational consent from buyer and Private Pilot. Share automatic greeting/FAQ/WooCommerce/KB/source-selection/WhatsApp routing, with diagnostics confined to administration and locked widget styling retained.
