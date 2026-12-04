@@ -12,7 +12,7 @@
   const t=(id,en)=>language==='en'?en:id;
   const launch=root.querySelector('.sa-launch'), panel=root.querySelector('section'), close=root.querySelector('.sa-close'), log=root.querySelector('.sa-messages'), form=root.querySelector('form'), input=form.querySelector('input'), submit=form.querySelector('button');
   root.setAttribute('lang',language);root.setAttribute('aria-label',t('Bantuan toko','Store support'));launch.setAttribute('aria-label',t('Buka bantuan','Open help'));panel.setAttribute('aria-label',t('Percakapan','Conversation'));close.setAttribute('aria-label',t('Tutup bantuan','Close help'));
-  root.querySelectorAll('[data-i18n]').forEach(x=>{const words={owned:['Pesanan akun saya','My orders'],order:['Cek pesanan','Check order'],search:['Cari produk','Find products'],forget:['Hapus riwayat','Clear history'],send:['Kirim','Send'],handover:['Sertakan FAQ yang dibuka pada sesi ini dalam pesan WhatsApp (tanpa chat bebas atau data pesanan).','Include FAQs viewed this session in the WhatsApp message (no free chat or order data).']};const pair=words[x.dataset.i18n];if(pair)x.textContent=t(pair[0],pair[1]);});
+  root.querySelectorAll('[data-i18n]').forEach(x=>{const words={owned:['Pesanan akun saya','My orders'],order:['Cek pesanan','Check order'],search:['Cari produk','Find products'],forget:['Hapus riwayat','Clear history'],send:['Kirim','Send']};const pair=words[x.dataset.i18n];if(pair)x.textContent=t(pair[0],pair[1]);});
   input.placeholder=t('Tulis pertanyaan…','Ask a question…');input.setAttribute('aria-label',t('Pertanyaan atau nama produk','Question or product name'));
   const reviewCopy=root.querySelector('.sa-review-consent-copy');if(reviewCopy)reviewCopy.textContent=t(`Simpan pertanyaan umum dan jawaban ini untuk evaluasi toko selama maksimal ${cfg.reviewDays} hari. Jangan masukkan data pribadi.`,`Save this general question and its answer for store review for up to ${cfg.reviewDays} days. Do not enter personal data.`);
   let searching=false, busy=false;
@@ -38,20 +38,7 @@
   const remember=(i)=>{const f=cfg.faqs[i];if(!f)return;say(f.q);say(f.a);history.push({i,f:fingerprint(f)});history=history.slice(-10);try{sessionStorage.setItem(storageKey,JSON.stringify({time:Date.now(),items:history}));}catch(_){}};
   root.querySelectorAll('[data-faq]').forEach(b=>b.addEventListener('click',()=>{remember(Number(b.dataset.faq));}));
   root.querySelectorAll('[data-faq-question]').forEach(b=>b.addEventListener('click',()=>{if(busy)return;const i=cfg.faqs.findIndex(f=>f.q.toLowerCase()===b.dataset.faqQuestion.toLowerCase());if(i>=0){searching=false;remember(i);}}));
-  const handoverConsent=root.querySelector('.sa-handover-consent input');
-  if(handoverConsent)root.querySelectorAll('.sa-whatsapp').forEach(a=>a.addEventListener('click',()=>{
-    try{
-      const base=a.dataset.baseHref||a.href,u=new URL(base);
-      if(u.origin!=='https://wa.me')return;
-      a.dataset.baseHref=base;
-      if(!handoverConsent.checked||!history.length){a.href=base;return;}
-      const seen=new Set(),recent=history.slice().reverse().filter(item=>{if(seen.has(item.i))return false;seen.add(item.i);return true;}).slice(0,3).reverse();
-      const summary=recent.map(item=>{const f=cfg.faqs[item.i];if(!f||fingerprint(f)!==item.f)return '';const clean=x=>String(x).replace(/[\u0000-\u001f\u007f]/g,' ').replace(/\s+/g,' ').trim();return clean(f.q).slice(0,160)+': '+clean(f.a).slice(0,240);}).filter(Boolean).join('\n');
-      if(summary)u.searchParams.set('text',((u.searchParams.get('text')||'').slice(0,300)+'\n\nRingkasan FAQ sesi:\n'+summary).slice(0,1000));
-      a.href=u.href;
-    }catch(_){}
-  }));
-  root.querySelector('.sa-forget').addEventListener('click',()=>{history=[];if(handoverConsent)handoverConsent.checked=false;root.querySelectorAll('.sa-whatsapp').forEach(a=>{if(a.dataset.baseHref){a.href=a.dataset.baseHref;delete a.dataset.baseHref;}});try{sessionStorage.removeItem(storageKey);}catch(_){}log.replaceChildren();say(t('Riwayat tampilan dan FAQ tersimpan telah dihapus.','Viewed FAQ history has been cleared.'));});
+  root.querySelector('.sa-forget').addEventListener('click',()=>{history=[];try{sessionStorage.removeItem(storageKey);}catch(_){}log.replaceChildren();say(t('Riwayat tampilan dan FAQ tersimpan telah dihapus.','Viewed FAQ history has been cleared.'));});
   root.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>{if(busy)return;searching=false;input.value=b.dataset.question;form.requestSubmit();}));
   root.querySelector('.sa-search').addEventListener('click',()=>{searching=true;say(t('Masukkan nama produk. Jangan masukkan data pribadi.','Enter a product name. Do not enter personal data.'));input.focus();});
   const orderStatusText=value=>({pending:t('Menunggu pembayaran','Awaiting payment'),'on-hold':t('Ditahan / menunggu konfirmasi','On hold / awaiting confirmation'),processing:t('Diproses','Processing'),completed:t('Pesanan selesai (pengiriman belum terverifikasi)','Order completed (shipment not verified)'),cancelled:t('Dibatalkan','Cancelled'),failed:t('Gagal','Failed'),refunded:t('Dikembalikan','Refunded')}[value]||t('Tidak diketahui','Unknown'));
