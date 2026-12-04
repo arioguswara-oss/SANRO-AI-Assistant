@@ -1,0 +1,24 @@
+{
+  "baseline": "23d1bd8d24acf1ae1a1f2183af670ed5991499b3",
+  "before": {
+    "errors": 12679,
+    "warnings": 531,
+    "fixable": 12375
+  },
+  "after": {
+    "errors": 9575,
+    "warnings": 407,
+    "fixable": 9148
+  },
+  "delta": {
+    "errors": -3104,
+    "warnings": -124,
+    "fixable": -3227
+  },
+  "security_db_before": 111,
+  "security_db_after": 111,
+  "baseline_119_dispositions_reused": "../cycle-95/security-db-triage.json",
+  "scanner_exclusions": [],
+  "blanket_suppression": false,
+  "sql_and_lock_executable_tokens_identical": true
+}

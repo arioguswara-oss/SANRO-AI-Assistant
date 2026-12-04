@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.11.7-dev — Cycle96 automatic SQL/locking standards remediation
+- Apply two controlled3-file whitespace batches with executable-token/literal identity proof; keep atomic SQL/lease/rate/OTP/schema algorithms unchanged.
+- Run only affected SQL/lock regression and minimal exact-package runtime smoke/restoration, reusing valid prior provider/auth/browser/concurrency evidence.
+- Reduce WPCS to9,575errors/407warnings without suppression; preserve119 dispositions, public/paid OFF, real budget/circuit and locked visual/Studio baseline.
+
 ## 0.11.6-dev — Cycle95 security/DB audit and remediation
 - Review all119 security/database findings with source-flow evidence, retaining intentional SQL and false positives in the scanner report without blanket exclusions.
 - Harden opaque credentials with strict type/printable ASCII/size checks before reservation/transport; normalize bounded server-peer IP identities and reject malformed Origin before nonce responses.

@@ -4,7 +4,7 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 
 ## Package and environment
 
-- Use `dist/sanro-ai-assistant-0.11.6-dev-qa.zip` and verify its SHA-256 against the Cycle95 checkpoint before upload. Historical packages remain immutable.
+- Use `dist/sanro-ai-assistant-0.11.7-dev-qa.zip` and verify its SHA-256 against the Cycle96 checkpoint before upload. Historical packages remain immutable.
 - The plugin header requires PHP 8.0 or later. WordPress/WooCommerce minimum supported versions have not yet been established by runtime testing.
 - A working PHP MySQL driver (`mysqli` or `pdo_mysql`) and a disposable MariaDB/MySQL database are required for plugin activation/schema setup. Do not use customer or production data.
 - Scoped runtime acceptance now exists on the reused isolated WP 7.1.5/Woo 11.3.1 installation. See [Cycle 85](acceptance-cycle-85.md) and [Cycle 86](checkpoints/native-cycle-86.md). Do not repeat provisioning or already-valid checks. Release acceptance remains NO-GO.
@@ -130,3 +130,8 @@ Offline license candidate validation requires a trusted explicit public key and 
 Use the V0.11.6-dev package/checksum in [Cycle95 checkpoint](checkpoints/native-cycle-95.md). Credentials are strict bounded printable ASCII; invalid types/control/whitespace/non-ASCII are refused without trimming or reservation. Peer limits use server REMOTE_ADDR only; trusted proxy deployment must configure the server correctly, never inject a forwarded-header bypass. Origin parsing rejects malformed/scalar/size/control/foreign forms; public AI gates still OFF. No real key is required for the audit harness.
 
 `python3 scripts/qa-cycle-95.py` is only for the existing isolated DB/path with exclusive QA lock, outbound/mail guard, run-owned synthetic resources, exact ZIP/source-byte check and finally-based restoration. It does not reset provider usage/circuit or operational fixture admission counters. Successful real-provider selection is not attempted at exhausted3/day usage. [Restoration](evidence/cycle-95/report-restored.json) and [audit](security-audit-cycle-95.md). Historical evidence and ZIPs remain immutable. WPCS remains FAIL after controlled improvement; no RC/public activation implied.
+
+
+## Cycle96 minimal SQL-formatting runtime check
+
+[Cycle96 checkpoint](checkpoints/native-cycle-96.md) identifies the latest V0.11.7-dev ZIP/hash. `scripts/qa-cycle-96.py` temporarily loads that exact candidate on existing isolated QA with HTTP/mail blocked, one synthetic FAQ/native REST smoke and finally-based package/settings restoration. It does not reset provider/circuit/rate counters or recreate prior OTP/orders; SQL executable-token identity and existing functional/concurrency evidence justify that reuse. WPCS remains FAIL; all public/provider gates remain OFF.

@@ -1,0 +1,31 @@
+{
+  "files": [
+    "sanro-ai-assistant/includes/schema.php",
+    "sanro-ai-assistant/includes/tracking-cache.php",
+    "sanro-ai-assistant/includes/tracking-engine.php"
+  ],
+  "sniffs": [
+    "WordPress.WhiteSpace.OperatorSpacing",
+    "Generic.WhiteSpace.DisallowSpaceIndent",
+    "PEAR.Functions.FunctionCallSignature",
+    "Generic.Functions.FunctionCallArgumentSpacing",
+    "Squiz.Strings.ConcatenationSpacing",
+    "Universal.WhiteSpace.CommaSpacing",
+    "NormalizedArrays.Arrays.ArrayBraceSpacing",
+    "Generic.Formatting.MultipleStatementAlignment"
+  ],
+  "pre_tokens": {
+    "sanro-ai-assistant/includes/schema.php": "c0918ac29db84e9e1e5f4cdd250aac81ac6b59c064cf50a663cadd56bed6184b",
+    "sanro-ai-assistant/includes/tracking-cache.php": "bdda8a23978550b8aa62ccb0600050958def4e8ea0eceabc180c6f3baf8a1e7b",
+    "sanro-ai-assistant/includes/tracking-engine.php": "25933b90a544ce09b8f8fde5ead4622d3417552cd4452fc182d105f95869a062"
+  },
+  "post_tokens": {
+    "sanro-ai-assistant/includes/schema.php": "c0918ac29db84e9e1e5f4cdd250aac81ac6b59c064cf50a663cadd56bed6184b",
+    "sanro-ai-assistant/includes/tracking-cache.php": "bdda8a23978550b8aa62ccb0600050958def4e8ea0eceabc180c6f3baf8a1e7b",
+    "sanro-ai-assistant/includes/tracking-engine.php": "25933b90a544ce09b8f8fde5ead4622d3417552cd4452fc182d105f95869a062"
+  },
+  "executable_tokens_identical": true,
+  "phpcbf_exit_code": 1,
+  "output": "\nPHPCBF RESULT SUMMARY\n--------------------------------------------------------------------------------\nFILE                                                            FIXED  REMAINING\n--------------------------------------------------------------------------------\n...o-ai-c13.sAFRQA/work/sanro-ai-assistant/includes/schema.php  268    0\n....sAFRQA/work/sanro-ai-assistant/includes/tracking-cache.php  878    0\n...sAFRQA/work/sanro-ai-assistant/includes/tracking-engine.php  197    0\n--------------------------------------------------------------------------------\nA TOTAL OF 1343 ERRORS WERE FIXED IN 3 FILES\n--------------------------------------------------------------------------------\n\nTime: 963ms; Memory: 16MB\n\n\n",
+  "trailing_whitespace_trimmed_before_post_fingerprint": true
+}

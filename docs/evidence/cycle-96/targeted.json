@@ -1,0 +1,81 @@
+{
+  "cycle": 96,
+  "scope": "affected SQL/lock fixture files only; prior provider/browser/OTP HTTP/concurrency evidence reused",
+  "programs": 8,
+  "assertions": 136,
+  "failed": 0,
+  "checks": [
+    {
+      "command": [
+        "php",
+        "tests/otp-flow-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 12,
+      "output": "PASS nonexistent generic response\nPASS wrong owner generic response\nPASS valid owner OTP generated\nPASS only HMAC values persisted\nPASS correct OTP snapshot\nPASS replay rejected\nPASS expired OTP rejected\nPASS five failures lock challenge\nPASS billing change invalidates challenge\nPASS mail failure removes challenge\nPASS start rate limit\nPASS verify rate limit\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/conversation-session-router-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 27,
+      "output": "PASS conversation default constant off\nPASS login QA default off\nPASS no consent no storage\nPASS string consent denied\nPASS transaction data denied\nPASS email denied\nPASS address term denied\nPASS consented turn saved\nPASS no identity fields\nPASS expiry persisted\nPASS retention required\nPASS zero retention purges stored conversation rows\nPASS capture rate limited\nPASS valid session nonce\nPASS bad nonce denied\nPASS guest denied\nPASS owned order\nPASS foreign order denied\nPASS malformed id denied\nPASS owned rate limit\nPASS saving zero-retention settings triggers immediate conversation purge without waiting for cron\nPASS shortening positive retention triggers immediate expiry cleanup\nPASS unchanged retention does not trigger redundant cleanup\nPASS Gemini forbidden without permission\nPASS two attempts cross provider\nPASS paid rejected\nPASS logged-in order access denies unready schema before lookup\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/actions-calendar-rate-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 9,
+      "output": "PASS first calendar-month reservation allowed\nPASS calendar-month key is UTC and expires after next month boundary\nPASS last monthly reservation allowed\nPASS monthly cap denies additional reservations atomically\nPASS invalid monthly cap denied without a database write\nPASS fixed window admits only its capped slots\nPASS invalid window and cap fail closed\nPASS insert failure cannot grant a slot\nPASS conditional increment failure cannot grant a slot\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/catalog-action-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 9,
+      "output": "PASS search includes visible and search-only products; excludes catalog-only products\nPASS native product query remains bounded and ID-only\nPASS search excludes only the WooCommerce exclude-from-search visibility term\nPASS product labels return bounded plain text\nPASS stock and same-site permalink retained\nPASS external permalink is not exposed as a storefront product URL\nPASS unknown stock status is normalized\nPASS input empty after sanitization is denied before an empty WooCommerce query\nPASS overlong native catalog query is denied before WooCommerce search\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/admin-schema-readiness-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 4,
+      "output": "PASS unready schema returns safe zero usage and metric values\nPASS unready schema performs no SQL reads or writes\nPASS ready schema exposes bounded aggregate count queries\nPASS ready schema records enabled aggregate metrics\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/schema-tracking-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 21,
+      "output": "PASS unmigrated schema not ready\nPASS unauthorized migration denied\nPASS missing table prevents marker\nPASS missing column denied\nPASS missing primary key denied\nPASS verified schema migration\nPASS upgrade idempotent and cron scheduled\nPASS canonical host\nPASS nonpublic host names rejected\nPASS approved HTTPS link\nPASS reject http://tracking.example.com/ABC123\nPASS reject https://evil.example.com/ABC123\nPASS reject https://tracking.example.com.evil.example.com/ABC123\nPASS reject https://user@tracking.example.com/ABC123\nPASS reject https://tracking.example.com:444/ABC123\nPASS reject https://tracking.example.com/ABC123#fragment\nPASS reject https://tracking.example.com/\\evil\nPASS future database version cannot be downgraded\nPASS stale ready marker is invalidated before failed repair\nPASS active migration lease prevents competing installer\nPASS expired lease is reclaimed and verified upgrade releases lock\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/tracking-cache-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 20,
+      "output": "PASS tracking cache identity validates order and metadata shape\nPASS QA gate creates tracking reservation\nPASS atomic lock deduplicates concurrent refresh\nPASS foreign lease cannot release reservation\nPASS valid normalized snapshot stored under owned lease\nPASS cache keeps the ten newest events in chronological order and five-minute freshness\nPASS tracking history normalizes chronology and removes duplicate events\nPASS lease released by owner\nPASS fresh cache prevents duplicate refresh\nPASS delivered normalized state stored\nPASS delivered history has a bounded 90-day retention\nPASS delivered marker survives cache expiry and blocks refresh\nPASS delivered history promotes an older aggregate status to terminal delivered\nPASS order snapshot serves the cached normalized delivery history\nPASS expired lock is atomically reclaimed\nPASS expired lease owner cannot store stale cache or delivered state\nPASS unmapped carrier status is rejected\nPASS first daily budget reservation allowed\nPASS last daily budget reservation allowed\nPASS daily tracking budget denies reservation before any API call\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/functional-tracking-e2e-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 34,
+      "output": "PASS tracking cache identity validates order and metadata shape\nPASS QA gate creates tracking reservation\nPASS atomic lock deduplicates concurrent refresh\nPASS foreign lease cannot release reservation\nPASS valid normalized snapshot stored under owned lease\nPASS cache keeps the ten newest events in chronological order and five-minute freshness\nPASS tracking history normalizes chronology and removes duplicate events\nPASS lease released by owner\nPASS fresh cache prevents duplicate refresh\nPASS delivered normalized state stored\nPASS delivered history has a bounded 90-day retention\nPASS delivered marker survives cache expiry and blocks refresh\nPASS delivered history promotes an older aggregate status to terminal delivered\nPASS order snapshot serves the cached normalized delivery history\nPASS expired lock is atomically reclaimed\nPASS expired lease owner cannot store stale cache or delivered state\nPASS unmapped carrier status is rejected\nPASS first daily budget reservation allowed\nPASS last daily budget reservation allowed\nPASS daily tracking budget denies reservation before any API call\nPASS nested refresh is deduplicated before carrier call\nPASS carrier refresh validates deduplicates caches and releases lease end to end\nPASS successful engine refresh releases its own lock\nPASS order snapshot consumes engine cache without another carrier request\nPASS cached engine result avoids second carrier call\nPASS carrier exception returns no secrets\nPASS failed carrier refresh releases lease\nPASS unmapped carrier status never becomes native tracking state\nPASS delivery remains terminal when delivery event falls outside ten displayed events\nPASS terminal marker prevents carrier request after cache expiry\nPASS engine budget denial precedes adapter\nPASS unverified shipment mapping blocks engine\nPASS missing schema blocks carrier engine\nPASS DB lock denial fails closed before carrier transport\n"
+    }
+  ]
+}

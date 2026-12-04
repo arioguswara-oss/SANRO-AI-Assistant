@@ -1,0 +1,25 @@
+{
+  "cycle": 96,
+  "targeted_programs": 8,
+  "targeted_assertions": 136,
+  "runtime_candidate_smoke_checks": 11,
+  "sql_executable_tokens_identical": true,
+  "wpcs": {
+    "errors": 9575,
+    "warnings": 407
+  },
+  "security_db_messages": 111,
+  "prior119_dispositions_reused": true,
+  "public_inference": false,
+  "paid_fallback": false,
+  "usage_preserved": {
+    "day": 3,
+    "month": 3
+  },
+  "circuit_reset": false,
+  "actual_api_requests": 0,
+  "actual_key_read": false,
+  "visual_and_studio_unchanged": true,
+  "runtime_restored": true,
+  "release": "NO-GO"
+}

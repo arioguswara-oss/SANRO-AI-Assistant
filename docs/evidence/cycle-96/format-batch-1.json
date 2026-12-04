@@ -1,0 +1,31 @@
+{
+  "files": [
+    "sanro-ai-assistant/includes/actions.php",
+    "sanro-ai-assistant/includes/customer.php",
+    "sanro-ai-assistant/includes/conversation.php"
+  ],
+  "sniffs": [
+    "WordPress.WhiteSpace.OperatorSpacing",
+    "Generic.WhiteSpace.DisallowSpaceIndent",
+    "PEAR.Functions.FunctionCallSignature",
+    "Generic.Functions.FunctionCallArgumentSpacing",
+    "Squiz.Strings.ConcatenationSpacing",
+    "Universal.WhiteSpace.CommaSpacing",
+    "NormalizedArrays.Arrays.ArrayBraceSpacing",
+    "Generic.Formatting.MultipleStatementAlignment"
+  ],
+  "pre_tokens": {
+    "sanro-ai-assistant/includes/actions.php": "384813a5885d3756b4de9fedada51087739336351ee6c47d8e052382b50cf10b",
+    "sanro-ai-assistant/includes/customer.php": "8a2a4d6368ff468d5d8113076445c6f70ceec2f0a180bbde25b4e30edfc8e3f8",
+    "sanro-ai-assistant/includes/conversation.php": "612e70f85171bd1bcfb5fd0849d1d366a929d769ffd407d755b62722cd27597a"
+  },
+  "post_tokens": {
+    "sanro-ai-assistant/includes/actions.php": "384813a5885d3756b4de9fedada51087739336351ee6c47d8e052382b50cf10b",
+    "sanro-ai-assistant/includes/customer.php": "8a2a4d6368ff468d5d8113076445c6f70ceec2f0a180bbde25b4e30edfc8e3f8",
+    "sanro-ai-assistant/includes/conversation.php": "612e70f85171bd1bcfb5fd0849d1d366a929d769ffd407d755b62722cd27597a"
+  },
+  "executable_tokens_identical": true,
+  "phpcbf_exit_code": 1,
+  "output": "\nPHPCBF RESULT SUMMARY\n--------------------------------------------------------------------------------\nFILE                                                            FIXED  REMAINING\n--------------------------------------------------------------------------------\n...-ai-c13.sAFRQA/work/sanro-ai-assistant/includes/actions.php  878    0\n...ai-c13.sAFRQA/work/sanro-ai-assistant/includes/customer.php  556    0\n...13.sAFRQA/work/sanro-ai-assistant/includes/conversation.php  407    0\n--------------------------------------------------------------------------------\nA TOTAL OF 1841 ERRORS WERE FIXED IN 3 FILES\n--------------------------------------------------------------------------------\n\nTime: 1.07 secs; Memory: 16MB\n\n\n",
+  "trailing_whitespace_trimmed_before_post_fingerprint": true
+}

@@ -1,0 +1,59 @@
+{
+    "cycle": 96,
+    "phase": "fixtures",
+    "checks": [
+        {
+            "check": "external deny policy unchanged",
+            "pass": true
+        },
+        {
+            "check": "public inference OFF",
+            "pass": true
+        },
+        {
+            "check": "final SQL formatting candidate loaded and schema unchanged",
+            "pass": true
+        },
+        {
+            "check": "formatted class loads: Actions",
+            "pass": true
+        },
+        {
+            "check": "formatted class loads: Customer",
+            "pass": true
+        },
+        {
+            "check": "formatted class loads: Conversation",
+            "pass": true
+        },
+        {
+            "check": "formatted class loads: Schema",
+            "pass": true
+        },
+        {
+            "check": "formatted class loads: Tracking_Cache",
+            "pass": true
+        },
+        {
+            "check": "formatted class loads: Tracking_Engine",
+            "pass": true
+        },
+        {
+            "check": "final package in-process REST/native smoke passes with synthetic FAQ",
+            "pass": true
+        },
+        {
+            "check": "final candidate leaves provider counters and circuit unchanged",
+            "pass": true
+        }
+    ],
+    "passed": 11,
+    "error": null,
+    "usage": {
+        "day": 3,
+        "month": 3
+    },
+    "actual_provider_requests": 0,
+    "http_attempts_blocked": 0,
+    "scope": "minimal in-process load/native smoke; prior functional/concurrency evidence reused with executable-token identity"
+}

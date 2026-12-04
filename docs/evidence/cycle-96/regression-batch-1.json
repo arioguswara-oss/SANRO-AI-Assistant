@@ -1,0 +1,46 @@
+{
+  "cycle": 96,
+  "batch": 1,
+  "scope": "affected SQL/lock source regression, no provider transport or real customer data",
+  "programs": 4,
+  "assertions": 57,
+  "failed": 0,
+  "checks": [
+    {
+      "command": [
+        "php",
+        "tests/otp-flow-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 12,
+      "output": "PASS nonexistent generic response\nPASS wrong owner generic response\nPASS valid owner OTP generated\nPASS only HMAC values persisted\nPASS correct OTP snapshot\nPASS replay rejected\nPASS expired OTP rejected\nPASS five failures lock challenge\nPASS billing change invalidates challenge\nPASS mail failure removes challenge\nPASS start rate limit\nPASS verify rate limit\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/conversation-session-router-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 27,
+      "output": "PASS conversation default constant off\nPASS login QA default off\nPASS no consent no storage\nPASS string consent denied\nPASS transaction data denied\nPASS email denied\nPASS address term denied\nPASS consented turn saved\nPASS no identity fields\nPASS expiry persisted\nPASS retention required\nPASS zero retention purges stored conversation rows\nPASS capture rate limited\nPASS valid session nonce\nPASS bad nonce denied\nPASS guest denied\nPASS owned order\nPASS foreign order denied\nPASS malformed id denied\nPASS owned rate limit\nPASS saving zero-retention settings triggers immediate conversation purge without waiting for cron\nPASS shortening positive retention triggers immediate expiry cleanup\nPASS unchanged retention does not trigger redundant cleanup\nPASS Gemini forbidden without permission\nPASS two attempts cross provider\nPASS paid rejected\nPASS logged-in order access denies unready schema before lookup\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/actions-calendar-rate-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 9,
+      "output": "PASS first calendar-month reservation allowed\nPASS calendar-month key is UTC and expires after next month boundary\nPASS last monthly reservation allowed\nPASS monthly cap denies additional reservations atomically\nPASS invalid monthly cap denied without a database write\nPASS fixed window admits only its capped slots\nPASS invalid window and cap fail closed\nPASS insert failure cannot grant a slot\nPASS conditional increment failure cannot grant a slot\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/catalog-action-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 9,
+      "output": "PASS search includes visible and search-only products; excludes catalog-only products\nPASS native product query remains bounded and ID-only\nPASS search excludes only the WooCommerce exclude-from-search visibility term\nPASS product labels return bounded plain text\nPASS stock and same-site permalink retained\nPASS external permalink is not exposed as a storefront product URL\nPASS unknown stock status is normalized\nPASS input empty after sanitization is denied before an empty WooCommerce query\nPASS overlong native catalog query is denied before WooCommerce search\n"
+    }
+  ]
+}
