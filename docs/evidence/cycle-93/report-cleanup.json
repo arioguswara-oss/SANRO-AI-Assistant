@@ -1,0 +1,28 @@
+{
+    "cycle": 93,
+    "phase": "cleanup",
+    "checks": [
+        {
+            "check": "external HTTP deny policy unchanged",
+            "pass": true
+        },
+        {
+            "check": "public inference OFF",
+            "pass": true
+        },
+        {
+            "check": "real provider budgets retained exactly",
+            "pass": true
+        }
+    ],
+    "passed": 3,
+    "error": null,
+    "fixture_transport_calls": 0,
+    "budget_boundary": null,
+    "usage": {
+        "day": 3,
+        "month": 3
+    },
+    "http_attempts_blocked": 0,
+    "provider_requests": 0
+}

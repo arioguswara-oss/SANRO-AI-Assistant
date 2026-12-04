@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.4-dev — Cycle93 controlled Groq customer KB intelligence
+- Resolve native FAQ/exact title/unique KB relevance before any provider gate/reservation; reuse grounded response engine for controlled Groq title selection.
+- Require dedicated admin/TLS/privacy/no-cost/test/consent gates and explicit injected transport; no default/public customer HTTP route. Send bounded matched vocabulary and approved public titles only, never raw question/excerpt/order/PII.
+- Fix approved-page boundary by excluding unexpected query results outside allowlisted IDs. Reject blank, instruction-like, ungrounded and private input; hand over to configured WhatsApp without inventing a target.
+- Fixed free model, low reasoning/no reasoning output,1536-byte input/128-token completion ceiling, conservative rates, existing daily/monthly caps and shared circuit; no retry or paid fallback.
+- Customer fixtures and native WordPress denial checks without actual API/key/quota/provisioning; Visual Baseline V1 unchanged, public inference OFF.
+
 ## 0.11.3-dev — Cycle 92 locked visual polish
 - Preserve Owner-approved Sandra Visual Baseline V1: colors, position, launcher50×50/radius14/offset15 and existing functions.
 - Replace missing-font launcher glyph with local WordPress chat vector, retain configured avatar support, and use an accessible36×36 header WhatsApp icon; no new Sandra logo.

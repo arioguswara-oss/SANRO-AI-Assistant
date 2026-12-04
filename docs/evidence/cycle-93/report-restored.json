@@ -1,0 +1,48 @@
+{
+    "cycle": 93,
+    "phase": "restored",
+    "checks": [
+        {
+            "check": "external HTTP deny policy unchanged",
+            "pass": true
+        },
+        {
+            "check": "public inference OFF",
+            "pass": true
+        },
+        {
+            "check": "original QA package and schema restored",
+            "pass": true
+        },
+        {
+            "check": "settings cron and HPOS restored",
+            "pass": true
+        },
+        {
+            "check": "real provider usage not reset or refunded",
+            "pass": true
+        },
+        {
+            "check": "new QA gate not persisted",
+            "pass": true
+        },
+        {
+            "check": "run-owned synthetic KB page removed",
+            "pass": true
+        },
+        {
+            "check": "run-owned synthetic KB page removed",
+            "pass": true
+        }
+    ],
+    "passed": 8,
+    "error": null,
+    "fixture_transport_calls": 0,
+    "budget_boundary": null,
+    "usage": {
+        "day": 3,
+        "month": 3
+    },
+    "http_attempts_blocked": 0,
+    "provider_requests": 0
+}

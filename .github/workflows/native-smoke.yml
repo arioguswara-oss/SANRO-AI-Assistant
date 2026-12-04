@@ -22,6 +22,7 @@ jobs:
       - run: node tests/admin-preview-smoke.cjs
       - run: node tests/widget-faq-smoke.cjs
       - run: php tests/widget-visibility-smoke.php
+      - run: php tests/groq-knowledge-smoke.php
       - run: php tests/smoke.php
 
       - run: php tests/catalog-smoke.php

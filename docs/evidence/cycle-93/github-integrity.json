@@ -1,0 +1,178 @@
+{
+  "cycle": 93,
+  "branch": "develop",
+  "baseline_commit": "f2447991b3ce2f320cea3f078ec18b9e00696ca5",
+  "baseline_tree": "9bd6dd95dc1ab21d4f9b37da637cbbfdf7958b77",
+  "non_force_update": true,
+  "version": "0.11.4-dev",
+  "status": "Controlled native KB/Groq integration PASS; public inference OFF",
+  "targeted_programs": 8,
+  "synthetic_assertions": 163,
+  "wordpress_fixture_checks": 18,
+  "real_provider_usage": {
+    "day": 3,
+    "month": 3
+  },
+  "actual_api_requests": 0,
+  "key_file_read": false,
+  "paid_fallback": false,
+  "public_inference": false,
+  "locked_visual_files_unchanged": true,
+  "studio_source_changed": false,
+  "restoration": "PASS",
+  "artifact_sha256": "4c1437c7eb6cd80e3f154407be5d3660c70131b8c1a9ed409b82351632444283",
+  "baseline_modified_file_blobs_verified": true,
+  "files": [
+    {
+      "path": ".github/workflows/native-smoke.yml",
+      "git_blob_sha": "b960276584d44a50986481ebdd2cdbf59b0d2ac4",
+      "sha256": "846a715b7a6dcc1f7db3005b0fa7e2baa12dbfa1861f628559e047bb474c9508",
+      "bytes": 2316
+    },
+    {
+      "path": "CHANGELOG.md",
+      "git_blob_sha": "20f6864fbf3653463ea9ccb5698361c0fbfe59b1",
+      "sha256": "c20a88eeee1979e03007d9d479cb054dfe3335702be6b14fb5f7328ca0aad5b8",
+      "bytes": 17883
+    },
+    {
+      "path": "README.md",
+      "git_blob_sha": "3cf6da18e9a034b2306a917147e494437e323f49",
+      "sha256": "6ccd7939c6f31015b15fa1b062b1a39fd88e2669c29d3c0f943381a862c0f125",
+      "bytes": 35320
+    },
+    {
+      "path": "dist/SHA256SUMS",
+      "git_blob_sha": "99651dacabb5f44e00ff69888dbb0b97b5295f0e",
+      "sha256": "249d3b7f08700ed583e031949f1d5602e0a0050fcfeed9f16056c491424f83d4",
+      "bytes": 7443
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.11.4-dev-qa.zip",
+      "git_blob_sha": "c6b69179c1be592c6cf833f4d8b4618110592fd4",
+      "sha256": "4c1437c7eb6cd80e3f154407be5d3660c70131b8c1a9ed409b82351632444283",
+      "bytes": 76039
+    },
+    {
+      "path": "docs/acceptance-cycle-93.md",
+      "git_blob_sha": "dd94bf5db51ca588b869afff7f7688875e96172f",
+      "sha256": "a1045fcf64dbc9cd81ffc99f9256b1afc0141801df0d7f4821631833f3af4caf",
+      "bytes": 6763
+    },
+    {
+      "path": "docs/checkpoints/native-cycle-93.md",
+      "git_blob_sha": "3301f7ff76a3f3fdaf7894634e1f3f13aa1f75ad",
+      "sha256": "93c1e1a40d61e6e26090ab0ceeb351c7e6365de5849ce0c507aecfa5ee769f63",
+      "bytes": 2556
+    },
+    {
+      "path": "docs/evidence/cycle-93/customer-cases.json",
+      "git_blob_sha": "3a8bc46e89f951a9a12e62d5c454b27f179f6897",
+      "sha256": "9e853199a4deafaf097d06a766b200fc99e4c5a4a07eb382dc98dc1a2894eafb",
+      "bytes": 3053
+    },
+    {
+      "path": "docs/evidence/cycle-93/orchestrator.json",
+      "git_blob_sha": "4e8278f12b7f90877be6868629c5c8f008013910",
+      "sha256": "7bf4dea059bc3fce2663cac40a8a24483c2cf93bb952a413964c019bf34a1e01",
+      "bytes": 761
+    },
+    {
+      "path": "docs/evidence/cycle-93/package-integrity.json",
+      "git_blob_sha": "87f15528795055644e63da8cef0881900b036837",
+      "sha256": "3797fa37fe5fd556d25d4787c6b3a6a15fe37a641fa7f92f0fbb34dcf291b546",
+      "bytes": 281
+    },
+    {
+      "path": "docs/evidence/cycle-93/report-baseline.json",
+      "git_blob_sha": "3bd050e6750edb7dd1ff5667391002dcd4414b9f",
+      "sha256": "3088a83f1f1fcc981a4e7f371cf54ed60f40d4b3b7f15602f3ac35548a03b195",
+      "bytes": 580
+    },
+    {
+      "path": "docs/evidence/cycle-93/report-cleanup.json",
+      "git_blob_sha": "2f3c982df4174322d0f9701551e295b544833ddf",
+      "sha256": "e190504ccdc7f9861e8bc8ff4f2b6315922e0222f65f9f93a9a5bb3e571739d5",
+      "bytes": 590
+    },
+    {
+      "path": "docs/evidence/cycle-93/report-fixtures.json",
+      "git_blob_sha": "1b80450aed13c932ad691b31b45b5988e18cbfc5",
+      "sha256": "97ac39534f122cd75c33a9b8d08964f76642188a8c954881e4d0d61bdcb98f09",
+      "bytes": 2371
+    },
+    {
+      "path": "docs/evidence/cycle-93/report-restored.json",
+      "git_blob_sha": "89f47e560bea5e35e8735bf160250cd107282c09",
+      "sha256": "e61fb6fea1922ac9bddd312293c542fb26d1f51167b370cc5cba33b0bde5cb10",
+      "bytes": 1114
+    },
+    {
+      "path": "docs/evidence/cycle-93/targeted.json",
+      "git_blob_sha": "fb17e8b550a96cd35aa96d605c850ce0a3f7e932",
+      "sha256": "c0bc144ed2f5d7b55d1b4291fd4930b236a6f82bd86e1a300c23af051a719ccf",
+      "bytes": 11644
+    },
+    {
+      "path": "docs/evidence/cycle-93/validation.json",
+      "git_blob_sha": "f32d2d948b63d0eee61adec4fed1ffda3cac158e",
+      "sha256": "71a08f58e6959cd5bea679e1a7d0857c00697ba35a4420cfdb530374d2f5671f",
+      "bytes": 1119
+    },
+    {
+      "path": "docs/feature-matrix-v1.md",
+      "git_blob_sha": "b924bc1ac18df11d8df1176536ffae4f411c3c96",
+      "sha256": "d4242f0d9f1277cebf55dcd00691d381c978de0fd5954cd7868dc32d729e897b",
+      "bytes": 18670
+    },
+    {
+      "path": "docs/install-qa.md",
+      "git_blob_sha": "a81c8b4dd7d403c3366469d95f13ad3241408f9c",
+      "sha256": "dcf8f038eb49bdc92ad2b2465344b1235a04d3b33d6222d4bf72eb1c4b3413d5",
+      "bytes": 19089
+    },
+    {
+      "path": "sanro-ai-assistant/includes/groq-knowledge.php",
+      "git_blob_sha": "b66ecc4392db0591c675d97975247a2f81fa043e",
+      "sha256": "5a1cb8c1c10d8b1b8937e7d4435faedfa78075a46b2c984cccaa08b1ca25a9ee",
+      "bytes": 5637
+    },
+    {
+      "path": "sanro-ai-assistant/includes/knowledge.php",
+      "git_blob_sha": "6200b97fc6e305ad1064b1e28067895853de37cb",
+      "sha256": "a0e082c8323b7aa964d83ec315768bfeb919428f1bc058543c4f2fd59e591ea0",
+      "bytes": 6189
+    },
+    {
+      "path": "sanro-ai-assistant/sanro-ai-assistant.php",
+      "git_blob_sha": "7365f8a10e9ee340493ded4472e10667f9e77de1",
+      "sha256": "4fdb8bc4da4b700ffbacb33fbb3892cb5fa7e5ae4a68d3b818a7029d4be562eb",
+      "bytes": 3739
+    },
+    {
+      "path": "scripts/qa-cycle-93-guard.php",
+      "git_blob_sha": "dd08ad6545c460c6974f5c20e15a4175a175a84a",
+      "sha256": "509df5da445156f38b8f9b338afcc302b695210328616bfdfae1f9cac2fd15ec",
+      "bytes": 525
+    },
+    {
+      "path": "scripts/qa-cycle-93-runtime.php",
+      "git_blob_sha": "9c8c866da4ff62fe8912b7d56c59edcd72cadb2c",
+      "sha256": "76a076a178c1fffe23e6c5da1f07fc84701b09ae21f832db915bb152440ecb31",
+      "bytes": 5984
+    },
+    {
+      "path": "scripts/qa-cycle-93.py",
+      "git_blob_sha": "0ac75266f1ecc1a84eb33097198f68929b9dc192",
+      "sha256": "d5730e2190740902f5616b364948d68b8a0b28ebe3f6f89460af7247b1b466fd",
+      "bytes": 3768
+    },
+    {
+      "path": "tests/groq-knowledge-smoke.php",
+      "git_blob_sha": "d22079a27fac91c937caed22715796020ffa5e61",
+      "sha256": "b769391faa327e73916a9d830fc0516b0d3cd7e9fdb6b2e47d0e7439b8a3ff03",
+      "bytes": 10423
+    }
+  ],
+  "note": "Every listed blob SHA verified on creation; manifest excludes itself and resulting commit to avoid self-reference. Final tree verified before non-force develop update."
+}

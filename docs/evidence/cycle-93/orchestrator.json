@@ -1,0 +1,30 @@
+{
+  "cycle": 93,
+  "checks": [
+    {
+      "check": "temporary outbound guard path unused",
+      "pass": true
+    },
+    {
+      "check": "installed candidate exactly matches packaged source",
+      "pass": true
+    },
+    {
+      "check": "original QA package restored byte for byte",
+      "pass": true
+    },
+    {
+      "check": "wp-config and wrapper unchanged byte for byte; no persistent outbound configuration",
+      "pass": true
+    }
+  ],
+  "error": null,
+  "restoration_error": null,
+  "actual_provider_requests": 0,
+  "real_budget_refunded": false,
+  "temporary_guard_removed": true,
+  "key_copied_or_logged": false,
+  "private_package_backup": "/tmp/sanro-qa93-ih196yg7",
+  "public_inference_enabled": false,
+  "other_providers_enabled": false
+}

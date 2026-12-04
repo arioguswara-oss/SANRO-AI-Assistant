@@ -1,0 +1,31 @@
+{
+  "cycle": 93,
+  "targeted_programs_passed": 8,
+  "synthetic_assertions": 163,
+  "actual_wordpress_qa": "PASS: native/consent/privacy/handover/public-off and existing exhausted budget",
+  "wordPress_successful_groq_selection": "not attempted; offline injected fixture covers selection",
+  "real_provider_usage_unchanged": {
+    "day": 3,
+    "month": 3
+  },
+  "actual_api_requests": 0,
+  "actual_key_read": false,
+  "public_inference": false,
+  "paid_fallback": false,
+  "implicit_customer_transport": false,
+  "locked_visual_files_unchanged": [
+    "assets/widget.css",
+    "assets/widget.js",
+    "assets/admin-preview.css",
+    "assets/admin-preview.js",
+    "includes/widget.php",
+    "includes/settings.php",
+    "includes/icons.php"
+  ],
+  "schema_or_studio_changes": false,
+  "restoration": "PASS",
+  "package_integrity": "PASS",
+  "release": "NO-GO",
+  "final_candidate_blank_input_checks": "PASS offline and WordPress native QA",
+  "runtime_budget_attribution": "Existing counts at cap and denial verified; no per-gate SQL trace, rate may also deny. Isolated budget fixture and prior SQL evidence reused."
+}

@@ -62,7 +62,7 @@ final class SANRO_AI_Knowledge {
         $sources=[];
         foreach ((array)$posts as $p) {
             if (!$p||!isset($p->ID)||($p->post_type??null)!=='page'||($p->post_status??null)!=='publish'||($p->post_password??'')!=='') continue;
-            $id=(int)$p->ID;$plain=trim(wp_strip_all_tags(strip_shortcodes((string)$p->post_content),false));
+            $id=(int)$p->ID;if (!in_array($id,$ids,true)) continue;$plain=trim(wp_strip_all_tags(strip_shortcodes((string)$p->post_content),false));
             if ($plain==='') continue;
             $bounded=self::prefix($plain);
             $source_url=class_exists('SANRO_AI_Catalog')?SANRO_AI_Catalog::public_url(get_permalink($id)):'';
@@ -76,13 +76,20 @@ final class SANRO_AI_Knowledge {
         return $sources;
     }
     static function public_source(array $source): array { unset($source['search_text']); return $source; }
-    static function answer(string $q,bool $ai_consent=false): array {
+    /** Native-only resolution; source context stays in-process for controlled selectors. */
+    static function native_answer(string $q,?array &$sources=null): array {
+        $sources=[];
         foreach (SANRO_AI_Settings::faqs() as $f) {
             if (self::normalize($f['q'])===self::normalize($q)) { SANRO_AI_Metrics::record('faq_hit'); return ['answer'=>$f['a'],'source'=>null]; }
         }
         $sources=self::sources($q);
         $answer=SANRO_AI_Response::answer($q,[],$sources);
         if ($answer['answer']!==null) { SANRO_AI_Metrics::record('page_hit'); return $answer; }
+        return ['answer'=>null,'source'=>null];
+    }
+    static function answer(string $q,bool $ai_consent=false): array {
+        $sources=[];$answer=self::native_answer($q,$sources);
+        if ($answer['answer']!==null) return $answer;
         $ranker=$ai_consent?SANRO_AI_Feature_QA::ranker(SANRO_AI_Settings::get()):null;
         if ($ranker!==null) {
             $related=SANRO_AI_Response::answer($q,[],$sources,$ranker);

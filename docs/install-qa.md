@@ -4,7 +4,7 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 
 ## Package and environment
 
-- Use `dist/sanro-ai-assistant-0.11.3-dev-qa.zip` and verify its SHA-256 against the Cycle92 checkpoint before upload. Historical packages remain immutable.
+- Use `dist/sanro-ai-assistant-0.11.4-dev-qa.zip` and verify its SHA-256 against the Cycle93 checkpoint before upload. Historical packages remain immutable.
 - The plugin header requires PHP 8.0 or later. WordPress/WooCommerce minimum supported versions have not yet been established by runtime testing.
 - A working PHP MySQL driver (`mysqli` or `pdo_mysql`) and a disposable MariaDB/MySQL database are required for plugin activation/schema setup. Do not use customer or production data.
 - Scoped runtime acceptance now exists on the reused isolated WP 7.1.5/Woo 11.3.1 installation. See [Cycle 85](acceptance-cycle-85.md) and [Cycle 86](checkpoints/native-cycle-86.md). Do not repeat provisioning or already-valid checks. Release acceptance remains NO-GO.
@@ -106,3 +106,11 @@ One adapter request PASS: HTTP 200 / strict source 2 / stop / 187 tokens. The pr
 Version0.11.3-dev uses local WordPress SVG UI icons, readable mobile guest-order fields and a visible-viewport/inset-aware border-box panel. Owner-approved Sandra Visual Baseline V1 remains locked. A configured approved avatar still takes precedence; no new Sandra logo is bundled. Header WhatsApp has an accessible36px target. Normal preset offsets remain15; exact `sanro_studio_editor=1` context uses minimum85px on mobile, without altering Studio source. Other marker values remain excluded; purchase/account/admin and selected-page rules remain enforced.
 
 Use [before/after review](uat/cycle-92/owner-preview.md). Browser keyboard/inset and70px Studio toolbar are simulations, not physical-device/actual-Studio certification. Latest39-file ZIP SHA-256 `4a1b4667379db4179cf1ac3090dd4c92a012c0e7f77ff8950712bcebe5f319af`. QA was restored after capture; public inference stays OFF. Reuse Cycle90 Groq PASS; no provider call or budget/circuit reset is needed for visual checks. New visibility regression is part of existing CI. [Checkpoint](checkpoints/native-cycle-92.md).
+
+## Cycle93 Groq/native KB customer fixtures
+
+`SANRO_AI_Groq_Knowledge` is an internal controlled QA service, not a registered public REST route or default provider factory. Native answers complete before AI. Constructor requires an explicit callable transport; omitted transport cannot send. The service additionally needs exact boolean `SANRO_AI_GROQ_KB_QA`, existing Groq QA/privacy/no-cost flags, administrator, HTTPS, enabled test configuration and valid key shape; keep them unset in normal runtime. Per-question consent must be boolean true. Existing3/day30/month ceilings cannot be increased for this path. No paid fallback/retry.
+
+Use `php tests/groq-knowledge-smoke.php` for synthetic offline end-to-end customer fixtures; no credential/network. Real outbound/credential use requires new Owner authorization and a separately approved transport. Do not copy the existing Groq key to tests, options, ZIP, logs or environment. Fixed model,1536-byte body and128 completion tokens constrain size; byte count is not an exact input-token measurement. API response can only choose a source; it cannot author business facts. WhatsApp fallback uses the native configured target, unavailable when absent. Context is conservative lexical approved-source matching, not an unrestricted chatbot/classifier.
+
+[Cycle93 acceptance](acceptance-cycle-93.md), [runtime cases](evidence/cycle-93/customer-cases.json), [checkpoint](checkpoints/native-cycle-93.md). Latest ZIP40files SHA-256 `4c1437c7eb6cd80e3f154407be5d3660c70131b8c1a9ed409b82351632444283`. QA was restored; provider counters remain3/3 and public inference OFF. Visual Baseline V1/source Studio unchanged. Do not reset counters/circuits or repeat earlier provisioning/quota/cURL/Groq wire checks.
