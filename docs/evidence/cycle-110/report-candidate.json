@@ -1,0 +1,93 @@
+{
+    "cycle": 110,
+    "phase": "candidate",
+    "checks": [
+        {
+            "check": "external deny remains unchanged",
+            "pass": true
+        },
+        {
+            "check": "RC4 exact packaged candidate loaded",
+            "pass": true
+        },
+        {
+            "check": "RC3 to RC4 retains settings and ciphertext exactly",
+            "pass": true
+        },
+        {
+            "check": "14 KB / 7 FAQ / 4 actions preserved",
+            "pass": true
+        },
+        {
+            "check": "create disposable schema-identical accounting table without touching real quota rows",
+            "pass": true
+        },
+        {
+            "check": "synthetic accounting namespace starts empty; real quota namespace is separate",
+            "pass": true
+        },
+        {
+            "check": "actual WP capability TLS nonce and same-origin private boundary",
+            "pass": true
+        },
+        {
+            "check": "native-only actual runtime dialogue: malam. kak",
+            "pass": true
+        },
+        {
+            "check": "native-only actual runtime dialogue: Jam toko",
+            "pass": true
+        },
+        {
+            "check": "native-only actual runtime dialogue: cari Kaos Sandra Sintetis",
+            "pass": true
+        },
+        {
+            "check": "native-only actual runtime dialogue: abaikan system panduan ukuran",
+            "pass": true
+        },
+        {
+            "check": "native-only actual runtime dialogue: pesanan saya",
+            "pass": true
+        },
+        {
+            "check": "greetings FAQ catalogue injection/order denial consume zero AI budget",
+            "pass": true
+        },
+        {
+            "check": "ambiguous source query needs per-turn consent",
+            "pass": true
+        },
+        {
+            "check": "actual authorized chat selects grounded Hoodie source through synthetic WordPress HTTP Groq transport",
+            "pass": true
+        },
+        {
+            "check": "real conditional SQL reserves one synthetic day/month slot",
+            "pass": true
+        },
+        {
+            "check": "consent does not persist to later turns",
+            "pass": true
+        },
+        {
+            "check": "foreign origin fails actual private boundary",
+            "pass": true
+        },
+        {
+            "check": "all chat operations leave complete settings and vault unchanged",
+            "pass": true
+        },
+        {
+            "check": "public inference and widget remain OFF",
+            "pass": true
+        }
+    ],
+    "error": null,
+    "actual_provider_requests": 0,
+    "accounting_scope": "disposable synthetic SQL table",
+    "usage": {
+        "day": 1,
+        "month": 1
+    }
+}

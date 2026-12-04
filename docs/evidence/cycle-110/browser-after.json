@@ -1,0 +1,281 @@
+{
+  "cycle": 110,
+  "phase": "after",
+  "completed": true,
+  "checks": [
+    {
+      "check": "synthetic authenticated session established",
+      "pass": true
+    },
+    {
+      "check": "1440px private no-store actual admin page",
+      "pass": true
+    },
+    {
+      "check": "1440px locked widget CSS mounted privately, no public launcher/script",
+      "pass": true
+    },
+    {
+      "check": "1440px key absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "1440px natural local greeting",
+      "pass": true
+    },
+    {
+      "check": "1440px approved native FAQ",
+      "pass": true
+    },
+    {
+      "check": "1440px WooCommerce authoritative native price",
+      "pass": true
+    },
+    {
+      "check": "1440px native stock status",
+      "pass": true
+    },
+    {
+      "check": "1440px no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "1440px Sandra panel stays within locked width and viewport",
+      "pass": true
+    },
+    {
+      "check": "1440px readable input and accessible send row",
+      "pass": true
+    },
+    {
+      "check": "390px private no-store actual admin page",
+      "pass": true
+    },
+    {
+      "check": "390px locked widget CSS mounted privately, no public launcher/script",
+      "pass": true
+    },
+    {
+      "check": "390px key absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "390px natural local greeting",
+      "pass": true
+    },
+    {
+      "check": "390px approved native FAQ",
+      "pass": true
+    },
+    {
+      "check": "390px WooCommerce authoritative native price",
+      "pass": true
+    },
+    {
+      "check": "390px native stock status",
+      "pass": true
+    },
+    {
+      "check": "390px no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "390px Sandra panel stays within locked width and viewport",
+      "pass": true
+    },
+    {
+      "check": "390px readable input and accessible send row",
+      "pass": true
+    },
+    {
+      "check": "360px private no-store actual admin page",
+      "pass": true
+    },
+    {
+      "check": "360px locked widget CSS mounted privately, no public launcher/script",
+      "pass": true
+    },
+    {
+      "check": "360px key absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "360px natural local greeting",
+      "pass": true
+    },
+    {
+      "check": "360px approved native FAQ",
+      "pass": true
+    },
+    {
+      "check": "360px WooCommerce authoritative native price",
+      "pass": true
+    },
+    {
+      "check": "360px native stock status",
+      "pass": true
+    },
+    {
+      "check": "360px no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "360px Sandra panel stays within locked width and viewport",
+      "pass": true
+    },
+    {
+      "check": "360px readable input and accessible send row",
+      "pass": true
+    },
+    {
+      "check": "320px private no-store actual admin page",
+      "pass": true
+    },
+    {
+      "check": "320px locked widget CSS mounted privately, no public launcher/script",
+      "pass": true
+    },
+    {
+      "check": "320px key absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "320px natural local greeting",
+      "pass": true
+    },
+    {
+      "check": "320px approved native FAQ",
+      "pass": true
+    },
+    {
+      "check": "320px WooCommerce authoritative native price",
+      "pass": true
+    },
+    {
+      "check": "320px native stock status",
+      "pass": true
+    },
+    {
+      "check": "320px no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "320px Sandra panel stays within locked width and viewport",
+      "pass": true
+    },
+    {
+      "check": "320px readable input and accessible send row",
+      "pass": true
+    },
+    {
+      "check": "ambiguous query without consent remains native",
+      "pass": true
+    },
+    {
+      "check": "actual browser consent turn invokes source selection rather than connection probe",
+      "pass": true
+    },
+    {
+      "check": "AI-assisted answer is official selected Hoodie excerpt",
+      "pass": true
+    },
+    {
+      "check": "grounded source link matches approved selected page",
+      "pass": true
+    },
+    {
+      "check": "consent checkbox resets after each send",
+      "pass": true
+    },
+    {
+      "check": "next question receives no carried AI consent",
+      "pass": true
+    },
+    {
+      "check": "out-of-business query declines without invention",
+      "pass": true
+    },
+    {
+      "check": "private administrator chat cannot bypass order ownership",
+      "pass": true
+    },
+    {
+      "check": "user HTML rendered as text and never executes",
+      "pass": true
+    },
+    {
+      "check": "clear removes in-memory dialogue and consent",
+      "pass": true
+    },
+    {
+      "check": "no private chat transcript in browser storage",
+      "pass": true
+    },
+    {
+      "check": "foreign-origin actual AJAX denied with no-store",
+      "pass": true
+    },
+    {
+      "check": "invalid nonce actual AJAX denied",
+      "pass": true
+    },
+    {
+      "check": "oversized input actual AJAX rejected",
+      "pass": true
+    },
+    {
+      "check": "array query actual AJAX rejected",
+      "pass": true
+    },
+    {
+      "check": "synthetic authenticated session established",
+      "pass": true
+    },
+    {
+      "check": "subscriber denied despite administrator nonce",
+      "pass": true
+    },
+    {
+      "check": "anonymous private chat AJAX denied",
+      "pass": true
+    },
+    {
+      "check": "public REST cannot authorize private inference with a client flag",
+      "pass": true
+    },
+    {
+      "check": "private dialogue leaves both public gates OFF",
+      "pass": true
+    },
+    {
+      "check": "no Chromium page errors",
+      "pass": true
+    }
+  ],
+  "captures": [
+    "after-private-open-1440.jpg",
+    "after-private-conversation-1440.jpg",
+    "after-private-open-390.jpg",
+    "after-private-conversation-390.jpg",
+    "after-private-open-360.jpg",
+    "after-private-conversation-360.jpg",
+    "after-private-open-320.jpg",
+    "after-private-conversation-320.jpg",
+    "after-private-ai-selected-390.jpg",
+    "after-private-fallback-390.jpg"
+  ],
+  "errors": [],
+  "external_blocked": [
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com"
+  ],
+  "actual_provider_requests": 0,
+  "scope": "Actual Chromium desktop and Android-sized viewports on existing WordPress HTTPS; synthetic fixtures/transport; not physical-device acceptance"
+}

@@ -1,0 +1,35 @@
+{
+  "cycle": 110,
+  "transport": "WordPress pre_http_request synthetic interception before network",
+  "requests": [
+    {
+      "event": "synthetic_source_selection",
+      "payload_guard_pass": true,
+      "matched_terms_only": true,
+      "approved_titles_only": true,
+      "tls_verify": true,
+      "actual_network": false
+    },
+    {
+      "event": "synthetic_source_selection",
+      "payload_guard_pass": true,
+      "matched_terms_only": true,
+      "approved_titles_only": true,
+      "tls_verify": true,
+      "actual_network": false
+    }
+  ],
+  "fixed_connection_probe": false,
+  "fixture_titles": [
+    "Panduan Ukuran Kaos",
+    "Panduan Ukuran Hoodie"
+  ],
+  "query_terms": [
+    "panduan",
+    "ukuran"
+  ],
+  "selected_index": 2,
+  "selected_answer_origin": "approved Hoodie WordPress page excerpt",
+  "real_network_requests": 0,
+  "accounting": "disposable schema-identical SANRO rate table; original daily/monthly 3/3 never reset"
+}

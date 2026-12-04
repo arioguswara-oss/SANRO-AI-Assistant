@@ -25,14 +25,6 @@ function expect_throw( $callback, $message, $expected ) {
     try { $callback(); } catch ( RuntimeException $error ) { if ( $error->getMessage() === $expected ) { $GLOBALS['test_passes'][] = $message; return; } throw $error; }
     throw new RuntimeException( 'Expected denial: ' . $message );
 }
-$_POST = array( 'task' => 'order', 'query' => 'synthetic-only' );
-$GLOBALS['admin'] = false;
-expect_throw( array( SANRO_AI_Standalone::class, 'pilot' ), 'Private Pilot requires administrator capability', 'JSON_403' );
-$GLOBALS['admin'] = true;
-$GLOBALS['nonce_ok'] = false;
-expect_throw( array( SANRO_AI_Standalone::class, 'pilot' ), 'Private Pilot rejects invalid nonce before tasks', 'nonce denied' );
-$GLOBALS['nonce_ok'] = true;
-expect_throw( array( SANRO_AI_Standalone::class, 'pilot' ), 'Private Pilot rejects order/customer lookup outside synthetic QA', 'JSON_400' );
 $_POST = array( 'provider' => 'groq', 'credential' => 'synthetic-key' );
 $GLOBALS['admin'] = false;
 expect_throw( array( SANRO_AI_Standalone::class, 'credential' ), 'Credential mutation requires administrator capability', 'HTTP_403' );

@@ -1,5 +1,12 @@
 # Changelog
 
+## Personal Use RC4 — Cycle110 / source 0.11.14-dev
+- Replace the JSON-only Private Pilot with conversational Sandra bubbles, greeting, FAQ/quick actions, native product prices/stock, send/clear and WhatsApp handover. Mount the unchanged locked widget CSS privately; public widget source stays untouched.
+- Establish private execution only through authenticated manage_options + HTTPS + same-origin AJAX + nonce. Reuse production retrieval, response, router and provider selection without requiring or modifying public enable flags.
+- Keep local greeting/FAQ/catalog first. Use explicit per-turn consent for ambiguous source selection, verified provider/model/key/privacy/no-cost, shared atomic rate/budget/circuit and bounded minimized source-index requests. No private fallback or retry; no generative claim, raw chat/PII/order sharing or order ownership bypass.
+- Prove two actual WordPress source-selection invocations using synthetic HTTP transport and isolated disposable SQL accounting; preserve original budget3/3 and circuits. Record actual desktop/320/360/390 Chromium conversation and security acceptance, upgrade/rollback and restoration.
+- Build RC4 for review only. No actual provider request, LIVE deployment, additional cost, public activation or changes to other admin pages/plugins/hosting.
+
 ## Personal Use RC3 — Cycle 108 / source 0.11.13-dev
 - Replace everyday administration with nine focused Indonesian pages, responsive navigation and actual-readiness five-stage setup guidance; keep commercial licensing hidden and deferred.
 - Give Groq and OpenRouter separate saved-key / connection status, provider-bound configuration and save, delete and Test Connection controls; provide actionable sanitized gate denials. Retain legacy provider credentials and advanced URLs without guessing key identity.

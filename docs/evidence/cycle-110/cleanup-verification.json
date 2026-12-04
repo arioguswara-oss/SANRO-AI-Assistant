@@ -1,0 +1,7 @@
+{
+  "cycle": 110,
+  "check": "disposable accounting table removed",
+  "pass": true,
+  "remaining": 0,
+  "method": "independent read-only WP-CLI SHOW TABLES after restoration"
+}

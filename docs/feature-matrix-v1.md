@@ -145,3 +145,15 @@ Commercial licensing is **DEFERRED** for the internal Kaoscetak.id pilot, with f
 | Customer experience | Sandra widget sources unchanged | Visual Baseline V1 remains LOCKED |
 
 Historical commercial completeness estimate is unchanged; license remains DEFERRED. No cosmetic WPCS remediation.
+
+
+## Cycle110 — Real private Sandra conversation
+
+| Scope | Candidate | Boundary |
+| --- | --- | --- |
+| Private chat | Natural local greeting (including malam. kak), FAQ, approved KB, WooCommerce native catalogue, WhatsApp, clear, per-turn consent and human-readable source mode | Admin-only HTTPS/same-origin/nonce AJAX; no public enable side effects |
+| Groq source selection | Real retrieval ambiguity invokes the production bounded source-index transport; official selected excerpt and source link shown | Synthetic QA proof; actual Owner private inference acceptance pending |
+| Context/security/cost | Verified selected Groq/OpenRouter only; shared rate/caps/circuit, no private fallback or retry, no raw query/customer data sent | Public gates unchanged; orders/OTP/payment/tracking stay on ownership-verified customer paths |
+| Preservation | Settings, 14 KB/7 FAQ/4 actions, vault ciphertext, real counters/circuits, locked widget and other admin pages retained | QA upgrade/package rollback/restoration verified; no LIVE mutation |
+
+RC4 is ready for functional Owner review. General admin UI polish and commercial licensing remain deferred. No generative/free-form AI capability or actual new provider test is claimed.

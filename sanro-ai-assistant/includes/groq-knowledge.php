@@ -9,6 +9,7 @@ final class SANRO_AI_Groq_Knowledge {
 	private string $key;
 	private $transport;
 	private bool $public_mode = false;
+	private bool $private_mode = false;
 	public function __construct( array $settings, string $key, ?callable $transport = null ) {
 		$this->settings  = $settings;
 		$this->key       = $key;
@@ -27,6 +28,15 @@ final class SANRO_AI_Groq_Knowledge {
 	/** Uses WordPress safe HTTP only; no key-file access, runtime gate changes or retries. */
 	public static function public_answer( string $query, $consent = false ): array {
 		return self::public_selector( SANRO_AI_Settings::get() )->answer( $query, $consent );
+	}
+	/** Server-authorized source selector only; never controlled by a public request flag. */
+	public static function private_select( array $terms, array $titles ): ?string {
+		if ( ! SANRO_AI_Private_Chat::authorized() ) { return null; }
+		$s = SANRO_AI_Settings::get();
+		if ( ( $s['ai_provider'] ?? '' ) !== 'groq' || SANRO_AI_Private_Chat::provider_reason( $s, false ) !== 'ready' ) { return null; }
+		$selector = new self( $s, SANRO_AI_Credential_Vault::get( 'groq' ), 'wp_safe_remote_post' );
+		$selector->private_mode = true;
+		return $selector->select( $terms, $titles );
 	}
 	/** Explicit admin click only; returns no provider text or request payload. */
 	public static function admin_test( string $key, ?callable $transport = null ): bool {
@@ -49,6 +59,7 @@ final class SANRO_AI_Groq_Knowledge {
 			&& ! self::instruction( $text ) && ! preg_match( '/\b(?:email|alamat|password|sandi|otp|token|nomor|telepon|rekening|resi|pesanan|order|wa|whatsapp|secret|rahasia)\b/iu', $text );
 	}
 	private function ready(): bool {
+		if ( $this->private_mode ) { return SANRO_AI_Private_Chat::authorized() && SANRO_AI_Private_Chat::provider_reason( $this->settings, false ) === 'ready'; }
 		$gates = $this->public_mode
 			? array( 'ai_public_qa', 'groq_privacy_verified', 'groq_no_cost_verified' )
 			: array( 'SANRO_AI_GROQ_KB_QA', 'SANRO_AI_GROQ_QA', 'SANRO_AI_GROQ_PRIVACY_VERIFIED', 'SANRO_AI_GROQ_NO_COST_VERIFIED' );

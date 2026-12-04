@@ -1,6 +1,6 @@
 # SANRO AI Assistant
 
-Cycle 108 Personal Use RC3 (0.11.13-dev): Human First Indonesian administration with section-isolated saves and explicit provider panels. See [visual review](docs/evidence/cycle-108/README.md), [release](docs/releases/personal-use-rc3.md) and [rollback](docs/releases/personal-use-rc3-rollback.md). Owner visual acceptance remains pending; LIVE stays on RC2.
+Cycle 110 Personal Use RC4 (0.11.14-dev): Sandra private conversation with native FAQ/approved KB/WooCommerce and consent-bound AI source selection. See [actual private-chat preview](docs/evidence/cycle-110/README.md), [release](docs/releases/personal-use-rc4.md) and [rollback](docs/releases/personal-use-rc4-rollback.md). Review pending; LIVE stays RC3. Customer widget and inference gates are unchanged.
 
 Standalone WordPress & WooCommerce customer service plugin. Slug: `sanro-ai-assistant`. Target V1.0.0; initial development V0.1.0-dev. First deployment candidate: KaosCetak.id (staging first).
 

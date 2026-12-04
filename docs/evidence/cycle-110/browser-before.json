@@ -1,0 +1,26 @@
+{
+  "cycle": 110,
+  "phase": "before",
+  "completed": true,
+  "checks": [
+    {
+      "check": "synthetic authenticated session established",
+      "pass": true
+    },
+    {
+      "check": "RC3 actual reproduction: greeting displays null JSON without AI",
+      "pass": true
+    }
+  ],
+  "captures": [
+    "before-private-json-390.jpg"
+  ],
+  "errors": [],
+  "external_blocked": [
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com"
+  ],
+  "actual_provider_requests": 0,
+  "scope": "Actual Chromium desktop and Android-sized viewports on existing WordPress HTTPS; synthetic fixtures/transport; not physical-device acceptance"
+}

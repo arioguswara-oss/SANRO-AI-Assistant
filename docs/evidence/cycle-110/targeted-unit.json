@@ -1,0 +1,74 @@
+[
+  {
+    "test": "private-chat",
+    "exit": 0,
+    "passes": 48,
+    "error": null
+  },
+  {
+    "test": "standalone-auth",
+    "exit": 0,
+    "passes": 3,
+    "error": null
+  },
+  {
+    "test": "groq-knowledge",
+    "exit": 0,
+    "passes": 85,
+    "error": null
+  },
+  {
+    "test": "groq-public",
+    "exit": 0,
+    "passes": 47,
+    "error": null
+  },
+  {
+    "test": "groq-admin-test",
+    "exit": 0,
+    "passes": 5,
+    "error": null
+  },
+  {
+    "test": "credential-vault",
+    "exit": 0,
+    "passes": 9,
+    "error": null
+  },
+  {
+    "test": "knowledge-grounding",
+    "exit": 0,
+    "passes": 20,
+    "error": null
+  },
+  {
+    "test": "retrieval-response",
+    "exit": 0,
+    "passes": 15,
+    "error": null
+  },
+  {
+    "test": "catalog-action",
+    "exit": 0,
+    "passes": 9,
+    "error": null
+  },
+  {
+    "test": "admin-provider-binding",
+    "exit": 0,
+    "passes": 17,
+    "error": null
+  },
+  {
+    "test": "session-origin",
+    "exit": 0,
+    "passes": 21,
+    "error": null
+  },
+  {
+    "test": "otp-flow",
+    "exit": 0,
+    "passes": 12,
+    "error": null
+  }
+]

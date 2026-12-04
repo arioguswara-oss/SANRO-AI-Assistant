@@ -1,0 +1,33 @@
+{
+    "cycle": 110,
+    "phase": "rollback",
+    "checks": [
+        {
+            "check": "external deny remains unchanged",
+            "pass": true
+        },
+        {
+            "check": "package rollback to RC3 works",
+            "pass": true
+        },
+        {
+            "check": "RC3 reads preserved RC4 settings and native content after package rollback",
+            "pass": true
+        },
+        {
+            "check": "package rollback retains ciphertext",
+            "pass": true
+        },
+        {
+            "check": "targeted settings snapshot rollback works without whole database restore",
+            "pass": true
+        }
+    ],
+    "error": null,
+    "actual_provider_requests": 0,
+    "accounting_scope": "disposable synthetic SQL table",
+    "usage": {
+        "day": 2,
+        "month": 2
+    }
+}
