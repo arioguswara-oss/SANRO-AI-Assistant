@@ -1,0 +1,20 @@
+{
+    "cycle": 108,
+    "phase": "cleanup",
+    "checks": [
+        {
+            "check": "external deny remains unchanged",
+            "pass": true
+        },
+        {
+            "check": "cleanup does not reset or refund real budgets/circuits",
+            "pass": true
+        }
+    ],
+    "error": null,
+    "provider_requests": 0,
+    "usage": {
+        "day": 3,
+        "month": 3
+    }
+}

@@ -1,0 +1,1075 @@
+{
+  "cycle": 108,
+  "phase": "after",
+  "checks": [
+    {
+      "check": "1440px sanro-ai: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-settings: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-settings: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-settings: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-settings: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-settings: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-settings: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-providers: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-providers: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-providers: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-providers: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-providers: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-providers: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "1440px provider: saved key distinguished from connection success",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-knowledge: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-knowledge: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-knowledge: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-knowledge: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-knowledge: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-knowledge: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "1440px knowledge: 7 friendly FAQ rows / 14 titled sources",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-actions: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-actions: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-actions: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-actions: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-actions: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-actions: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "1440px actions: 4 friendly action rows",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-orders: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-orders: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-orders: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-orders: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-orders: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-orders: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-whatsapp: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-whatsapp: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-whatsapp: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-whatsapp: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-whatsapp: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-whatsapp: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-review: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-review: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-review: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-review: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-review: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-review: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-advanced: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-advanced: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-advanced: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-advanced: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-advanced: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "1440px sanro-ai-advanced: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-settings: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-settings: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-settings: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-settings: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-settings: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-settings: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-providers: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-providers: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-providers: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-providers: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-providers: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-providers: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "320px provider: saved key distinguished from connection success",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-knowledge: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-knowledge: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-knowledge: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-knowledge: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-knowledge: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-knowledge: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "320px knowledge: 7 friendly FAQ rows / 14 titled sources",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-actions: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-actions: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-actions: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-actions: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-actions: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-actions: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "320px actions: 4 friendly action rows",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-orders: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-orders: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-orders: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-orders: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-orders: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-orders: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-whatsapp: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-whatsapp: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-whatsapp: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-whatsapp: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-whatsapp: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-whatsapp: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-review: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-review: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-review: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-review: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-review: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-review: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-advanced: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-advanced: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-advanced: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-advanced: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-advanced: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "320px sanro-ai-advanced: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-settings: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-settings: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-settings: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-settings: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-settings: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-settings: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-providers: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-providers: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-providers: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-providers: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-providers: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-providers: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "360px provider: saved key distinguished from connection success",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-knowledge: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-knowledge: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-knowledge: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-knowledge: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-knowledge: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-knowledge: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "360px knowledge: 7 friendly FAQ rows / 14 titled sources",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-actions: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-actions: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-actions: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-actions: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-actions: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-actions: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "360px actions: 4 friendly action rows",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-orders: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-orders: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-orders: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-orders: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-orders: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-orders: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-whatsapp: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-whatsapp: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-whatsapp: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-whatsapp: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-whatsapp: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-whatsapp: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-review: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-review: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-review: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-review: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-review: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-review: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-advanced: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-advanced: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-advanced: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-advanced: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-advanced: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "360px sanro-ai-advanced: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-settings: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-settings: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-settings: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-settings: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-settings: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-settings: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-providers: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-providers: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-providers: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-providers: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-providers: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-providers: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "390px provider: saved key distinguished from connection success",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-knowledge: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-knowledge: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-knowledge: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-knowledge: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-knowledge: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-knowledge: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "390px knowledge: 7 friendly FAQ rows / 14 titled sources",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-actions: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-actions: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-actions: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-actions: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-actions: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-actions: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "390px actions: 4 friendly action rows",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-orders: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-orders: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-orders: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-orders: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-orders: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-orders: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-whatsapp: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-whatsapp: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-whatsapp: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-whatsapp: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-whatsapp: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-whatsapp: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-review: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-review: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-review: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-review: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-review: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-review: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-advanced: authorized page renders",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-advanced: private no-store response",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-advanced: no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-advanced: navigation and current location",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-advanced: buttons and navigation have 44px targets",
+      "pass": true
+    },
+    {
+      "check": "390px sanro-ai-advanced: saved keys absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "commercial license hidden from everyday WordPress menu",
+      "pass": true
+    },
+    {
+      "check": "five resumable setup stages do not claim automatic activation",
+      "pass": true
+    },
+    {
+      "check": "appearance save preserves separately saved WhatsApp",
+      "pass": true
+    },
+    {
+      "check": "native knowledge save preserves 7 FAQ and 14 selected pages",
+      "pass": true
+    },
+    {
+      "check": "native Quick Actions save preserves 4 rows",
+      "pass": true
+    },
+    {
+      "check": "empty replacement field preserves existing Groq key",
+      "pass": true
+    },
+    {
+      "check": "Groq named test identifies disabled gate",
+      "pass": true
+    },
+    {
+      "check": "OpenRouter named test stays on OpenRouter despite selected Groq",
+      "pass": true
+    },
+    {
+      "check": "Groq outbound denial is actionable without spending provider budget",
+      "pass": true
+    },
+    {
+      "check": "OpenRouter privacy denial does not test Groq",
+      "pass": true
+    },
+    {
+      "check": "actual HTTP save rejects invalid nonce",
+      "pass": true
+    },
+    {
+      "check": "actual HTTP provider binding rejects wrong provider nonce",
+      "pass": true
+    },
+    {
+      "check": "existing private pilot returns deterministic FAQ without AI",
+      "pass": true
+    }
+  ],
+  "captures": [
+    "after-sanro-ai-1440.jpg",
+    "after-sanro-ai-settings-1440.jpg",
+    "after-sanro-ai-providers-1440.jpg",
+    "after-sanro-ai-knowledge-1440.jpg",
+    "after-sanro-ai-actions-1440.jpg",
+    "after-sanro-ai-orders-1440.jpg",
+    "after-sanro-ai-whatsapp-1440.jpg",
+    "after-sanro-ai-review-1440.jpg",
+    "after-sanro-ai-advanced-1440.jpg",
+    "after-sanro-ai-320.jpg",
+    "after-sanro-ai-settings-320.jpg",
+    "after-sanro-ai-providers-320.jpg",
+    "after-sanro-ai-knowledge-320.jpg",
+    "after-sanro-ai-actions-320.jpg",
+    "after-sanro-ai-orders-320.jpg",
+    "after-sanro-ai-whatsapp-320.jpg",
+    "after-sanro-ai-review-320.jpg",
+    "after-sanro-ai-advanced-320.jpg",
+    "after-sanro-ai-360.jpg",
+    "after-sanro-ai-settings-360.jpg",
+    "after-sanro-ai-providers-360.jpg",
+    "after-sanro-ai-knowledge-360.jpg",
+    "after-sanro-ai-actions-360.jpg",
+    "after-sanro-ai-orders-360.jpg",
+    "after-sanro-ai-whatsapp-360.jpg",
+    "after-sanro-ai-review-360.jpg",
+    "after-sanro-ai-advanced-360.jpg",
+    "after-sanro-ai-390.jpg",
+    "after-sanro-ai-settings-390.jpg",
+    "after-sanro-ai-providers-390.jpg",
+    "after-sanro-ai-knowledge-390.jpg",
+    "after-sanro-ai-actions-390.jpg",
+    "after-sanro-ai-orders-390.jpg",
+    "after-sanro-ai-whatsapp-390.jpg",
+    "after-sanro-ai-review-390.jpg",
+    "after-sanro-ai-advanced-390.jpg",
+    "after-groq-readable-denial-390.jpg",
+    "after-private-pilot-390.jpg"
+  ],
+  "errors": [],
+  "external_blocked": [
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com"
+  ],
+  "provider_requests": 0,
+  "scope": "Actual Chromium on loopback HTTPS WordPress admin; synthetic users, settings and keys only",
+  "candidate_sha256": "5adf092373d2ed168a8f2afab3de81c62f3340b91988c90376866a57414e003e",
+  "completion_note": "Viewport matrix and native-form checks completed. Remaining subscriber/anonymous/no-public-activation checks completed separately in browser-security.json after accommodating the existing WooCommerce account redirect on subscriber login. No candidate product source change between these captures and the security continuation."
+}

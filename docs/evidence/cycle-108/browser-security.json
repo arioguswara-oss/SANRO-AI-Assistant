@@ -1,0 +1,35 @@
+{
+  "cycle": 108,
+  "phase": "security",
+  "checks": [
+    {
+      "check": "actual WordPress provider UI denies subscriber (including WooCommerce account redirect)",
+      "pass": true
+    },
+    {
+      "check": "actual WordPress section handler denies subscriber",
+      "pass": true
+    },
+    {
+      "check": "anonymous admin access requires WordPress login",
+      "pass": true
+    },
+    {
+      "check": "all wizard and settings actions keep public gates OFF",
+      "pass": true
+    },
+    {
+      "check": "no Chromium JavaScript page errors",
+      "pass": true
+    }
+  ],
+  "captures": [],
+  "errors": [],
+  "external_blocked": [
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com"
+  ],
+  "provider_requests": 0,
+  "scope": "Actual Chromium on loopback HTTPS WordPress admin; synthetic users, settings and keys only"
+}

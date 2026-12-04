@@ -1,0 +1,214 @@
+<?php
+defined( 'ABSPATH' ) || exit;
+/** Personal Use administration. Customer presentation and provider transports stay separate. */
+final class SANRO_AI_Admin_UI {
+	const TEST_OPTION = 'sanro_ai_connection_results_v1';
+	public static function sections(): array {
+		return array(
+			'appearance' => array( 'name', 'greeting', 'side', 'size', 'radius', 'offset', 'mobile_offset', 'mobile_side_offset', 'color', 'avatar', 'language', 'tone' ),
+			'ai' => array( 'ai_provider', 'ai_fallback', 'provider_test' ),
+			'groq' => array( 'groq_model', 'groq_privacy_verified', 'groq_no_cost_verified' ),
+			'openrouter' => array( 'model', 'fallback_model', 'openrouter_privacy_verified', 'openrouter_no_cost_verified' ),
+			'knowledge' => array( 'faq', 'kb_pages', 'show_faq_buttons', 'refusal' ),
+			'actions' => array( 'quick_actions' ),
+			'orders' => array( 'guest_verification', 'order_lookup' ),
+			'whatsapp' => array( 'phone', 'wa_message' ),
+			'review' => array( 'review_days' ),
+			'advanced' => array( 'enabled', 'ai_public_qa', 'ai_daily', 'ai_monthly', 'metrics_enabled', 'conversation_qa', 'qa_provider_order', 'visibility', 'visible_pages', 'shipment_verified', 'shipment_awb', 'shipment_carrier', 'shipment_url_key', 'shipment_url_host', 'gemini_model', 'openai_model' ),
+		);
+	}
+	public static function pages(): array {
+		return array( 'sanro-ai' => 'Dashboard', 'sanro-ai-settings' => 'Tampilan', 'sanro-ai-providers' => 'AI Provider', 'sanro-ai-knowledge' => 'Knowledge Base dan FAQ', 'sanro-ai-actions' => 'Quick Actions', 'sanro-ai-orders' => 'Pesanan & Tracking', 'sanro-ai-whatsapp' => 'WhatsApp', 'sanro-ai-review' => 'Percakapan', 'sanro-ai-advanced' => 'Pengaturan Lanjutan' );
+	}
+	public static function menu(): void {
+		add_menu_page( 'SANRO AI Assistant', 'SANRO AI', 'manage_options', 'sanro-ai', array( self::class, 'page' ), 'dashicons-format-chat' );
+		foreach ( self::pages() as $slug => $label ) { add_submenu_page( 'sanro-ai', $label, $label, 'manage_options', $slug, array( self::class, 'page' ) ); }
+		// Legacy links remain authorized and available from Advanced; absent from everyday navigation.
+		add_submenu_page( null, 'Uji Privat', 'Uji Privat', 'manage_options', 'sanro-ai-private-pilot', array( SANRO_AI_Standalone::class, 'pilot_page' ) );
+		add_submenu_page( null, 'Statistik', 'Statistik', 'manage_options', 'sanro-ai-analytics', array( SANRO_AI_Dashboard::class, 'analytics' ) );
+		add_submenu_page( null, 'Lisensi ditunda', 'Lisensi ditunda', 'manage_options', 'sanro-ai-license', array( SANRO_AI_License::class, 'page' ) );
+	}
+	public static function assets(): void {
+		$page = isset( $_GET['page'] ) && is_string( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		if ( current_user_can( 'manage_options' ) && ( isset( self::pages()[ $page ] ) || $page === 'sanro-ai-private-pilot' ) ) {
+			wp_enqueue_style( 'sanro-ai-admin', plugins_url( 'assets/admin-ui.css', SANRO_AI_FILE ), array(), SANRO_AI_VERSION );
+			wp_enqueue_script( 'sanro-ai-admin', plugins_url( 'assets/admin-ui.js', SANRO_AI_FILE ), array(), SANRO_AI_VERSION, true );
+			if ( $page === 'sanro-ai-knowledge' ) {
+				wp_enqueue_script( 'sanro-ai-kb-picker', plugins_url( 'assets/admin-kb-picker.js', SANRO_AI_FILE ), array(), SANRO_AI_VERSION, true );
+				wp_localize_script( 'sanro-ai-kb-picker', 'SANRO_AI_KB_PICKER', array( 'ajaxUrl'=>admin_url( 'admin-ajax.php' ), 'nonce'=>wp_create_nonce( 'sanro_ai_kb_search' ) ) );
+			}
+		}
+	}
+	public static function privacy_headers(): void {
+		$page = isset( $_GET['page'] ) && is_string( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : '';
+		if ( isset( self::pages()[ $page ] ) || $page === 'sanro-ai-private-pilot' ) { nocache_headers(); header( 'Cache-Control: private, no-store, no-cache, must-revalidate, max-age=0' ); }
+	}
+	public static function authorize( string $nonce ): void {
+		if ( ! current_user_can( 'manage_options' ) || ! is_ssl() ) { wp_die( 'Akses ini memerlukan administrator dan HTTPS.', '', array( 'response' => 403 ) ); }
+		check_admin_referer( $nonce );
+	}
+	/** Pure scope merge: unrelated and unknown legacy values are retained byte-for-byte. */
+	public static function merge( array $latest, string $section, array $input ): array {
+		$fields = self::sections()[ $section ] ?? array();
+		if ( ! $fields ) { throw new InvalidArgumentException( 'Bagian pengaturan tidak valid.' ); }
+		$candidate = array_replace( SANRO_AI_Settings::defaults(), $latest );
+		foreach ( $fields as $key ) {
+			if ( is_bool( SANRO_AI_Settings::defaults()[ $key ] ) ) { $candidate[ $key ] = isset( $input[ $key ] ) && $input[ $key ] === '1'; }
+			elseif ( array_key_exists( $key, $input ) ) {
+				if ( ! is_scalar( $input[ $key ] ) && ! ( $key === 'kb_pages' && is_array( $input[ $key ] ) && count( array_filter( $input[ $key ], 'is_scalar' ) ) === count( $input[ $key ] ) ) ) { throw new InvalidArgumentException( 'Format isian tidak valid.' ); }
+				$candidate[ $key ] = $input[ $key ];
+			}
+		}
+		$clean = SANRO_AI_Settings::clean( $candidate );
+		foreach ( $fields as $key ) { $latest[ $key ] = $clean[ $key ]; }
+		return $latest;
+	}
+	public static function save(): void {
+		$section = isset( $_POST['section'] ) && is_string( $_POST['section'] ) ? sanitize_key( wp_unslash( $_POST['section'] ) ) : '';
+		self::authorize( 'sanro_ai_section_' . $section );
+		if ( ! isset( self::sections()[ $section ] ) || ! isset( $_POST['settings'] ) || ! is_array( $_POST['settings'] ) ) { wp_die( 'Bagian pengaturan tidak valid.', '', array( 'response' => 400 ) ); }
+		global $wpdb;
+		$lock = 'sanro-settings:' . substr( hash( 'sha256', $wpdb->options ), 0, 40 );
+		if ( (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s,3)', $lock ) ) !== '1' ) { wp_die( 'Pengaturan sedang disimpan. Tunggu sebentar, lalu coba simpan bagian ini lagi.', '', array( 'response'=>409 ) ); }
+		try {
+			// Serialize SANRO section writes and reload the latest option even with persistent caching.
+			wp_cache_delete( SANRO_AI_Settings::OPTION, 'options' );
+			wp_cache_delete( 'alloptions', 'options' );
+			$latest = (array) get_option( SANRO_AI_Settings::OPTION, array() );
+			try { $merged = self::merge( $latest, $section, wp_unslash( $_POST['settings'] ) ); }
+			catch ( InvalidArgumentException $error ) { wp_die( 'Format isian tidak valid. Periksa kembali bagian ini.', '', array( 'response' => 400 ) ); }
+			// Blank means keep. Never move a key between providers.
+			if ( in_array( $section, array( 'groq', 'openrouter' ), true ) && isset( $_POST['credential'] ) ) {
+				if ( ! is_string( $_POST['credential'] ) ) { wp_die( 'API key tidak valid.', '', array( 'response' => 400 ) ); }
+				$key = wp_unslash( $_POST['credential'] );
+				if ( $key !== '' && ! SANRO_AI_Credential_Vault::save( $section, $key ) ) { wp_die( 'API key tidak dapat disimpan dengan aman. Periksa format dan dukungan enkripsi server.', '', array( 'response' => 400 ) ); }
+			}
+			SANRO_AI_Settings::persist_section( $merged );
+		} finally { $wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) ); }
+		$slug = array( 'appearance'=>'sanro-ai-settings', 'ai'=>'sanro-ai-providers', 'groq'=>'sanro-ai-providers', 'openrouter'=>'sanro-ai-providers', 'knowledge'=>'sanro-ai-knowledge', 'actions'=>'sanro-ai-actions', 'orders'=>'sanro-ai-orders', 'whatsapp'=>'sanro-ai-whatsapp', 'review'=>'sanro-ai-review', 'advanced'=>'sanro-ai-advanced' )[ $section ];
+		wp_safe_redirect( admin_url( 'admin.php?page=' . $slug . '&saved=1' ) ); exit;
+	}
+	public static function fingerprint( string $provider, array $s ): string {
+		$model = $provider === 'groq' ? $s['groq_model'] : $s['model'];
+		return hash_hmac( 'sha256', $provider . '|' . $model . '|' . SANRO_AI_Credential_Vault::get( $provider ) . '|' . (int) $s[ $provider . '_privacy_verified' ] . '|' . (int) $s[ $provider . '_no_cost_verified' ], wp_salt( 'auth' ) );
+	}
+	public static function connected( string $provider, array $s ): bool {
+		$record = (array) get_option( self::TEST_OPTION, array() );
+		$r = $record[ $provider ] ?? array();
+		return ( $r['result'] ?? '' ) === 'passed' && isset( $r['fingerprint'] ) && hash_equals( self::fingerprint( $provider, $s ), $r['fingerprint'] );
+	}
+	public static function messages(): array {
+		return array(
+			'passed' => 'Koneksi berhasil pada tes terakhir. Aktivasi publik tetap terpisah.',
+			'credential' => 'API key belum tersedia atau tidak dapat dibaca. Simpan ulang API key untuk provider ini.',
+			'privacy' => 'Konfirmasi privasi belum lengkap. Verifikasi kebijakan penyimpanan data pada akun provider, lalu centang persetujuan di panel ini.',
+			'cost' => 'Akses tanpa biaya belum dikonfirmasi. Periksa Free Tier akun dan batas biayanya, lalu konfirmasikan di panel ini.',
+			'disabled' => 'Tes koneksi belum diizinkan. Aktifkan izin tes administrator di bagian Pilihan AI, lalu simpan.',
+			'public' => 'Tes privat memerlukan inference publik nonaktif. Tinjau Pengaturan Lanjutan.',
+			'model' => 'Model belum valid. OpenRouter hanya menerima ID model berakhiran :free.',
+			'circuit' => 'Provider sedang dijeda setelah kegagalan. Tunggu hingga jeda pengaman selesai; jangan mereset penghitung.',
+			'rate' => 'Tes terlalu sering. Tunggu setidaknya satu menit sebelum mencoba lagi.',
+			'budget' => 'Batas penggunaan SANRO tercapai. Tunggu periode berikutnya; tes ini tidak mengirim request ke provider.',
+			'failed' => 'Koneksi belum berhasil. Periksa API key, izin outbound hosting, TLS dan akses model pada akun provider. Tidak ada retry otomatis.',
+			'outbound' => 'Hosting memblokir koneksi keluar ke provider ini. Minta administrator mengizinkan host provider secara khusus; jangan mematikan proteksi outbound.',
+			'provider' => 'Provider tes tidak didukung. Pilih tombol tes pada panel Groq atau OpenRouter.',
+		);
+	}
+	private static function link( string $slug, string $label ): void { echo '<a class="button" href="' . esc_url( admin_url( 'admin.php?page=' . $slug ) ) . '">' . esc_html( $label ) . '</a>'; }
+	private static function field( array $s, string $key, string $label, string $type = 'text', string $help = '' ): void {
+		echo '<div class="sa-field"><label for="sa-' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label>';
+		if ( $type === 'textarea' ) { echo '<textarea id="sa-' . esc_attr( $key ) . '" name="settings[' . esc_attr( $key ) . ']" rows="6">' . esc_textarea( (string) $s[ $key ] ) . '</textarea>'; }
+		else { echo '<input id="sa-' . esc_attr( $key ) . '" type="' . esc_attr( $type ) . '" name="settings[' . esc_attr( $key ) . ']" value="' . esc_attr( (string) $s[ $key ] ) . '">'; }
+		if ( $help !== '' ) { echo '<p class="sa-help">' . esc_html( $help ) . '</p>'; }
+		echo '</div>';
+	}
+	private static function select( array $s, string $key, string $label, array $choices ): void {
+		echo '<div class="sa-field"><label for="sa-' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label><select id="sa-' . esc_attr( $key ) . '" name="settings[' . esc_attr( $key ) . ']">';
+		foreach ( $choices as $v=>$text ) { echo '<option value="' . esc_attr( $v ) . '" ' . selected( $s[ $key ], $v, false ) . '>' . esc_html( $text ) . '</option>'; } echo '</select></div>';
+	}
+	private static function toggle( array $s, string $key, string $label ): void { echo '<label class="sa-check"><input type="checkbox" name="settings[' . esc_attr( $key ) . ']" value="1" ' . checked( ! empty( $s[ $key ] ), true, false ) . '> <span>' . esc_html( $label ) . '</span></label>'; }
+	private static function form( string $section ): void {
+		echo '<form class="sa-form" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" method="post"><input type="hidden" name="action" value="sanro_ai_section"><input type="hidden" name="section" value="' . esc_attr( $section ) . '"><input type="hidden" name="settings[_section]" value="1">'; wp_nonce_field( 'sanro_ai_section_' . $section );
+	}
+	private static function endform( string $label = 'Simpan perubahan' ): void { echo '<button class="button button-primary" type="submit">' . esc_html( $label ) . '</button><p class="sa-help">Hanya bagian ini yang disimpan. Pengaturan lainnya tetap dipertahankan.</p></form>'; }
+	public static function readiness( array $s ): array {
+		$r = SANRO_AI_Dashboard::readiness();
+		return array(
+			array( 'Identitas Asisten', $s['name'] !== '' && $s['greeting'] !== '', 'sanro-ai-settings', 'Nama dan salam tersimpan.' ),
+			array( 'Hubungkan AI', self::connected( $s['ai_provider'], $s ), 'sanro-ai-providers', 'API key tersimpan belum berarti koneksi berhasil. AI bersifat opsional; jawaban native tetap tersedia.' ),
+			array( 'Pengetahuan Toko', $r['faq_count'] > 0 || $r['approved_kb_pages'] > 0, 'sanro-ai-knowledge', 'Gunakan FAQ atau halaman publik yang telah ditinjau.' ),
+			array( 'Layanan Pelanggan', $r['whatsapp'], 'sanro-ai-whatsapp', 'Nomor WhatsApp toko valid. Akses pesanan tetap memerlukan verifikasi pemilik.' ),
+			array( 'Uji & Aktifkan', false, 'sanro-ai-private-pilot', 'Uji privat FAQ, pengetahuan dan produk tanpa AI. Tinjau hasil sebelum aktivasi publik manual di Pengaturan Lanjutan.' ),
+		);
+	}
+	private static function dashboard( array $s ): void {
+		$r = SANRO_AI_Dashboard::readiness();
+		echo '<div class="sa-stats">';
+		foreach ( array( 'FAQ tersimpan'=>(string) $r['faq_count'], 'Sumber KB terkonfigurasi'=>(string) $r['configured_kb_pages'], 'Halaman KB tersedia'=>(string) $r['approved_kb_pages'] ) as $label=>$value ) { echo '<div class="sa-stat"><strong>' . esc_html( $value ) . '</strong><span>' . esc_html( $label ) . '</span></div>'; }
+		echo '</div><section class="sa-card"><h2>Mulai dari sini</h2><p>Panduan lima tahap ini dapat dilanjutkan kapan saja. Status mengikuti pengaturan tersimpan; tidak mengaktifkan widget atau AI secara otomatis.</p><ol class="sa-steps">';
+		foreach ( self::readiness( $s ) as $i=>$step ) { echo '<li><div><h3>' . esc_html( $step[0] ) . '</h3><span class="sa-pill">' . ( $i === 4 ? 'Perlu tinjauan Anda' : ( $step[1] ? 'Siap' : 'Belum lengkap' ) ) . '</span><p>' . esc_html( $step[3] ) . '</p>'; self::link( $step[2], $i === 4 ? 'Buka uji privat' : 'Lanjutkan tahap ' . ( $i + 1 ) ); echo '</div></li>'; }
+		echo '</ol></section><section class="sa-card"><h2>WooCommerce lebih dahulu</h2><p>FAQ, pengetahuan toko dan katalog menjawab sebelum AI. Harga, stok, pembayaran dan resi mengikuti data WooCommerce yang terverifikasi.</p><p>Penggunaan pribadi · Lisensi komersial ditunda · Tidak ada fallback berbayar.</p></section>';
+	}
+	private static function provider( string $provider, array $s ): void {
+		$name = $provider === 'groq' ? 'Groq' : 'OpenRouter';
+		$key = SANRO_AI_Credential_Vault::get( $provider );
+		echo '<section class="sa-card" id="provider-' . esc_attr( $provider ) . '"><h2>' . esc_html( $name ) . ( $provider === 'groq' ? ' <span class="sa-pill">Free First</span>' : '' ) . '</h2><p><strong>API key:</strong> ' . ( $key !== '' ? '•••••••• — tersedia di server' : 'Belum tersedia' ) . '</p><p><strong>Koneksi:</strong> ' . ( self::connected( $provider, $s ) ? 'Berhasil pada tes terakhir untuk konfigurasi ini' : 'Belum terverifikasi untuk konfigurasi ini' ) . '</p>';
+		$records = (array) get_option( self::TEST_OPTION, array() ); $last = $records[ $provider ] ?? array();
+		if ( isset( $last['result'], self::messages()[ $last['result'] ] ) && ( $last['result'] !== 'passed' || self::connected( $provider, $s ) ) ) { echo '<p class="sa-feedback" role="status">' . esc_html( self::messages()[ $last['result'] ] ) . ( isset( $last['time'] ) ? ' (' . esc_html( gmdate( 'd M Y H:i', (int) $last['time'] ) ) . ' UTC)' : '' ) . '</p>'; }
+		self::form( $provider );
+		echo '<div class="sa-field"><label for="key-' . esc_attr( $provider ) . '">API key ' . esc_html( $name ) . ' baru / pengganti</label><input id="key-' . esc_attr( $provider ) . '" type="password" name="credential" value="" autocomplete="new-password" spellcheck="false" maxlength="512"><p class="sa-help">Kosongkan untuk mempertahankan API key. Nilai tersimpan tidak pernah dikirim kembali ke browser.</p></div>';
+		self::field( $s, $provider === 'groq' ? 'groq_model' : 'model', 'Model ' . $name, 'text', $provider === 'groq' ? 'Model yang didukung: openai/gpt-oss-20b.' : 'Gunakan ID model berakhiran :free. Nama model saja tidak membuktikan akses tanpa biaya.' );
+		if ( $provider === 'openrouter' ) { self::field( $s, 'fallback_model', 'Model cadangan OpenRouter (opsional)', 'text', 'Hanya model :free; tidak mengaktifkan fallback otomatis.' ); }
+		self::toggle( $s, $provider . '_privacy_verified', 'Saya telah memverifikasi privasi / penyimpanan data pada akun ' . $name );
+		self::toggle( $s, $provider . '_no_cost_verified', 'Saya telah memverifikasi akses tanpa biaya dan batas akun ' . $name );
+		self::endform( 'Simpan ' . $name );
+		echo '<div class="sa-buttons"><form action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" method="post"><input type="hidden" name="action" value="sanro_ai_connection_test"><input type="hidden" name="provider" value="' . esc_attr( $provider ) . '">'; wp_nonce_field( 'sanro_ai_connection_test_' . $provider );
+		echo '<button class="button" type="submit">Test Connection ' . esc_html( $name ) . '</button></form><form action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" method="post"><input type="hidden" name="action" value="sanro_ai_credential"><input type="hidden" name="provider" value="' . esc_attr( $provider ) . '"><input type="hidden" name="operation" value="delete">'; wp_nonce_field( 'sanro_ai_credential_' . $provider );
+		echo '<button class="button sa-danger" type="submit">Hapus API key ' . esc_html( $name ) . '</button></form></div><p class="sa-help">Tes memakai satu request sintetis setelah semua proteksi lulus. Tidak ada retry otomatis. Penghapusan hanya berlaku untuk provider ini.</p></section>';
+	}
+	public static function page(): void {
+		if ( ! current_user_can( 'manage_options' ) ) { wp_die( 'Akses ditolak.', '', array( 'response'=>403 ) ); }
+		if ( ! headers_sent() ) { nocache_headers(); header( 'Cache-Control: private, no-store, no-cache, must-revalidate, max-age=0' ); }
+		$page = isset( $_GET['page'] ) && is_string( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : 'sanro-ai';
+		$s = SANRO_AI_Settings::get(); $title = self::pages()[ $page ] ?? 'Dashboard';
+		echo '<div class="wrap sa-admin"><header class="sa-heading"><p class="sa-eyebrow">SANRO AI · Penggunaan pribadi</p><h1>' . esc_html( $title ) . '</h1><p>Kelola asisten toko Anda, satu langkah setiap kali.</p><div class="sa-badges"><span class="sa-pill">Widget publik: ' . ( $s['enabled'] ? 'Aktif' : 'Nonaktif' ) . '</span><span class="sa-pill">Inference publik: ' . ( $s['ai_public_qa'] ? 'Gate diizinkan; proteksi lain tetap berlaku' : 'Nonaktif' ) . '</span></div></header><nav class="sa-nav" aria-label="Menu SANRO AI">';
+		foreach ( self::pages() as $slug=>$label ) { echo '<a ' . ( $slug === $page ? 'aria-current="page" ' : '' ) . 'href="' . esc_url( admin_url( 'admin.php?page=' . $slug ) ) . '">' . esc_html( $label ) . '</a>'; } echo '</nav>';
+		if ( ! is_ssl() ) { echo '<p class="sa-feedback">Gunakan HTTPS untuk menyimpan pengaturan dan mengelola API key.</p>'; }
+		if ( isset( $_GET['saved'] ) ) { echo '<p class="sa-feedback" role="status">Bagian ini sudah disimpan.</p>'; }
+		if ( isset( $_GET['credential'] ) ) { echo '<p class="sa-feedback" role="status">Perubahan API key selesai. Status koneksi perlu ditinjau kembali.</p>'; }
+		if ( $page === 'sanro-ai' ) { self::dashboard( $s ); }
+		elseif ( $page === 'sanro-ai-providers' ) {
+			echo '<section class="sa-card"><h2>Pilihan AI</h2><p>Groq diprioritaskan dengan prinsip Free First. FAQ dan katalog tetap dapat digunakan tanpa AI. Menyimpan API key tidak mengaktifkan koneksi atau widget publik.</p>';
+			self::form( 'ai' ); self::select( $s, 'ai_provider', 'Provider utama', array( 'groq'=>'Groq — prioritas Free First', 'openrouter'=>'OpenRouter — hanya akses gratis terverifikasi' ) ); self::select( $s, 'ai_fallback', 'Provider cadangan', array( 'none'=>'Nonaktif (disarankan)', 'openrouter-free'=>'OpenRouter gratis terverifikasi' ) ); self::toggle( $s, 'provider_test', 'Izinkan tes koneksi oleh administrator (tetap dibatasi penggunaan)' ); self::endform( 'Simpan pilihan AI' ); echo '</section>'; self::provider( 'groq', $s ); self::provider( 'openrouter', $s );
+		} elseif ( $page === 'sanro-ai-settings' ) {
+			echo '<section class="sa-card"><h2>Identitas & tampilan asisten</h2><p>Visual Sandra tetap menjadi baseline yang disetujui. Perubahan hanya diterapkan jika Anda menyimpan bagian ini.</p>'; self::form( 'appearance' );
+			foreach ( array( 'name'=>'Nama asisten', 'greeting'=>'Salam pembuka' ) as $k=>$label ) { self::field( $s, $k, $label ); }
+			self::select( $s, 'language', 'Bahasa', array( 'id'=>'Indonesia', 'en'=>'English', 'auto'=>'Ikuti bahasa browser' ) ); self::select( $s, 'tone', 'Gaya bahasa', array( 'neutral'=>'Netral', 'friendly'=>'Ramah', 'formal'=>'Formal' ) );
+			echo '<details><summary>Detail tampilan tersimpan</summary>'; self::field( $s, 'color', 'Warna utama', 'color' ); self::select( $s, 'side', 'Posisi launcher', array( 'right'=>'Kanan', 'left'=>'Kiri' ) );
+			foreach ( array( 'avatar'=>'ID media logo yang disetujui', 'size'=>'Ukuran launcher (px)', 'radius'=>'Sudut launcher (px)', 'offset'=>'Jarak bawah desktop (px)', 'mobile_offset'=>'Jarak bawah mobile (px)', 'mobile_side_offset'=>'Jarak samping mobile (px)' ) as $k=>$label ) { self::field( $s, $k, $label, 'number' ); } echo '</details>'; self::endform( 'Simpan tampilan' ); echo '</section>';
+		} elseif ( $page === 'sanro-ai-knowledge' ) {
+			echo '<section class="sa-card"><h2>Pengetahuan toko</h2><p>Jawaban berasal dari FAQ dan halaman publik yang Anda pilih. Konten privat tidak dipakai.</p>'; self::form( 'knowledge' ); self::field( $s, 'faq', 'FAQ toko', 'textarea', 'Satu baris per FAQ: Pertanyaan | Jawaban. Isi yang sudah tersimpan tetap ditampilkan.' ); echo '<input type="hidden" name="settings[kb_pages]" value="">'; SANRO_AI_Settings::render_kb_pages( 'settings', $s ); self::toggle( $s, 'show_faq_buttons', 'Tampilkan pilihan FAQ pada widget' ); self::field( $s, 'refusal', 'Jawaban jika informasi belum tersedia', 'textarea' ); self::endform( 'Simpan pengetahuan' ); echo '</section><details class="sa-card"><summary>Kelola sumber lewat URL dan lihat cuplikan</summary>'; SANRO_AI_Dashboard::knowledge( true ); echo '</details>';
+		} elseif ( $page === 'sanro-ai-actions' ) {
+			echo '<section class="sa-card"><h2>Jalan pintas pelanggan</h2><p>Quick Actions membantu pelanggan memilih pertanyaan atau halaman toko.</p>'; self::form( 'actions' ); self::field( $s, 'quick_actions', 'Quick Actions (maksimal 8)', 'textarea', 'Satu baris: Label | question | pertanyaan. Untuk FAQ: Label | faq | pertanyaan FAQ persis. Untuk tautan: Label | link | URL website sendiri.' ); self::endform( 'Simpan Quick Actions' ); echo '</section>';
+		} elseif ( $page === 'sanro-ai-orders' ) {
+			echo '<section class="sa-card"><h2>Pesanan & verifikasi pelanggan</h2><p>Informasi pesanan hanya diberikan setelah kepemilikan terverifikasi. Administrator pada uji privat tidak melewati pemeriksaan ini.</p>'; self::form( 'orders' ); self::toggle( $s, 'guest_verification', 'Izinkan verifikasi tamu dengan OTP (memerlukan HTTPS)' ); self::toggle( $s, 'order_lookup', 'Izinkan cek pesanan setelah verifikasi pemilik' ); self::endform( 'Simpan layanan pesanan' ); echo '</section><section class="sa-card"><h2>Resi & tracking</h2><p>AgenWebsite: ' . ( ( defined( 'AW_SHIPPING_VERSION' ) && AW_SHIPPING_VERSION === '9.3.0' ) ? '9.3.0 terdeteksi; gunakan metadata native.' : '9.3.0 belum terverifikasi di runtime ini.' ) . '</p><p>Kurir mengikuti konfigurasi AgenWebsite existing. Resi dan tautan berasal dari metadata tersimpan setelah verifikasi pemilik. Tidak ada API tracking tambahan, polling atau webhook.</p>'; self::link( 'sanro-ai-advanced', 'Tinjau mapping lanjutan' ); echo '</section>';
+		} elseif ( $page === 'sanro-ai-whatsapp' ) {
+			echo '<section class="sa-card"><h2>Hubungkan layanan pelanggan</h2><p>WhatsApp menjadi jalur bantuan ketika informasi toko belum tersedia.</p>'; self::form( 'whatsapp' ); self::field( $s, 'phone', 'Nomor WhatsApp toko', 'tel', 'Contoh sintetis: 6281234567890. Nomor 08 akan dinormalisasi menjadi 62.' ); self::field( $s, 'wa_message', 'Pesan pembuka WhatsApp', 'textarea' ); self::endform( 'Simpan WhatsApp' ); echo '</section>';
+		} elseif ( $page === 'sanro-ai-review' ) {
+			echo '<section class="sa-card"><h2>Privasi percakapan</h2><p>Riwayat QA memerlukan gate dan persetujuan per pertanyaan. Retensi nol berarti tidak menyimpan riwayat.</p>'; self::form( 'review' ); self::field( $s, 'review_days', 'Masa simpan (0–90 hari)', 'number' ); self::endform( 'Simpan retensi' ); echo '</section><details class="sa-card"><summary>Lihat riwayat yang diizinkan</summary>'; SANRO_AI_Review::page( true ); echo '</details>';
+		} else { self::advanced( $s ); }
+		echo '<footer class="sa-footer">SANRO AI ' . esc_html( SANRO_AI_VERSION ) . ' · Pengaturan server-side existing tetap kompatibel.</footer></div>';
+	}
+	private static function advanced( array $s ): void {
+		echo '<section class="sa-card"><h2>Aktivasi publik & proteksi</h2><p>Pengaturan ini bersifat teknis. Aktivasi harus dilakukan secara sadar setelah tinjauan hasil uji. Panduan tidak pernah mengaktifkannya otomatis.</p>'; self::form( 'advanced' );
+		foreach ( array( 'enabled'=>'Aktifkan widget publik', 'ai_public_qa'=>'Izinkan gate inference publik (seluruh proteksi lain tetap wajib)', 'metrics_enabled'=>'Aktifkan metrik agregat', 'conversation_qa'=>'Izinkan gate riwayat QA (consent dan retensi tetap wajib)' ) as $k=>$label ) { self::toggle( $s, $k, $label ); }
+		self::field( $s, 'ai_daily', 'Batas request harian (maksimal 3)', 'number' ); self::field( $s, 'ai_monthly', 'Batas request bulanan (maksimal 30)', 'number' );
+		self::select( $s, 'visibility', 'Visibilitas widget', array( 'all'=>'Semua halaman yang aman', 'selected'=>'Hanya halaman terpilih' ) ); self::field( $s, 'visible_pages', 'ID halaman visibilitas (koma)' );
+		echo '<details><summary>Mapping resi khusus</summary><p>Kosongkan mapping untuk deteksi native AgenWebsite 9.3.0. Jangan menebak nama metadata.</p>'; self::toggle( $s, 'shipment_verified', 'Metadata tracking telah diverifikasi' ); foreach ( array( 'shipment_awb'=>'Metadata nomor resi', 'shipment_carrier'=>'Metadata kurir', 'shipment_url_key'=>'Metadata tautan tracking', 'shipment_url_host'=>'Host tautan tracking yang diizinkan' ) as $k=>$label ) { self::field( $s, $k, $label ); } echo '</details><details><summary>Adapter server-side & urutan QA</summary><p>Gemini dan OpenAI-compatible adalah adapter lanjutan dengan transport terinjeksi. Tidak tersedia tes koneksi HTTP mandiri dari panel ini. Credential existing tetap pada provider asalnya.</p>';
+		self::field( $s, 'gemini_model', 'Model Gemini legacy' ); self::field( $s, 'openai_model', 'Model OpenAI-compatible legacy' ); self::select( $s, 'qa_provider_order', 'Urutan QA legacy', array( 'openrouter'=>'OpenRouter', 'openrouter_gemini'=>'OpenRouter → Gemini terinjeksi', 'openrouter_openai'=>'OpenRouter → OpenAI terinjeksi', 'writer_free'=>'Writer gratis terverifikasi' ) ); echo '</details>'; self::endform( 'Simpan pengaturan lanjutan' ); echo '</section>';
+		echo '<section class="sa-card"><h2>Credential adapter lanjutan</h2><p>API key tetap terpisah menurut provider. Tes mandiri belum tersedia untuk adapter ini.</p>';
+		foreach ( array( 'gemini'=>'Gemini', 'openai'=>'OpenAI-compatible' ) as $provider=>$label ) {
+			echo '<details><summary>' . esc_html( $label ) . ' — ' . ( SANRO_AI_Credential_Vault::get( $provider ) !== '' ? 'API key tersedia' : 'Belum ada API key' ) . '</summary><form action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" method="post"><input type="hidden" name="action" value="sanro_ai_credential"><input type="hidden" name="provider" value="' . esc_attr( $provider ) . '">'; wp_nonce_field( 'sanro_ai_credential_' . $provider ); echo '<label class="sa-field">API key pengganti ' . esc_html( $label ) . '<input name="credential" type="password" value="" autocomplete="new-password" maxlength="512"></label><div class="sa-buttons"><button class="button" name="operation" value="save">Simpan ' . esc_html( $label ) . '</button><button class="button sa-danger" name="operation" value="delete">Hapus API key ' . esc_html( $label ) . '</button></div></form></details>';
+		} echo '</section><section class="sa-card"><h2>Alat pendukung</h2><div class="sa-buttons">'; self::link( 'sanro-ai-private-pilot', 'Uji privat tanpa AI' ); self::link( 'sanro-ai-analytics', 'Statistik agregat' ); echo '</div><p>Lisensi komersial ditunda untuk penggunaan pribadi.</p></section>';
+	}
+}

@@ -1,0 +1,96 @@
+{
+    "cycle": 108,
+    "phase": "restored",
+    "checks": [
+        {
+            "check": "external deny remains unchanged",
+            "pass": true
+        },
+        {
+            "check": "original QA package and schema restored",
+            "pass": true
+        },
+        {
+            "check": "settings / vault ciphertext / connection records restored exactly",
+            "pass": true
+        },
+        {
+            "check": "real budgets and circuits retained exactly",
+            "pass": true
+        },
+        {
+            "check": "cron HPOS and theme unchanged",
+            "pass": true
+        },
+        {
+            "check": "synthetic user removed",
+            "pass": true
+        },
+        {
+            "check": "synthetic user removed",
+            "pass": true
+        },
+        {
+            "check": "synthetic KB page removed",
+            "pass": true
+        },
+        {
+            "check": "synthetic KB page removed",
+            "pass": true
+        },
+        {
+            "check": "synthetic KB page removed",
+            "pass": true
+        },
+        {
+            "check": "synthetic KB page removed",
+            "pass": true
+        },
+        {
+            "check": "synthetic KB page removed",
+            "pass": true
+        },
+        {
+            "check": "synthetic KB page removed",
+            "pass": true
+        },
+        {
+            "check": "synthetic KB page removed",
+            "pass": true
+        },
+        {
+            "check": "synthetic KB page removed",
+            "pass": true
+        },
+        {
+            "check": "synthetic KB page removed",
+            "pass": true
+        },
+        {
+            "check": "synthetic KB page removed",
+            "pass": true
+        },
+        {
+            "check": "synthetic KB page removed",
+            "pass": true
+        },
+        {
+            "check": "synthetic KB page removed",
+            "pass": true
+        },
+        {
+            "check": "synthetic KB page removed",
+            "pass": true
+        },
+        {
+            "check": "synthetic KB page removed",
+            "pass": true
+        }
+    ],
+    "error": null,
+    "provider_requests": 0,
+    "usage": {
+        "day": 3,
+        "month": 3
+    }
+}

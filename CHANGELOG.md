@@ -1,5 +1,12 @@
 # Changelog
 
+## Personal Use RC3 — Cycle 108 / source 0.11.13-dev
+- Replace everyday administration with nine focused Indonesian pages, responsive navigation and actual-readiness five-stage setup guidance; keep commercial licensing hidden and deferred.
+- Give Groq and OpenRouter separate saved-key / connection status, provider-bound configuration and save, delete and Test Connection controls; provide actionable sanitized gate denials. Retain legacy provider credentials and advanced URLs without guessing key identity.
+- Merge allowlisted section fields into current settings under a short database lock; scope absent checkboxes, preserve unknown legacy values and retain unrelated settings, ciphertext, counters and circuits.
+- Add friendly FAQ / Quick Action row editors and titled Knowledge Base checkboxes as progressive enhancements over existing storage. Keep customer Sandra Visual Baseline V1 unchanged.
+- Package RC3 for Owner visual review only. No actual provider request, budget reset, merge or LIVE deployment.
+
 ## Personal Use RC2 — Cycle 106 / source 0.11.12-dev
 - Add standalone provider/model/key/fallback controls with Groq Free First, separately gated OpenRouter :free fallback, explicit privacy/no-cost checks and budget-bounded synthetic Test Connection; public inference remains OFF.
 - Store credentials as provider-bound AES-256-GCM in a separate non-autoload option; add masked status, replace/delete, tombstone compatibility for legacy server constants, capability and nonce checks.

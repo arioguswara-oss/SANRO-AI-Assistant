@@ -1,0 +1,27 @@
+{
+  "cycle": 108,
+  "phase": "before",
+  "checks": [
+    {
+      "check": "actual RC2 before captures desktop / 320 / 360 / 390",
+      "pass": true
+    }
+  ],
+  "captures": [
+    "before-settings-1440.jpg",
+    "before-settings-320.jpg",
+    "before-settings-360.jpg",
+    "before-settings-390.jpg"
+  ],
+  "errors": [],
+  "external_blocked": [
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com"
+  ],
+  "provider_requests": 0,
+  "scope": "Actual Chromium on loopback HTTPS WordPress admin; synthetic users, settings and keys only"
+}

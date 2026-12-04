@@ -28,6 +28,7 @@ jobs:
       - run: php tests/credential-vault-smoke.php
       - run: php tests/private-pilot-smoke.php
       - run: php tests/standalone-auth-smoke.php
+      - run: php tests/admin-provider-binding-smoke.php
       - run: php tests/groq-admin-test-smoke.php
       - run: php tests/session-origin-smoke.php
       - run: php tests/input-text-smoke.php

@@ -49,11 +49,11 @@ final class SANRO_AI_Review {
 		wp_safe_redirect( admin_url( 'admin.php?page=sanro-ai-review' ) );
 		exit;
 	}
-	public static function page(): void {
+	public static function page( bool $embedded = false ): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			wp_die( 'Forbidden' );
 		}
-		echo '<div class="wrap"><h1>Conversation Review — daftar evaluasi manual</h1><p>Catatan manual terpisah dari interaksi KB yang disetujui pelanggan. Catat hanya pertanyaan umum yang telah dihapus identitasnya. Tidak ada jawaban otomatis yang dimasukkan ke Knowledge Base. Hapus catatan setelah review. Retensi opsional diproses saat daftar dibuka, disimpan, dan WP-Cron harian.</p>';
+		echo '<div class="wrap"><' . ( $embedded ? 'h2' : 'h1' ) . '>Percakapan — daftar evaluasi manual</' . ( $embedded ? 'h2' : 'h1' ) . '><p>Catatan manual terpisah dari interaksi KB yang disetujui pelanggan. Catat hanya pertanyaan umum yang telah dihapus identitasnya. Tidak ada jawaban otomatis yang dimasukkan ke Knowledge Base. Hapus catatan setelah review. Retensi opsional diproses saat daftar dibuka, disimpan, dan WP-Cron harian.</p>';
 		if ( self::can_add() ) {
 			echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="sanro_ai_review">';
 			wp_nonce_field( 'sanro_ai_review' );

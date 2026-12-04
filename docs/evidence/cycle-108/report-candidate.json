@@ -1,0 +1,104 @@
+{
+    "cycle": 108,
+    "phase": "candidate",
+    "checks": [
+        {
+            "check": "external deny remains unchanged",
+            "pass": true
+        },
+        {
+            "check": "RC3 packaged candidate loaded",
+            "pass": true
+        },
+        {
+            "check": "upgrade retains complete Sandra settings byte-for-byte",
+            "pass": true
+        },
+        {
+            "check": "upgrade retains credential ciphertext byte-for-byte",
+            "pass": true
+        },
+        {
+            "check": "7 FAQ / 14 real public KB / 4 actions available",
+            "pass": true
+        },
+        {
+            "check": "section allowlist rejects unrelated fields and validates phone",
+            "pass": true
+        },
+        {
+            "check": "registered WordPress sanitizer preserves scoped merge and unknown legacy values",
+            "pass": true
+        },
+        {
+            "check": "stale appearance submission retains latest independently saved WhatsApp",
+            "pass": true
+        },
+        {
+            "check": "absent checkbox only affects submitted section",
+            "pass": true
+        },
+        {
+            "check": "malformed scalar input rejected",
+            "pass": true
+        },
+        {
+            "check": "stored credential is not a successful connection",
+            "pass": true
+        },
+        {
+            "check": "synthetic adapter refuses disabled test gate without transport",
+            "pass": true
+        },
+        {
+            "check": "Groq existing adapter accepts exactly one in-memory synthetic response with TLS and endpoint constraints",
+            "pass": true
+        },
+        {
+            "check": "explicit Groq test gives actionable outbound denial before rate/budget/transport",
+            "pass": true
+        },
+        {
+            "check": "OpenRouter explicitly tested independently of selected Groq",
+            "pass": true
+        },
+        {
+            "check": "privacy denial identifies missing confirmation",
+            "pass": true
+        },
+        {
+            "check": "no-cost denial identifies missing confirmation",
+            "pass": true
+        },
+        {
+            "check": "section save denies subscriber before state change",
+            "pass": true
+        },
+        {
+            "check": "section save denies nonce before state change",
+            "pass": true
+        },
+        {
+            "check": "section save denies http before state change",
+            "pass": true
+        },
+        {
+            "check": "provider-specific nonce cannot authorize another provider",
+            "pass": true
+        },
+        {
+            "check": "all real provider budgets and circuits unchanged by targeted runtime tests",
+            "pass": true
+        },
+        {
+            "check": "public inference remains OFF",
+            "pass": true
+        }
+    ],
+    "error": null,
+    "provider_requests": 0,
+    "usage": {
+        "day": 3,
+        "month": 3
+    }
+}

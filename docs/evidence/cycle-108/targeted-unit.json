@@ -1,0 +1,68 @@
+[
+  {
+    "test": "standalone-auth",
+    "exit": 0,
+    "passes": 6,
+    "error": null
+  },
+  {
+    "test": "credential-vault",
+    "exit": 0,
+    "passes": 9,
+    "error": null
+  },
+  {
+    "test": "private-pilot",
+    "exit": 0,
+    "passes": 5,
+    "error": null
+  },
+  {
+    "test": "groq-admin-test",
+    "exit": 0,
+    "passes": 5,
+    "error": null
+  },
+  {
+    "test": "provider-preview-config",
+    "exit": 0,
+    "passes": 2,
+    "error": null
+  },
+  {
+    "test": "admin-provider-binding",
+    "exit": 0,
+    "passes": 17,
+    "error": null
+  },
+  {
+    "test": "dashboard-readiness",
+    "exit": 0,
+    "passes": 6,
+    "error": null
+  },
+  {
+    "test": "admin-settings-sections",
+    "exit": 0,
+    "passes": 19,
+    "error": null
+  },
+  {
+    "test": "admin-assets",
+    "exit": 0,
+    "passes": 6,
+    "error": null
+  },
+  {
+    "test": "review-retention-gate",
+    "exit": 0,
+    "passes": 3,
+    "error": null
+  },
+  {
+    "test": "smoke",
+    "exit": 0,
+    "passes": 23,
+    "error": null
+  }
+]

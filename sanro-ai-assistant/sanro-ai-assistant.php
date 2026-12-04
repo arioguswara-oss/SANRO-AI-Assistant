@@ -2,13 +2,13 @@
 /**
  * Plugin Name: SANRO AI Assistant
  * Description: Native storefront assistant, deterministic actions and WhatsApp.
- * Version: 0.11.12-dev
+ * Version: 0.11.13-dev
  * Requires PHP: 8.0
  * Author: SANRO
  */
 defined( 'ABSPATH' ) || exit;
 define( 'SANRO_AI_FILE', __FILE__ );
-define( 'SANRO_AI_VERSION', '0.11.12-dev' );
+define( 'SANRO_AI_VERSION', '0.11.13-dev' );
 require_once __DIR__ . '/includes/settings.php';
 require_once __DIR__ . '/includes/credential-vault.php';
 require_once __DIR__ . '/includes/standalone.php';
@@ -56,7 +56,11 @@ add_action( SANRO_AI_Conversation::CRON, array( SANRO_AI_Conversation::class, 'c
 add_action( 'admin_post_sanro_ai_delete_conversation', array( SANRO_AI_Conversation::class, 'delete' ) );
 add_action( 'wp_ajax_sanro_ai_session', array( SANRO_AI_Customer_Session::class, 'nonce' ) );
 add_action( 'rest_api_init', array( SANRO_AI_Customer_Session::class, 'routes' ) );
-add_action( 'admin_menu', array( SANRO_AI_Dashboard::class, 'menu' ) );
+require_once __DIR__ . '/includes/admin-ui.php';
+add_action( 'admin_init', array( SANRO_AI_Admin_UI::class, 'privacy_headers' ) );
+add_action( 'admin_post_sanro_ai_section', array( SANRO_AI_Admin_UI::class, 'save' ) );
+add_action( 'admin_enqueue_scripts', array( SANRO_AI_Admin_UI::class, 'assets' ) );
+add_action( 'admin_menu', array( SANRO_AI_Admin_UI::class, 'menu' ) );
 add_action( 'admin_enqueue_scripts', array( SANRO_AI_Settings::class, 'admin_assets' ) );
 add_action( 'admin_post_sanro_ai_import_urls', array( SANRO_AI_Dashboard::class, 'import_urls' ) );
 add_action( 'admin_init', array( SANRO_AI_Settings::class, 'register' ) );

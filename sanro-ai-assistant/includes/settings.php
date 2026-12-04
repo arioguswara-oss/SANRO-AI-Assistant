@@ -3,6 +3,12 @@ defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/icons.php';
 final class SANRO_AI_Settings {
 	const OPTION = 'sanro_ai_settings_v1';
+	private static $section_update = false;
+	public static function sanitize_option( $input ): array { return self::$section_update ? $input : self::clean( $input ); }
+	public static function persist_section( array $merged ): void {
+		self::$section_update = true;
+		try { update_option( self::OPTION, $merged ); } finally { self::$section_update = false; }
+	}
 	public static function defaults(): array {
 		return array(
 			'enabled'            => false,
@@ -131,7 +137,7 @@ final class SANRO_AI_Settings {
 			self::OPTION,
 			array(
 				'type'              => 'array',
-				'sanitize_callback' => array( self::class, 'clean' ),
+				'sanitize_callback' => array( self::class, 'sanitize_option' ),
 				'default'           => self::defaults(),
 			)
 		); }
