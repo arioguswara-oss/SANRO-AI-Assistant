@@ -1,5 +1,6 @@
 <?php
 defined( 'ABSPATH' ) || exit;
+require_once __DIR__ . '/agenwebsite-tracking.php';
 final class SANRO_AI_Feature_QA {
 	public static function enabled( string $constant ): bool {
 		return defined( $constant ) && constant( $constant ) === true;
@@ -42,6 +43,9 @@ final class SANRO_AI_Feature_QA {
 		$c = self::meta_key( $s['shipment_carrier'] ?? null, 'carrier' );
 		if ( $a === '' || $c === '' || $a === $c ) {
 			return null;
+		}
+		if ( $a === SANRO_AI_AgenWebsite_Tracking::AWB && $c === SANRO_AI_AgenWebsite_Tracking::CARRIER ) {
+			return SANRO_AI_AgenWebsite_Tracking::read( $order, $s );
 		}
 		$awb     = $order->get_meta( $a, true );
 		$carrier = $order->get_meta( $c, true );
