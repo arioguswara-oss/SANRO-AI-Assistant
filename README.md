@@ -308,3 +308,6 @@ Development QA build **V0.10.56-dev** also treats case and repeated whitespace v
 
 ## Current checkpoint — native cycle 82
 Development QA build **V0.10.57-dev** previews the provider QA route and readiness without sending requests or reserving budget. Weighted implementation completion is **83.30%** (83% rounded); public inference remains OFF and runtime acceptance remains **BLOCKED**. See [Cycle 82 checkpoint](docs/checkpoints/native-cycle-82.md).
+
+## Cycle 87 — Writer Free First candidate integration
+Groq and Cloudflare synthetic admin QA source added; public inference and real provider transport remain OFF. [Checkpoint](docs/checkpoints/native-cycle-87.md). Last packaged artifact remains Cycle 86 V0.11.1-dev until full integration verification/build.

@@ -39,7 +39,7 @@ final class SANRO_AI_Actions {
         return self::reserve_rate($key,$expires,$max);
     }
     static function diagnostic(string $event): void {
-        if (!in_array($event,['provider_ok','provider_denied','provider_failed','provider_rate','provider_circuit','gemini_ok','gemini_failed','openai_ok'],true)) return;
+        if (!in_array($event,['provider_ok','provider_denied','provider_failed','provider_rate','provider_circuit','gemini_ok','gemini_failed','openai_ok','groq_ok','cloudflare_ok'],true)) return;
         $items=(array)get_option('sanro_ai_diag',[]);
         $items=array_values(array_filter($items,static fn($e)=>is_array($e)&&isset($e['time'])&&$e['time']>=time()-86400));
         $items[]=['time'=>time(),'event'=>$event];

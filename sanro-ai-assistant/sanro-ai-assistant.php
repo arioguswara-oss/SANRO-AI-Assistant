@@ -31,6 +31,7 @@ require_once __DIR__.'/includes/feature-qa.php';
 require_once __DIR__.'/includes/experience.php';
 require_once __DIR__.'/includes/conversation.php';
 require_once __DIR__.'/includes/customer-session.php';
+require_once __DIR__.'/includes/writer-providers.php';
 require_once __DIR__.'/includes/provider-plan.php';
 require_once __DIR__.'/includes/schema.php';
 require_once __DIR__.'/includes/tracking-link.php';

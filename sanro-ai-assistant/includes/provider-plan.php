@@ -20,6 +20,7 @@ final class SANRO_AI_Provider_Plan {
     }
     /** Admin-only read-only preview; never reserves budget or performs a provider request. */
     static function preview(array $s,string $openrouter_key): array {
+        if (($s['qa_provider_order']??'')==='writer_free') return class_exists('SANRO_AI_Writer_Providers')?SANRO_AI_Writer_Providers::preview($s):[];
         if (empty($s['provider_test'])) return [];
         $gemini_allowed=defined('SANRO_AI_CROSS_PROVIDER_QA')&&SANRO_AI_CROSS_PROVIDER_QA===true
             &&defined('SANRO_AI_GEMINI_KEY')&&SANRO_AI_Gemini::test_ready($s,(string)SANRO_AI_GEMINI_KEY);
@@ -36,6 +37,7 @@ final class SANRO_AI_Provider_Plan {
         return $steps;
     }
     static function run(array $s,string $key): string {
+        if (($s['qa_provider_order']??'')==='writer_free') return class_exists('SANRO_AI_Writer_Providers')?SANRO_AI_Writer_Providers::run($s):'provider_denied';
         if (empty($s['provider_test'])) return 'provider_denied';
         $g=defined('SANRO_AI_CROSS_PROVIDER_QA')&&SANRO_AI_CROSS_PROVIDER_QA===true&&defined('SANRO_AI_GEMINI_KEY')&&SANRO_AI_Gemini::test_ready($s,(string)SANRO_AI_GEMINI_KEY);
         $gkey=$g?(string)SANRO_AI_GEMINI_KEY:'';
