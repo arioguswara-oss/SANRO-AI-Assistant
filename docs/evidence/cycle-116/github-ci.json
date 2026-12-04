@@ -1,0 +1,19 @@
+{
+  "cycle": 116,
+  "commit": "77beb1cb5f338b3b134c3b3cb56e55fefe6259dd",
+  "run_id": 47417731897,
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "id": 145337811294,
+      "name": "smoke",
+      "status": "completed",
+      "conclusion": "failure",
+      "runner_id": 0,
+      "runner_name": "",
+      "steps": [],
+      "html_url": "https://github.com/arioguswara-oss/SANRO-AI-Assistant/actions/runs/47417731897/job/145337811294"
+    }
+  ],
+  "interpretation": "No runner allocated (runner_id 0) and no test steps executed; exact service/account cause unverified. No hosted CI PASS or blind retry. Targeted local/runtime/browser acceptance PASS."
+}

@@ -1,0 +1,342 @@
+{
+  "cycle": 116,
+  "baseline": "484522eb6c1eeb4315cb9b2715e963f2383b9fde",
+  "implementation_commit": "77beb1cb5f338b3b134c3b3cb56e55fefe6259dd",
+  "branch": "develop",
+  "expected_parent_lease_verified": true,
+  "uploaded_git_blobs_verified": 55,
+  "remote_tree_paths_verified": 97,
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha": "adaf09f6de9430ebecdd32238115c11fc5e40f02",
+      "sha256": "41aa913e670e1407849318fe7d31a6dcffb73c0ccc7703935793683210b0bc15",
+      "size": 29136
+    },
+    {
+      "path": "README.md",
+      "sha": "fe3da096586e3b790e767ad8502c30c5a259498c",
+      "sha256": "a6d0ec1a048c31a0f6f0e9b0ea68dfc41d270c2c6f37209a3f28ab0e09906a49",
+      "size": 36090
+    },
+    {
+      "path": "dist/SHA256SUMS",
+      "sha": "a96886a13cbc996acb5a32ff638da091646dee25",
+      "sha256": "29a1ab39d003e5bdb1b2564e6bdcd483db4c461ca0b5c7a51ef210c2747c4435",
+      "size": 9607
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.11.17-dev-personal-use-rc7.zip",
+      "sha": "e14bb3eae64009caec3a4f88026a654acdcd8c14",
+      "sha256": "eca4492c9c2ab04576d5813eea449dc794bde78bd7f534cf1801f7536a7c5893",
+      "size": 115694
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.11.17-dev-qa.zip",
+      "sha": "e14bb3eae64009caec3a4f88026a654acdcd8c14",
+      "sha256": "eca4492c9c2ab04576d5813eea449dc794bde78bd7f534cf1801f7536a7c5893",
+      "size": 115694
+    },
+    {
+      "path": "docs/checkpoints/native-cycle-116.md",
+      "sha": "1324f4690724dc565b3a72a27adbbdb64d2bd2e7",
+      "sha256": "7afd921a1ddbebee6e999d05638626d84a94dda78d557f01396bb1ed7b060b65",
+      "size": 6126
+    },
+    {
+      "path": "docs/configuration-sizing.md",
+      "sha": "1287258fab7615db6bba8b4b8927954f56a57c4c",
+      "sha256": "f4f73201732c1da8ce977548ff68911ce9a3bcb30560306b98df68769f4c4f9a",
+      "size": 3965
+    },
+    {
+      "path": "docs/evidence/cycle-116/README.md",
+      "sha": "ab4f66b1bb0ff6a6ac5e708c69e9f50f4001ac16",
+      "sha256": "cf25511bf0b8e7a7ab22b3698a9a09a32aaaa52af290c8f4a27ef48da1aa69d3",
+      "size": 4113
+    },
+    {
+      "path": "docs/evidence/cycle-116/browser-reuse-provenance.json",
+      "sha": "28bd2030ad8429d265bc283e4f3a41a23523db8a",
+      "sha256": "746e04ac7f8449a921f4f2ae285c5583a22eeb4da4c93fed9e62948254a8dc81",
+      "size": 2840
+    },
+    {
+      "path": "docs/evidence/cycle-116/browser-scope.json",
+      "sha": "3bd6abe4af9ffa3ba39162acafc1f1dead19513e",
+      "sha256": "1e9ed4495392ea9c806b79151bc5b05f3eed907bd938a29b6c222e38a9f6d0e0",
+      "size": 1437
+    },
+    {
+      "path": "docs/evidence/cycle-116/browser.json",
+      "sha": "16478427f17cca55984136a7da9c4bf933100160",
+      "sha256": "757ca05226d15d723e0ab5167b7fbfe6405a4fca045f88ab56edf22625208cf8",
+      "size": 13048
+    },
+    {
+      "path": "docs/evidence/cycle-116/buyer-rc7-sizing-1440.jpg",
+      "sha": "892626cfb55ee7d82ad0d26e8d6980827f29bff7",
+      "sha256": "f8141c0f5fb68156e420675ead7f439812ef5584ff3995cf3b8e5afb681ba790",
+      "size": 87209
+    },
+    {
+      "path": "docs/evidence/cycle-116/buyer-rc7-sizing-320.jpg",
+      "sha": "ba68c1ec013d14daa1865611b79227834123c1bc",
+      "sha256": "a7838d2faf01f55f3f745f7f9840071e8d9e18b9757bb478d471b20e024f0c4f",
+      "size": 46813
+    },
+    {
+      "path": "docs/evidence/cycle-116/buyer-rc7-sizing-360.jpg",
+      "sha": "3e675a35082ff3f606053dd97508603ead0366bc",
+      "sha256": "0f0b84cab288d3718736a6cea16c9b9ae5aa85f7898952dda3b06a034036157a",
+      "size": 49426
+    },
+    {
+      "path": "docs/evidence/cycle-116/buyer-rc7-sizing-390.jpg",
+      "sha": "5e861889f01b8a3b0e4e757154d930de90d92895",
+      "sha256": "d370f128eb9d266e180b3924dd166d4552f6ab751ebed78896e0a1eb8a0b5d2a",
+      "size": 50598
+    },
+    {
+      "path": "docs/evidence/cycle-116/cleanup-independent.json",
+      "sha": "daab1f1e84f070343b7b7b33a0bc46c22706ec76",
+      "sha256": "0f701ae291cc7ee51e5b030466aed4a41462013148eee2450279b08441f53aae",
+      "size": 251
+    },
+    {
+      "path": "docs/evidence/cycle-116/lint-preservation.json",
+      "sha": "86f94454d3a861e8a64e52cdf4eacc08df3b9816",
+      "sha256": "92304313b11886a3db29ddb7e168a1b9164df45e1ac5888638cdcac6468e2060",
+      "size": 3746
+    },
+    {
+      "path": "docs/evidence/cycle-116/official-source-validation.json",
+      "sha": "ebf41f566d76fb24992d5c9aca14e16cdde174de",
+      "sha256": "148631f037d388feae5bc7d438d388e4e272b5badf51e96c2ccfdf1493f751f8",
+      "size": 141
+    },
+    {
+      "path": "docs/evidence/cycle-116/official-source.json",
+      "sha": "42901625c726d5f06f584250bc401408458b2494",
+      "sha256": "8954c24844c86b4069198dfa646cdb4498b145e23b2126c744b659d9674fd628",
+      "size": 4475
+    },
+    {
+      "path": "docs/evidence/cycle-116/orchestrator.json",
+      "sha": "033a286fb8c1c9c9d76d07cca24d94bfaf60aa88",
+      "sha256": "9cd40393add30ae0cbfee054abb6cacd09a68939cb2249c0d41dd2f520039724",
+      "size": 943
+    },
+    {
+      "path": "docs/evidence/cycle-116/release-validation.json",
+      "sha": "00db628ce426063d0db33106498168cf7624e1ac",
+      "sha256": "c8d04cead1d6bfab41cdde4438b957675656fcca58877970af80c5befa1a168d",
+      "size": 1570
+    },
+    {
+      "path": "docs/evidence/cycle-116/report-after-browser.json",
+      "sha": "f3df7550d94811942c7910ebe2af08550e731023",
+      "sha256": "cf97e8c47d49f1af3d1ef27e51d62d6ec51e1712da36b05c824aa4618be2d294",
+      "size": 657
+    },
+    {
+      "path": "docs/evidence/cycle-116/report-baseline.json",
+      "sha": "f761438cb1a5cf195f1bb9454cbfa7c42e713f72",
+      "sha256": "bce2d35ecf50fdf92e1052170794e40dd1542c3075d49f54c793ad5890ac8ec7",
+      "size": 283
+    },
+    {
+      "path": "docs/evidence/cycle-116/report-candidate.json",
+      "sha": "de4c413b81919dd4390b1c435c986507aec6cddc",
+      "sha256": "660a52d03239726121e20455fc2cfa031422dee05f63f0e009a0cfa97f9b8b0a",
+      "size": 3610
+    },
+    {
+      "path": "docs/evidence/cycle-116/report-cleanup.json",
+      "sha": "da9b48557b706d17b93215e98f29e31a1910e853",
+      "sha256": "ee574d9ae1ccf3fa5e12d26db00c0a816ce6fb9f217c6fc9ebfe33ac430b0e33",
+      "size": 518
+    },
+    {
+      "path": "docs/evidence/cycle-116/report-fixtures.json",
+      "sha": "4183e8c16ffb2e89fe680098f6dc51fb848d9082",
+      "sha256": "3aef302027890c6ebd6890d6b4be54d9df517a6a10ab882b91ff8b09b3fcf5e7",
+      "size": 708
+    },
+    {
+      "path": "docs/evidence/cycle-116/report-restored.json",
+      "sha": "287c1efd6dabc49ad3220aba883d9d152e853b47",
+      "sha256": "a9da6f77773d704394ad2876ce7d2b43c702e7f2ff6d17e2ab013d8ccafb64d8",
+      "size": 911
+    },
+    {
+      "path": "docs/evidence/cycle-116/report-rollback.json",
+      "sha": "5ba2620f08f07aaf3282b94a05e234de7f8d2a42",
+      "sha256": "34e862e116dac8aa5b20259a48bd65174a730efde95437f4a9a403fbbeb99cec",
+      "size": 496
+    },
+    {
+      "path": "docs/evidence/cycle-116/source-selection-proof.json",
+      "sha": "bf9aa2d42bd09064c6e6fdd1465ec275e0f6d651",
+      "sha256": "9c3b28c6c283b0d5763fa34d0495b96436e5813928a09c9e3d09e208f5122b2e",
+      "size": 689
+    },
+    {
+      "path": "docs/evidence/cycle-116/sync.json",
+      "sha": "2b62d3d0162e4c1c1c7433b3a84cc0cf58615b0d",
+      "sha256": "f7ffe9b1e3fb24c0bcb0fc899cf8149b2a0253be476d55393c29cc77c1fb362b",
+      "size": 233
+    },
+    {
+      "path": "docs/evidence/cycle-116/targeted-tests.json",
+      "sha": "4a5b3a2c9e4ff83cb5cafc8ae8b57b2858883e01",
+      "sha256": "e98b8241073dc4655b44ac0bd4055376b2fc0e5b3077b5db29e85ad65b875d9a",
+      "size": 1116
+    },
+    {
+      "path": "docs/evidence/cycle-116/transport.json",
+      "sha": "8575409647616534e3a03a74e39afdba453f7c67",
+      "sha256": "9f37235afe7cdcaacfdf2e728c0a62901ceeeec30fae4f78830dc3439776401e",
+      "size": 314
+    },
+    {
+      "path": "docs/feature-matrix-v1.md",
+      "sha": "30f6aafcfad997556d4c02277a3f0346bcc68c8e",
+      "sha256": "536c0146cd42143e9e54090372ad395311af03925c29c7e36c8e90abb55dd068",
+      "size": 31894
+    },
+    {
+      "path": "docs/releases/personal-use-rc7-rollback.md",
+      "sha": "1a5b5c907356d2b8f54cdda43b007d3dcb54fde1",
+      "sha256": "221a4342f926a929e93a592deb84e424b98e14d3b2297a5a38dfe1caedc0559e",
+      "size": 1831
+    },
+    {
+      "path": "docs/releases/personal-use-rc7.md",
+      "sha": "03eb753eddb766db7a9205672d72529c8c83aa33",
+      "sha256": "33357da0b2eeadd64b64b2d013ba39a4701ed5231bcabbdab05a98b7f0d35737",
+      "size": 3247
+    },
+    {
+      "path": "sanro-ai-assistant/assets/widget.css",
+      "sha": "877c2d7428731b5a08f59b3fa8dc84c5ece8dced",
+      "sha256": "9fd6d101aed0d8b64f5a0747286641e9be59463d1b3da20bf5e85b4e2d6686a1",
+      "size": 6033
+    },
+    {
+      "path": "sanro-ai-assistant/assets/widget.js",
+      "sha": "51cbaa9afc0efab1a30b86fff9fc4a18f1297311",
+      "sha256": "f88d55e390807ca0b7f2960a76ff34a166c54eeef48fc2e3dcf4dd0f12ce9155",
+      "size": 23497
+    },
+    {
+      "path": "sanro-ai-assistant/includes/admin-ui.php",
+      "sha": "9dc291f351dab68adf621388ba1c606331cf6202",
+      "sha256": "20f116a0fd226a649497deb3f7e51e4a2fb1d543e3b6a0f61c208203d0d8966e",
+      "size": 31141
+    },
+    {
+      "path": "sanro-ai-assistant/includes/chat.php",
+      "sha": "0f5ee0ba220e2216242af9413c7e2d81d115a316",
+      "sha256": "2029c42fed9b3db049f27003ff629202f462cb64f992fdf82b1a3b09c3d8d085",
+      "size": 10977
+    },
+    {
+      "path": "sanro-ai-assistant/includes/knowledge.php",
+      "sha": "25daee9ccbb8c002cfa679eab989fe48e0bebbbb",
+      "sha256": "6b1e8732a6ba284ef070a3ffb2ce927293fe87d09c5e87485d03186420b8347a",
+      "size": 6794
+    },
+    {
+      "path": "sanro-ai-assistant/includes/settings.php",
+      "sha": "cf4cacae2a7d22de7d0ebe4b2c704b9e478c0934",
+      "sha256": "e01e88efe19118bec6973486b53a28b3996ce3604244c7a809cbcddca4d8658c",
+      "size": 30058
+    },
+    {
+      "path": "sanro-ai-assistant/includes/sizing.php",
+      "sha": "3fb5a3d8e33e3133b07c955bd040fceb97ecd5a2",
+      "sha256": "6ce41906996a37e6d43a3e286c0fe7e8cd63939c5692cebc7123e4dbd7ac9850",
+      "size": 18960
+    },
+    {
+      "path": "sanro-ai-assistant/includes/widget.php",
+      "sha": "4f542f886786dd5f93c097fca3584f118569c611",
+      "sha256": "90d8acd5688f69ef99959b3630c68c2508426284ce163959ae023575e94f31a8",
+      "size": 7398
+    },
+    {
+      "path": "sanro-ai-assistant/sanro-ai-assistant.php",
+      "sha": "4cb6d68a9573449eecd935b9aa4d43abab6b60b3",
+      "sha256": "1b85ab1c90df34252f1b0e75d41fa0a5837e7f6d0848e3d288d221e184753a2d",
+      "size": 5126
+    },
+    {
+      "path": "scripts/qa-cycle-116-browser.cjs",
+      "sha": "814af0bd93536e4dd56d337598458d5567b1da14",
+      "sha256": "8323e655dfa5960153d006086ef836385285be3e4403c12fae79ea00c012253d",
+      "size": 11754
+    },
+    {
+      "path": "scripts/qa-cycle-116-guard.php",
+      "sha": "1f6517f6075453ac6f3fa4039968ed8f1ceeee5b",
+      "sha256": "b5cb248eb77c637be8b4bdc60adbb67c74edb69ead2cc804464fc16e658ff3e1",
+      "size": 2656
+    },
+    {
+      "path": "scripts/qa-cycle-116-router.php",
+      "sha": "5baf2b63e1ce1e3e9328ae57671c1ab0f47e4a53",
+      "sha256": "50af57fe5e7cead0366b38b03991b96783379e350c2314942ea9c6fb99addfcf",
+      "size": 1065
+    },
+    {
+      "path": "scripts/qa-cycle-116-runtime.php",
+      "sha": "3c68b9a10fc91dd30807b7654911aa12203e83a4",
+      "sha256": "113b9ffa5bcc19bc9ec51eecd10b939bab26303485b99268227505959725797f",
+      "size": 11460
+    },
+    {
+      "path": "scripts/qa-cycle-116.py",
+      "sha": "9340e36867a60910fb998a4ed49ed26147144b0f",
+      "sha256": "49075d9883af8e751e553585e177746f21d1e2bfd3a39aecf1531456459302a8",
+      "size": 9932
+    },
+    {
+      "path": "tests/customer-intelligence-smoke.php",
+      "sha": "ac6d71a40a35f035269e63cf72dc4dc8eff91d50",
+      "sha256": "aab340dfca3321246fc03533944710a3b44d2b942fedbbb71f1117ba387946e7",
+      "size": 2898
+    },
+    {
+      "path": "tests/fixtures/sizing-reviewed.json",
+      "sha": "ffee1a2123131d4cf6ba5c517703098af35b9517",
+      "sha256": "f2bdfe78bc5f54180969f6ea7c38b834940acbb46c0a7e603c3dd9f1632574a2",
+      "size": 4828
+    },
+    {
+      "path": "tests/fixtures/sizing-source.html",
+      "sha": "8443e476df317a21d3118e2a35c29822cd2bb422",
+      "sha256": "6a54f63eb43654ddde8ec1227f9904d0d5d686702d55e339ca31dfd84e9330c9",
+      "size": 3351
+    },
+    {
+      "path": "tests/private-chat-smoke.php",
+      "sha": "9fff2843fa365b4dd0a647e850d315198fc6c57d",
+      "sha256": "f9a51869e34d4a27f7f3e8ef899e5c73bc2cf8b294a5e798492bfc3ef0397f46",
+      "size": 12077
+    },
+    {
+      "path": "tests/sizing-smoke.php",
+      "sha": "f64c58c5c0aa95280f1716dfd96a6dcd79008057",
+      "sha256": "091e36add3899ae2572d233f3e861ea3e0547a1f8b558ec7184f71114852cf2d",
+      "size": 5861
+    },
+    {
+      "path": "tests/widget-faq-smoke.cjs",
+      "sha": "afc4b198c07c732cb078fbc1a055d54a52b45aa0",
+      "sha256": "e6c381ac1fd86ff88e839bfd4e5c76a274a633fcd4d134abd74295fa00e22a71",
+      "size": 9202
+    }
+  ],
+  "sha256": "eca4492c9c2ab04576d5813eea449dc794bde78bd7f534cf1801f7536a7c5893"
+}
