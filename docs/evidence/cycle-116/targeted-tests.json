@@ -1,0 +1,68 @@
+[
+  {
+    "test": "sizing",
+    "exit": 0,
+    "assertions": 42,
+    "error": null
+  },
+  {
+    "test": "customer-intelligence",
+    "exit": 0,
+    "assertions": 61,
+    "error": null
+  },
+  {
+    "test": "private-chat",
+    "exit": 0,
+    "assertions": 48,
+    "error": null
+  },
+  {
+    "test": "groq-public",
+    "exit": 0,
+    "assertions": 66,
+    "error": null
+  },
+  {
+    "test": "admin-settings-sections",
+    "exit": 0,
+    "assertions": 19,
+    "error": null
+  },
+  {
+    "test": "widget-visibility",
+    "exit": 0,
+    "assertions": 10,
+    "error": null
+  },
+  {
+    "test": "session-origin",
+    "exit": 0,
+    "assertions": 21,
+    "error": null
+  },
+  {
+    "test": "input-text",
+    "exit": 0,
+    "assertions": 61,
+    "error": null
+  },
+  {
+    "test": "credential-vault",
+    "exit": 0,
+    "assertions": 9,
+    "error": null
+  },
+  {
+    "test": "admin-provider-binding",
+    "exit": 0,
+    "assertions": 17,
+    "error": null
+  },
+  {
+    "test": "widget-faq",
+    "exit": 0,
+    "output": "PASS local FAQ, session history, unchanged WhatsApp link and review fallback",
+    "error": null
+  }
+]

@@ -1,0 +1,135 @@
+[
+  {
+    "check": "syntax sanro-ai-assistant/assets/widget.js",
+    "pass": true
+  },
+  {
+    "check": "syntax sanro-ai-assistant/includes/admin-ui.php",
+    "pass": true
+  },
+  {
+    "check": "syntax sanro-ai-assistant/includes/chat.php",
+    "pass": true
+  },
+  {
+    "check": "syntax sanro-ai-assistant/includes/knowledge.php",
+    "pass": true
+  },
+  {
+    "check": "syntax sanro-ai-assistant/includes/settings.php",
+    "pass": true
+  },
+  {
+    "check": "syntax sanro-ai-assistant/includes/widget.php",
+    "pass": true
+  },
+  {
+    "check": "syntax sanro-ai-assistant/sanro-ai-assistant.php",
+    "pass": true
+  },
+  {
+    "check": "syntax tests/private-chat-smoke.php",
+    "pass": true
+  },
+  {
+    "check": "syntax tests/widget-faq-smoke.cjs",
+    "pass": true
+  },
+  {
+    "check": "syntax sanro-ai-assistant/includes/sizing.php",
+    "pass": true
+  },
+  {
+    "check": "syntax tests/sizing-smoke.php",
+    "pass": true
+  },
+  {
+    "check": "syntax tests/customer-intelligence-smoke.php",
+    "pass": true
+  },
+  {
+    "check": "syntax scripts/qa-cycle-116-runtime.php",
+    "pass": true
+  },
+  {
+    "check": "syntax scripts/qa-cycle-116-router.php",
+    "pass": true
+  },
+  {
+    "check": "syntax scripts/qa-cycle-116-guard.php",
+    "pass": true
+  },
+  {
+    "check": "syntax scripts/qa-cycle-116-browser.cjs",
+    "pass": true
+  },
+  {
+    "check": "Python orchestrator syntax",
+    "pass": true
+  },
+  {
+    "check": "all original locked CSS rules retained byte-for-byte; bubble rules appended only",
+    "pass": true,
+    "original_sha256": "e5e13f0e44d28d55aa86c82791550cb58575bf38c0ce96940088ce98c72f50c2"
+  },
+  {
+    "check": "customer.php security/backend unchanged from RC6",
+    "pass": true,
+    "sha256": "700717d3866c71e3d66c0e623196a36ea8c9cb81147c37f75db44ff56cc4a489"
+  },
+  {
+    "check": "customer-session.php security/backend unchanged from RC6",
+    "pass": true,
+    "sha256": "1f8e250a082ce1c065f009cd4eb291fe8c974bb0cf2d0acdcd702fe39cce2c9c"
+  },
+  {
+    "check": "usage.php security/backend unchanged from RC6",
+    "pass": true,
+    "sha256": "17a90d4a504776d64e353344f39c71704d3cdc66a31e0e3d176b577d7e3b13f7"
+  },
+  {
+    "check": "credential-vault.php security/backend unchanged from RC6",
+    "pass": true,
+    "sha256": "28ed8c3dabd27d15a2e4ae0104b3543ba6f9e255a08eba94be70fd31468f0ef7"
+  },
+  {
+    "check": "actions.php security/backend unchanged from RC6",
+    "pass": true,
+    "sha256": "58ccc08729d36f8e62ef5e9a242c8a42b8823a26f0c475d3880024d13a5dc59d"
+  },
+  {
+    "check": "router.php security/backend unchanged from RC6",
+    "pass": true,
+    "sha256": "422c512d70f22d82eea4a566731d6599988b121833ffc5632da9539468dd75bf"
+  },
+  {
+    "check": "groq-knowledge.php security/backend unchanged from RC6",
+    "pass": true,
+    "sha256": "35976a0922b217ccf3417e22d69ea2b77fac57110abc13d188a5e67e08dca0b1"
+  },
+  {
+    "check": "providers.php security/backend unchanged from RC6",
+    "pass": true,
+    "sha256": "2ee53743f8d726d0404c14910f7397ca223c7e36f41b7603f4bf74eec845b245"
+  },
+  {
+    "check": "agenwebsite-tracking.php security/backend unchanged from RC6",
+    "pass": true,
+    "sha256": "d7debbfdfa88e2a8c88cb590d5009a690933c3e1fc0270c5d4065e51571a2f5d"
+  },
+  {
+    "check": "tracking-engine.php security/backend unchanged from RC6",
+    "pass": true,
+    "sha256": "b09d036b8dfffce0455dd7359f85bbb87597507235e411d49b4e2d154fb62a19"
+  },
+  {
+    "check": "icons.php security/backend unchanged from RC6",
+    "pass": true,
+    "sha256": "8585f9414440ca53d69cb3093fb0860eb659d75b4975469c26271676da272155"
+  },
+  {
+    "check": "private-chat.php security/backend unchanged from RC6",
+    "pass": true,
+    "sha256": "5e7a58f18fb0d47f5505a0be8b79f71d620c9ea7eb2c3612edbf3a1a40082919"
+  }
+]

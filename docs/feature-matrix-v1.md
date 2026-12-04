@@ -1,5 +1,9 @@
 # SANRO AI Assistant V1 feature matrix
 
+Current Cycle116: **Personal Use RC7 READY** (0.11.17-dev) for Owner buyer review after separately authorized upgrade. Two-way bubbles/typing, official source sizing and bounded native-first context; WooCommerce facts/ownership/privacy/budget/circuit preserved.10 PHP programs/354 assertions +1 Node,30 lint/identity,51 actual QA runtime+5 orchestration+1 independent cleanup,129 main+11 final scoped Chromium checks and4 actual screenshots PASS. Source-only provenance and reuse explicit. Original quota3/3 and circuits unchanged; LIVE remains RC6. [Release](releases/personal-use-rc7.md),[evidence](evidence/cycle-116/README.md),[checkpoint](checkpoints/native-cycle-116.md). Historical89.15% commercial estimate unchanged; license DEFERRED.
+
+The following Cycle114 and earlier entries are historical snapshots.
+
 Current Cycle114: **Personal Use RC6 READY** (0.11.16-dev), standard administrator-configured WhatsApp message only, optional buyer FAQ-summary checkbox removed. Exact Owner source finalized without additional plugin edits;47/50 plugin files unchanged from RC5. Targeted lint/FAQ/visibility,62 Chromium desktop/mobile checks,26 runtime+5 orchestration+1 independent cleanup PASS. AI/security/customer verification acceptance reused from Cycle112. Original quota3/3 and circuits unchanged; LIVE remains RC5. [Release](releases/personal-use-rc6.md),[evidence](evidence/cycle-114/README.md),[checkpoint](checkpoints/native-cycle-114.md). Historical89.15% commercial estimate unchanged; license DEFERRED.
 
 The following Cycle112 and earlier status entries are historical snapshots.

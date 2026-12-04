@@ -69,7 +69,7 @@ final class SANRO_AI_Knowledge {
 		if ( ! is_string( $q ) ) {
 			return new WP_Error( 'sanro_invalid', 'Permintaan tidak valid.', array( 'status' => 400 ) );
 		}
-		$result = self::answer( $q );
+		$result = self::answer( $q, false, $body['context'] ?? array() );
 		if ( ( $body['review_consent'] ?? false ) === true ) {
 			$result['review_saved'] = SANRO_AI_Conversation::record( $q, $result, true );
 		}
@@ -183,5 +183,5 @@ final class SANRO_AI_Knowledge {
 		);
 	}
 	/** Deprecated second argument retained for callers; operational permission is administrator-owned. */
-	public static function answer( string $q, bool $obsolete_consent = false ): array { return SANRO_AI_Chat::public_answer( $q ); }
+	public static function answer( string $q, bool $obsolete_consent = false, $context = array() ): array { return SANRO_AI_Chat::public_answer( $q, $context ); }
 }

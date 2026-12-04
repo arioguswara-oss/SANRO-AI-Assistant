@@ -1,0 +1,26 @@
+{
+  "cycle": 116,
+  "transport": "WordPress pre_http_request synthetic interception before network",
+  "requests": [
+    {
+      "event": "synthetic_source_selection",
+      "payload_guard_pass": true,
+      "matched_terms_only": true,
+      "approved_titles_only": true,
+      "tls_verify": true,
+      "actual_network": false
+    }
+  ],
+  "raw_query_or_context_sent": false,
+  "fixture_terms": [
+    "panduan",
+    "ukuran"
+  ],
+  "fixture_titles": [
+    "Panduan Ukuran Kaos",
+    "Panduan Ukuran Hoodie"
+  ],
+  "selected_index": 2,
+  "actual_provider_requests": 0,
+  "accounting": "one synthetic reservation in disposable schema-identical table; real quota3/3 and circuit unchanged"
+}

@@ -26,6 +26,9 @@ final class SANRO_AI_Settings {
 			'wa_message'         => 'Halo, saya membutuhkan bantuan.',
 			'faq'                => '',
 			'kb_pages'           => '',
+			'size_source'        => 0,
+			'size_rules'         => '',
+			'size_hash'          => '',
 			'model'              => '',
 			'fallback_model'     => '',
 			'provider_test'      => false,
@@ -113,6 +116,9 @@ final class SANRO_AI_Settings {
 			$kb = implode( ',', array_map( 'absint', array_slice( $kb, 0, 60 ) ) );
 		}
 		$s['kb_pages']          = implode( ',', SANRO_AI_Knowledge::ids( is_string( $kb ) ? $kb : '' ) );
+		$s['size_source'] = is_scalar( $v['size_source'] ?? 0 ) ? absint( $v['size_source'] ?? 0 ) : 0;
+		$s['size_rules'] = is_string( $v['size_rules'] ?? null ) && strlen( $v['size_rules'] ) <= 16000 ? $v['size_rules'] : '';
+		$s['size_hash'] = is_string( $v['size_hash'] ?? null ) && preg_match( '/\A[a-f0-9]{64}\z/D', $v['size_hash'] ) ? $v['size_hash'] : '';
 		$s['ai_daily']          = max( 1, min( 3, (int) ( $v['ai_daily'] ?? 3 ) ) );
 		$s['ai_monthly']        = max( 1, min( 30, (int) ( $v['ai_monthly'] ?? 30 ) ) );
 		$s['fallback_model']    = SANRO_AI_Usage::free_model( $v['fallback_model'] ?? null ) ? trim( $v['fallback_model'] ) : '';

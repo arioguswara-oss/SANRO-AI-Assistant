@@ -1,0 +1,61 @@
+<section><h3>Kaos Reguler Dewasa</h3><table><thead><tr><th>Ukuran</th><th>Lebar Dada</th><th>Panjang Baju</th></tr></thead><tbody>
+<tr><td>S</td><td>46 cm</td><td>65 cm</td></tr>
+<tr><td>M</td><td>49 cm</td><td>69 cm</td></tr>
+<tr><td>L</td><td>52 cm</td><td>72 cm</td></tr>
+<tr><td>XL</td><td>54 cm</td><td>74 cm</td></tr>
+<tr><td>2XL</td><td>56 cm</td><td>76 cm</td></tr>
+<tr><td>3XL</td><td>60 cm</td><td>78 cm</td></tr>
+<tr><td>4XL</td><td>65 cm</td><td>80 cm</td></tr>
+<tr><td>5XL</td><td>70 cm</td><td>83 cm</td></tr>
+</tbody></table></section>
+<section><h3>Hoodie Sweater</h3><table><thead><tr><th>Ukuran</th><th>Lebar Dada</th><th>Panjang Baju</th><th>Panjang Lengan</th></tr></thead><tbody>
+<tr><td>S</td><td>51 cm</td><td>65 cm</td><td>59 cm</td></tr>
+<tr><td>M</td><td>53 cm</td><td>67 cm</td><td>60 cm</td></tr>
+<tr><td>L</td><td>56 cm</td><td>70 cm</td><td>61 cm</td></tr>
+<tr><td>XL</td><td>61 cm</td><td>73 cm</td><td>62 cm</td></tr>
+<tr><td>2XL</td><td>64 cm</td><td>76 cm</td><td>63 cm</td></tr>
+</tbody></table></section>
+<section><h3>Kaos Anak</h3><table><thead><tr><th>Ukuran</th><th>Lebar Dada</th><th>Panjang Baju</th></tr></thead><tbody>
+<tr><td>XS</td><td>28 cm</td><td>34 cm</td></tr>
+<tr><td>SS</td><td>30 cm</td><td>36 cm</td></tr>
+<tr><td>S</td><td>31 cm</td><td>38 cm</td></tr>
+<tr><td>M</td><td>34 cm</td><td>40 cm</td></tr>
+<tr><td>L</td><td>36 cm</td><td>49 cm</td></tr>
+<tr><td>XL</td><td>38 cm</td><td>52 cm</td></tr>
+<tr><td>XXL</td><td>40 cm</td><td>54 cm</td></tr>
+<tr><td>XXXL</td><td>42 cm</td><td>54 cm</td></tr>
+</tbody></table></section>
+<section><h3>Kaos Oversize</h3><table><thead><tr><th>Ukuran</th><th>Lebar Dada</th><th>Panjang Baju</th></tr></thead><tbody>
+<tr><td>S</td><td>53 cm</td><td>70 cm</td></tr>
+<tr><td>M</td><td>56 cm</td><td>72 cm</td></tr>
+<tr><td>L</td><td>59 cm</td><td>74 cm</td></tr>
+<tr><td>XL</td><td>62 cm</td><td>76 cm</td></tr>
+<tr><td>2XL</td><td>65 cm</td><td>78 cm</td></tr>
+</tbody></table></section>
+<section><h3>Kaos Lengan Panjang</h3><table><thead><tr><th>Ukuran</th><th>Lebar Dada</th><th>Panjang Baju</th><th>Panjang Lengan</th></tr></thead><tbody>
+<tr><td>S</td><td>47 cm</td><td>67 cm</td><td>57 cm</td></tr>
+<tr><td>M</td><td>49 cm</td><td>70 cm</td><td>59 cm</td></tr>
+<tr><td>L</td><td>52 cm</td><td>72 cm</td><td>61 cm</td></tr>
+<tr><td>XL</td><td>55 cm</td><td>75 cm</td><td>63 cm</td></tr>
+<tr><td>XXL</td><td>58 cm</td><td>77 cm</td><td>65 cm</td></tr>
+<tr><td>3XL</td><td>60 cm</td><td>79 cm</td><td>66 cm</td></tr>
+<tr><td>4XL</td><td>62 cm</td><td>81 cm</td><td>67 cm</td></tr>
+<tr><td>5XL</td><td>64 cm</td><td>83 cm</td><td>68 cm</td></tr>
+</tbody></table></section>
+<input id="input-berat" min="30" max="120"><input id="input-tinggi" min="130" max="200">
+<script type="application/x-sanro-test-data">function calculateSize(){const bb=parseInt(inputBerat.value); const tb=parseInt(inputTinggi.value);
+let score = bb;
+if (tb > 175) score += (tb - 175) * 0.15;
+if (fit === 'slim') score -= 3;
+if (fit === 'oversize') score += 6;
+if (score < 50) { size = 'S'; }
+else if (score < 60) { size = 'M'; }
+else if (score < 70) { size = 'L'; }
+else if (score < 80) { size = 'XL'; }
+else if (score < 90) { size = 'XXL'; }
+else if (score < 100) { size = '3XL'; }
+else if (score < 110) { size = '4XL'; }
+else { size = '5XL'; }
+}
+resultBadge.textContent = size;
+</script>

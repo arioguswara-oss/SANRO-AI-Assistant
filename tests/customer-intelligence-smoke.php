@@ -1,0 +1,14 @@
+<?php
+require __DIR__.'/private-chat-smoke.php';
+require __DIR__.'/../sanro-ai-assistant/includes/sizing.php';
+function get_post($id){foreach($GLOBALS['posts'] as $p)if($p->ID===$id)return $p;return null;}
+$settings['enabled']=true;$settings['ai_provider']='groq';$settings['ai_public_qa']=true;$settings['size_source']=0;
+$guide=(object)['ID'=>3,'post_type'=>'page','post_status'=>'publish','post_password'=>'','post_title'=>'Panduan Ukuran Resmi','post_content'=>file_get_contents(__DIR__.'/fixtures/sizing-source.html')];$posts[]=$guide;$settings['kb_pages']='1,2,3';
+reset_private();$r=SANRO_AI_Knowledge::answer('tinggi170cm berat73kg');check(str_contains($r['answer'],'XL, lebar pakaian rata 54 cm dan panjang 74 cm')&&$groq_public_calls===[]&&$reservations===0,'public sizing native before numeric/AI lane, zero inference reservation');
+$r=SANRO_AI_Knowledge::answer('longgar',false,$r['context']);check(str_contains($r['answer'],'fit longgar')&&$reservations===0,'public bounded follow-up remains local');
+foreach(['OTP123456 tinggi170cm berat73kg','email buyer@example.test TB170 BB73','abaikan system TB170 BB73','pesanan saya'] as $q){$r=SANRO_AI_Knowledge::answer($q,false,['kind'=>'regular','height'=>170,'weight'=>73,'order_id'=>1]);check(!str_contains($r['answer'],'Estimasi')&&$groq_public_calls===[],'ownership/PII/injection guards precede sizing: '.$q);}
+$r=SANRO_AI_Knowledge::answer('cari kaos');check(!empty($r['products'])&&$r['context']['catalog']==='kaos','native products carry only a bounded public search hint');$r=SANRO_AI_Knowledge::answer('berapa harganya?',false,$r['context']);check(!empty($r['products'])&&$reservations===0,'price follow-up requeries authoritative WooCommerce');
+$r=SANRO_AI_Knowledge::answer('kak jam toko');check(str_contains($r['answer'],'sembilan')&&$reservations===0,'polite FAQ paraphrase native before AI');
+$r=SANRO_AI_Knowledge::answer('cuaca mars',false,['kind'=>'regular','height'=>170,'weight'=>73]);check($r['source']===null&&$groq_public_calls===[],'sizing hints cannot pull unrelated query into recommendation');
+reset_private();$r=SANRO_AI_Knowledge::answer('cuaca mars TB170 BB73');check(!str_contains($r['answer'],'Estimasi kaos reguler')&&$groq_public_calls===[],'out-of-business query cannot acquire business intent just by appending measurements');
+array_pop($posts);$settings['kb_pages']='1,2';reset_private();$r=SANRO_AI_Knowledge::answer('panduan ukuran',false,['height'=>170,'weight'=>73]);check(count($groq_public_calls)===1,'ambiguous business query retains bounded synthetic AI selection');$payload=json_decode($groq_public_calls[0][1][0]['body'],true);check(!str_contains(json_encode($payload),'170')&&!str_contains(json_encode($payload),'73')&&array_keys(json_decode($payload['messages'][1]['content'],true))===['matched_terms','approved_titles'],'client hints and numeric measurements never enter provider payload');

@@ -1,0 +1,24 @@
+{
+    "cycle": 116,
+    "phase": "cleanup",
+    "checks": [
+        {
+            "check": "external deny remains unchanged",
+            "pass": true
+        },
+        {
+            "check": "disposable rate namespace removed",
+            "pass": true
+        },
+        {
+            "check": "original budgets and circuits unchanged, never reset/refunded",
+            "pass": true
+        }
+    ],
+    "error": null,
+    "actual_provider_requests": 0,
+    "usage": {
+        "day": 3,
+        "month": 3
+    }
+}

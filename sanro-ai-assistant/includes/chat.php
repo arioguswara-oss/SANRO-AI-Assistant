@@ -49,29 +49,45 @@ final class SANRO_AI_Chat {
 		if ( ! SANRO_AI_Private_Chat::authorized() ) { return self::result( null, 'scope' ); }
 		return self::conversation( $query, $products, true );
 	}
-	public static function public_answer( string $query ): array {
+	public static function public_answer( string $query, $context = array() ): array {
 		if ( ( SANRO_AI_Settings::get()['enabled'] ?? false ) !== true ) { return array( 'answer'=>null, 'source'=>null ); }
-		$r = self::conversation( $query, false, false );
+		$r = self::conversation( $query, false, false, self::hints( $context ) );
 		// Provider usage and diagnostics belong exclusively to authenticated administration.
-		return array_intersect_key( $r, array_flip( array( 'answer', 'source', 'products', 'whatsapp' ) ) );
+		return array_intersect_key( $r, array_flip( array( 'answer', 'source', 'products', 'whatsapp', 'context' ) ) );
 	}
-	private static function conversation( string $query, bool $products, bool $private ): array {
+	public static function hints( $value ): array {
+		if ( ! is_array( $value ) || count( $value ) > 5 ) { return array(); }
+		$out = class_exists( 'SANRO_AI_Sizing' ) ? SANRO_AI_Sizing::context( $value ) : array();
+		if ( is_string( $value['catalog'] ?? null ) && strlen( $value['catalog'] ) <= 80 && preg_match( '/\A[\p{L}\p{N} .-]{2,80}\z/uD', $value['catalog'] ) && ! preg_match( '/\b(?:order|pesanan|otp|resi|email|alamat|token|password)\b/i', $value['catalog'] ) ) { $out['catalog'] = $value['catalog']; }
+		return $out;
+	}
+	private static function business_query( string $q ): string {
+		return trim( preg_replace( '/\s+/u', ' ', preg_replace( '/\b(?:kak|kakak|min|dong|sih|tolong|mohon|boleh|tahu|jelaskan|jelasin|sebenarnya)\b[,.!?]*/iu', '', $q ) ) );
+	}
+	private static function conversation( string $query, bool $products, bool $private, array $context = array() ): array {
 		$q = SANRO_AI_Input::text( $query );
 		if ( $q === null || $q === '' ) { return self::result( 'Silakan tulis pertanyaan singkat tentang toko.', 'scope' ); }
 		if ( $hello = self::greeting( $q ) ) { return self::result( $hello, 'native' ); }
 		// These requests stay wholly local; no order discovery or customer identifiers enter AI.
-		if ( preg_match( '/\b(?:pesanan|order|pembayaran|bayar|resi|tracking|otp|rekening)\b/iu', $q ) ) { return self::result( self::notice( 'ownership' ), 'ownership' ); }
+		if ( preg_match( '/\b(?:pesanan|order|pembayaran|bayar|resi|tracking|otp|rekening)(?:\b|(?=[0-9]))/iu', $q ) ) { return self::result( self::notice( 'ownership' ), 'ownership' ); }
 		if ( preg_match( '/[@<>\\\\]|\b(?:ignore|abaikan|prompt|system|developer|jailbreak|override|password|sandi|token|secret|rahasia|email|alamat|telepon)\b/iu', $query ) ) { return self::result( null, 'scope' ); }
 		if ( preg_match( '/\b(?:whatsapp|cs|layanan pelanggan)\b/iu', $q ) ) { return self::result( 'Saya bisa membantu meneruskan Anda ke WhatsApp layanan pelanggan toko.', 'native' ); }
 		foreach ( SANRO_AI_Settings::faqs() as $faq ) {
 			if ( SANRO_AI_Knowledge::normalize( $faq['q'] ) === SANRO_AI_Knowledge::normalize( $q ) ) { return self::result( $faq['a'], 'native' ); }
 		}
-		$search = preg_replace( '/\A(?:cari|carikan|harga|stok|produk|katalog)(?:\s+(?:produk|katalog))?\s+/iu', '', $q );
-		if ( $products || $search !== $q ) {
-			$found = SANRO_AI_Actions::products( $search );
+		$natural = self::business_query( $q );
+		foreach ( SANRO_AI_Settings::faqs() as $faq ) { if ( SANRO_AI_Knowledge::normalize( $faq['q'] ) === SANRO_AI_Knowledge::normalize( $natural ) ) { return self::result( $faq['a'], 'native' ); } }
+		$search = preg_replace( '/\A(?:(?:berapa|apakah)\s+)?(?:cari|carikan|harga|stok|produk|katalog|ada|jual)(?:\s+(?:produk|katalog))?\s+/iu', '', $natural );
+		$search = preg_replace( '/\s+(?:ada|tersedia|berapa)(?:\s+(?:nggak|tidak|kah))?[?!.]*\z/iu', '', $search );
+		if ( isset( $context['catalog'] ) && preg_match( '/\A(?:(?:berapa|bagaimana|apakah)\s+)?(?:harga(?:nya)?|stok(?:nya)?|tersedia)(?:\s+(?:berapa|ada))?[?!.]*\z/iu', $natural ) ) { $search = $context['catalog']; $products = true; }
+
+		if ( $products || $search !== $natural ) {
+			$search = trim( $search, ' ?!.' ); $found = SANRO_AI_Actions::products( $search );
 			$r = self::result( ! is_wp_error( $found ) && ! empty( $found['products'] ) ? 'Berikut produk toko yang tersedia.' : 'Produk yang cocok belum ditemukan. Coba nama produk lain atau hubungi WhatsApp CS.', 'native' );
-			$r['products'] = is_wp_error( $found ) ? array() : $found['products']; return $r;
+			$r['products'] = is_wp_error( $found ) ? array() : $found['products']; $r['context'] = self::hints( array( 'catalog'=>trim( $search, ' ?!.' ) ) ); return $r;
 		}
+		if ( class_exists( 'SANRO_AI_Sizing' ) && ( $sizing = SANRO_AI_Sizing::answer( $natural, $context ) ) !== null ) { $r = self::result( $sizing['answer'], 'native', $sizing['source'] ); $r['context'] = $sizing['context']; return $r; }
+		$q = $natural;
 		$sources = array(); $native = SANRO_AI_Knowledge::native_answer( $q, $sources );
 		if ( $native['answer'] !== null ) { return self::result( $native['answer'], 'native', $native['source'] ?? null ); }
 		if ( preg_match( '/[0-9]/', $query ) ) { return self::result( null, 'scope' ); }

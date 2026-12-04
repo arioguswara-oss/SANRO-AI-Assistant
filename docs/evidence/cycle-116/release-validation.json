@@ -1,0 +1,72 @@
+{
+  "cycle": 116,
+  "version": "0.11.17-dev",
+  "sha256": "eca4492c9c2ab04576d5813eea449dc794bde78bd7f534cf1801f7536a7c5893",
+  "checks": [
+    {
+      "check": "RC7 equals reproducibly rebuilt QA ZIP",
+      "pass": true
+    },
+    {
+      "check": "all 51 packaged files equal final plugin source",
+      "pass": true
+    },
+    {
+      "check": "ZIP CRC integrity",
+      "pass": true
+    },
+    {
+      "check": "browser.json complete and all PASS",
+      "pass": true
+    },
+    {
+      "check": "browser-scope.json complete and all PASS",
+      "pass": true
+    },
+    {
+      "check": "report-after-browser.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "report-baseline.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "report-candidate.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "report-cleanup.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "report-fixtures.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "report-restored.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "report-rollback.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "targeted tests all PASS",
+      "pass": true
+    },
+    {
+      "check": "lint and identity all PASS",
+      "pass": true
+    },
+    {
+      "check": "original QA restored and temporary guard removed",
+      "pass": true
+    },
+    {
+      "check": "independent disposable accounting cleanup",
+      "pass": true
+    }
+  ],
+  "real_provider_requests": 0
+}

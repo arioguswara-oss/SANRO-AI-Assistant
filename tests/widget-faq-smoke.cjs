@@ -40,8 +40,8 @@ async function main(){
   await handlers.get('owned:click')();assert.equal(root.ownedForm.children[0].attributes.list,'sa-owned-order-suggestions');assert.equal(root.ownedForm.children[1].children[0].value,'123');assert.equal(root.ownedForm.children[1].children[0].label,'#123 — Processing');assert.equal(root.ownedForm.children[1].children[1].label,'#456 — Unknown');log.replaceChildren();const callsAfterOwned=fetchCalls;
   input.value=faq.q;
   await handlers.get('form:submit')({preventDefault(){}});
-  assert.deepEqual(log.children.map(item=>item.textContent),[faq.q,faq.a]);assert.equal(fetchCalls,callsAfterOwned);
-  log.replaceChildren();handlers.get('quick-faq:click')();assert.deepEqual(log.children.map(item=>item.textContent),[faq.q,faq.a]);assert.equal(fetchCalls,callsAfterOwned);
+  assert.deepEqual(log.children.map(item=>item.textContent),[faq.q,faq.a]);assert.equal(log.children[0].className,'sa-message sa-user');assert.equal(log.children[1].className,'sa-message sa-assistant');assert.equal(fetchCalls,callsAfterOwned);
+  log.replaceChildren();handlers.get('quick-faq:click')();assert.deepEqual(log.children.map(item=>item.textContent),[faq.q,faq.a]);assert.equal(log.children[0].className,'sa-message sa-user');assert.equal(log.children[1].className,'sa-message sa-assistant');assert.equal(fetchCalls,callsAfterOwned);
   // Standard WhatsApp link stays identical even after FAQ history accumulates.
   const baseWhatsApp='https://wa.me/6281234567890?text=Halo%20CS';
   assert.equal(handlers.has('whatsapp:click'),false);assert.equal(whatsapp.href,baseWhatsApp);assert.equal(fetchCalls,callsAfterOwned);
@@ -49,14 +49,14 @@ async function main(){
   log.replaceChildren();consent.checked=true;input.value=faq.q;
   await handlers.get('form:submit')({preventDefault(){}});
   const messages=log.children.map(item=>item.textContent);
-  assert.deepEqual(messages,['Toko buka pukul sembilan.','Review note was not saved.']);
+  assert.deepEqual(messages,[faq.q,'Toko buka pukul sembilan.','Review note was not saved.']);
   assert.equal(submit.disabled,false);
   log.replaceChildren();consent.checked=true;input.value=faq.q;fetchResult={ok:true,json:async()=>({answer:null,review_saved:false})};
   await handlers.get('form:submit')({preventDefault(){}});
-  assert.deepEqual(log.children.map(item=>item.textContent),['Toko buka pukul sembilan.','Review note was not saved.']);
+  assert.deepEqual(log.children.map(item=>item.textContent),[faq.q,'Toko buka pukul sembilan.','Review note was not saved.']);
   log.replaceChildren();input.value='Pertanyaan umum';consent.checked=false;aiConsent.checked=true;fetchResult={ok:false};
   await handlers.get('form:submit')({preventDefault(){}});
-  assert.deepEqual(log.children.map(item=>item.textContent),['Information is temporarily unavailable. Contact WhatsApp support.']);assert.equal(Object.hasOwn(JSON.parse(fetchOptions.at(-1).body),'ai_consent'),false);
+  assert.deepEqual(log.children.map(item=>item.textContent),['Pertanyaan umum','Information is temporarily unavailable. Contact WhatsApp support.']);assert.equal(Object.hasOwn(JSON.parse(fetchOptions.at(-1).body),'ai_consent'),false);
   handlers.get('forget:click')();assert.equal(whatsapp.href,baseWhatsApp);assert.equal(stored,'');
   console.log('PASS local FAQ, session history, unchanged WhatsApp link and review fallback');
 }

@@ -1,6 +1,6 @@
 # SANRO AI Assistant
 
-Cycle114 Personal Use RC6 (0.11.16-dev): standard administrator WhatsApp message only; FAQ-summary checkbox removed. **RC6 READY for Owner review**; LIVE remains Cycle113 RC5. [Actual preview/evidence](docs/evidence/cycle-114/README.md),[release](docs/releases/personal-use-rc6.md),[checkpoint](docs/checkpoints/native-cycle-114.md),[rollback](docs/releases/personal-use-rc6-rollback.md). Source finalized exactly as approved; no actual AI request or LIVE deployment.
+Cycle116 Personal Use RC7 (0.11.17-dev): two-way buyer bubbles, typing state and official-source native sizing with bounded follow-ups. **RC7 READY for Owner buyer review after separately authorized upgrade**; LIVE remains RC6. [Actual preview/evidence](docs/evidence/cycle-116/README.md),[release](docs/releases/personal-use-rc7.md),[checkpoint](docs/checkpoints/native-cycle-116.md),[sizing configuration](docs/configuration-sizing.md),[rollback](docs/releases/personal-use-rc7-rollback.md). No actual provider request or LIVE deployment.
 
 Standalone WordPress & WooCommerce customer service plugin. Slug: `sanro-ai-assistant`. Target V1.0.0; initial development V0.1.0-dev. First deployment candidate: KaosCetak.id (staging first).
 

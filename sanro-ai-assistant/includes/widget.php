@@ -67,7 +67,7 @@ final class SANRO_AI_Widget {
 		if ( $wa ) {
 			echo '<a class="sa-whatsapp" href="' . esc_url( $wa ) . '" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">' . SANRO_AI_Icons::svg( 'whatsapp' ) . '</a>';
 		}
-		echo '<button type="button" class="sa-close" aria-label="Tutup bantuan">×</button></header><div class="sa-content"><div class="sa-messages" role="log" aria-live="polite"><p>' . esc_html( $s['greeting'] ) . '</p></div><div class="sa-quick">';
+		echo '<button type="button" class="sa-close" aria-label="Tutup bantuan">×</button></header><div class="sa-content"><div class="sa-messages" role="log" aria-live="polite"><p class="sa-message sa-assistant" aria-label="Sandra">' . esc_html( $s['greeting'] ) . '</p></div><p class="sa-typing" role="status" hidden>Sandra sedang mengetik…</p><div class="sa-quick">';
 		if ( $s['show_faq_buttons'] ) {
 			foreach ( SANRO_AI_Settings::faqs() as $i => $faq ) {
 				echo '<button type="button" data-faq="' . esc_attr( (string) $i ) . '">' . esc_html( $faq['q'] ) . '</button>';

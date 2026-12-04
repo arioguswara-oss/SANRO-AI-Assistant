@@ -1,0 +1,533 @@
+{
+  "cycle": 116,
+  "completed": true,
+  "reusedDesktopNative": true,
+  "checks": [
+    {
+      "check": "1440px standard administrator WhatsApp links retained",
+      "pass": true
+    },
+    {
+      "check": "1440px no summary/operational AI checkbox",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: kaos reguler",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: kaos reguler",
+      "pass": true
+    },
+    {
+      "check": "1440px product clarification asks one missing input",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: tinggi170cm berat73kg",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: tinggi170cm berat73kg",
+      "pass": true
+    },
+    {
+      "check": "1440px exact reported prompt returns official XL estimate",
+      "pass": true
+    },
+    {
+      "check": "1440px official source linked",
+      "pass": true
+    },
+    {
+      "check": "1440px launcher size/position/color unchanged",
+      "pass": true
+    },
+    {
+      "check": "1440px buyer right Sandra left",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: longgar",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: longgar",
+      "pass": true
+    },
+    {
+      "check": "1440px fit-only follow-up retains validated dimensions",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: hoodie tinggi170cm berat73kg",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: hoodie tinggi170cm berat73kg",
+      "pass": true
+    },
+    {
+      "check": "1440px hoodie never uses regular calculator",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: cari Kaos Sandra Sintetis",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: cari Kaos Sandra Sintetis",
+      "pass": true
+    },
+    {
+      "check": "1440px WooCommerce product stock",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: berapa harganya?",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: berapa harganya?",
+      "pass": true
+    },
+    {
+      "check": "native product price follow-up is authoritative",
+      "pass": true
+    },
+    {
+      "check": "1440px reopen retains conversation without duplication",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: Jam toko",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: Jam toko",
+      "pass": true
+    },
+    {
+      "check": "1440px no sizing/transcript persistence",
+      "pass": true
+    },
+    {
+      "check": "1440px no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "1440px clear/reload has no buyer replay outside FAQ indexes",
+      "pass": true
+    },
+    {
+      "check": "390px standard administrator WhatsApp links retained",
+      "pass": true
+    },
+    {
+      "check": "390px no summary/operational AI checkbox",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: kaos reguler",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: kaos reguler",
+      "pass": true
+    },
+    {
+      "check": "390px product clarification asks one missing input",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: tinggi170cm berat73kg",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: tinggi170cm berat73kg",
+      "pass": true
+    },
+    {
+      "check": "390px exact reported prompt returns official XL estimate",
+      "pass": true
+    },
+    {
+      "check": "390px official source linked",
+      "pass": true
+    },
+    {
+      "check": "390px launcher size/position/color unchanged",
+      "pass": true
+    },
+    {
+      "check": "390px buyer right Sandra left",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: longgar",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: longgar",
+      "pass": true
+    },
+    {
+      "check": "390px fit-only follow-up retains validated dimensions",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: hoodie tinggi170cm berat73kg",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: hoodie tinggi170cm berat73kg",
+      "pass": true
+    },
+    {
+      "check": "390px hoodie never uses regular calculator",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: cari Kaos Sandra Sintetis",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: cari Kaos Sandra Sintetis",
+      "pass": true
+    },
+    {
+      "check": "390px WooCommerce product stock",
+      "pass": true
+    },
+    {
+      "check": "390px reopen retains conversation without duplication",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: Jam toko",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: Jam toko",
+      "pass": true
+    },
+    {
+      "check": "390px no sizing/transcript persistence",
+      "pass": true
+    },
+    {
+      "check": "390px no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "390px clear/reload has no buyer replay outside FAQ indexes",
+      "pass": true
+    },
+    {
+      "check": "360px standard administrator WhatsApp links retained",
+      "pass": true
+    },
+    {
+      "check": "360px no summary/operational AI checkbox",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: kaos reguler",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: kaos reguler",
+      "pass": true
+    },
+    {
+      "check": "360px product clarification asks one missing input",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: tinggi170cm berat73kg",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: tinggi170cm berat73kg",
+      "pass": true
+    },
+    {
+      "check": "360px exact reported prompt returns official XL estimate",
+      "pass": true
+    },
+    {
+      "check": "360px official source linked",
+      "pass": true
+    },
+    {
+      "check": "360px launcher size/position/color unchanged",
+      "pass": true
+    },
+    {
+      "check": "360px buyer right Sandra left",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: longgar",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: longgar",
+      "pass": true
+    },
+    {
+      "check": "360px fit-only follow-up retains validated dimensions",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: hoodie tinggi170cm berat73kg",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: hoodie tinggi170cm berat73kg",
+      "pass": true
+    },
+    {
+      "check": "360px hoodie never uses regular calculator",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: cari Kaos Sandra Sintetis",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: cari Kaos Sandra Sintetis",
+      "pass": true
+    },
+    {
+      "check": "360px WooCommerce product stock",
+      "pass": true
+    },
+    {
+      "check": "360px reopen retains conversation without duplication",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: Jam toko",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: Jam toko",
+      "pass": true
+    },
+    {
+      "check": "360px no sizing/transcript persistence",
+      "pass": true
+    },
+    {
+      "check": "360px no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "360px clear/reload has no buyer replay outside FAQ indexes",
+      "pass": true
+    },
+    {
+      "check": "320px standard administrator WhatsApp links retained",
+      "pass": true
+    },
+    {
+      "check": "320px no summary/operational AI checkbox",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: kaos reguler",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: kaos reguler",
+      "pass": true
+    },
+    {
+      "check": "320px product clarification asks one missing input",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: tinggi170cm berat73kg",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: tinggi170cm berat73kg",
+      "pass": true
+    },
+    {
+      "check": "320px exact reported prompt returns official XL estimate",
+      "pass": true
+    },
+    {
+      "check": "320px official source linked",
+      "pass": true
+    },
+    {
+      "check": "320px launcher size/position/color unchanged",
+      "pass": true
+    },
+    {
+      "check": "320px buyer right Sandra left",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: longgar",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: longgar",
+      "pass": true
+    },
+    {
+      "check": "320px fit-only follow-up retains validated dimensions",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: hoodie tinggi170cm berat73kg",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: hoodie tinggi170cm berat73kg",
+      "pass": true
+    },
+    {
+      "check": "320px hoodie never uses regular calculator",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: cari Kaos Sandra Sintetis",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: cari Kaos Sandra Sintetis",
+      "pass": true
+    },
+    {
+      "check": "320px WooCommerce product stock",
+      "pass": true
+    },
+    {
+      "check": "320px reopen retains conversation without duplication",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: Jam toko",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: Jam toko",
+      "pass": true
+    },
+    {
+      "check": "320px no sizing/transcript persistence",
+      "pass": true
+    },
+    {
+      "check": "320px no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "320px clear/reload has no buyer replay outside FAQ indexes",
+      "pass": true
+    },
+    {
+      "check": "typing visible and send guarded while request pending",
+      "pass": true
+    },
+    {
+      "check": "pending duplicate submit does not add a bubble",
+      "pass": true
+    },
+    {
+      "check": "reopen while waiting preserves one response and clears typing",
+      "pass": true
+    },
+    {
+      "check": "clear cancels stale response, buyer bubbles and typing",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: uji gagal",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: uji gagal",
+      "pass": true
+    },
+    {
+      "check": "request failure keeps buyer and fallback with no stuck typing",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: longgar",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: longgar",
+      "pass": true
+    },
+    {
+      "check": "error clears ephemeral sizing context",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: longgar",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: longgar",
+      "pass": true
+    },
+    {
+      "check": "reload clears all untrusted follow-up hints",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: OTP123456 buyer@example.test",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: OTP123456 buyer@example.test",
+      "pass": true
+    },
+    {
+      "check": "OTP/email never echoed into buyer log",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: <img src=x onerror=alert()>",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: <img src=x onerror=alert()>",
+      "pass": true
+    },
+    {
+      "check": "buyer HTML escaped as text, never executed",
+      "pass": true
+    },
+    {
+      "check": "WhatsApp stays standard after lifecycle/privacy/error flows",
+      "pass": true
+    },
+    {
+      "check": "no Chromium page errors",
+      "pass": true
+    },
+    {
+      "check": "no external browser request attempted",
+      "pass": true
+    }
+  ],
+  "captures": [
+    "buyer-rc7-sizing-1440.jpg",
+    "buyer-rc7-sizing-390.jpg",
+    "buyer-rc7-sizing-360.jpg",
+    "buyer-rc7-sizing-320.jpg"
+  ],
+  "errors": [],
+  "external_blocked": [],
+  "actual_provider_requests": 0,
+  "scope": "Actual Chromium existing WP/WC HTTPS, native sizing/WC, explicit synthetic responses only for async lifecycle cases; fixed rate windows honored"
+}

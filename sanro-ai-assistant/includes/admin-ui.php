@@ -10,6 +10,7 @@ final class SANRO_AI_Admin_UI {
 			'groq' => array( 'groq_model', 'groq_privacy_verified', 'groq_no_cost_verified' ),
 			'openrouter' => array( 'model', 'fallback_model', 'openrouter_privacy_verified', 'openrouter_no_cost_verified' ),
 			'knowledge' => array( 'faq', 'kb_pages', 'show_faq_buttons', 'refusal' ),
+			'sizing' => array( 'size_source', 'size_rules', 'size_hash' ),
 			'actions' => array( 'quick_actions' ),
 			'orders' => array( 'guest_verification', 'order_lookup' ),
 			'whatsapp' => array( 'phone', 'wa_message' ),
@@ -60,6 +61,10 @@ final class SANRO_AI_Admin_UI {
 			}
 		}
 		$clean = SANRO_AI_Settings::clean( $candidate );
+		if ( $section === 'sizing' ) {
+			if ( ! is_string( $input['size_rules'] ?? '' ) || strlen( $input['size_rules'] ?? '' ) > 16000 ) { throw new InvalidArgumentException( 'Data ukuran terlalu panjang.' ); }
+			$clean = SANRO_AI_Sizing::configuration( $clean );
+		}
 		foreach ( $fields as $key ) { $latest[ $key ] = $clean[ $key ]; }
 		return $latest;
 	}
@@ -85,7 +90,7 @@ final class SANRO_AI_Admin_UI {
 			}
 			SANRO_AI_Settings::persist_section( $merged );
 		} finally { $wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) ); }
-		$slug = array( 'appearance'=>'sanro-ai-settings', 'ai'=>'sanro-ai-providers', 'groq'=>'sanro-ai-providers', 'openrouter'=>'sanro-ai-providers', 'knowledge'=>'sanro-ai-knowledge', 'actions'=>'sanro-ai-actions', 'orders'=>'sanro-ai-orders', 'whatsapp'=>'sanro-ai-whatsapp', 'review'=>'sanro-ai-review', 'advanced'=>'sanro-ai-advanced' )[ $section ];
+		$slug = array( 'appearance'=>'sanro-ai-settings', 'ai'=>'sanro-ai-providers', 'groq'=>'sanro-ai-providers', 'openrouter'=>'sanro-ai-providers', 'knowledge'=>'sanro-ai-knowledge', 'sizing'=>'sanro-ai-knowledge', 'actions'=>'sanro-ai-actions', 'orders'=>'sanro-ai-orders', 'whatsapp'=>'sanro-ai-whatsapp', 'review'=>'sanro-ai-review', 'advanced'=>'sanro-ai-advanced' )[ $section ];
 		wp_safe_redirect( admin_url( 'admin.php?page=' . $slug . '&saved=1' ) ); exit;
 	}
 	public static function fingerprint( string $provider, array $s ): string {
@@ -188,6 +193,11 @@ final class SANRO_AI_Admin_UI {
 			foreach ( array( 'avatar'=>'ID media logo yang disetujui', 'size'=>'Ukuran launcher (px)', 'radius'=>'Sudut launcher (px)', 'offset'=>'Jarak bawah desktop (px)', 'mobile_offset'=>'Jarak bawah mobile (px)', 'mobile_side_offset'=>'Jarak samping mobile (px)' ) as $k=>$label ) { self::field( $s, $k, $label, 'number' ); } echo '</details>'; self::endform( 'Simpan tampilan' ); echo '</section>';
 		} elseif ( $page === 'sanro-ai-knowledge' ) {
 			echo '<section class="sa-card"><h2>Pengetahuan toko</h2><p>Jawaban berasal dari FAQ dan halaman publik yang Anda pilih. Konten privat tidak dipakai.</p>'; self::form( 'knowledge' ); self::field( $s, 'faq', 'FAQ toko', 'textarea', 'Satu baris per FAQ: Pertanyaan | Jawaban. Isi yang sudah tersimpan tetap ditampilkan.' ); echo '<input type="hidden" name="settings[kb_pages]" value="">'; SANRO_AI_Settings::render_kb_pages( 'settings', $s ); self::toggle( $s, 'show_faq_buttons', 'Tampilkan pilihan FAQ pada widget' ); self::field( $s, 'refusal', 'Jawaban jika informasi belum tersedia', 'textarea' ); self::endform( 'Simpan pengetahuan' ); echo '</section><details class="sa-card"><summary>Kelola sumber lewat URL dan lihat cuplikan</summary>'; SANRO_AI_Dashboard::knowledge( true ); echo '</details>';
+
+			echo '<section class="sa-card"><h2>Panduan & kalkulator ukuran</h2><p>Gunakan halaman publik yang telah disetujui di Knowledge Base. Mode otomatis membaca tabel dan format kalkulator yang dikenali; kode halaman tidak dijalankan. Jika sumber ambigu atau berubah, jawaban ukuran dibatasi.</p>'; self::form( 'sizing' );
+			$choices = array( 0=>'Otomatis: satu sumber ukuran yang dapat diverifikasi' ); foreach ( SANRO_AI_Knowledge::public_page_ids() as $id ) { $choices[ $id ] = get_the_title( $id ); } self::select( $s, 'size_source', 'Sumber panduan ukuran', $choices );
+			$source = SANRO_AI_Sizing::source(); echo '<p class="sa-help">' . esc_html( $source ? 'Sumber terverifikasi #' . $source['id'] . ' · ' . substr( $source['hash'], 0, 12 ) : 'Sumber ukuran belum siap. Pilih halaman atau periksa format data.' ) . '</p>';
+			echo '<details><summary>Data tabel terstruktur untuk format sumber lain</summary>'; self::field( $s, 'size_rules', 'Data ukuran yang telah Anda verifikasi (JSON v1)', 'textarea', 'Kosongkan untuk membaca format halaman yang dikenali. Data manual memerlukan sumber terpilih; disimpan dengan fingerprint halaman dan ditolak bila halaman berubah. Kalkulator hanya kaos reguler dewasa. Lihat contoh dan kontrak JSON pada dokumentasi RC7.' ); echo '</details>'; self::endform( 'Simpan sumber ukuran' ); echo '</section>';
 		} elseif ( $page === 'sanro-ai-actions' ) {
 			echo '<section class="sa-card"><h2>Jalan pintas pelanggan</h2><p>Quick Actions membantu pelanggan memilih pertanyaan atau halaman toko.</p>'; self::form( 'actions' ); self::field( $s, 'quick_actions', 'Quick Actions (maksimal 8)', 'textarea', 'Satu baris: Label | question | pertanyaan. Untuk FAQ: Label | faq | pertanyaan FAQ persis. Untuk tautan: Label | link | URL website sendiri.' ); self::endform( 'Simpan Quick Actions' ); echo '</section>';
 		} elseif ( $page === 'sanro-ai-orders' ) {

@@ -1,0 +1,213 @@
+{
+    "version": 1,
+    "charts": {
+        "regular": {
+            "S": {
+                "width": 46,
+                "length": 65
+            },
+            "M": {
+                "width": 49,
+                "length": 69
+            },
+            "L": {
+                "width": 52,
+                "length": 72
+            },
+            "XL": {
+                "width": 54,
+                "length": 74
+            },
+            "2XL": {
+                "width": 56,
+                "length": 76
+            },
+            "3XL": {
+                "width": 60,
+                "length": 78
+            },
+            "4XL": {
+                "width": 65,
+                "length": 80
+            },
+            "5XL": {
+                "width": 70,
+                "length": 83
+            }
+        },
+        "hoodie": {
+            "S": {
+                "width": 51,
+                "length": 65,
+                "sleeve": 59
+            },
+            "M": {
+                "width": 53,
+                "length": 67,
+                "sleeve": 60
+            },
+            "L": {
+                "width": 56,
+                "length": 70,
+                "sleeve": 61
+            },
+            "XL": {
+                "width": 61,
+                "length": 73,
+                "sleeve": 62
+            },
+            "2XL": {
+                "width": 64,
+                "length": 76,
+                "sleeve": 63
+            }
+        },
+        "kids": {
+            "XS": {
+                "width": 28,
+                "length": 34
+            },
+            "SS": {
+                "width": 30,
+                "length": 36
+            },
+            "S": {
+                "width": 31,
+                "length": 38
+            },
+            "M": {
+                "width": 34,
+                "length": 40
+            },
+            "L": {
+                "width": 36,
+                "length": 49
+            },
+            "XL": {
+                "width": 38,
+                "length": 52
+            },
+            "XXL": {
+                "width": 40,
+                "length": 54
+            },
+            "XXXL": {
+                "width": 42,
+                "length": 54
+            }
+        },
+        "oversize": {
+            "S": {
+                "width": 53,
+                "length": 70
+            },
+            "M": {
+                "width": 56,
+                "length": 72
+            },
+            "L": {
+                "width": 59,
+                "length": 74
+            },
+            "XL": {
+                "width": 62,
+                "length": 76
+            },
+            "2XL": {
+                "width": 65,
+                "length": 78
+            }
+        },
+        "long_sleeve": {
+            "S": {
+                "width": 47,
+                "length": 67,
+                "sleeve": 57
+            },
+            "M": {
+                "width": 49,
+                "length": 70,
+                "sleeve": 59
+            },
+            "L": {
+                "width": 52,
+                "length": 72,
+                "sleeve": 61
+            },
+            "XL": {
+                "width": 55,
+                "length": 75,
+                "sleeve": 63
+            },
+            "XXL": {
+                "width": 58,
+                "length": 77,
+                "sleeve": 65
+            },
+            "3XL": {
+                "width": 60,
+                "length": 79,
+                "sleeve": 66
+            },
+            "4XL": {
+                "width": 62,
+                "length": 81,
+                "sleeve": 67
+            },
+            "5XL": {
+                "width": 64,
+                "length": 83,
+                "sleeve": 68
+            }
+        }
+    },
+    "calculator": {
+        "kind": "regular",
+        "rounding": "floor",
+        "weight_min": 30,
+        "weight_max": 120,
+        "height_min": 130,
+        "height_max": 200,
+        "height_base": 175,
+        "height_factor": 0.15,
+        "fit": {
+            "regular": 0,
+            "slim": -3,
+            "loose": 6
+        },
+        "bands": [
+            {
+                "below": 50,
+                "size": "S"
+            },
+            {
+                "below": 60,
+                "size": "M"
+            },
+            {
+                "below": 70,
+                "size": "L"
+            },
+            {
+                "below": 80,
+                "size": "XL"
+            },
+            {
+                "below": 90,
+                "size": "2XL"
+            },
+            {
+                "below": 100,
+                "size": "3XL"
+            },
+            {
+                "below": 110,
+                "size": "4XL"
+            },
+            {
+                "below": null,
+                "size": "5XL"
+            }
+        ]
+    }
+}

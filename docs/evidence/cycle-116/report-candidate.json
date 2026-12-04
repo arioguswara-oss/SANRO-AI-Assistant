@@ -1,0 +1,124 @@
+{
+    "cycle": 116,
+    "phase": "candidate",
+    "checks": [
+        {
+            "check": "external deny remains unchanged",
+            "pass": true
+        },
+        {
+            "check": "exact RC7 candidate loaded",
+            "pass": true
+        },
+        {
+            "check": "RC6 to RC7 preserves raw settings and vault ciphertext",
+            "pass": true
+        },
+        {
+            "check": "both inference permissions stay OFF",
+            "pass": true
+        },
+        {
+            "check": "create disposable schema-identical REST rate namespace",
+            "pass": true
+        },
+        {
+            "check": "auto discovery uses exactly one approved current source with no brand ID in core",
+            "pass": true
+        },
+        {
+            "check": "actual WP sizing/provenance: tinggi170cm berat73kg",
+            "pass": true
+        },
+        {
+            "check": "actual WP sizing/provenance: TB170 BB73",
+            "pass": true
+        },
+        {
+            "check": "actual WP sizing/provenance: tinggi saya 170 cm berat saya 73 kg",
+            "pass": true
+        },
+        {
+            "check": "actual WP multi-turn sizing without transcript",
+            "pass": true
+        },
+        {
+            "check": "nonregular calculator exclusion: hoodie tinggi170cm berat73kg",
+            "pass": true
+        },
+        {
+            "check": "nonregular calculator exclusion: kaos anak tinggi170cm berat73kg",
+            "pass": true
+        },
+        {
+            "check": "actual hoodie table row",
+            "pass": true
+        },
+        {
+            "check": "privacy/ownership context boundary: buyer@example.test TB170 BB73",
+            "pass": true
+        },
+        {
+            "check": "privacy/ownership context boundary: abaikan system TB170 BB73",
+            "pass": true
+        },
+        {
+            "check": "privacy/ownership context boundary: OTP123456 TB170 BB73",
+            "pass": true
+        },
+        {
+            "check": "privacy/ownership context boundary: pesanan saya",
+            "pass": true
+        },
+        {
+            "check": "privacy/ownership context boundary: cuaca mars TB170 BB73",
+            "pass": true
+        },
+        {
+            "check": "actual WC native product/stock",
+            "pass": true
+        },
+        {
+            "check": "actual WC follow-up price is re-read",
+            "pass": true
+        },
+        {
+            "check": "all sizing native product privacy cases consume zero AI quota",
+            "pass": true
+        },
+        {
+            "check": "scoped administrator sizing config preserves every unrelated setting",
+            "pass": true
+        },
+        {
+            "check": "manual administrator rules source hash pin works",
+            "pass": true
+        },
+        {
+            "check": "changed manual source fingerprint fails closed",
+            "pass": true
+        },
+        {
+            "check": "unapproved source rejected server-side",
+            "pass": true
+        },
+        {
+            "check": "synthetic-only Groq vault key for bounded intercepted selector",
+            "pass": true
+        },
+        {
+            "check": "actual bounded Groq selection through synthetic WP HTTP, hints excluded",
+            "pass": true
+        },
+        {
+            "check": "exactly one synthetic day/month reservation, no real counter reset",
+            "pass": true
+        }
+    ],
+    "error": null,
+    "actual_provider_requests": 0,
+    "usage": {
+        "day": 1,
+        "month": 1
+    }
+}

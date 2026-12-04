@@ -15,11 +15,21 @@
   root.querySelectorAll('[data-i18n]').forEach(x=>{const words={owned:['Pesanan akun saya','My orders'],order:['Cek pesanan','Check order'],search:['Cari produk','Find products'],forget:['Hapus riwayat','Clear history'],send:['Kirim','Send']};const pair=words[x.dataset.i18n];if(pair)x.textContent=t(pair[0],pair[1]);});
   input.placeholder=t('Tulis pertanyaan…','Ask a question…');input.setAttribute('aria-label',t('Pertanyaan atau nama produk','Question or product name'));
   const reviewCopy=root.querySelector('.sa-review-consent-copy');if(reviewCopy)reviewCopy.textContent=t(`Simpan pertanyaan umum dan jawaban ini untuk evaluasi toko selama maksimal ${cfg.reviewDays} hari. Jangan masukkan data pribadi.`,`Save this general question and its answer for store review for up to ${cfg.reviewDays} days. Do not enter personal data.`);
-  let searching=false, busy=false;
+  let searching=false, busy=false, generation=0, activeRequest=null, context={};
+  const typing=root.querySelector('.sa-typing');
+  const setTyping=value=>{if(typing)typing.hidden=!value;log.setAttribute('aria-busy',String(value));};
+  const hints=value=>{const out={};if(!value||typeof value!=='object'||Array.isArray(value))return out;
+    if(['regular','hoodie','kids','oversize','long_sleeve'].includes(value.kind))out.kind=value.kind;
+    if(['regular','slim','loose'].includes(value.fit))out.fit=value.fit;
+    if(Number.isFinite(value.height)&&value.height>=30&&value.height<=250)out.height=value.height;
+    if(Number.isFinite(value.weight)&&value.weight>=2&&value.weight<=300)out.weight=value.weight;
+    if(typeof value.catalog==='string'&&value.catalog.length<=80&&!/[@<>]/.test(value.catalog))out.catalog=value.catalog;
+    return out;};
+  const buyerText=q=>/[@]|\b(?:otp|email|alamat|telepon|password|sandi|token|secret|rahasia|rekening|pesanan|order|resi)\b/i.test(q)||(q.match(/[0-9]/g)||[]).length>9||/\d{5,}/.test(q)?t('Pesan pribadi disembunyikan. Gunakan formulir verifikasi untuk data pesanan.','Private message hidden. Use the verification form for order details.'):q;
   const consent=root.querySelector('.sa-review-consent');
-  const post=async(url,data)=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(url,{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:c.signal});if(!r.ok)throw Error('unavailable');return await r.json();}finally{clearTimeout(t);}};
+  const post=async(url,data,request=null)=>{const c=request||new AbortController(),t=setTimeout(()=>c.abort(),12000);try{const r=await fetch(url,{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:c.signal});if(!r.ok)throw Error('unavailable');return await r.json();}finally{clearTimeout(t);}};
   const link=(value,title)=>{try{const u=new URL(value,location.href);if(u.origin===location.origin){const a=document.createElement('a');a.href=u.href;a.textContent=title;log.append(a);}}catch(_){}};
-  const say=(text)=>{const p=document.createElement('p');p.textContent=text;log.append(p);while(log.children.length>60)log.firstElementChild.remove();log.scrollTop=log.scrollHeight;};
+  const say=(text,role='assistant')=>{const p=document.createElement('p');p.className='sa-message sa-'+role;p.setAttribute('aria-label',role==='user'?t('Anda','You'):t('Sandra','Sandra'));p.textContent=text;log.append(p);while(log.children.length>60)log.firstElementChild.remove();log.scrollTop=log.scrollHeight;};
   const toggle=(open)=>{panel.hidden=!open;launch.setAttribute('aria-expanded',String(open));if(open)close.focus();else launch.focus();};
   launch.addEventListener('click',()=>toggle(panel.hidden));
   close.addEventListener('click',()=>toggle(false));
@@ -32,13 +42,13 @@
     const saved=JSON.parse(sessionStorage.getItem(storageKey)||'null');
     if(saved&&Number.isFinite(saved.time)&&Date.now()-saved.time>=0&&Date.now()-saved.time<1800000&&Array.isArray(saved.items)){
       history=saved.items.slice(-10).filter(x=>Number.isInteger(x.i)&&cfg.faqs[x.i]&&x.f===fingerprint(cfg.faqs[x.i]));
-      history.forEach(x=>{const f=cfg.faqs[x.i];say(f.q);say(f.a);});
+      history.forEach(x=>{const f=cfg.faqs[x.i];say(f.q,'user');say(f.a);});
     }
   }catch(_){}
-  const remember=(i)=>{const f=cfg.faqs[i];if(!f)return;say(f.q);say(f.a);history.push({i,f:fingerprint(f)});history=history.slice(-10);try{sessionStorage.setItem(storageKey,JSON.stringify({time:Date.now(),items:history}));}catch(_){}};
-  root.querySelectorAll('[data-faq]').forEach(b=>b.addEventListener('click',()=>{remember(Number(b.dataset.faq));}));
+  const remember=(i,echo=true)=>{const f=cfg.faqs[i];if(!f)return;if(echo)say(f.q,'user');say(f.a);history.push({i,f:fingerprint(f)});history=history.slice(-10);try{sessionStorage.setItem(storageKey,JSON.stringify({time:Date.now(),items:history}));}catch(_){}};
+  root.querySelectorAll('[data-faq]').forEach(b=>b.addEventListener('click',()=>{if(!busy)remember(Number(b.dataset.faq));}));
   root.querySelectorAll('[data-faq-question]').forEach(b=>b.addEventListener('click',()=>{if(busy)return;const i=cfg.faqs.findIndex(f=>f.q.toLowerCase()===b.dataset.faqQuestion.toLowerCase());if(i>=0){searching=false;remember(i);}}));
-  root.querySelector('.sa-forget').addEventListener('click',()=>{history=[];try{sessionStorage.removeItem(storageKey);}catch(_){}log.replaceChildren();say(t('Riwayat tampilan dan FAQ tersimpan telah dihapus.','Viewed FAQ history has been cleared.'));});
+  root.querySelector('.sa-forget').addEventListener('click',()=>{generation++;activeRequest?.abort();activeRequest=null;context={};busy=false;searching=false;submit.disabled=false;input.value='';setTyping(false);history=[];try{sessionStorage.removeItem(storageKey);}catch(_){}log.replaceChildren();say(t('Riwayat tampilan dan FAQ tersimpan telah dihapus.','Viewed FAQ history has been cleared.'));});
   root.querySelectorAll('[data-question]').forEach(b=>b.addEventListener('click',()=>{if(busy)return;searching=false;input.value=b.dataset.question;form.requestSubmit();}));
   root.querySelector('.sa-search').addEventListener('click',()=>{searching=true;say(t('Masukkan nama produk. Jangan masukkan data pribadi.','Enter a product name. Do not enter personal data.'));input.focus();});
   const orderStatusText=value=>({pending:t('Menunggu pembayaran','Awaiting payment'),'on-hold':t('Ditahan / menunggu konfirmasi','On hold / awaiting confirmation'),processing:t('Diproses','Processing'),completed:t('Pesanan selesai (pengiriman belum terverifikasi)','Order completed (shipment not verified)'),cancelled:t('Dibatalkan','Cancelled'),failed:t('Gagal','Failed'),refunded:t('Dikembalikan','Refunded')}[value]||t('Tidak diketahui','Unknown'));
@@ -116,18 +126,25 @@
     });
   };
   form.addEventListener('submit',async e=>{
-    e.preventDefault();if(busy)return;const q=input.value.trim();if(!q)return;input.value='';const reviewConsent=!!(consent&&consent.checked&&!searching);if(consent)consent.checked=false;
-    if(!searching){const i=cfg.faqs.findIndex(x=>x.q.toLowerCase()===q.toLowerCase());if(i>=0&&!reviewConsent){remember(i);}else {busy=true;submit.disabled=true;try{const data=await post(cfg.knowledge,{query:q,review_consent:reviewConsent});if(data.answer){say(data.answer);if(data.source)link(data.source,data.title||t('Sumber informasi','Information source'));}else if(i>=0)say(cfg.faqs[i].a);else say(cfg.refusal_custom?cfg.refusal:t('Informasi belum tersedia dalam sumber toko. Hubungi WhatsApp CS.','This information is not available in our store sources. Contact WhatsApp support.'));if(Array.isArray(data.products))data.products.slice(0,5).forEach(showProduct);if(reviewConsent)say(data.review_saved?t('Catatan evaluasi disimpan.','Review note saved.'):t('Catatan evaluasi tidak disimpan.','Review note was not saved.'));}catch(_){if(i>=0){say(cfg.faqs[i].a);if(reviewConsent)say(t('Catatan evaluasi tidak disimpan.','Review note was not saved.'));}else say(t('Informasi sementara tidak tersedia. Hubungi WhatsApp CS.','Information is temporarily unavailable. Contact WhatsApp support.'));}finally{busy=false;submit.disabled=false;}}return;}
-    searching=false;busy=true;submit.disabled=true;
-    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000);
+    e.preventDefault();if(busy)return;const q=input.value.trim();if(!q)return;input.value='';say(buyerText(q),'user');
+    const reviewConsent=!!(consent&&consent.checked&&!searching);if(consent)consent.checked=false;
+    const i=!searching?cfg.faqs.findIndex(x=>x.q.toLowerCase()===q.toLowerCase()):-1;
+    if(i>=0&&!reviewConsent){context={};remember(i,false);return;}
+    const catalog=searching;searching=false;busy=true;submit.disabled=true;setTyping(true);
+    const epoch=++generation,controller=new AbortController();activeRequest=controller;
     try{
-      const res=await fetch(cfg.catalog,{method:'POST',credentials:'omit',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q}),signal:controller.signal});
-      if(!res.ok)throw Error('unavailable');
-      const data=await res.json();if(!Array.isArray(data.products))throw Error('invalid');
-      if(!data.products.length)say(t('Produk tidak ditemukan.','No products found.'));
-      data.products.forEach(showProduct);
-    }catch(_){say(t('Katalog sementara tidak tersedia. Hubungi WhatsApp CS.','Catalog is temporarily unavailable. Contact WhatsApp support.'));}
-    finally{clearTimeout(timer);busy=false;submit.disabled=false;}
+      const data=await post(catalog?cfg.catalog:cfg.knowledge,catalog?{query:q}:{query:q,review_consent:reviewConsent,context},controller);
+      if(epoch!==generation)return;
+      context=catalog?{}:hints(data.context);
+      if(catalog){if(!Array.isArray(data.products))throw Error('invalid');if(!data.products.length)say(t('Produk tidak ditemukan.','No products found.'));}
+      else if(typeof data.answer==='string'&&data.answer){say(data.answer);if(data.source)link(data.source,data.title||t('Sumber informasi','Information source'));}
+      else if(i>=0)say(cfg.faqs[i].a);
+      else say(cfg.refusal_custom?cfg.refusal:t('Informasi belum tersedia dalam sumber toko. Hubungi WhatsApp CS.','This information is not available in our store sources. Contact WhatsApp support.'));
+      if(Array.isArray(data.products))data.products.slice(0,5).forEach(showProduct);
+      if(reviewConsent)say(data.review_saved?t('Catatan evaluasi disimpan.','Review note saved.'):t('Catatan evaluasi tidak disimpan.','Review note was not saved.'));
+    }catch(_){if(epoch!==generation)return;context={};if(i>=0){say(cfg.faqs[i].a);if(reviewConsent)say(t('Catatan evaluasi tidak disimpan.','Review note was not saved.'));}
+      else say(catalog?t('Katalog sementara tidak tersedia. Hubungi WhatsApp CS.','Catalog is temporarily unavailable. Contact WhatsApp support.'):t('Informasi sementara tidak tersedia. Hubungi WhatsApp CS.','Information is temporarily unavailable. Contact WhatsApp support.'));}
+    finally{if(epoch===generation){activeRequest=null;busy=false;submit.disabled=false;setTyping(false);}}
   });
   launch.hidden=false;const fallback=root.querySelector('.sa-fallback');if(fallback)fallback.hidden=true;
 })();

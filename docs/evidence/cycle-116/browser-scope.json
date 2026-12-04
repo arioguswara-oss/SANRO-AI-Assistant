@@ -1,0 +1,56 @@
+{
+  "cycle": 116,
+  "completed": true,
+  "reusedDesktopNative": false,
+  "checks": [
+    {
+      "check": "exactly one buyer bubble: tinggi170cm berat73kg",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: tinggi170cm berat73kg",
+      "pass": true
+    },
+    {
+      "check": "final scoped source still returns exact reported XL result",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: cuaca mars TB170 BB73",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: cuaca mars TB170 BB73",
+      "pass": true
+    },
+    {
+      "check": "measurements cannot grant business intent to unrelated question",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer bubble: longgar",
+      "pass": true
+    },
+    {
+      "check": "Sandra response not missing/duplicated: longgar",
+      "pass": true
+    },
+    {
+      "check": "out-of-scope answer clears prior sizing context",
+      "pass": true
+    },
+    {
+      "check": "no final scoped Chromium errors",
+      "pass": true
+    },
+    {
+      "check": "no final scoped external browser request",
+      "pass": true
+    }
+  ],
+  "captures": [],
+  "errors": [],
+  "external_blocked": [],
+  "actual_provider_requests": 0,
+  "scope": "Actual Chromium existing WP/WC HTTPS, native sizing/WC, explicit synthetic responses only for async lifecycle cases; fixed rate windows honored"
+}

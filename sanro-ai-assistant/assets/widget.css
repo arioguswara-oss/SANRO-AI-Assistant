@@ -34,3 +34,10 @@
 
 #sanro-ai-panel .sa-consent{display:flex;align-items:flex-start;gap:6px;padding:4px 8px;font-size:11px;line-height:1.3;color:#444}#sanro-ai-panel .sa-consent input{flex:0 0 auto;width:auto;margin:2px 0 0}
 #sanro-ai-panel .sa-handover-consent{flex-shrink:0;display:flex;align-items:flex-start;gap:6px;padding:4px 8px;font-size:11px;line-height:1.3;color:#444}#sanro-ai-panel .sa-handover-consent input{flex:0 0 auto;width:auto;margin:2px 0 0}
+
+/* Cycle116: conversation bubbles only; locked panel/header/launcher geometry retained. */
+#sanro-ai-panel .sa-messages:has(.sa-message){display:flex;flex-direction:column;align-items:flex-start}
+#sanro-ai-panel .sa-messages p.sa-message{max-width:90%;padding:8px 10px;border:1px solid #ddd;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;flex:none}
+#sanro-ai-panel .sa-messages p.sa-message.sa-user{align-self:flex-end;background:var(--sa-color);color:var(--sa-foreground,#fff);border-color:var(--sa-color)}
+#sanro-ai-panel .sa-messages p.sa-message.sa-assistant{align-self:flex-start;background:#fff;color:#202124}
+#sanro-ai-panel .sa-typing{font-size:12px;margin:0;padding:2px 12px;color:#666}

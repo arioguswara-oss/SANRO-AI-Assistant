@@ -1,5 +1,11 @@
 # Changelog
 
+## Personal Use RC7 — Cycle116 / source0.11.17-dev
+- Show escaped buyer/Sandra bubbles, request typing state, guarded duplicate submits and cancellation of stale responses; retain locked widget geometry and standard WhatsApp URL.
+- Add source-configured, validated local garment tables/adult-regular calculator with provenance, units/ranges/fit, category separation and scoped admin controls; no site hardcode or page-JS execution.
+- Add bounded in-memory size/catalog follow-ups, native price/stock re-read and polite FAQ handling. Preserve ownership/privacy/numeric/provider/rate/quota/circuit gates; no raw query/history/measurements to provider.
+- Validate actual existing WP/WC buyer runtime, desktop/mobile, synthetic selector, scoped settings preservation and RC6 rollback; package reproducible RC7 without actual inference or LIVE deployment.
+
 ## Personal Use RC6 — Cycle114 / source 0.11.16-dev
 - Finalize Owner-patched buyer WhatsApp simplification: remove optional FAQ-summary checkbox and click-time URL rewriting; use only the administrator-configured standard message.
 - Preserve local FAQ answers/history/clear, quick actions, separate review consent and privacy notice. AI, customer verification/security, settings/vault, locked CSS/icons unchanged from RC5.
