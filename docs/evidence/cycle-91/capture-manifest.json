@@ -1,0 +1,134 @@
+{
+  "cycle": 91,
+  "candidate": "0.11.2-dev",
+  "actual_screenshots": [
+    {
+      "file": "desktop-catalog.png",
+      "device": "desktop",
+      "state": "catalog",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "4979a3d583dadfcd0d1497732c5f4212b29d0f9abbd3f8617e6ffdadd3651227",
+      "capture_run": "attempt-2-interrupted-after-thirteen-captures"
+    },
+    {
+      "file": "desktop-closed.png",
+      "device": "desktop",
+      "state": "closed",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "0a1e59653cfac735db32200dfdb3f83f601c1173a53c9cdc41c033f717c81391",
+      "capture_run": "attempt-2-interrupted-after-thirteen-captures"
+    },
+    {
+      "file": "desktop-faq.png",
+      "device": "desktop",
+      "state": "faq",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "f593b2a683ce629a55c3a68ba817b074e3e74b9e87bb202cc98291b0adf89049",
+      "capture_run": "attempt-2-interrupted-after-thirteen-captures"
+    },
+    {
+      "file": "desktop-open.png",
+      "device": "desktop",
+      "state": "open",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "dfa1c261a9efed4ac3f8ce9989e3c80f50846a7bc2a0adab6118a4fa4ad8cdbe",
+      "capture_run": "attempt-2-interrupted-after-thirteen-captures"
+    },
+    {
+      "file": "desktop-order-form.png",
+      "device": "desktop",
+      "state": "order-form",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "720ce12fadb2dd7b5d74fdd0dbb071dfb8aa2c545043e14151c705b4bfe65172",
+      "capture_run": "attempt-2-interrupted-after-thirteen-captures"
+    },
+    {
+      "file": "desktop-order-result.png",
+      "device": "desktop",
+      "state": "order-result",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "30c658b0dc793e3868bdc4b1e0793388758da7374cfccafe90a9b46a8fb73fe3",
+      "capture_run": "attempt-2-interrupted-after-thirteen-captures"
+    },
+    {
+      "file": "desktop-size-guide.png",
+      "device": "desktop",
+      "state": "size-guide",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "df1033e79522ba98e62e651996bdcc6137487e08e236a191390760abf02cccb7",
+      "capture_run": "attempt-2-interrupted-after-thirteen-captures"
+    },
+    {
+      "file": "mobile-catalog.png",
+      "device": "mobile",
+      "state": "catalog",
+      "width": 390,
+      "height": 844,
+      "sha256": "f25ef2dc26452e9e328d326732881c61df9161424b981fcd684dcf21229ba5a4",
+      "capture_run": "attempt-2-interrupted-after-thirteen-captures"
+    },
+    {
+      "file": "mobile-closed.png",
+      "device": "mobile",
+      "state": "closed",
+      "width": 390,
+      "height": 844,
+      "sha256": "45833d325838cb07e65af1d4486b4c7bda2c6a0266657e1c2eff81fea5651ee1",
+      "capture_run": "attempt-2-interrupted-after-thirteen-captures"
+    },
+    {
+      "file": "mobile-faq.png",
+      "device": "mobile",
+      "state": "faq",
+      "width": 390,
+      "height": 844,
+      "sha256": "e9c868032e43dc6c289dfe219845858487d7f3d312f288682b904495294da41e",
+      "capture_run": "attempt-2-interrupted-after-thirteen-captures"
+    },
+    {
+      "file": "mobile-open.png",
+      "device": "mobile",
+      "state": "open",
+      "width": 390,
+      "height": 844,
+      "sha256": "c181bef795fd8d18fb2e8e9053013489dce54f003b16b8057d15ef6dcbd6969e",
+      "capture_run": "attempt-2-interrupted-after-thirteen-captures"
+    },
+    {
+      "file": "mobile-order-form.png",
+      "device": "mobile",
+      "state": "order-form",
+      "width": 390,
+      "height": 844,
+      "sha256": "c71d12c6ff56697a3e7e650f825b91631ac0c75071738ef0a45ec1252740b605",
+      "capture_run": "completion"
+    },
+    {
+      "file": "mobile-order-result.png",
+      "device": "mobile",
+      "state": "order-result",
+      "width": 390,
+      "height": 844,
+      "sha256": "85ee7f2bf2f4e2b700266f4860b7a7ff89f29dbf289efa9d7af41af0875f01bf",
+      "capture_run": "completion"
+    },
+    {
+      "file": "mobile-size-guide.png",
+      "device": "mobile",
+      "state": "size-guide",
+      "width": 390,
+      "height": 844,
+      "sha256": "dc306d7496fdbd81d73e50b7269148a3042485da45105997f3acfea38270c50b",
+      "capture_run": "attempt-2-interrupted-after-thirteen-captures"
+    }
+  ],
+  "image_transformations": false,
+  "status": "UAT READY; Owner acceptance pending"
+}

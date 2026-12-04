@@ -1,0 +1,36 @@
+{
+    "cycle": 91,
+    "phase": "restored",
+    "checks": [
+        {
+            "check": "external deny remains active; no outbound exception",
+            "pass": true
+        },
+        {
+            "check": "public inference OFF",
+            "pass": true
+        },
+        {
+            "check": "original QA package and schema restored",
+            "pass": true
+        },
+        {
+            "check": "settings HPOS and cron unchanged",
+            "pass": true
+        },
+        {
+            "check": "provider budgets retained exactly",
+            "pass": true
+        },
+        {
+            "check": "guest fixture gate not persisted",
+            "pass": true
+        },
+        {
+            "check": "all run-owned synthetic pages products and orders removed",
+            "pass": true
+        }
+    ],
+    "passed": 7,
+    "error": null
+}

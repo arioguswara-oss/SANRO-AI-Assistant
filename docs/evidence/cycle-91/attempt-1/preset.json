@@ -1,0 +1,15 @@
+{
+    "version": "0.11.2-dev",
+    "name": "Sandra Kaoscetak.id",
+    "side": "left",
+    "size": 50,
+    "radius": 14,
+    "offset": 15,
+    "mobile_offset": 15,
+    "mobile_side_offset": 15,
+    "color": "#1a1a1a",
+    "avatar": "native default; approved custom asset unavailable",
+    "whatsapp": "synthetic destination, no real contact",
+    "public_inference": false,
+    "theme": "twentytwentyfive"
+}

@@ -2,13 +2,13 @@
 
 Standalone WordPress & WooCommerce customer service plugin. Slug: `sanro-ai-assistant`. Target V1.0.0; initial development V0.1.0-dev. First deployment candidate: KaosCetak.id (staging first).
 
-## Current milestone — Cycle 90
+## Current milestone — Cycle 91
 
-**V0.11.2-dev — 89.15% weighted implementation; Groq fixed synthetic WordPress runtime PASS; buyer visual UAT prepared; release NO-GO.**
+**V0.11.2-dev — UAT READY for Owner visual review; 89.15% weighted implementation; release NO-GO.**
 
-One authorized Groq request through official WordPress cURL returned HTTP 200, strict grounded source 2, completed stop, and 187 tokens. `WP_HTTP_BLOCK_EXTERNAL=true` remained active; the exact `api.groq.com` exception existed only in the QA process under a one-shot endpoint/payload guard. Original outbound policy/package/settings were restored. Application reservations remain 3/day and 3/month; no reset, retry or additional inference. Public inference and other providers remain OFF.
+[Open Sandra Kaoscetak.id actual candidate preview](docs/uat/cycle-91/owner-preview.md) or [offline gallery](docs/uat/cycle-91/preview.html). Fourteen actual desktop/mobile screenshots show closed/open widget, header WhatsApp, native FAQ/size guide/catalog and synthetic verified guest order. Preset uses native settings: left, 50×50 px, radius14, offset15, #1a1a1a. [Benchmark differences](docs/uat/cycle-91/benchmark-differences.md) include missing custom logo/default glyph, text WhatsApp with synthetic target, a two-pixel outer mobile height difference, and unverified physical-device/buyer-theme/Studio compatibility. No widget redesign or visual acceptance is claimed.
 
-Use the [Cycle 90 checkpoint](docs/checkpoints/native-cycle-90.md), [acceptance report](docs/acceptance-cycle-90.md), [buyer visual review packet](docs/uat/cycle-90/review.html), [UAT instructions/results](docs/uat/cycle-90/buyer-uat.md) and [feature matrix](docs/feature-matrix-v1.md). Aksita V1.3 remains LOCKED; widget design is unchanged and buyer UAT is not yet executed. Package remains the immutable Cycle 88 `dist/sanro-ai-assistant-0.11.2-dev-qa.zip`; runtime QA was restored to V0.11.0-dev. Historical entries below describe prior states.
+Groq Cycle 90 PASS is reused; **zero provider requests** in Cycle 91, public inference OFF. QA package/settings/site title/currency restored, fixtures removed, temporary loopback listeners closed. Immutable package remains `dist/sanro-ai-assistant-0.11.2-dev-qa.zip`. [Cycle 91 checkpoint](docs/checkpoints/native-cycle-91.md), [capture/evidence report](docs/acceptance-cycle-91.md), [feature matrix](docs/feature-matrix-v1.md). Work stops at UAT READY for Owner review.
 
 ## Scope V1
 - Floating responsive chat, minimized icon bottom right, expand/minimize without losing session, no automatic popup by default; configurable page visibility, name, avatar, colors, greeting, tone, language and optional language detection.

@@ -1,0 +1,20 @@
+{
+  "cycle": 91,
+  "checks": [
+    {
+      "check": "desktop actual candidate JS loaded",
+      "pass": true
+    },
+    {
+      "check": "desktop public inference OFF",
+      "pass": false
+    }
+  ],
+  "captures": [],
+  "errors": [],
+  "rest": [],
+  "external_attempts_blocked": [],
+  "provider_requests": 0,
+  "whatsapp_navigation": 0,
+  "method": "Actual installed V0.11.2 WordPress widget; loopback TLS exact SPKI pin; native REST and synthetic data; mobile Chromium viewport, not physical-device acceptance."
+}

@@ -1,0 +1,24 @@
+{
+    "cycle": 91,
+    "phase": "cleanup",
+    "checks": [
+        {
+            "check": "external deny remains active; no outbound exception",
+            "pass": true
+        },
+        {
+            "check": "public inference OFF",
+            "pass": true
+        },
+        {
+            "check": "provider day/month budgets unchanged; no reset",
+            "pass": true
+        },
+        {
+            "check": "visual settings site title and currency restored",
+            "pass": true
+        }
+    ],
+    "passed": 4,
+    "error": null
+}

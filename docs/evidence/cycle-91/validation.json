@@ -1,0 +1,34 @@
+{
+  "cycle": 91,
+  "status": "UAT READY",
+  "actual_candidate_captures": 14,
+  "png_signatures_dimensions_hashes": "PASS",
+  "visual_inspection": "Actual closed/open, FAQ, size, catalog, order views inspected; differences documented",
+  "gallery_local_links": "PASS",
+  "gallery_external_scripts_or_assets": false,
+  "new_harness_syntax": "PASS",
+  "fixture_cleanup_independent_check": "PASS",
+  "restoration": "PASS",
+  "changed_file_credential_pattern_scan": "PASS",
+  "plugin_source_changed": false,
+  "provider_requests": 0,
+  "provider_usage_unchanged": {
+    "day": 3,
+    "month": 3
+  },
+  "public_inference": false,
+  "source_regression_reused": {
+    "cycle": 88,
+    "commands": 117,
+    "synthetic_assertions": 483,
+    "rerun": false
+  },
+  "groq_acceptance_reused": 90,
+  "owner_visual_acceptance": "PENDING",
+  "physical_mobile_tested": false,
+  "broad_run_interrupted": true,
+  "complete_fourteen_state_assertion_run_claimed": false,
+  "targeted_completion_checks_passed": 3,
+  "release": "NO-GO",
+  "stop_at_uat_ready": true
+}

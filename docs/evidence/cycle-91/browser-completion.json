@@ -1,0 +1,128 @@
+{
+  "cycle": 91,
+  "checks": [
+    {
+      "check": "mobile native synthetic verified guest order displayed",
+      "pass": true
+    },
+    {
+      "check": "no browser JavaScript errors",
+      "pass": true
+    },
+    {
+      "check": "requested actual candidate captures saved",
+      "pass": true
+    }
+  ],
+  "captures": [
+    {
+      "file": "mobile-order-form.png",
+      "device": "mobile",
+      "state": "order-form",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "launcher": {
+        "x": 15,
+        "y": 779,
+        "width": 50,
+        "height": 50,
+        "right": 65,
+        "bottom": 829
+      },
+      "panel": {
+        "x": 15,
+        "y": 134,
+        "width": 362,
+        "height": 635,
+        "right": 377,
+        "bottom": 769
+      },
+      "header": {
+        "x": 16,
+        "y": 135,
+        "width": 360,
+        "height": 52.296875,
+        "right": 376,
+        "bottom": 187.296875
+      },
+      "whatsapp": {
+        "x": 258.1875,
+        "y": 147,
+        "width": 78.640625,
+        "height": 28.296875,
+        "right": 336.828125,
+        "bottom": 175.296875
+      },
+      "radius": "14px",
+      "color": "rgb(26, 26, 26)",
+      "overflow": false,
+      "public_ai": "",
+      "default_avatar": true
+    },
+    {
+      "file": "mobile-order-result.png",
+      "device": "mobile",
+      "state": "order-result",
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "launcher": {
+        "x": 15,
+        "y": 779,
+        "width": 50,
+        "height": 50,
+        "right": 65,
+        "bottom": 829
+      },
+      "panel": {
+        "x": 15,
+        "y": 134,
+        "width": 362,
+        "height": 635,
+        "right": 377,
+        "bottom": 769
+      },
+      "header": {
+        "x": 16,
+        "y": 135,
+        "width": 360,
+        "height": 52.296875,
+        "right": 376,
+        "bottom": 187.296875
+      },
+      "whatsapp": {
+        "x": 258.1875,
+        "y": 147,
+        "width": 78.640625,
+        "height": 28.296875,
+        "right": 336.828125,
+        "bottom": 175.296875
+      },
+      "radius": "14px",
+      "color": "rgb(26, 26, 26)",
+      "overflow": false,
+      "public_ai": "",
+      "default_avatar": true
+    }
+  ],
+  "errors": [],
+  "rest": [
+    {
+      "device": "mobile",
+      "status": 200,
+      "route": "/sanro-ai/v1/order/start"
+    },
+    {
+      "device": "mobile",
+      "status": 200,
+      "route": "/sanro-ai/v1/order/verify"
+    }
+  ],
+  "external_attempts_blocked": [],
+  "provider_requests": 0,
+  "whatsapp_navigation": 0,
+  "method": "Actual installed V0.11.2 WordPress widget; loopback TLS exact SPKI pin; native REST and synthetic data; mobile Chromium viewport, not physical-device acceptance."
+}

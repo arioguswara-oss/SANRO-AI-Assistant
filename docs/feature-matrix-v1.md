@@ -1,6 +1,6 @@
 # SANRO AI Assistant V1 feature matrix
 
-Status as of Cycle 90 (2026-12-04). This is an evidence-based implementation estimate, not release acceptance.
+Status as of Cycle 91 (2026-12-04). This is an evidence-based implementation estimate, not release acceptance.
 
 ## Weighting method
 
@@ -81,3 +81,7 @@ WordPress cURL 8.18.0 / TLS capability PASS without network requests. One newly 
 **Fixed synthetic Groq WordPress runtime PASS.** Owner authorized the exact process-only `api.groq.com` exception while `WP_HTTP_BLOCK_EXTERNAL=true` stayed active. Core policy, cURL/TLS, circuit and available budget were verified before reservation without network probes. One official WordPress cURL request returned HTTP 200, stop, strict source 2, no reasoning field, 187 tokens. Reservation 2/2 → 3/3 retained; circuit closed before/after without manual reset. Outbound exception and process verification flags gone, package/settings/cron/HPOS restored. Public inference and other providers OFF. This resolves the Cycle 89 local-policy blocker only for the tested synthetic scope.
 
 [Buyer UAT packet](uat/cycle-90/buyer-uat.md) is prepared against Aksita V1.3 LOCKED with historical desktop/mobile screenshots and 10 PENDING cases; no widget redesign or buyer acceptance. Physical devices, keyboard, buyer theme/Studio, handover/fallback and visual sign-off remain open. No weighted point increase for a test result: **89.15%**, release NO-GO. [Cycle 90 report](acceptance-cycle-90.md).
+
+## Cycle 91 buyer visual capture
+
+**UAT READY, Owner acceptance PENDING.** Actual unchanged V0.11.2-dev candidate captured on existing QA with Sandra Kaoscetak.id native preset: 14 screenshots across desktop/mobile closed/open, FAQ, KB size guide, Woo catalog and verified synthetic guest order. Header WhatsApp visible with synthetic no-contact target. No redesign or Groq retest. Original QA package/settings/title/currency restored; provider accounting unchanged; public inference OFF. [Preview](uat/cycle-91/owner-preview.md), [differences](uat/cycle-91/benchmark-differences.md). Logo/default glyph, text WhatsApp, outer mobile height +2px, physical devices, actual buyer theme and Studio remain explicit review gaps. Implementation 89.15% unchanged; no visual acceptance or release inferred. Stop at Owner review gate.
