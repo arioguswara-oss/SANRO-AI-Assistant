@@ -1,0 +1,46 @@
+{
+  "cycle": 98,
+  "batch": 5,
+  "scope": "affected dependencies for explicit-default-public/new whitespace fixes",
+  "programs": 4,
+  "assertions": 79,
+  "failed": 0,
+  "checks": [
+    {
+      "command": [
+        "php",
+        "tests/admin-schema-readiness-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 4,
+      "output": "PASS unready schema returns safe zero usage and metric values\nPASS unready schema performs no SQL reads or writes\nPASS ready schema exposes bounded aggregate count queries\nPASS ready schema records enabled aggregate metrics\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/schema-tracking-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 21,
+      "output": "PASS unmigrated schema not ready\nPASS unauthorized migration denied\nPASS missing table prevents marker\nPASS missing column denied\nPASS missing primary key denied\nPASS verified schema migration\nPASS upgrade idempotent and cron scheduled\nPASS canonical host\nPASS nonpublic host names rejected\nPASS approved HTTPS link\nPASS reject http://tracking.example.com/ABC123\nPASS reject https://evil.example.com/ABC123\nPASS reject https://tracking.example.com.evil.example.com/ABC123\nPASS reject https://user@tracking.example.com/ABC123\nPASS reject https://tracking.example.com:444/ABC123\nPASS reject https://tracking.example.com/ABC123#fragment\nPASS reject https://tracking.example.com/\\evil\nPASS future database version cannot be downgraded\nPASS stale ready marker is invalidated before failed repair\nPASS active migration lease prevents competing installer\nPASS expired lease is reclaimed and verified upgrade releases lock\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/tracking-cache-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 20,
+      "output": "PASS tracking cache identity validates order and metadata shape\nPASS QA gate creates tracking reservation\nPASS atomic lock deduplicates concurrent refresh\nPASS foreign lease cannot release reservation\nPASS valid normalized snapshot stored under owned lease\nPASS cache keeps the ten newest events in chronological order and five-minute freshness\nPASS tracking history normalizes chronology and removes duplicate events\nPASS lease released by owner\nPASS fresh cache prevents duplicate refresh\nPASS delivered normalized state stored\nPASS delivered history has a bounded 90-day retention\nPASS delivered marker survives cache expiry and blocks refresh\nPASS delivered history promotes an older aggregate status to terminal delivered\nPASS order snapshot serves the cached normalized delivery history\nPASS expired lock is atomically reclaimed\nPASS expired lease owner cannot store stale cache or delivered state\nPASS unmapped carrier status is rejected\nPASS first daily budget reservation allowed\nPASS last daily budget reservation allowed\nPASS daily tracking budget denies reservation before any API call\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/functional-tracking-e2e-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 34,
+      "output": "PASS tracking cache identity validates order and metadata shape\nPASS QA gate creates tracking reservation\nPASS atomic lock deduplicates concurrent refresh\nPASS foreign lease cannot release reservation\nPASS valid normalized snapshot stored under owned lease\nPASS cache keeps the ten newest events in chronological order and five-minute freshness\nPASS tracking history normalizes chronology and removes duplicate events\nPASS lease released by owner\nPASS fresh cache prevents duplicate refresh\nPASS delivered normalized state stored\nPASS delivered history has a bounded 90-day retention\nPASS delivered marker survives cache expiry and blocks refresh\nPASS delivered history promotes an older aggregate status to terminal delivered\nPASS order snapshot serves the cached normalized delivery history\nPASS expired lock is atomically reclaimed\nPASS expired lease owner cannot store stale cache or delivered state\nPASS unmapped carrier status is rejected\nPASS first daily budget reservation allowed\nPASS last daily budget reservation allowed\nPASS daily tracking budget denies reservation before any API call\nPASS nested refresh is deduplicated before carrier call\nPASS carrier refresh validates deduplicates caches and releases lease end to end\nPASS successful engine refresh releases its own lock\nPASS order snapshot consumes engine cache without another carrier request\nPASS cached engine result avoids second carrier call\nPASS carrier exception returns no secrets\nPASS failed carrier refresh releases lease\nPASS unmapped carrier status never becomes native tracking state\nPASS delivery remains terminal when delivery event falls outside ten displayed events\nPASS terminal marker prevents carrier request after cache expiry\nPASS engine budget denial precedes adapter\nPASS unverified shipment mapping blocks engine\nPASS missing schema blocks carrier engine\nPASS DB lock denial fails closed before carrier transport\n"
+    }
+  ]
+}

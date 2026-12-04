@@ -1,0 +1,46 @@
+{
+  "cycle": 98,
+  "batch": 3,
+  "scope": "affected dependencies for explicit-default-public/new whitespace fixes",
+  "programs": 4,
+  "assertions": 84,
+  "failed": 0,
+  "checks": [
+    {
+      "command": [
+        "php",
+        "tests/usage-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 10,
+      "output": "PASS default off\nPASS paid rejected\nPASS duplicate fallback removed\nPASS disabled gate\nPASS ordered fallback\nPASS counts\nPASS circuit skips failed model\nPASS daily cap\nPASS monthly cap prevents fallback\nPASS monthly reservation bounded\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/provider-plan-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 18,
+      "output": "PASS provider test gate denies requests\nPASS missing key denies requests\nPASS read-only route preview identifies missing keys without request or reservation\nPASS configured preview shows ready route without consuming budget\nPASS primary failure uses one configured free fallback\nPASS bounded two calls and two reservations\nPASS open circuit skipped on next run\nPASS budget denial stops before provider and fallback\nPASS Gemini excluded without admin authorization\nPASS cross-provider fallback is explicit and bounded\nPASS Gemini admin readiness reflects both explicit verification gates\nPASS OpenAI-compatible QA follows only explicit bounded fallback plan\nPASS admin readiness reflects all configured OpenAI-compatible QA gates\nPASS OpenAI-compatible provider excluded by default\nPASS invalid model remains visibly not ready\nPASS OpenAI-compatible route denied without admin capability\nPASS admin readiness remains off without admin capability\nPASS OpenAI-compatible success is retained in bounded admin diagnostics\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/writer-providers-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 16,
+      "output": "PASS default gate\nPASS non admin denied\nPASS test switch denied\nPASS preview no request or budget\nPASS bounded fallback\nPASS one reservation per attempt\nPASS fixed endpoints\nPASS bounded payload without tools\nPASS Groq low effort excludes reasoning without incompatible format\nPASS TLS no redirect\nPASS circuit skips first provider\nPASS abstention stops fallback\nPASS budget before request\nPASS invalid selection uses bounded fallback\nPASS tool calls rejected by shared parser\nPASS legacy route unaffected\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/credential-boundary-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 40,
+      "output": "PASS non-string Groq constant cannot enable public readiness\nPASS non-string constants cannot enable other admin providers\nPASS OpenRouter credential rejected before ranking transport\nPASS OpenRouter credential rejected before synthetic admin transport\nPASS Gemini credential rejected before synthetic admin transport\nPASS compatible credential rejected before injected transport\nPASS invalid credential denied before usage reservation\nPASS invalid credential denied before provider-plan reservation\nPASS OpenRouter credential rejected before ranking transport\nPASS OpenRouter credential rejected before synthetic admin transport\nPASS Gemini credential rejected before synthetic admin transport\nPASS compatible credential rejected before injected transport\nPASS invalid credential denied before usage reservation\nPASS invalid credential denied before provider-plan reservation\nPASS OpenRouter credential rejected before ranking transport\nPASS OpenRouter credential rejected before synthetic admin transport\nPASS Gemini credential rejected before synthetic admin transport\nPASS compatible credential rejected before injected transport\nPASS invalid credential denied before usage reservation\nPASS invalid credential denied before provider-plan reservation\nPASS OpenRouter credential rejected before ranking transport\nPASS OpenRouter credential rejected before synthetic admin transport\nPASS Gemini credential rejected before synthetic admin transport\nPASS compatible credential rejected before injected transport\nPASS invalid credential denied before usage reservation\nPASS invalid credential denied before provider-plan reservation\nPASS OpenRouter credential rejected before ranking transport\nPASS OpenRouter credential rejected before synthetic admin transport\nPASS Gemini credential rejected before synthetic admin transport\nPASS compatible credential rejected before injected transport\nPASS invalid credential denied before usage reservation\nPASS invalid credential denied before provider-plan reservation\nPASS OpenRouter credential rejected before ranking transport\nPASS OpenRouter credential rejected before synthetic admin transport\nPASS Gemini credential rejected before synthetic admin transport\nPASS compatible credential rejected before injected transport\nPASS invalid credential denied before usage reservation\nPASS invalid credential denied before provider-plan reservation\nPASS writer non-string credential denied without budget or HTTP\nPASS all invalid credential cases produce zero synthetic HTTP and SQL calls\n"
+    }
+  ]
+}

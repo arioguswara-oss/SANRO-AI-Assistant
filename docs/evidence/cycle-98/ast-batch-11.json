@@ -1,0 +1,36 @@
+{
+  "files": [
+    "sanro-ai-assistant/includes/widget.php",
+    "sanro-ai-assistant/includes/settings.php",
+    "sanro-ai-assistant/includes/icons.php"
+  ],
+  "formatter_sniffs": [
+    "Generic.ControlStructures.InlineControlStructure",
+    "Generic.Functions.OpeningFunctionBraceKernighanRitchie",
+    "Generic.WhiteSpace.ScopeIndent",
+    "NormalizedArrays.Arrays.CommaAfterLast",
+    "Squiz.Commenting.FileComment",
+    "Squiz.Commenting.FunctionComment",
+    "Squiz.ControlStructures.ControlSignature",
+    "Squiz.Scope.MethodScope",
+    "Universal.Arrays.DisallowShortArraySyntax",
+    "Universal.WhiteSpace.PrecisionAlignment",
+    "WordPress.PHP.YodaConditions"
+  ],
+  "yoda_omitted_when_guard_rejected": false,
+  "pre_ast": {
+    "sanro-ai-assistant/includes/widget.php": "f39ec7a40916851fd82e1c6cef7f371157b4d85530dfbc2fd9a4dcf0ebc94589",
+    "sanro-ai-assistant/includes/settings.php": "6391ca249f587ca22118a674ba28bb4edea4464604619e123100a75cdd6defc8",
+    "sanro-ai-assistant/includes/icons.php": "04e232790272883f1b3d1afdae311358061f9b35bce796ba2ba06e9622034f5b"
+  },
+  "post_ast": {
+    "sanro-ai-assistant/includes/widget.php": "f39ec7a40916851fd82e1c6cef7f371157b4d85530dfbc2fd9a4dcf0ebc94589",
+    "sanro-ai-assistant/includes/settings.php": "6391ca249f587ca22118a674ba28bb4edea4464604619e123100a75cdd6defc8",
+    "sanro-ai-assistant/includes/icons.php": "04e232790272883f1b3d1afdae311358061f9b35bce796ba2ba06e9622034f5b"
+  },
+  "normalized_ast_identical": true,
+  "normalizations": "line/doc metadata, equivalent array spelling, default-public spelling, symmetric equality with at least one pure literal only",
+  "phpcbf_exit_code": 1,
+  "output": "\nPHPCBF RESULT SUMMARY\n--------------------------------------------------------------------------------\nFILE                                                            FIXED  REMAINING\n--------------------------------------------------------------------------------\n...o-ai-c13.sAFRQA/work/sanro-ai-assistant/includes/widget.php  25     10\n...ai-c13.sAFRQA/work/sanro-ai-assistant/includes/settings.php  88     45\n...ro-ai-c13.sAFRQA/work/sanro-ai-assistant/includes/icons.php  2      3\n--------------------------------------------------------------------------------\nA TOTAL OF 115 ERRORS WERE FIXED IN 3 FILES\n--------------------------------------------------------------------------------\n\nTime: 895ms; Memory: 20MB\n\n\n",
+  "full_scanner_rules_unchanged": true
+}

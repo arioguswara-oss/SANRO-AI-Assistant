@@ -1,0 +1,37 @@
+{
+  "cycle": 98,
+  "batch": 9,
+  "scope": "affected dependencies for explicit-default-public/new whitespace fixes",
+  "programs": 3,
+  "assertions": 50,
+  "failed": 0,
+  "checks": [
+    {
+      "command": [
+        "php",
+        "tests/license-identity-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 29,
+      "output": "PASS local identity normalizes host casing, default HTTPS port and trailing slash\nPASS default HTTP port maps to the same local site identity\nPASS non-default port remains part of site identity\nPASS credential-bearing site URL is rejected\nPASS query-bearing site URL is rejected\nPASS commercial policy and issuance remain explicitly pending\nPASS license adapter inspection defaults off without server calls\nPASS explicit QA inspects a trusted adapter result bound to this website\nPASS foreign-site license response rejected\nPASS expired adapter result rejected\nPASS unexpected license payload is never exposed\nPASS adapter outage fails closed without exception detail\nPASS non-web website identity rejected\nPASS offline signed candidate verifies pinned RSA public key site and expiry\nPASS signed license remains site bound\nPASS tampered signed bytes rejected\nPASS untrusted signer rejected\nPASS signed malformed expired or unknown protocol fields rejected\nPASS signed malformed expired or unknown protocol fields rejected\nPASS signed malformed expired or unknown protocol fields rejected\nPASS signed malformed expired or unknown protocol fields rejected\nPASS signed invalid oversized duplicate or noncanonical payload rejected\nPASS signed invalid oversized duplicate or noncanonical payload rejected\nPASS signed invalid oversized duplicate or noncanonical payload rejected\nPASS signed invalid oversized duplicate or noncanonical payload rejected\nPASS invalid bounded base64 signature rejected\nPASS invalid bounded base64 signature rejected\nPASS invalid pinned public key fails closed\nPASS weak RSA key rejected\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/provider-router-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 16,
+      "output": "PASS synthetic source selection accepted\nPASS fixed provider endpoint\nPASS bounded verified HTTP request\nPASS bounded synthetic request\nPASS zero-price and no provider fallback request\nPASS privacy and constrained-parameter request\nPASS only fixed synthetic source fixture sent\nPASS one completed assistant response selects a grounded source\nPASS multiple OpenRouter choices rejected\nPASS OpenRouter refusal rejected\nPASS truncated OpenRouter result rejected\nPASS unexpected tool-call payload rejected by shared parser\nPASS unknown choice fields fail closed\nPASS free text answer rejected\nPASS paid model rejected before request\nPASS invalid credential rejected before request\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/tracking-metadata-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 5,
+      "output": "PASS verified metadata read\nPASS exact approved HTTPS host link\nPASS carrier status is not inferred\nPASS off-host URL omitted\nPASS tracking key cannot reuse AWB metadata\n"
+    }
+  ]
+}

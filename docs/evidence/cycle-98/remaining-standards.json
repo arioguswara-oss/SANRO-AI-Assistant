@@ -1,0 +1,227 @@
+{
+  "totals": {
+    "errors": 556,
+    "warnings": 79,
+    "fixable": 1
+  },
+  "note": "All residual scanner messages remain visible. Review dispositions do not turn WPCS into PASS or certify production security. Source review found no additional unresolved material security/runtime bug in these residual categories; documentation/naming/style work remains tracked.",
+  "categories": [
+    {
+      "source": "Squiz.Commenting.FunctionComment.Missing",
+      "count": 205,
+      "group": "documentation convention",
+      "disposition": "Missing or incomplete PHPDoc/file/class/property comments; no executable behavior change is needed for documentation.",
+      "suppressed": false
+    },
+    {
+      "source": "WordPress.PHP.YodaConditions.NotYoda",
+      "count": 145,
+      "group": "comparison-order convention",
+      "disposition": "Existing comparisons are type-checked and regression-covered; no unsafe mechanical operand reorder applied. Literal-only equality reordering is supported by the audit guard but remains a separate style cleanup.",
+      "suppressed": false
+    },
+    {
+      "source": "WordPress.Files.FileName.InvalidClassFileName",
+      "count": 32,
+      "group": "file/module organization convention",
+      "disposition": "Current explicit includes resolve on runtime and package verification. Renaming/splitting modules is a separate architecture/convention change, not a confirmed injection or ownership finding.",
+      "suppressed": false
+    },
+    {
+      "source": "Squiz.Commenting.FileComment.Missing",
+      "count": 32,
+      "group": "documentation convention",
+      "disposition": "Missing or incomplete PHPDoc/file/class/property comments; no executable behavior change is needed for documentation.",
+      "suppressed": false
+    },
+    {
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "count": 32,
+      "group": "reviewed security/DB flow or intentional advisory; Cycle95 ledger applies",
+      "disposition": "No suppression. Existing validated source-flow disposition, updated line locations in full scan; not standards PASS.",
+      "suppressed": false
+    },
+    {
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "count": 27,
+      "group": "reviewed security/DB flow or intentional advisory; Cycle95 ledger applies",
+      "disposition": "No suppression. Existing validated source-flow disposition, updated line locations in full scan; not standards PASS.",
+      "suppressed": false
+    },
+    {
+      "source": "Squiz.Commenting.FunctionComment.MissingParamTag",
+      "count": 26,
+      "group": "documentation convention",
+      "disposition": "Missing or incomplete PHPDoc/file/class/property comments; no executable behavior change is needed for documentation.",
+      "suppressed": false
+    },
+    {
+      "source": "Squiz.Commenting.ClassComment.Missing",
+      "count": 26,
+      "group": "documentation convention",
+      "disposition": "Missing or incomplete PHPDoc/file/class/property comments; no executable behavior change is needed for documentation.",
+      "suppressed": false
+    },
+    {
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "count": 20,
+      "group": "reviewed security/DB flow or intentional advisory; Cycle95 ledger applies",
+      "disposition": "No suppression. Existing validated source-flow disposition, updated line locations in full scan; not standards PASS.",
+      "suppressed": false
+    },
+    {
+      "source": "Squiz.Commenting.VariableComment.Missing",
+      "count": 18,
+      "group": "documentation convention",
+      "disposition": "Missing or incomplete PHPDoc/file/class/property comments; no executable behavior change is needed for documentation.",
+      "suppressed": false
+    },
+    {
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "count": 10,
+      "group": "reviewed security/DB flow or intentional advisory; Cycle95 ledger applies",
+      "disposition": "No suppression. Existing validated source-flow disposition, updated line locations in full scan; not standards PASS.",
+      "suppressed": false
+    },
+    {
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "count": 9,
+      "group": "reviewed security/DB flow or intentional advisory; Cycle95 ledger applies",
+      "disposition": "No suppression. Existing validated source-flow disposition, updated line locations in full scan; not standards PASS.",
+      "suppressed": false
+    },
+    {
+      "source": "Squiz.Commenting.FunctionComment.WrongStyle",
+      "count": 8,
+      "group": "documentation convention",
+      "disposition": "Missing or incomplete PHPDoc/file/class/property comments; no executable behavior change is needed for documentation.",
+      "suppressed": false
+    },
+    {
+      "source": "WordPress.Security.NonceVerification.Recommended",
+      "count": 8,
+      "group": "reviewed security/DB flow or intentional advisory; Cycle95 ledger applies",
+      "disposition": "No suppression. Existing validated source-flow disposition, updated line locations in full scan; not standards PASS.",
+      "suppressed": false
+    },
+    {
+      "source": "Universal.Operators.DisallowShortTernary.Found",
+      "count": 7,
+      "group": "fallback convention",
+      "disposition": "Fallbacks are used for validated IP/normalization/color/cache values, with meaningful false/empty semantics. Source behavior retained and tested; no conversion that repeats calls.",
+      "suppressed": false
+    },
+    {
+      "source": "Generic.Files.OneObjectStructurePerFile.MultipleFound",
+      "count": 7,
+      "group": "file/module organization convention",
+      "disposition": "Current explicit includes resolve on runtime and package verification. Renaming/splitting modules is a separate architecture/convention change, not a confirmed injection or ownership finding.",
+      "suppressed": false
+    },
+    {
+      "source": "WordPress.Security.EscapeOutput.OutputNotEscaped",
+      "count": 4,
+      "group": "reviewed security/DB flow or intentional advisory; Cycle95 ledger applies",
+      "disposition": "No suppression. Existing validated source-flow disposition, updated line locations in full scan; not standards PASS.",
+      "suppressed": false
+    },
+    {
+      "source": "Generic.CodeAnalysis.AssignmentInCondition.Found",
+      "count": 3,
+      "group": "intentional guarded expression, review retained",
+      "disposition": "Scalar Origin/body assignments are checked with strict type/null results before use; no equality/assignment confusion observed. Current source-flow behavior retained.",
+      "suppressed": false
+    },
+    {
+      "source": "Squiz.PHP.DisallowMultipleAssignments.FoundInControlStructure",
+      "count": 3,
+      "group": "intentional guarded expression, review retained",
+      "disposition": "Scalar Origin/body assignments are checked with strict type/null results before use; no equality/assignment confusion observed. Current source-flow behavior retained.",
+      "suppressed": false
+    },
+    {
+      "source": "WordPress.PHP.NoSilencedErrors.Discouraged",
+      "count": 2,
+      "group": "offline signature/parser contract",
+      "disposition": "OpenSSL failures are explicitly checked and sanitized; bounded base64/signature and native canonical JSON are required by the offline candidate protocol, not executable obfuscation. No issuer/key/network is configured.",
+      "suppressed": false
+    },
+    {
+      "source": "WordPress.DB.SlowDBQuery.slow_db_query_tax_query",
+      "count": 1,
+      "group": "reviewed security/DB flow or intentional advisory; Cycle95 ledger applies",
+      "disposition": "No suppression. Existing validated source-flow disposition, updated line locations in full scan; not standards PASS.",
+      "suppressed": false
+    },
+    {
+      "source": "Universal.Operators.DisallowStandalonePostIncrementDecrement.PostIncrementFound",
+      "count": 1,
+      "group": "interface/style advisory",
+      "disposition": "Existing callback parameters, fail-closed catch, explicit numeric counter/style choices remain visible for focused future standards cleanup; no new material runtime/security defect established by this message.",
+      "suppressed": false
+    },
+    {
+      "source": "Universal.NamingConventions.NoReservedKeywordParameterNames.newFound",
+      "count": 1,
+      "group": "interface/style advisory",
+      "disposition": "Existing callback parameters, fail-closed catch, explicit numeric counter/style choices remain visible for focused future standards cleanup; no new material runtime/security defect established by this message.",
+      "suppressed": false
+    },
+    {
+      "source": "Generic.CodeAnalysis.UnusedFunctionParameter.Found",
+      "count": 1,
+      "group": "interface/style advisory",
+      "disposition": "Existing callback parameters, fail-closed catch, explicit numeric counter/style choices remain visible for focused future standards cleanup; no new material runtime/security defect established by this message.",
+      "suppressed": false
+    },
+    {
+      "source": "WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode",
+      "count": 1,
+      "group": "offline signature/parser contract",
+      "disposition": "OpenSSL failures are explicitly checked and sanitized; bounded base64/signature and native canonical JSON are required by the offline candidate protocol, not executable obfuscation. No issuer/key/network is configured.",
+      "suppressed": false
+    },
+    {
+      "source": "WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode",
+      "count": 1,
+      "group": "offline signature/parser contract",
+      "disposition": "OpenSSL failures are explicitly checked and sanitized; bounded base64/signature and native canonical JSON are required by the offline candidate protocol, not executable obfuscation. No issuer/key/network is configured.",
+      "suppressed": false
+    },
+    {
+      "source": "WordPress.WP.AlternativeFunctions.json_encode_json_encode",
+      "count": 1,
+      "group": "offline signature/parser contract",
+      "disposition": "OpenSSL failures are explicitly checked and sanitized; bounded base64/signature and native canonical JSON are required by the offline candidate protocol, not executable obfuscation. No issuer/key/network is configured.",
+      "suppressed": false
+    },
+    {
+      "source": "Squiz.Operators.IncrementDecrementUsage.NoBrackets",
+      "count": 1,
+      "group": "interface/style advisory",
+      "disposition": "Existing callback parameters, fail-closed catch, explicit numeric counter/style choices remain visible for focused future standards cleanup; no new material runtime/security defect established by this message.",
+      "suppressed": false
+    },
+    {
+      "source": "Generic.CodeAnalysis.EmptyStatement.DetectedCatch",
+      "count": 1,
+      "group": "interface/style advisory",
+      "disposition": "Existing callback parameters, fail-closed catch, explicit numeric counter/style choices remain visible for focused future standards cleanup; no new material runtime/security defect established by this message.",
+      "suppressed": false
+    },
+    {
+      "source": "Squiz.Commenting.FileComment.SpacingAfterComment",
+      "count": 1,
+      "group": "documentation convention",
+      "disposition": "Missing or incomplete PHPDoc/file/class/property comments; no executable behavior change is needed for documentation.",
+      "suppressed": false
+    },
+    {
+      "source": "Squiz.Commenting.FileComment.MissingPackageTag",
+      "count": 1,
+      "group": "documentation convention",
+      "disposition": "Missing or incomplete PHPDoc/file/class/property comments; no executable behavior change is needed for documentation.",
+      "suppressed": false
+    }
+  ]
+}

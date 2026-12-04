@@ -4,7 +4,7 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 
 ## Package and environment
 
-- Use `dist/sanro-ai-assistant-0.11.8-dev-qa.zip` and verify its SHA-256 against the Cycle97 checkpoint before upload. Historical packages remain immutable.
+- Use `dist/sanro-ai-assistant-0.11.9-dev-qa.zip` and verify its SHA-256 against the Cycle98 checkpoint before upload. Historical packages remain immutable.
 - The plugin header requires PHP 8.0 or later. WordPress/WooCommerce minimum supported versions have not yet been established by runtime testing.
 - A working PHP MySQL driver (`mysqli` or `pdo_mysql`) and a disposable MariaDB/MySQL database are required for plugin activation/schema setup. Do not use customer or production data.
 - Scoped runtime acceptance now exists on the reused isolated WP 7.1.5/Woo 11.3.1 installation. See [Cycle 85](acceptance-cycle-85.md) and [Cycle 86](checkpoints/native-cycle-86.md). Do not repeat provisioning or already-valid checks. Release acceptance remains NO-GO.
@@ -140,3 +140,10 @@ Use the V0.11.6-dev package/checksum in [Cycle95 checkpoint](checkpoints/native-
 ## Cycle97 standards-format candidate
 
 [Cycle97 checkpoint](checkpoints/native-cycle-97.md) identifies V0.11.8-dev. The builder now accepts standard spacing in the version define; package source bytes are verified. `scripts/qa-cycle-97.py` uses the established existing-QA lock, temporary HTTP/mail deny guard, native synthetic smoke and finally-based restoration. No budget/circuit reset or new provider test. All PHP formatting batches preserve executable tokens/literals; CSS/JS/design unchanged. WPCS remains FAIL; reviewed111 security/DB messages are still counted. No public activation or RC claim.
+
+
+## Cycle98 guarded structural candidate
+
+[Cycle98 checkpoint](checkpoints/native-cycle-98.md) identifies V0.11.9-dev. Audit-only `scripts/php-ast-fingerprint.php` requires a process-local ext-ast; it is not shipped or required by the plugin/runtime. Equivalent array/default-public spelling is normalized for before/after comparison, with negative tests for unsafe changes. No dynamic operand/call/access/SQL/string mutation is allowed by that guard.
+
+`scripts/qa-cycle-98.py` performs only the existing isolated candidate load/native smoke with HTTP/mail blocked and exact restoration; no budget/circuit reset or new provider test. WPCS remains FAIL556errors/79warnings, with reviewed111 security/DB messages retained and residual conventions/docs classified. Public inference/paid fallback OFF, design/Studio unchanged, no RC/LIVE activation implied.

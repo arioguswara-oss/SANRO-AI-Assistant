@@ -1,0 +1,1159 @@
+{
+  "name": "wpcs",
+  "standard": "WordPress",
+  "test_version": null,
+  "exit_code": 2,
+  "totals": {
+    "errors": 556,
+    "warnings": 79,
+    "fixable": 1
+  },
+  "files_scanned": 33,
+  "by_source": {
+    "Squiz.Commenting.FunctionComment.Missing": 205,
+    "WordPress.PHP.YodaConditions.NotYoda": 145,
+    "WordPress.Files.FileName.InvalidClassFileName": 32,
+    "Squiz.Commenting.FileComment.Missing": 32,
+    "WordPress.DB.DirectDatabaseQuery.DirectQuery": 32,
+    "WordPress.DB.DirectDatabaseQuery.NoCaching": 27,
+    "Squiz.Commenting.FunctionComment.MissingParamTag": 26,
+    "Squiz.Commenting.ClassComment.Missing": 26,
+    "WordPress.DB.PreparedSQL.InterpolatedNotPrepared": 20,
+    "Squiz.Commenting.VariableComment.Missing": 18,
+    "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized": 10,
+    "WordPress.Security.ValidatedSanitizedInput.MissingUnslash": 9,
+    "Squiz.Commenting.FunctionComment.WrongStyle": 8,
+    "WordPress.Security.NonceVerification.Recommended": 8,
+    "Universal.Operators.DisallowShortTernary.Found": 7,
+    "Generic.Files.OneObjectStructurePerFile.MultipleFound": 7,
+    "WordPress.Security.EscapeOutput.OutputNotEscaped": 4,
+    "Generic.CodeAnalysis.AssignmentInCondition.Found": 3,
+    "Squiz.PHP.DisallowMultipleAssignments.FoundInControlStructure": 3,
+    "WordPress.PHP.NoSilencedErrors.Discouraged": 2,
+    "WordPress.DB.SlowDBQuery.slow_db_query_tax_query": 1,
+    "Universal.Operators.DisallowStandalonePostIncrementDecrement.PostIncrementFound": 1,
+    "Universal.NamingConventions.NoReservedKeywordParameterNames.newFound": 1,
+    "Generic.CodeAnalysis.UnusedFunctionParameter.Found": 1,
+    "WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode": 1,
+    "WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_encode": 1,
+    "WordPress.WP.AlternativeFunctions.json_encode_json_encode": 1,
+    "Squiz.Operators.IncrementDecrementUsage.NoBrackets": 1,
+    "Generic.CodeAnalysis.EmptyStatement.DetectedCatch": 1,
+    "Squiz.Commenting.FileComment.SpacingAfterComment": 1,
+    "Squiz.Commenting.FileComment.MissingPackageTag": 1
+  },
+  "security_db_locations": [
+    {
+      "file": "sanro-ai-assistant/includes/tracking-cache.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 122,
+      "column": 23
+    },
+    {
+      "file": "sanro-ai-assistant/includes/tracking-cache.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 122,
+      "column": 23
+    },
+    {
+      "file": "sanro-ai-assistant/includes/tracking-cache.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 127,
+      "column": 13
+    },
+    {
+      "file": "sanro-ai-assistant/includes/tracking-cache.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 127,
+      "column": 13
+    },
+    {
+      "file": "sanro-ai-assistant/includes/tracking-cache.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 161,
+      "column": 47
+    },
+    {
+      "file": "sanro-ai-assistant/includes/tracking-cache.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 197,
+      "column": 14
+    },
+    {
+      "file": "sanro-ai-assistant/includes/tracking-cache.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 197,
+      "column": 14
+    },
+    {
+      "file": "sanro-ai-assistant/includes/tracking-cache.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 224,
+      "column": 20
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 103,
+      "column": 9
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 103,
+      "column": 9
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer.php",
+      "message": "Use placeholders and $wpdb->prepare(); found interpolated variable $table at \"DELETE FROM $table WHERE expires<=%d LIMIT 100\"",
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 103,
+      "column": 39
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 113,
+      "column": 16
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 126,
+      "column": 13
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 126,
+      "column": 13
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 144,
+      "column": 22
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 144,
+      "column": 22
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer.php",
+      "message": "Use placeholders and $wpdb->prepare(); found interpolated variable $table at \"UPDATE $table SET attempts=attempts+1 WHERE challenge=%s AND expires>%d AND attempts<5\"",
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 144,
+      "column": 52
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 148,
+      "column": 16
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 148,
+      "column": 16
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer.php",
+      "message": "Use placeholders and $wpdb->prepare(); found interpolated variable $table at \"SELECT proof,billing,order_id FROM $table WHERE challenge=%s AND expires>%d\"",
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 148,
+      "column": 48
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 153,
+      "column": 14
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 153,
+      "column": 14
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer.php",
+      "message": "Use placeholders and $wpdb->prepare(); found interpolated variable $table at \"DELETE FROM $table WHERE challenge=%s AND expires>%d AND proof=%s\"",
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 153,
+      "column": 44
+    },
+    {
+      "file": "sanro-ai-assistant/includes/usage.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 35,
+      "column": 28
+    },
+    {
+      "file": "sanro-ai-assistant/includes/usage.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 35,
+      "column": 28
+    },
+    {
+      "file": "sanro-ai-assistant/includes/usage.php",
+      "message": "Use placeholders and $wpdb->prepare(); found interpolated variable $table at \"INSERT IGNORE INTO $table (digest,expires,attempts) VALUES (%s,%d,0)\"",
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 35,
+      "column": 58
+    },
+    {
+      "file": "sanro-ai-assistant/includes/usage.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 40,
+      "column": 16
+    },
+    {
+      "file": "sanro-ai-assistant/includes/usage.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 40,
+      "column": 16
+    },
+    {
+      "file": "sanro-ai-assistant/includes/usage.php",
+      "message": "Use placeholders and $wpdb->prepare(); found interpolated variable $table at \"UPDATE $table SET attempts=attempts+1 WHERE digest=%s AND attempts<%d\"",
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 40,
+      "column": 46
+    },
+    {
+      "file": "sanro-ai-assistant/includes/usage.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 54,
+      "column": 22
+    },
+    {
+      "file": "sanro-ai-assistant/includes/usage.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 54,
+      "column": 22
+    },
+    {
+      "file": "sanro-ai-assistant/includes/usage.php",
+      "message": "Use placeholders and $wpdb->prepare(); found interpolated variable $table at \"SELECT attempts FROM $table WHERE digest=%s\"",
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 54,
+      "column": 54
+    },
+    {
+      "file": "sanro-ai-assistant/includes/actions.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 27,
+      "column": 14
+    },
+    {
+      "file": "sanro-ai-assistant/includes/actions.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 27,
+      "column": 14
+    },
+    {
+      "file": "sanro-ai-assistant/includes/actions.php",
+      "message": "Use placeholders and $wpdb->prepare(); found interpolated variable $table at \"INSERT IGNORE INTO $table (digest,expires,attempts) VALUES (%s,%d,0)\"",
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 27,
+      "column": 44
+    },
+    {
+      "file": "sanro-ai-assistant/includes/actions.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 30,
+      "column": 20
+    },
+    {
+      "file": "sanro-ai-assistant/includes/actions.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 30,
+      "column": 20
+    },
+    {
+      "file": "sanro-ai-assistant/includes/actions.php",
+      "message": "Use placeholders and $wpdb->prepare(); found interpolated variable $table at \"UPDATE $table SET attempts=attempts+1 WHERE digest=%s AND attempts<%d\"",
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 30,
+      "column": 50
+    },
+    {
+      "file": "sanro-ai-assistant/includes/actions.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 31,
+      "column": 9
+    },
+    {
+      "file": "sanro-ai-assistant/includes/actions.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 31,
+      "column": 9
+    },
+    {
+      "file": "sanro-ai-assistant/includes/actions.php",
+      "message": "Use placeholders and $wpdb->prepare(); found interpolated variable $table at \"DELETE FROM $table WHERE expires<=%d LIMIT 100\"",
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 31,
+      "column": 39
+    },
+    {
+      "file": "sanro-ai-assistant/includes/actions.php",
+      "message": "Detected usage of tax_query, possible slow query.",
+      "source": "WordPress.DB.SlowDBQuery.slow_db_query_tax_query",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 144,
+      "column": 19
+    },
+    {
+      "file": "sanro-ai-assistant/includes/schema.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 18,
+      "column": 68
+    },
+    {
+      "file": "sanro-ai-assistant/includes/schema.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 18,
+      "column": 68
+    },
+    {
+      "file": "sanro-ai-assistant/includes/schema.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 21,
+      "column": 24
+    },
+    {
+      "file": "sanro-ai-assistant/includes/schema.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 21,
+      "column": 24
+    },
+    {
+      "file": "sanro-ai-assistant/includes/schema.php",
+      "message": "Use placeholders and $wpdb->prepare(); found interpolated variable $table at \"SHOW COLUMNS FROM `$table`\"",
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 21,
+      "column": 40
+    },
+    {
+      "file": "sanro-ai-assistant/includes/schema.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 25,
+      "column": 21
+    },
+    {
+      "file": "sanro-ai-assistant/includes/schema.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 25,
+      "column": 21
+    },
+    {
+      "file": "sanro-ai-assistant/includes/schema.php",
+      "message": "Use placeholders and $wpdb->prepare(); found interpolated variable $table at \"SHOW INDEX FROM `$table` WHERE Key_name='PRIMARY'\"",
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 25,
+      "column": 41
+    },
+    {
+      "file": "sanro-ai-assistant/includes/schema.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 29,
+      "column": 23
+    },
+    {
+      "file": "sanro-ai-assistant/includes/schema.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 29,
+      "column": 23
+    },
+    {
+      "file": "sanro-ai-assistant/includes/schema.php",
+      "message": "Use placeholders and $wpdb->prepare(); found interpolated variable $table at \"SHOW INDEX FROM `$table` WHERE Key_name='expires'\"",
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 29,
+      "column": 43
+    },
+    {
+      "file": "sanro-ai-assistant/includes/schema.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 38,
+      "column": 14
+    },
+    {
+      "file": "sanro-ai-assistant/includes/widget.php",
+      "message": "Processing form data without nonce verification.",
+      "source": "WordPress.Security.NonceVerification.Recommended",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 12,
+      "column": 21
+    },
+    {
+      "file": "sanro-ai-assistant/includes/widget.php",
+      "message": "Processing form data without nonce verification.",
+      "source": "WordPress.Security.NonceVerification.Recommended",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 12,
+      "column": 55
+    },
+    {
+      "file": "sanro-ai-assistant/includes/widget.php",
+      "message": "Processing form data without nonce verification.",
+      "source": "WordPress.Security.NonceVerification.Recommended",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 56,
+      "column": 86
+    },
+    {
+      "file": "sanro-ai-assistant/includes/widget.php",
+      "message": "$_GET['sanro_studio_editor'] not unslashed before sanitization. Use wp_unslash() or similar",
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 56,
+      "column": 86
+    },
+    {
+      "file": "sanro-ai-assistant/includes/widget.php",
+      "message": "Detected usage of a non-sanitized input variable: $_GET['sanro_studio_editor']",
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 56,
+      "column": 86
+    },
+    {
+      "file": "sanro-ai-assistant/includes/widget.php",
+      "message": "All output should be run through an escaping function (see the Security sections in the WordPress Developer Handbooks), found 'SANRO_AI_Icons'.",
+      "source": "WordPress.Security.EscapeOutput.OutputNotEscaped",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 64,
+      "column": 18
+    },
+    {
+      "file": "sanro-ai-assistant/includes/widget.php",
+      "message": "All output should be run through an escaping function (see the Security sections in the WordPress Developer Handbooks), found 'SANRO_AI_Icons'.",
+      "source": "WordPress.Security.EscapeOutput.OutputNotEscaped",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 68,
+      "column": 157
+    },
+    {
+      "file": "sanro-ai-assistant/includes/review.php",
+      "message": "$_POST['delete'] not unslashed before sanitization. Use wp_unslash() or similar",
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 23,
+      "column": 19
+    },
+    {
+      "file": "sanro-ai-assistant/includes/review.php",
+      "message": "Detected usage of a non-sanitized input variable: $_POST['delete']",
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 23,
+      "column": 19
+    },
+    {
+      "file": "sanro-ai-assistant/includes/review.php",
+      "message": "$_POST['question'] not unslashed before sanitization. Use wp_unslash() or similar",
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 30,
+      "column": 18
+    },
+    {
+      "file": "sanro-ai-assistant/includes/review.php",
+      "message": "Detected usage of a non-sanitized input variable: $_POST['question']",
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 30,
+      "column": 18
+    },
+    {
+      "file": "sanro-ai-assistant/includes/input.php",
+      "message": "$_SERVER['REMOTE_ADDR'] not unslashed before sanitization. Use wp_unslash() or similar",
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 11,
+      "column": 16
+    },
+    {
+      "file": "sanro-ai-assistant/includes/input.php",
+      "message": "Detected usage of a non-sanitized input variable: $_SERVER['REMOTE_ADDR']",
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 11,
+      "column": 16
+    },
+    {
+      "file": "sanro-ai-assistant/includes/metrics.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 18,
+      "column": 9
+    },
+    {
+      "file": "sanro-ai-assistant/includes/metrics.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 18,
+      "column": 9
+    },
+    {
+      "file": "sanro-ai-assistant/includes/metrics.php",
+      "message": "Use placeholders and $wpdb->prepare(); found interpolated variable $table at \"INSERT INTO $table (digest,expires,attempts) VALUES (%s,%d,1) ON DUPLICATE KEY UPDATE attempts=attempts+1\"",
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 18,
+      "column": 39
+    },
+    {
+      "file": "sanro-ai-assistant/includes/metrics.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 29,
+      "column": 39
+    },
+    {
+      "file": "sanro-ai-assistant/includes/metrics.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 29,
+      "column": 39
+    },
+    {
+      "file": "sanro-ai-assistant/includes/metrics.php",
+      "message": "Use placeholders and $wpdb->prepare(); found interpolated variable $table at \"SELECT attempts FROM $table WHERE digest=%s AND expires>%d\"",
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 29,
+      "column": 71
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 24,
+      "column": 14
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 24,
+      "column": 14
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 66,
+      "column": 16
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 86,
+      "column": 13
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 86,
+      "column": 13
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "message": "Use placeholders and $wpdb->prepare(); found interpolated variable $table at \"DELETE FROM $table WHERE expires<=%d OR created<%d\"",
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 86,
+      "column": 43
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 88,
+      "column": 13
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 88,
+      "column": 13
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "message": "Use placeholders and $wpdb->prepare(); found interpolated variable $table at \"DELETE FROM $table\"",
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 88,
+      "column": 27
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 92,
+      "column": 9
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 92,
+      "column": 9
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "message": "Use placeholders and $wpdb->prepare(); found interpolated variable $otp at \"DELETE FROM $otp WHERE expires<=%d\"",
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 92,
+      "column": 39
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 93,
+      "column": 9
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 93,
+      "column": 9
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "message": "Use placeholders and $wpdb->prepare(); found interpolated variable $rate at \"DELETE FROM $rate WHERE expires<=%d\"",
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 93,
+      "column": 39
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "message": "$_POST['id'] not unslashed before sanitization. Use wp_unslash() or similar",
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 101,
+      "column": 15
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "message": "Detected usage of a non-sanitized input variable: $_POST['id']",
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 101,
+      "column": 15
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 106,
+      "column": 9
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 106,
+      "column": 9
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "message": "Use of a direct database call is discouraged.",
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 120,
+      "column": 18
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "message": "Direct database call without caching detected. Consider using wp_cache_get() / wp_cache_set() or wp_cache_delete().",
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 120,
+      "column": 18
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "message": "Use placeholders and $wpdb->prepare(); found interpolated variable $table at \"SELECT id,created,question,answer FROM $table ORDER BY id DESC LIMIT 100\"",
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 120,
+      "column": 38
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer-session.php",
+      "message": "$_SERVER['REQUEST_METHOD'] not unslashed before sanitization. Use wp_unslash() or similar",
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 9,
+      "column": 62
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer-session.php",
+      "message": "Detected usage of a non-sanitized input variable: $_SERVER['REQUEST_METHOD']",
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 9,
+      "column": 62
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer-session.php",
+      "message": "$_SERVER['HTTP_ORIGIN'] not unslashed before sanitization. Use wp_unslash() or similar",
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 12,
+      "column": 19
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer-session.php",
+      "message": "Detected usage of a non-sanitized input variable: $_SERVER['HTTP_ORIGIN']",
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 12,
+      "column": 19
+    },
+    {
+      "file": "sanro-ai-assistant/includes/dashboard.php",
+      "message": "Processing form data without nonce verification.",
+      "source": "WordPress.Security.NonceVerification.Recommended",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 51,
+      "column": 21
+    },
+    {
+      "file": "sanro-ai-assistant/includes/dashboard.php",
+      "message": "Processing form data without nonce verification.",
+      "source": "WordPress.Security.NonceVerification.Recommended",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 51,
+      "column": 40
+    },
+    {
+      "file": "sanro-ai-assistant/includes/dashboard.php",
+      "message": "Processing form data without nonce verification.",
+      "source": "WordPress.Security.NonceVerification.Recommended",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 52,
+      "column": 64
+    },
+    {
+      "file": "sanro-ai-assistant/includes/dashboard.php",
+      "message": "Processing form data without nonce verification.",
+      "source": "WordPress.Security.NonceVerification.Recommended",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 52,
+      "column": 131
+    },
+    {
+      "file": "sanro-ai-assistant/includes/dashboard.php",
+      "message": "$_POST['urls'] not unslashed before sanitization. Use wp_unslash() or similar",
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 80,
+      "column": 14
+    },
+    {
+      "file": "sanro-ai-assistant/includes/dashboard.php",
+      "message": "Detected usage of a non-sanitized input variable: $_POST['urls']",
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 80,
+      "column": 14
+    },
+    {
+      "file": "sanro-ai-assistant/includes/settings.php",
+      "message": "Processing form data without nonce verification.",
+      "source": "WordPress.Security.NonceVerification.Recommended",
+      "severity": 5,
+      "fixable": false,
+      "type": "WARNING",
+      "line": 125,
+      "column": 17
+    },
+    {
+      "file": "sanro-ai-assistant/includes/settings.php",
+      "message": "$_GET['page'] not unslashed before sanitization. Use wp_unslash() or similar",
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 125,
+      "column": 17
+    },
+    {
+      "file": "sanro-ai-assistant/includes/settings.php",
+      "message": "Detected usage of a non-sanitized input variable: $_GET['page']",
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 125,
+      "column": 17
+    },
+    {
+      "file": "sanro-ai-assistant/includes/settings.php",
+      "message": "Detected usage of a non-sanitized input variable: $_POST['query']",
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 146,
+      "column": 57
+    },
+    {
+      "file": "sanro-ai-assistant/includes/settings.php",
+      "message": "All output should be run through an escaping function (see the Security sections in the WordPress Developer Handbooks), found 'SANRO_AI_Icons'.",
+      "source": "WordPress.Security.EscapeOutput.OutputNotEscaped",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 296,
+      "column": 57
+    },
+    {
+      "file": "sanro-ai-assistant/includes/settings.php",
+      "message": "All output should be run through an escaping function (see the Security sections in the WordPress Developer Handbooks), found 'SANRO_AI_Icons'.",
+      "source": "WordPress.Security.EscapeOutput.OutputNotEscaped",
+      "severity": 5,
+      "fixable": false,
+      "type": "ERROR",
+      "line": 296,
+      "column": 1796
+    }
+  ],
+  "full_report_sha256": "a4568dfa2fde0b2461e023781a71b880d3e5daabaa5254bdd21367d41c3c79fa",
+  "console": "Time: 5.01 secs; Memory: 26MB\n\n"
+}

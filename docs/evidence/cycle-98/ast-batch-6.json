@@ -1,0 +1,36 @@
+{
+  "files": [
+    "sanro-ai-assistant/includes/knowledge.php",
+    "sanro-ai-assistant/includes/knowledge-url.php",
+    "sanro-ai-assistant/includes/retrieval.php"
+  ],
+  "formatter_sniffs": [
+    "Generic.ControlStructures.InlineControlStructure",
+    "Generic.Functions.OpeningFunctionBraceKernighanRitchie",
+    "Generic.WhiteSpace.ScopeIndent",
+    "NormalizedArrays.Arrays.CommaAfterLast",
+    "Squiz.Commenting.FileComment",
+    "Squiz.Commenting.FunctionComment",
+    "Squiz.ControlStructures.ControlSignature",
+    "Squiz.Scope.MethodScope",
+    "Universal.Arrays.DisallowShortArraySyntax",
+    "Universal.WhiteSpace.PrecisionAlignment",
+    "WordPress.PHP.YodaConditions"
+  ],
+  "yoda_omitted_when_guard_rejected": false,
+  "pre_ast": {
+    "sanro-ai-assistant/includes/knowledge.php": "74dd6496643237622445022e898f008515edadee19a2590981181ac6a8687d31",
+    "sanro-ai-assistant/includes/knowledge-url.php": "46dbf58aa5cf52df9d9861cf7a6970c8597dea7da5764627be1d851454dbeceb",
+    "sanro-ai-assistant/includes/retrieval.php": "ea6d0de18d6a6da8e950c28581a160923fbcbdda48e472885ff5e9dbd25e51b0"
+  },
+  "post_ast": {
+    "sanro-ai-assistant/includes/knowledge.php": "74dd6496643237622445022e898f008515edadee19a2590981181ac6a8687d31",
+    "sanro-ai-assistant/includes/knowledge-url.php": "46dbf58aa5cf52df9d9861cf7a6970c8597dea7da5764627be1d851454dbeceb",
+    "sanro-ai-assistant/includes/retrieval.php": "ea6d0de18d6a6da8e950c28581a160923fbcbdda48e472885ff5e9dbd25e51b0"
+  },
+  "normalized_ast_identical": true,
+  "normalizations": "line/doc metadata, equivalent array spelling, default-public spelling, symmetric equality with at least one pure literal only",
+  "phpcbf_exit_code": 1,
+  "output": "\nPHPCBF RESULT SUMMARY\n--------------------------------------------------------------------------------\nFILE                                                            FIXED  REMAINING\n--------------------------------------------------------------------------------\n...i-c13.sAFRQA/work/sanro-ai-assistant/includes/knowledge.php  68     41\n...3.sAFRQA/work/sanro-ai-assistant/includes/knowledge-url.php  20     15\n...i-c13.sAFRQA/work/sanro-ai-assistant/includes/retrieval.php  12     11\n--------------------------------------------------------------------------------\nA TOTAL OF 100 ERRORS WERE FIXED IN 3 FILES\n--------------------------------------------------------------------------------\n\nTime: 1.12 secs; Memory: 14MB\n\n\n",
+  "full_scanner_rules_unchanged": true
+}

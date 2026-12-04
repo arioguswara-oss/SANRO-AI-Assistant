@@ -1,0 +1,7 @@
+{
+  "exit_code": 0,
+  "assertions": 10,
+  "output": "PASS AST positive/negative boundary 1\nPASS AST positive/negative boundary 2\nPASS AST positive/negative boundary 3\nPASS AST positive/negative boundary 4\nPASS AST positive/negative boundary 5\nPASS AST positive/negative boundary 6\nPASS AST positive/negative boundary 7\nPASS AST positive/negative boundary 8\nPASS AST positive/negative boundary 9\nPASS AST positive/negative boundary 10\n",
+  "ast_version": 120,
+  "extension": "Ubuntu php8.5-ast1.1.3 extracted/loaded from /tmp only"
+}

@@ -1,0 +1,36 @@
+{
+  "files": [
+    "sanro-ai-assistant/includes/license.php",
+    "sanro-ai-assistant/includes/router.php",
+    "sanro-ai-assistant/includes/tracking-link.php"
+  ],
+  "formatter_sniffs": [
+    "Generic.ControlStructures.InlineControlStructure",
+    "Generic.Functions.OpeningFunctionBraceKernighanRitchie",
+    "Generic.WhiteSpace.ScopeIndent",
+    "NormalizedArrays.Arrays.CommaAfterLast",
+    "Squiz.Commenting.FileComment",
+    "Squiz.Commenting.FunctionComment",
+    "Squiz.ControlStructures.ControlSignature",
+    "Squiz.Scope.MethodScope",
+    "Universal.Arrays.DisallowShortArraySyntax",
+    "Universal.WhiteSpace.PrecisionAlignment",
+    "WordPress.PHP.YodaConditions"
+  ],
+  "yoda_omitted_when_guard_rejected": false,
+  "pre_ast": {
+    "sanro-ai-assistant/includes/license.php": "4d138305d5d55f3e3bb89522e1464c2e7ee2dedb478b0c25df56d4932257cc78",
+    "sanro-ai-assistant/includes/router.php": "85c27c46ffd95d2f955b59d27cd749ce5dc5afd7c531f11e4928ba8eb52a04dc",
+    "sanro-ai-assistant/includes/tracking-link.php": "163864855bcfb5b83973a3fd8c05e1c80d85bfa637d7da569df5169f2fad6043"
+  },
+  "post_ast": {
+    "sanro-ai-assistant/includes/license.php": "4d138305d5d55f3e3bb89522e1464c2e7ee2dedb478b0c25df56d4932257cc78",
+    "sanro-ai-assistant/includes/router.php": "85c27c46ffd95d2f955b59d27cd749ce5dc5afd7c531f11e4928ba8eb52a04dc",
+    "sanro-ai-assistant/includes/tracking-link.php": "163864855bcfb5b83973a3fd8c05e1c80d85bfa637d7da569df5169f2fad6043"
+  },
+  "normalized_ast_identical": true,
+  "normalizations": "line/doc metadata, equivalent array spelling, default-public spelling, symmetric equality with at least one pure literal only",
+  "phpcbf_exit_code": 1,
+  "output": "\nPHPCBF RESULT SUMMARY\n--------------------------------------------------------------------------------\nFILE                                                            FIXED  REMAINING\n--------------------------------------------------------------------------------\n...-ai-c13.sAFRQA/work/sanro-ai-assistant/includes/license.php  41     21\n...o-ai-c13.sAFRQA/work/sanro-ai-assistant/includes/router.php  20     5\n...3.sAFRQA/work/sanro-ai-assistant/includes/tracking-link.php  5      12\n--------------------------------------------------------------------------------\nA TOTAL OF 66 ERRORS WERE FIXED IN 3 FILES\n--------------------------------------------------------------------------------\n\nTime: 381ms; Memory: 12MB\n\n\n",
+  "full_scanner_rules_unchanged": true
+}

@@ -1,0 +1,16 @@
+{
+  "name": "compatibility",
+  "standard": "PHPCompatibilityWP",
+  "test_version": "8.0-8.5",
+  "exit_code": 0,
+  "totals": {
+    "errors": 0,
+    "warnings": 0,
+    "fixable": 0
+  },
+  "files_scanned": 33,
+  "by_source": {},
+  "security_db_locations": [],
+  "full_report_sha256": "776c2ecaaa18de500fc8838aefc373e087a3a7ffbfe848029940cdb0fc56c69e",
+  "console": "Time: 2.19 secs; Memory: 14MB\n\n"
+}

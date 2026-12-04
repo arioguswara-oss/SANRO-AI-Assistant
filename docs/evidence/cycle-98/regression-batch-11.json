@@ -1,0 +1,55 @@
+{
+  "cycle": 98,
+  "batch": 11,
+  "scope": "affected source dependencies only; all transports/data synthetic",
+  "programs": 5,
+  "assertions": 43,
+  "failed": 0,
+  "checks": [
+    {
+      "command": [
+        "php",
+        "tests/widget-visibility-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 10,
+      "output": "PASS ordinary enabled storefront remains visible\nPASS documented editor marker permits native clearance layout\nPASS unexpected or array editor marker remains excluded\nPASS unexpected or array editor marker remains excluded\nPASS unexpected or array editor marker remains excluded\nPASS editor marker cannot override purchase-page exclusion\nPASS editor marker cannot override admin exclusion\nPASS editor marker cannot enable disabled widget\nPASS editor marker cannot override selected-page restrictions\nPASS decorative local icons whitelist known paths\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/admin-assets-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 6,
+      "output": "PASS non-admin cannot enqueue preview assets\nPASS unrelated admin page does not load preview assets\nPASS malformed page query safely ignored\nPASS preview assets load on settings page\nPASS preview script is cache-versioned and deferred to footer\nPASS KB picker script and nonce configuration load within the same admin gate\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/settings-kb-picker-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 4,
+      "output": "PASS page-picker array values are deduplicated and capped at 30\nPASS legacy comma-separated page IDs remain supported\nPASS mobile side offset is capped at safe maximum\nPASS mobile side offset clamps to safe minimum\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/settings-kb-search-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 4,
+      "output": "PASS search returns at most 20 public page summaries\nPASS page titles are returned as sanitized text with IDs\nPASS search query is public-only, password-free, ID-only and bounded\nPASS non-admin search is denied\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/admin-settings-sections-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 19,
+      "output": "PASS settings form renders all feature groups in intended order\nPASS field remains rendered: enabled\nPASS field remains rendered: model\nPASS field remains rendered: ai_daily\nPASS field remains rendered: metrics_enabled\nPASS field remains rendered: conversation_qa\nPASS field remains rendered: review_days\nPASS field remains rendered: shipment_awb\nPASS field remains rendered: shipment_url_host\nPASS field remains rendered: strict_context\nPASS retention setting is placed in the privacy group\nPASS Knowledge Base settings offer a bounded titled page picker\nPASS Knowledge Base page picker exposes a labeled search field and live status\nPASS mobile side spacing is configurable and reflected in preview\nPASS retention field is not duplicated\nPASS provider selector and default-deny readiness remain visible\nPASS provider route preview is clearly read-only\nPASS tracking budget state is visible without order reads or external refresh\nPASS valid tracking limits are displayed as read-only effective caps\n"
+    }
+  ]
+}

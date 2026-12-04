@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.9-dev — Cycle98 guarded structural standards remediation
+- Add conventional braces/array syntax and explicitly public access on197 previously implicit-public methods, in small batches with normalized AST identity and impacted regression.
+- Add process-local audit AST guard and positive/negative checks; preserve SQL/gates/markup/access/call order and reject unexpected changes. No runtime AST dependency.
+- Reduce full WPCS to556errors/79warnings without exclusions or false-positive suppression; retain119 dispositions and classify residual conventions/documentation/protocol advice.
+- Verify exact final package on existing QA and restore original state/budget/circuit. Preserve public/paid OFF, locked design and Studio; no actual API/mail/key/customer data.
+
 ## 0.11.8-dev — Cycle97 automatic controlled standards formatting
 - Complete eleven3-file whitespace/spacing batches across33 PHP files with exact executable/literal token identity and scoped regression after each batch.
 - Preserve approved visual design: CSS/JS untouched; renderer/settings/icons PHP formatting only with identical control-flow and markup literals; no Studio change.

@@ -1,0 +1,36 @@
+{
+  "files": [
+    "sanro-ai-assistant/includes/usage.php",
+    "sanro-ai-assistant/includes/provider-plan.php",
+    "sanro-ai-assistant/includes/writer-providers.php"
+  ],
+  "formatter_sniffs": [
+    "Generic.ControlStructures.InlineControlStructure",
+    "Generic.Functions.OpeningFunctionBraceKernighanRitchie",
+    "Generic.WhiteSpace.ScopeIndent",
+    "NormalizedArrays.Arrays.CommaAfterLast",
+    "Squiz.Commenting.FileComment",
+    "Squiz.Commenting.FunctionComment",
+    "Squiz.ControlStructures.ControlSignature",
+    "Squiz.Scope.MethodScope",
+    "Universal.Arrays.DisallowShortArraySyntax",
+    "Universal.WhiteSpace.PrecisionAlignment",
+    "WordPress.PHP.YodaConditions"
+  ],
+  "yoda_omitted_when_guard_rejected": false,
+  "pre_ast": {
+    "sanro-ai-assistant/includes/usage.php": "6b2697ecd695f411c5d3393a3e9e2f9bb01b1b5417505d1d008433f3ade8dedd",
+    "sanro-ai-assistant/includes/provider-plan.php": "2364ddc3877e37caa1ec9bdbfdbade10016b0493683c399274aa14513b4e7c63",
+    "sanro-ai-assistant/includes/writer-providers.php": "64254b752c0e11266d5f8944e4cd29526816b820636e8b198ca17939aababe99"
+  },
+  "post_ast": {
+    "sanro-ai-assistant/includes/usage.php": "6b2697ecd695f411c5d3393a3e9e2f9bb01b1b5417505d1d008433f3ade8dedd",
+    "sanro-ai-assistant/includes/provider-plan.php": "2364ddc3877e37caa1ec9bdbfdbade10016b0493683c399274aa14513b4e7c63",
+    "sanro-ai-assistant/includes/writer-providers.php": "64254b752c0e11266d5f8944e4cd29526816b820636e8b198ca17939aababe99"
+  },
+  "normalized_ast_identical": true,
+  "normalizations": "line/doc metadata, equivalent array spelling, default-public spelling, symmetric equality with at least one pure literal only",
+  "phpcbf_exit_code": 1,
+  "output": "\nPHPCBF RESULT SUMMARY\n--------------------------------------------------------------------------------\nFILE                                                            FIXED  REMAINING\n--------------------------------------------------------------------------------\n...ro-ai-c13.sAFRQA/work/sanro-ai-assistant/includes/usage.php  21     20\n...3.sAFRQA/work/sanro-ai-assistant/includes/provider-plan.php  39     14\n...AFRQA/work/sanro-ai-assistant/includes/writer-providers.php  45     18\n--------------------------------------------------------------------------------\nA TOTAL OF 105 ERRORS WERE FIXED IN 3 FILES\n--------------------------------------------------------------------------------\n\nTime: 710ms; Memory: 14MB\n\n\n",
+  "full_scanner_rules_unchanged": true
+}

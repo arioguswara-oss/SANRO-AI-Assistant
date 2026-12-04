@@ -1,0 +1,36 @@
+{
+  "files": [
+    "sanro-ai-assistant/includes/catalog.php",
+    "sanro-ai-assistant/includes/response.php",
+    "sanro-ai-assistant/includes/grounding.php"
+  ],
+  "formatter_sniffs": [
+    "Generic.ControlStructures.InlineControlStructure",
+    "Generic.Functions.OpeningFunctionBraceKernighanRitchie",
+    "Generic.WhiteSpace.ScopeIndent",
+    "NormalizedArrays.Arrays.CommaAfterLast",
+    "Squiz.Commenting.FileComment",
+    "Squiz.Commenting.FunctionComment",
+    "Squiz.ControlStructures.ControlSignature",
+    "Squiz.Scope.MethodScope",
+    "Universal.Arrays.DisallowShortArraySyntax",
+    "Universal.WhiteSpace.PrecisionAlignment",
+    "WordPress.PHP.YodaConditions"
+  ],
+  "yoda_omitted_when_guard_rejected": false,
+  "pre_ast": {
+    "sanro-ai-assistant/includes/catalog.php": "c1417a628fdb43e9541e74b9196c3449334b48dba5b8690c59ee072d5507abfd",
+    "sanro-ai-assistant/includes/response.php": "9f8206479d3d454b0025bbdcc73c83f86db0ea6757f9869bca4020aa6de34a70",
+    "sanro-ai-assistant/includes/grounding.php": "8a7718e939b41cc4ac5593910f687a72f2d8cd5e8024f9877837ae8c3325f415"
+  },
+  "post_ast": {
+    "sanro-ai-assistant/includes/catalog.php": "c1417a628fdb43e9541e74b9196c3449334b48dba5b8690c59ee072d5507abfd",
+    "sanro-ai-assistant/includes/response.php": "9f8206479d3d454b0025bbdcc73c83f86db0ea6757f9869bca4020aa6de34a70",
+    "sanro-ai-assistant/includes/grounding.php": "8a7718e939b41cc4ac5593910f687a72f2d8cd5e8024f9877837ae8c3325f415"
+  },
+  "normalized_ast_identical": true,
+  "normalizations": "line/doc metadata, equivalent array spelling, default-public spelling, symmetric equality with at least one pure literal only",
+  "phpcbf_exit_code": 1,
+  "output": "\nPHPCBF RESULT SUMMARY\n--------------------------------------------------------------------------------\nFILE                                                            FIXED  REMAINING\n--------------------------------------------------------------------------------\n...-ai-c13.sAFRQA/work/sanro-ai-assistant/includes/catalog.php  63     37\n...ai-c13.sAFRQA/work/sanro-ai-assistant/includes/response.php  15     12\n...i-c13.sAFRQA/work/sanro-ai-assistant/includes/grounding.php  9      5\n--------------------------------------------------------------------------------\nA TOTAL OF 87 ERRORS WERE FIXED IN 3 FILES\n--------------------------------------------------------------------------------\n\nTime: 598ms; Memory: 16MB\n\n\n",
+  "full_scanner_rules_unchanged": true
+}

@@ -1,0 +1,36 @@
+{
+  "files": [
+    "sanro-ai-assistant/includes/groq-knowledge.php",
+    "sanro-ai-assistant/includes/gemini.php",
+    "sanro-ai-assistant/includes/feature-qa.php"
+  ],
+  "formatter_sniffs": [
+    "Generic.ControlStructures.InlineControlStructure",
+    "Generic.Functions.OpeningFunctionBraceKernighanRitchie",
+    "Generic.WhiteSpace.ScopeIndent",
+    "NormalizedArrays.Arrays.CommaAfterLast",
+    "Squiz.Commenting.FileComment",
+    "Squiz.Commenting.FunctionComment",
+    "Squiz.ControlStructures.ControlSignature",
+    "Squiz.Scope.MethodScope",
+    "Universal.Arrays.DisallowShortArraySyntax",
+    "Universal.WhiteSpace.PrecisionAlignment",
+    "WordPress.PHP.YodaConditions"
+  ],
+  "yoda_omitted_when_guard_rejected": false,
+  "pre_ast": {
+    "sanro-ai-assistant/includes/groq-knowledge.php": "afb4034818147aeeaf13204e28033c0c18371557bb7c7cb9df554682ad22487b",
+    "sanro-ai-assistant/includes/gemini.php": "3fe95d1680994075f9b08037725cc13c3e02cd4a39aead83ffb5e93e6f7c6b7a",
+    "sanro-ai-assistant/includes/feature-qa.php": "ea2707566893002e54a418c28979f51ecc1617f515e8eb8282ec9a583ca405df"
+  },
+  "post_ast": {
+    "sanro-ai-assistant/includes/groq-knowledge.php": "afb4034818147aeeaf13204e28033c0c18371557bb7c7cb9df554682ad22487b",
+    "sanro-ai-assistant/includes/gemini.php": "3fe95d1680994075f9b08037725cc13c3e02cd4a39aead83ffb5e93e6f7c6b7a",
+    "sanro-ai-assistant/includes/feature-qa.php": "ea2707566893002e54a418c28979f51ecc1617f515e8eb8282ec9a583ca405df"
+  },
+  "normalized_ast_identical": true,
+  "normalizations": "line/doc metadata, equivalent array spelling, default-public spelling, symmetric equality with at least one pure literal only",
+  "phpcbf_exit_code": 1,
+  "output": "\nPHPCBF RESULT SUMMARY\n--------------------------------------------------------------------------------\nFILE                                                            FIXED  REMAINING\n--------------------------------------------------------------------------------\n....sAFRQA/work/sanro-ai-assistant/includes/groq-knowledge.php  45     21\n...o-ai-c13.sAFRQA/work/sanro-ai-assistant/includes/gemini.php  34     17\n...-c13.sAFRQA/work/sanro-ai-assistant/includes/feature-qa.php  26     21\n--------------------------------------------------------------------------------\nA TOTAL OF 105 ERRORS WERE FIXED IN 3 FILES\n--------------------------------------------------------------------------------\n\nTime: 672ms; Memory: 14MB\n\n\n",
+  "full_scanner_rules_unchanged": true
+}

@@ -2,13 +2,13 @@
 
 Standalone WordPress & WooCommerce customer service plugin. Slug: `sanro-ai-assistant`. Target V1.0.0; initial development V0.1.0-dev. First deployment candidate: KaosCetak.id (staging first).
 
-## Current milestone — Cycle97
+## Current milestone — Cycle98
 
-**V0.11.8-dev — controlled formatting on33 PHP files PASS; public inference OFF, Visual Baseline V1 LOCKED, implementation89.15%, release NO-GO.**
+**V0.11.9-dev — Cycles95–98 scoped security/runtime remediation and guarded standards batches complete; public inference OFF, Visual Baseline V1 LOCKED, implementation89.15%, release NO-GO.**
 
-Eleven3-file batches retain identical executable tokens/SQL/markup literals.37 affected programs/687 assertions and14 exact-package WordPress smoke checks PASS. QA restored, budget day3/month3/circuit retained, no actual API/mail/key access. WPCS now2,003errors/97warnings, still FAIL with111 security/DB messages counted and all119 original findings reviewed. CSS/JS unchanged; PHP renderer formatting leaves design/control flow/literals intact, Studio untouched. Provider/OTP/concurrency/browser evidence reused.
+All119 original security/DB findings reviewed. Credential/peer/Origin hardening plus controlled format/structural batches reduce WPCS16,596errors/703warnings→**556/79**, still FAIL without suppression.197 implicit-public methods are explicit;22 structural passes have matching normalized AST,10 guard checks and37 affected programs/687 assertions PASS.14 final-package WordPress smoke checks PASS; QA restored, budget day3/month3/circuit retained, no actual provider/mail/key access. CSS/JS/design unchanged, Studio untouched. Residual documentation/naming/style and external acceptance gaps remain visible.
 
-[Cycle97 acceptance](docs/acceptance-cycle-97.md), [checkpoint](docs/checkpoints/native-cycle-97.md), [security audit](docs/security-audit-cycle-95.md), [matrix](docs/feature-matrix-v1.md). Latest40-file ZIP `dist/sanro-ai-assistant-0.11.8-dev-qa.zip`, SHA-256 `ab01036b3df755a1fc9092bf276145531b85c34a02dea9ade7ec695806ef90e5`. Further bounded structural standards remediation continues; vendor/license authority and compatibility/Owner acceptance remain open.
+[Cycle98 acceptance](docs/acceptance-cycle-98.md), [checkpoint](docs/checkpoints/native-cycle-98.md), [119-finding security audit](docs/security-audit-cycle-95.md), [remaining standards](docs/evidence/cycle-98/remaining-standards.json), [matrix](docs/feature-matrix-v1.md). Latest40-file ZIP `dist/sanro-ai-assistant-0.11.9-dev-qa.zip`, SHA-256 `2741bd13b03b25d259029266f1575082dc9d1a323ee57e1993cd8b911f3620dc`.
 
 ## Scope V1
 - Floating responsive chat, minimized icon bottom right, expand/minimize without losing session, no automatic popup by default; configurable page visibility, name, avatar, colors, greeting, tone, language and optional language detection.

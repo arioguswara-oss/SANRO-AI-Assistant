@@ -1,0 +1,29 @@
+{
+  "baseline": "024a886e7e0a9ee638aa7ea0a49b6f7211b6e1c5",
+  "before": {
+    "errors": 2003,
+    "warnings": 97,
+    "fixable": 1268
+  },
+  "after": {
+    "errors": 556,
+    "warnings": 79,
+    "fixable": 1
+  },
+  "delta": {
+    "errors": -1447,
+    "warnings": -18,
+    "fixable": -1267
+  },
+  "cycle94_original": {
+    "errors": 16596,
+    "warnings": 703
+  },
+  "security_db_before": 111,
+  "security_db_after": 111,
+  "scanner_exclusions": [],
+  "blanket_suppression": false,
+  "ast_guard_batches": 22,
+  "explicit_public_default_methods": 197,
+  "guard_self_tests": 10
+}

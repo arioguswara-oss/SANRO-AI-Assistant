@@ -1,0 +1,36 @@
+{
+  "files": [
+    "sanro-ai-assistant/includes/schema.php",
+    "sanro-ai-assistant/includes/tracking-cache.php",
+    "sanro-ai-assistant/includes/tracking-engine.php"
+  ],
+  "formatter_sniffs": [
+    "Generic.ControlStructures.InlineControlStructure",
+    "Generic.Functions.OpeningFunctionBraceKernighanRitchie",
+    "Generic.WhiteSpace.ScopeIndent",
+    "NormalizedArrays.Arrays.CommaAfterLast",
+    "Squiz.Commenting.FileComment",
+    "Squiz.Commenting.FunctionComment",
+    "Squiz.ControlStructures.ControlSignature",
+    "Squiz.Scope.MethodScope",
+    "Universal.Arrays.DisallowShortArraySyntax",
+    "Universal.WhiteSpace.PrecisionAlignment",
+    "WordPress.PHP.YodaConditions"
+  ],
+  "yoda_omitted_when_guard_rejected": false,
+  "pre_ast": {
+    "sanro-ai-assistant/includes/schema.php": "dc708de95a3b0b7bf7a4ac5962b87245712c13af09a70ea2930d14c2c11f5e97",
+    "sanro-ai-assistant/includes/tracking-cache.php": "e80c9fb1f9a4b6f98cf98844a28a34b35ec83858a23a90d084349acfa003d176",
+    "sanro-ai-assistant/includes/tracking-engine.php": "d643043fe48565a49365d5661c7e7657752445d180e180769a4a4cdddeb865ae"
+  },
+  "post_ast": {
+    "sanro-ai-assistant/includes/schema.php": "dc708de95a3b0b7bf7a4ac5962b87245712c13af09a70ea2930d14c2c11f5e97",
+    "sanro-ai-assistant/includes/tracking-cache.php": "e80c9fb1f9a4b6f98cf98844a28a34b35ec83858a23a90d084349acfa003d176",
+    "sanro-ai-assistant/includes/tracking-engine.php": "d643043fe48565a49365d5661c7e7657752445d180e180769a4a4cdddeb865ae"
+  },
+  "normalized_ast_identical": true,
+  "normalizations": "line/doc metadata, equivalent array spelling, default-public spelling, symmetric equality with at least one pure literal only",
+  "phpcbf_exit_code": 1,
+  "output": "\nPHPCBF RESULT SUMMARY\n--------------------------------------------------------------------------------\nFILE                                                            FIXED  REMAINING\n--------------------------------------------------------------------------------\n...o-ai-c13.sAFRQA/work/sanro-ai-assistant/includes/schema.php  23     15\n....sAFRQA/work/sanro-ai-assistant/includes/tracking-cache.php  73     48\n...sAFRQA/work/sanro-ai-assistant/includes/tracking-engine.php  23     12\n--------------------------------------------------------------------------------\nA TOTAL OF 119 ERRORS WERE FIXED IN 3 FILES\n--------------------------------------------------------------------------------\n\nTime: 666ms; Memory: 16MB\n\n\n",
+  "full_scanner_rules_unchanged": true
+}

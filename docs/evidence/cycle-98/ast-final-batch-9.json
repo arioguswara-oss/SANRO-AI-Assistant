@@ -1,0 +1,48 @@
+{
+  "files": [
+    "sanro-ai-assistant/includes/license.php",
+    "sanro-ai-assistant/includes/router.php",
+    "sanro-ai-assistant/includes/tracking-link.php"
+  ],
+  "pre_ast": {
+    "sanro-ai-assistant/includes/license.php": "4d138305d5d55f3e3bb89522e1464c2e7ee2dedb478b0c25df56d4932257cc78",
+    "sanro-ai-assistant/includes/router.php": "85c27c46ffd95d2f955b59d27cd749ce5dc5afd7c531f11e4928ba8eb52a04dc",
+    "sanro-ai-assistant/includes/tracking-link.php": "163864855bcfb5b83973a3fd8c05e1c80d85bfa637d7da569df5169f2fad6043"
+  },
+  "post_ast": {
+    "sanro-ai-assistant/includes/license.php": "4d138305d5d55f3e3bb89522e1464c2e7ee2dedb478b0c25df56d4932257cc78",
+    "sanro-ai-assistant/includes/router.php": "85c27c46ffd95d2f955b59d27cd749ce5dc5afd7c531f11e4928ba8eb52a04dc",
+    "sanro-ai-assistant/includes/tracking-link.php": "163864855bcfb5b83973a3fd8c05e1c80d85bfa637d7da569df5169f2fad6043"
+  },
+  "normalized_ast_identical": true,
+  "explicit_public_default_methods": 6,
+  "formatter_sniffs": [
+    "Generic.Formatting.DisallowMultipleStatements",
+    "Generic.Formatting.MultipleStatementAlignment",
+    "Generic.Formatting.SpaceAfterCast",
+    "Generic.Functions.FunctionCallArgumentSpacing",
+    "Generic.Functions.OpeningFunctionBraceKernighanRitchie",
+    "Generic.WhiteSpace.ArbitraryParenthesesSpacing",
+    "Generic.WhiteSpace.DisallowSpaceIndent",
+    "Generic.WhiteSpace.ScopeIndent",
+    "NormalizedArrays.Arrays.ArrayBraceSpacing",
+    "PEAR.Functions.FunctionCallSignature",
+    "Squiz.Commenting.FileComment",
+    "Squiz.ControlStructures.ControlSignature",
+    "Squiz.Functions.FunctionDeclarationArgumentSpacing",
+    "Squiz.Functions.MultiLineFunctionDeclaration",
+    "Squiz.Strings.ConcatenationSpacing",
+    "Universal.WhiteSpace.CommaSpacing",
+    "Universal.WhiteSpace.PrecisionAlignment",
+    "WordPress.Arrays.ArrayDeclarationSpacing",
+    "WordPress.Arrays.ArrayIndentation",
+    "WordPress.Arrays.ArrayKeySpacingRestrictions",
+    "WordPress.Arrays.MultipleStatementAlignment",
+    "WordPress.WhiteSpace.CastStructureSpacing",
+    "WordPress.WhiteSpace.ControlStructureSpacing",
+    "WordPress.WhiteSpace.OperatorSpacing"
+  ],
+  "phpcbf_exit_code": 1,
+  "output": "\nPHPCBF RESULT SUMMARY\n--------------------------------------------------------------------------------\nFILE                                                            FIXED  REMAINING\n--------------------------------------------------------------------------------\n...-ai-c13.sAFRQA/work/sanro-ai-assistant/includes/license.php  53     1\n...o-ai-c13.sAFRQA/work/sanro-ai-assistant/includes/router.php  24     1\n...3.sAFRQA/work/sanro-ai-assistant/includes/tracking-link.php  14     1\n--------------------------------------------------------------------------------\nA TOTAL OF 91 ERRORS WERE FIXED IN 3 FILES\n--------------------------------------------------------------------------------\n\nTime: 540ms; Memory: 12MB\n\n\n",
+  "scanner_rules_unchanged": true
+}

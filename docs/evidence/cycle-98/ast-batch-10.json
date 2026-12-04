@@ -1,0 +1,36 @@
+{
+  "files": [
+    "sanro-ai-assistant/includes/experience.php",
+    "sanro-ai-assistant/includes/woocommerce.php",
+    "sanro-ai-assistant/sanro-ai-assistant.php"
+  ],
+  "formatter_sniffs": [
+    "Generic.ControlStructures.InlineControlStructure",
+    "Generic.Functions.OpeningFunctionBraceKernighanRitchie",
+    "Generic.WhiteSpace.ScopeIndent",
+    "NormalizedArrays.Arrays.CommaAfterLast",
+    "Squiz.Commenting.FileComment",
+    "Squiz.Commenting.FunctionComment",
+    "Squiz.ControlStructures.ControlSignature",
+    "Squiz.Scope.MethodScope",
+    "Universal.Arrays.DisallowShortArraySyntax",
+    "Universal.WhiteSpace.PrecisionAlignment",
+    "WordPress.PHP.YodaConditions"
+  ],
+  "yoda_omitted_when_guard_rejected": false,
+  "pre_ast": {
+    "sanro-ai-assistant/includes/experience.php": "a91010ea60238781ce35ba824dfbbc647f87b0a04310f0de63bdaa58f34010d6",
+    "sanro-ai-assistant/includes/woocommerce.php": "db29bb04ece5bee12f219dd58053f7f1d2e10315d59526cfc28639fbbc06b255",
+    "sanro-ai-assistant/sanro-ai-assistant.php": "6884c872696c7a0744400dbea76992af360eef212246d1ec6eb6bba7053c72b5"
+  },
+  "post_ast": {
+    "sanro-ai-assistant/includes/experience.php": "a91010ea60238781ce35ba824dfbbc647f87b0a04310f0de63bdaa58f34010d6",
+    "sanro-ai-assistant/includes/woocommerce.php": "db29bb04ece5bee12f219dd58053f7f1d2e10315d59526cfc28639fbbc06b255",
+    "sanro-ai-assistant/sanro-ai-assistant.php": "6884c872696c7a0744400dbea76992af360eef212246d1ec6eb6bba7053c72b5"
+  },
+  "normalized_ast_identical": true,
+  "normalizations": "line/doc metadata, equivalent array spelling, default-public spelling, symmetric equality with at least one pure literal only",
+  "phpcbf_exit_code": 1,
+  "output": "\nPHPCBF RESULT SUMMARY\n--------------------------------------------------------------------------------\nFILE                                                            FIXED  REMAINING\n--------------------------------------------------------------------------------\n...-c13.sAFRQA/work/sanro-ai-assistant/includes/experience.php  52     22\n...c13.sAFRQA/work/sanro-ai-assistant/includes/woocommerce.php  2      3\n...i-c13.sAFRQA/work/sanro-ai-assistant/sanro-ai-assistant.php  25     2\n--------------------------------------------------------------------------------\nA TOTAL OF 79 ERRORS WERE FIXED IN 3 FILES\n--------------------------------------------------------------------------------\n\nTime: 902ms; Memory: 14MB\n\n\n",
+  "full_scanner_rules_unchanged": true
+}

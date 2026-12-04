@@ -1,0 +1,28 @@
+{
+  "cycle": 98,
+  "batch": 10,
+  "scope": "affected source dependencies only; all transports/data synthetic",
+  "programs": 2,
+  "assertions": 16,
+  "failed": 0,
+  "checks": [
+    {
+      "command": [
+        "php",
+        "tests/experience-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 15,
+      "output": "PASS defaults no retention policy\nPASS dedup pages\nPASS selected page allowed\nPASS other page denied\nPASS retention bounded\nPASS English label\nPASS formal fallback\nPASS custom refusal\nPASS only approved FAQ, question, and same-origin link actions\nPASS quick action schema and FAQ canonicalization\nPASS quick action cap\nPASS zero retention purges manual review records\nPASS expired row removed\nPASS invalid locale rejected\nPASS browser language detection option accepted\n"
+    },
+    {
+      "command": [
+        "php",
+        "tests/woocommerce-hpos-declaration-smoke.php"
+      ],
+      "exit_code": 0,
+      "assertions": 1,
+      "output": "PASS HPOS compatibility declaration uses the official feature API and plugin path\n"
+    }
+  ]
+}

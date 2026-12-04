@@ -1,0 +1,36 @@
+{
+  "files": [
+    "sanro-ai-assistant/includes/actions.php",
+    "sanro-ai-assistant/includes/customer.php",
+    "sanro-ai-assistant/includes/conversation.php"
+  ],
+  "formatter_sniffs": [
+    "Generic.ControlStructures.InlineControlStructure",
+    "Generic.Functions.OpeningFunctionBraceKernighanRitchie",
+    "Generic.WhiteSpace.ScopeIndent",
+    "NormalizedArrays.Arrays.CommaAfterLast",
+    "Squiz.Commenting.FileComment",
+    "Squiz.Commenting.FunctionComment",
+    "Squiz.ControlStructures.ControlSignature",
+    "Squiz.Scope.MethodScope",
+    "Universal.Arrays.DisallowShortArraySyntax",
+    "Universal.WhiteSpace.PrecisionAlignment",
+    "WordPress.PHP.YodaConditions"
+  ],
+  "yoda_omitted_when_guard_rejected": false,
+  "pre_ast": {
+    "sanro-ai-assistant/includes/actions.php": "ef08752af60c36a22c2f9e1f2ee11cde904129d418e0be82ab72581c9e190bc4",
+    "sanro-ai-assistant/includes/customer.php": "9e1f7bf879fc583bf4af6b92e5f137548af732c40bf169679d67824a699aeba9",
+    "sanro-ai-assistant/includes/conversation.php": "2e6cbd2c1b5c5035b5205533d8afd9023cdf75ef024d11f11588d85bef1bdfde"
+  },
+  "post_ast": {
+    "sanro-ai-assistant/includes/actions.php": "ef08752af60c36a22c2f9e1f2ee11cde904129d418e0be82ab72581c9e190bc4",
+    "sanro-ai-assistant/includes/customer.php": "9e1f7bf879fc583bf4af6b92e5f137548af732c40bf169679d67824a699aeba9",
+    "sanro-ai-assistant/includes/conversation.php": "2e6cbd2c1b5c5035b5205533d8afd9023cdf75ef024d11f11588d85bef1bdfde"
+  },
+  "normalized_ast_identical": true,
+  "normalizations": "line/doc metadata, equivalent array spelling, default-public spelling, symmetric equality with at least one pure literal only",
+  "phpcbf_exit_code": 1,
+  "output": "\nPHPCBF RESULT SUMMARY\n--------------------------------------------------------------------------------\nFILE                                                            FIXED  REMAINING\n--------------------------------------------------------------------------------\n...-ai-c13.sAFRQA/work/sanro-ai-assistant/includes/actions.php  78     40\n...ai-c13.sAFRQA/work/sanro-ai-assistant/includes/customer.php  45     33\n...13.sAFRQA/work/sanro-ai-assistant/includes/conversation.php  41     25\n--------------------------------------------------------------------------------\nA TOTAL OF 164 ERRORS WERE FIXED IN 3 FILES\n--------------------------------------------------------------------------------\n\nTime: 868ms; Memory: 16MB\n\n\n",
+  "full_scanner_rules_unchanged": true
+}

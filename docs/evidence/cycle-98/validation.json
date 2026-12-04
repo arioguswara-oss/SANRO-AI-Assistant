@@ -1,0 +1,29 @@
+{
+  "cycle": 98,
+  "small_ast_guarded_batches": 22,
+  "targeted_programs": 37,
+  "targeted_assertions": 687,
+  "ast_guard_self_test_assertions": 10,
+  "runtime_candidate_smoke_checks": 14,
+  "wpcs": {
+    "errors": 556,
+    "warnings": 79,
+    "fixable": 1
+  },
+  "security_db_messages": 111,
+  "prior119_dispositions_reused": true,
+  "public_inference": false,
+  "paid_fallback": false,
+  "usage_preserved": {
+    "day": 3,
+    "month": 3
+  },
+  "circuit_reset": false,
+  "actual_api_requests": 0,
+  "actual_key_read": false,
+  "visual_design_unchanged": true,
+  "css_js_byte_unchanged": true,
+  "studio_changed": false,
+  "runtime_restored": true,
+  "release": "NO-GO"
+}

@@ -1,0 +1,36 @@
+{
+  "files": [
+    "sanro-ai-assistant/includes/dashboard.php",
+    "sanro-ai-assistant/includes/review.php",
+    "sanro-ai-assistant/includes/metrics.php"
+  ],
+  "formatter_sniffs": [
+    "Generic.ControlStructures.InlineControlStructure",
+    "Generic.Functions.OpeningFunctionBraceKernighanRitchie",
+    "Generic.WhiteSpace.ScopeIndent",
+    "NormalizedArrays.Arrays.CommaAfterLast",
+    "Squiz.Commenting.FileComment",
+    "Squiz.Commenting.FunctionComment",
+    "Squiz.ControlStructures.ControlSignature",
+    "Squiz.Scope.MethodScope",
+    "Universal.Arrays.DisallowShortArraySyntax",
+    "Universal.WhiteSpace.PrecisionAlignment",
+    "WordPress.PHP.YodaConditions"
+  ],
+  "yoda_omitted_when_guard_rejected": false,
+  "pre_ast": {
+    "sanro-ai-assistant/includes/dashboard.php": "8346d71d9c551adc33e1a96fcc876e2bf1ba25403ed2fce7883e877c25512e42",
+    "sanro-ai-assistant/includes/review.php": "3779ec35cde92d88cd6e02eafddc455fe26a1b67d468f6f85c4e7eff261878f4",
+    "sanro-ai-assistant/includes/metrics.php": "2409a67498c7d25ee3c24736511fb6f5957883490a2753e5d2d4dac7d26ba70e"
+  },
+  "post_ast": {
+    "sanro-ai-assistant/includes/dashboard.php": "8346d71d9c551adc33e1a96fcc876e2bf1ba25403ed2fce7883e877c25512e42",
+    "sanro-ai-assistant/includes/review.php": "3779ec35cde92d88cd6e02eafddc455fe26a1b67d468f6f85c4e7eff261878f4",
+    "sanro-ai-assistant/includes/metrics.php": "2409a67498c7d25ee3c24736511fb6f5957883490a2753e5d2d4dac7d26ba70e"
+  },
+  "normalized_ast_identical": true,
+  "normalizations": "line/doc metadata, equivalent array spelling, default-public spelling, symmetric equality with at least one pure literal only",
+  "phpcbf_exit_code": 1,
+  "output": "\nPHPCBF RESULT SUMMARY\n--------------------------------------------------------------------------------\nFILE                                                            FIXED  REMAINING\n--------------------------------------------------------------------------------\n...i-c13.sAFRQA/work/sanro-ai-assistant/includes/dashboard.php  44     19\n...o-ai-c13.sAFRQA/work/sanro-ai-assistant/includes/review.php  24     10\n...-ai-c13.sAFRQA/work/sanro-ai-assistant/includes/metrics.php  7      7\n--------------------------------------------------------------------------------\nA TOTAL OF 75 ERRORS WERE FIXED IN 3 FILES\n--------------------------------------------------------------------------------\n\nTime: 613ms; Memory: 12MB\n\n\n",
+  "full_scanner_rules_unchanged": true
+}
