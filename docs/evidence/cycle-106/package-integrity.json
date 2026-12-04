@@ -1,0 +1,11 @@
+{
+  "cycle": 106,
+  "version": "0.11.12-dev",
+  "package": "dist/sanro-ai-assistant-0.11.12-dev-personal-use-rc2.zip",
+  "qa_build": "dist/sanro-ai-assistant-0.11.12-dev-qa.zip",
+  "files": 43,
+  "sha256": "c040c662b0259b57340fe42facdb9923fd20a764efcc24091e58a7e5af181479",
+  "release_bytes_equal_tested_qa_build": true,
+  "plugin_source_matches_archive": true,
+  "zip_test": "PASS"
+}

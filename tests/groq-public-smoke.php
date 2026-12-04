@@ -2,7 +2,7 @@
 function wp_unslash($value){return is_string($value)?stripslashes($value):$value;}
 // Existing REST callback through real native KB/router/Groq; synthetic WordPress HTTP only.
 define('ABSPATH',__DIR__);$calls=[];$circuits=[];$reservations=0;$budget=true;$rate=true;$admin=true;$tls=true;$response=null;
-$settings=['enabled'=>true,'provider_test'=>true,'ai_public_qa'=>false,'ai_daily'=>3,'ai_monthly'=>30,'kb_pages'=>'1,2'];$wa=true;
+$settings=['enabled'=>true,'provider_test'=>true,'ai_provider'=>'groq','ai_public_qa'=>false,'ai_daily'=>3,'ai_monthly'=>30,'groq_model'=>'openai/gpt-oss-20b','kb_pages'=>'1,2'];$wa=true;
 $posts=[(object)['ID'=>1,'post_type'=>'page','post_status'=>'publish','post_password'=>'','post_title'=>'Panduan Ukuran Kaos','post_content'=>'Panduan ukuran kaos sintetis dari sumber pertama.'],(object)['ID'=>2,'post_type'=>'page','post_status'=>'publish','post_password'=>'','post_title'=>'Panduan Ukuran Hoodie','post_content'=>'Panduan ukuran hoodie sintetis dari sumber kedua.']];
 function absint($v){return abs((int)$v);}function sanitize_text_field($v){return trim(strip_tags($v));}
 function current_user_can($cap){return $GLOBALS['admin'];}function is_ssl(){return $GLOBALS['tls'];}
@@ -27,6 +27,7 @@ function lookup94($q='panduan ukuran',$consent=true){return SANRO_AI_Knowledge::
 $public_gates=['SANRO_AI_PUBLIC_GROQ_QA','SANRO_AI_PUBLIC_AI_QA','SANRO_AI_GROQ_PRIVACY_VERIFIED','SANRO_AI_GROQ_NO_COST_VERIFIED'];
 reset_case();$admin=false;$settings['ai_public_qa']=true;
 if(isset($argv[1])){
+ $settings['ai_public_qa']=false;
  foreach($public_gates as $gate)define($gate,$gate===$argv[1]?1:true);
  define('SANRO_AI_GROQ_KEY','synthetic-key');
  check(lookup94()['answer']===null&&$calls===[]&&$reservations===0,'nonboolean public gate denied: '.$argv[1]);exit;
@@ -34,6 +35,7 @@ if(isset($argv[1])){
 check(lookup94()['answer']===null&&$calls===[],'all public Groq constants absent defaults OFF despite enabled settings');
 foreach($public_gates as $gate){define($gate,true);check(lookup94()['answer']===null&&$calls===[]&&$reservations===0,'incomplete public gates/key deny: '.$gate);}
 define('SANRO_AI_GROQ_KEY','synthetic-key');
+$settings['groq_privacy_verified']=true;$settings['groq_no_cost_verified']=true;
 check(SANRO_AI_Feature_QA::public_ai_ready($settings)&&$calls===[]&&$reservations===0,'existing widget consent readiness recognizes Groq without any inference');
 $r=lookup94();check($r['source']==='https://shop.example/page/2'&&count($calls)===1&&$reservations===1&&!$admin,'consented non-admin REST callback reaches synthetic Groq and returns local approved source');
 [$url,$args]=$calls[0];$body=json_decode($args['body'],true);

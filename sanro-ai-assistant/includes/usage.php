@@ -6,7 +6,9 @@ final class SANRO_AI_Usage {
 	}
 	public static function models( array $s ): array {
 		$models = array();
-		foreach ( array( 'model', 'fallback_model' ) as $k ) {
+		$keys = array( 'model' );
+		if ( ( $s['ai_provider'] ?? 'openrouter' ) === 'openrouter' && ( $s['ai_fallback'] ?? 'none' ) === 'openrouter-free' ) { $keys[] = 'fallback_model'; }
+		foreach ( $keys as $k ) {
 			$v = $s[ $k ] ?? null;
 			if ( self::free_model( $v ) ) {
 				$models[] = trim( $v );
@@ -41,8 +43,8 @@ final class SANRO_AI_Usage {
 	}
 	public static function reserve( array $s ): bool {
 		// Conservative accounting: a daily reservation is not refunded if monthly cap rejects it.
-		return self::reserve_period( 'day', max( 1, min( 20, (int) ( $s['ai_daily'] ?? 3 ) ) ) )
-			&& self::reserve_period( 'month', max( 1, min( 100, (int) ( $s['ai_monthly'] ?? 30 ) ) ) );
+		return self::reserve_period( 'day', max( 1, min( 3, (int) ( $s['ai_daily'] ?? 3 ) ) ) )
+			&& self::reserve_period( 'month', max( 1, min( 30, (int) ( $s['ai_monthly'] ?? 30 ) ) ) );
 	}
 	public static function count( string $period ): int {
 		if ( class_exists( 'SANRO_AI_Schema' ) && ! SANRO_AI_Schema::ready() ) {

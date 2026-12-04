@@ -3,7 +3,9 @@ defined( 'ABSPATH' ) || exit;
 final class SANRO_AI_Customer {
 	const TTL = 300;
 	public static function enabled(): bool {
-		return defined( 'SANRO_AI_GUEST_QA' ) && SANRO_AI_GUEST_QA === true && SANRO_AI_Settings::get()['enabled'] && is_ssl();
+		$s = SANRO_AI_Settings::get();
+		$enabled = ! empty( $s['guest_verification'] ) || ( defined( 'SANRO_AI_GUEST_QA' ) && SANRO_AI_GUEST_QA === true );
+		return $enabled && is_ssl();
 	}
 	public static function table(): string {
 		global $wpdb;

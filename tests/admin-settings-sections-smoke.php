@@ -15,6 +15,7 @@ class SANRO_AI_Provider_Plan {static function openai_ready($s){return false;}sta
 class SANRO_AI_Gemini {static function admin_ready($s){return false;}}
 class SANRO_AI_Usage {static function count($p){return 0;}}
 class SANRO_AI_Tracking_Cache {static function limits(){return $GLOBALS['tracking_limits'];}}
+class SANRO_AI_Credential_Vault {const DISABLED='disabled:v1';static function stored($p){return '';}static function configured($p){return false;}static function get($p){return '';}}
 function current_user_can($cap){return $cap==='manage_options';}
 function absint($value){return abs((int)$value);}
 function get_posts($args){return [10,11];}
@@ -36,11 +37,11 @@ function wp_nonce_field($action){echo '<input type="hidden" name="_nonce" value=
 require __DIR__.'/../sanro-ai-assistant/includes/settings.php';
 function check($ok,$label){if(!$ok)throw new Exception($label);echo "PASS $label\n";}
 ob_start();SANRO_AI_Settings::page();$html=ob_get_clean();
-$groups=['Widget dan tampilan','WhatsApp, FAQ, dan Knowledge Base','AI Router — pelanggan tetap terkunci','Privasi dan pelaporan','Tracking — konfigurasi lokal QA','Business context dan quick actions','Live preview widget'];
+$groups=['Widget dan tampilan','WhatsApp, FAQ, dan Knowledge Base','AI Router — pelanggan tetap terkunci','Privasi dan pelaporan','Tracking — native AgenWebsite','Business context dan quick actions','Live preview widget'];
 $positions=[];foreach($groups as $group){$positions[]=strpos($html,'<h2'.(str_contains($group,'Live preview')?' id="sa-preview-title"':'').'>'.$group.'</h2>');}
 check(!in_array(false,$positions,true)&&$positions===array_values(array_sort_for_test($positions)),'settings form renders all feature groups in intended order');
 foreach(['enabled','model','ai_daily','metrics_enabled','conversation_qa','review_days','shipment_awb','shipment_url_host','strict_context'] as $field)check(str_contains($html,'name="sanro_ai_settings_v1['.$field.']"'),'field remains rendered: '.$field);
-check(strpos($html,'<h2>Privasi dan pelaporan</h2>')<strpos($html,'name="sanro_ai_settings_v1[review_days]"')&&strpos($html,'name="sanro_ai_settings_v1[review_days]"')<strpos($html,'<h2>Tracking — konfigurasi lokal QA</h2>'),'retention setting is placed in the privacy group');
+check(strpos($html,'<h2>Privasi dan pelaporan</h2>')<strpos($html,'name="sanro_ai_settings_v1[review_days]"')&&strpos($html,'name="sanro_ai_settings_v1[review_days]"')<strpos($html,'<h2>Tracking — native AgenWebsite</h2>'),'retention setting is placed in the privacy group');
 check(str_contains($html,'name="sanro_ai_settings_v1[kb_pages][]"')&&str_contains($html,'Shipping policy')&&str_contains($html,'Size guide')&&str_contains($html,'maks. 30 dipilih'),'Knowledge Base settings offer a bounded titled page picker');
 check(str_contains($html,'id="sa-kb-page-search"')&&str_contains($html,'id="sa-kb-page-search-status"')&&str_contains($html,'aria-label="Pilih halaman Knowledge Base"'),'Knowledge Base page picker exposes a labeled search field and live status');
 check(str_contains($html,'name="sanro_ai_settings_v1[mobile_side_offset]"')&&str_contains($html,'--sa-preview-mobile-side:15px'),'mobile side spacing is configurable and reflected in preview');

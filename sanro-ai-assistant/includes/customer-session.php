@@ -2,7 +2,9 @@
 defined( 'ABSPATH' ) || exit;
 final class SANRO_AI_Customer_Session {
 	public static function enabled(): bool {
-		return defined( 'SANRO_AI_LOGIN_QA' ) && SANRO_AI_LOGIN_QA === true && ! empty( SANRO_AI_Settings::get()['enabled'] ) && is_ssl();
+		$s = SANRO_AI_Settings::get();
+		$enabled = ! empty( $s['order_lookup'] ) || ( defined( 'SANRO_AI_LOGIN_QA' ) && SANRO_AI_LOGIN_QA === true );
+		return $enabled && is_ssl();
 	}
 	public static function nonce(): void {
 		nocache_headers();

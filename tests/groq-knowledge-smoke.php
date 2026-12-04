@@ -2,19 +2,20 @@
 function wp_unslash($value){return is_string($value)?stripslashes($value):$value;}
 // Real native KB/response/router/Groq selector, synthetic WP/SQL-budget/HTTP fixtures only.
 define('ABSPATH',__DIR__);$calls=[];$circuits=[];$reservations=0;$budget=true;$rate=true;$admin=true;$tls=true;$response=null;
-$settings=['enabled'=>true,'provider_test'=>true,'ai_public_qa'=>false,'ai_daily'=>3,'ai_monthly'=>30,'kb_pages'=>'1,2'];$wa=true;
+$settings=['enabled'=>true,'provider_test'=>true,'ai_public_qa'=>false,'groq_model'=>'openai/gpt-oss-20b','ai_daily'=>3,'ai_monthly'=>30,'kb_pages'=>'1,2'];$wa=true;
 $posts=[(object)['ID'=>1,'post_type'=>'page','post_status'=>'publish','post_password'=>'','post_title'=>'Panduan Ukuran Kaos','post_content'=>'Panduan ukuran kaos sintetis dari sumber pertama.'],(object)['ID'=>2,'post_type'=>'page','post_status'=>'publish','post_password'=>'','post_title'=>'Panduan Ukuran Hoodie','post_content'=>'Panduan ukuran hoodie sintetis dari sumber kedua.']];
 function absint($v){return abs((int)$v);}function sanitize_text_field($v){return trim(strip_tags($v));}
 function current_user_can($cap){return $GLOBALS['admin'];}function is_ssl(){return $GLOBALS['tls'];}
 function get_posts($q){return $GLOBALS['posts'];}function strip_shortcodes($v){return $v;}function wp_strip_all_tags($v,$b=false){return strip_tags($v);}function wp_trim_words($v,$n,$more='...'){return $v;}function get_permalink($id){return 'https://shop.example/page/'.$id;}
 function wp_json_encode($v){return json_encode($v);}function is_wp_error($v){return $v instanceof WP_Error;}function wp_remote_retrieve_response_code($v){return $v['code']??0;}function wp_remote_retrieve_body($v){return $v['body']??'';}
 function get_transient($k){return $GLOBALS['circuits'][$k]??false;}function set_transient($k,$v,$ttl){$GLOBALS['circuits'][$k]=$v;$GLOBALS['circuit_ttl']=$ttl;}
-function wp_safe_remote_post(...$args){throw new RuntimeException('Any implicit HTTP helper is forbidden');}
+function wp_safe_remote_post($url,...$args){if($url==='https://api.groq.com/openai/v1/chat/completions'){$GLOBALS['groq_public_calls'][]=[$url,$args];$result=$GLOBALS['public_primary_response']??null;if($result instanceof Throwable)throw $result;return $result;} $GLOBALS['fallback_calls'][]=[$url,$args[0]??[]];if(!isset($GLOBALS['fallback_response']))throw new RuntimeException('Any implicit HTTP helper is forbidden');return $GLOBALS['fallback_response'];}
 class WP_Error {}
 class SANRO_AI_Settings {static function get(){return $GLOBALS['settings'];}static function faqs(){return [['q'=>'Jam toko','a'=>'Jam sintetis sembilan sampai lima.']];}static function whatsapp(){return $GLOBALS['wa']?'https://wa.me/6280000000000?text=UAT':'';}}
+class SANRO_AI_Credential_Vault {static function get($provider){return $GLOBALS['vault_keys'][$provider]??'';}}
 class SANRO_AI_Knowledge_URL {static function approved(){return [];}}
 class SANRO_AI_Catalog {static function public_url($v){return str_starts_with($v,'https://shop.example/')?$v:'';}}
-class SANRO_AI_Usage {static function reserve($s){$GLOBALS['reservations']++;return $GLOBALS['budget'];}static function circuit($id){return $id;}}
+class SANRO_AI_Usage {static function reserve($s){$GLOBALS['reservations']++;return $GLOBALS['budget'];}static function circuit($id){return $id;}static function free_model($m){return is_string($m)&&preg_match('~\A[a-z0-9._-]+/[a-z0-9._-]+:free\z~D',$m)===1;}}
 class SANRO_AI_Actions {static function rate(...$args){$GLOBALS['rate_calls'][]=$args;return $GLOBALS['rate'];}}
 class SANRO_AI_Metrics {static function record($e){}}
 foreach(['input','providers','grounding','retrieval','response','router','feature-qa','knowledge','groq-knowledge'] as $name)require __DIR__.'/../sanro-ai-assistant/includes/'.$name.'.php';
@@ -53,4 +54,16 @@ check(SANRO_AI_Groq_Knowledge::request_body(['panduan','ukuran'],['Panduan Ukura
 reset_case();$posts[]=(object)['ID'=>99,'post_type'=>'page','post_status'=>'publish','post_password'=>'','post_title'=>'Panduan Ukuran Rahasia','post_content'=>'Panduan ukuran tidak disetujui.'];
 check(count(SANRO_AI_Knowledge::sources('panduan ukuran'))===2,'unexpected public post injected outside explicit page IDs excluded');
 $wa=false;reset_case();$r=$make()->answer('cuaca luar konteks',true);check(!$r['handover']['available']&&$r['handover']['url']==='','missing WhatsApp target is reported without inventing a phone');
-reset_case();check(SANRO_AI_Knowledge::answer('panduan ukuran',true)['answer']===null&&$calls===[]&&$reservations===0,'ordinary public KB still cannot select Groq or invoke injected QA transport');
+reset_case();check(SANRO_AI_Knowledge::answer('panduan ukuran',true)['answer']===null&&$calls===[]&&$reservations===0,'ordinary public KB keeps Groq disabled when public inference gate is OFF');
+$GLOBALS['settings']=array_replace($settings,['ai_public_qa'=>true,'groq_privacy_verified'=>true,'groq_no_cost_verified'=>true,'ai_provider'=>'groq','ai_fallback'=>'openrouter-free','fallback_model'=>'vendor/model:free','openrouter_privacy_verified'=>true,'openrouter_no_cost_verified'=>true]);$GLOBALS['vault_keys']=['groq'=>'synthetic-groq-key','openrouter'=>'synthetic-openrouter-key'];$GLOBALS['fallback_calls']=[];$GLOBALS['groq_public_calls']=[];$GLOBALS['fallback_response']=reply('2');$GLOBALS['public_primary_response']=new RuntimeException('synthetic primary outage');reset_case(new RuntimeException('synthetic primary outage'));
+$fallback=SANRO_AI_Knowledge::answer('panduan ukuran',true);
+check(str_contains($fallback['answer']??'','Sumber terkait (pilihan AI')&&count($groq_public_calls)===1&&count($fallback_calls)===1&&$reservations===2,'explicit Groq-to-OpenRouter-free fallback follows only a transport failure and reserves each call');
+$fallback_body=json_decode($fallback_calls[0][1]['body'],true);$fallback_data=json_decode($fallback_body['messages'][1]['content'],true);
+check($fallback_calls[0][0]==='https://openrouter.ai/api/v1/chat/completions'&&$fallback_calls[0][1]['sslverify']===true&&$fallback_body['model']==='vendor/model:free'&&$fallback_body['provider']['max_price']===['prompt'=>0,'completion'=>0]&&$fallback_body['provider']['zdr']===true,'fallback uses verified TLS, strict zero-price request and ZDR contract');
+check(array_keys($fallback_data)===['matched_terms','approved_titles']&&!str_contains($fallback_calls[0][1]['body'],'sumber kedua')&&!str_contains($fallback_calls[0][1]['body'],'synthetic-openrouter-key'),'fallback sends only matched vocabulary and approved titles without key or source excerpt');
+$GLOBALS['fallback_calls']=[];$GLOBALS['groq_public_calls']=[];reset_case();$no_consent=SANRO_AI_Knowledge::answer('panduan ukuran',false);
+check(($no_consent['answer']??null)===null&&$groq_public_calls===[]&&$fallback_calls===[]&&$reservations===0,'fallback requires fresh per-question consent before either provider request');
+$GLOBALS['fallback_calls']=[];$GLOBALS['groq_public_calls']=[];$GLOBALS['public_primary_response']=reply('0');reset_case(reply('0'));$abstain=SANRO_AI_Knowledge::answer('panduan ukuran',true);
+check(($abstain['answer']??null)===null&&$groq_public_calls!==[]&&$fallback_calls===[]&&$reservations===1,'explicit source-selection abstention does not enter a fallback lane');
+$GLOBALS['settings']['openrouter_no_cost_verified']=false;$GLOBALS['fallback_calls']=[];$GLOBALS['groq_public_calls']=[];$GLOBALS['public_primary_response']=new RuntimeException('synthetic primary outage');reset_case(new RuntimeException('synthetic primary outage'));SANRO_AI_Knowledge::answer('panduan ukuran',true);
+check(count($groq_public_calls)===1&&$fallback_calls===[]&&$reservations===1,'unverified fallback provider cannot run and does not reserve a second call');

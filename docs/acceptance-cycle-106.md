@@ -1,0 +1,18 @@
+# Cycle 106 — Standalone Configuration & Private Pilot
+
+**RC2 READY.** Baseline Cycle 105 `8773da2e3937b2a44f55af954ceb98f03182ac44`; source `0.11.12-dev`; personal-use release only. No merge or LIVE deployment.
+
+The dashboard now owns provider selection, Groq model, free-only OpenRouter model/fallback, privacy/no-cost gates, credential replace/delete, synthetic Test Connection, guest/order gates, shipment verification/mapping and the admin-only Sandra Private Pilot. Credential encryption is AES-256-GCM with an auth-salt-derived key, provider-bound authenticated data and non-autoload persistence. Credentials are absent from public settings/status output and masked in the admin form. Capability, nonce, HTTPS, budget, rate and circuit checks remain required. Existing server constants remain fallback-compatible.
+
+Groq stays Free First. OpenRouter `:free` fallback is separately selected and gated; it runs only after a transport failure, with fresh boolean consent, verified OpenRouter privacy/no-cost settings, a strict source-selection contract, zero-price/ZDR request requirements and a second budget reservation. Explicit abstention does not call fallback. Paid fallback is not available. No actual provider request was made.
+
+Private Pilot requires `manage_options`, HTTPS, same-origin authenticated AJAX and a nonce; response paths send private no-store headers. The screen does not accept order/customer identifiers. It answers from native FAQ/approved KB, reads public product price/stock and reports WhatsApp availability. Order/payment, guest OTP and shipment workflows were validated through synthetic QA records and the existing owner-verification code; no admin bypass into customer orders was added.
+
+## Evidence
+
+- 40 PHP workflow programs and 693 assertions PASS; standalone settings section adds 19 PASS assertions. JavaScript/PHP lint, Node preview/FAQ tests and whitespace validation PASS. See [regression evidence](evidence/cycle-106/regression.json).
+- Existing isolated WordPress/WooCommerce QA: 59/59 checks PASS across baseline, candidate, cleanup, restoration and orchestrator reports. Credential autoload observed `off`; encryption/decryption, dashboard masking, nonce/capability gates, strict route ownership, OTP one-time/replay denial, native metadata and counters/circuit preservation pass. See [phase reports](evidence/cycle-106/) and [package integrity](evidence/cycle-106/package-integrity.json).
+- No provider/email/courier request, real customer fixture, HTTP block attempt, or extra spend. Day/month usage remains 3/3; no circuit reset. Original QA package/settings and `wp-config.php`/wrapper restored; temporary guard removed.
+- Sandra settings preservation used synthetic QA data matching Cycle 105's 14 KB, 7 FAQ, 4 quick-action and WhatsApp counts, plus the approved identity/appearance; LIVE settings were not read or modified. Existing QA started from an older plugin package than LIVE RC1. AgenWebsite 9.3.0 was simulated because its plugin was absent in QA; its source-verified metadata fixture was read through real WooCommerce CRUD. These limits are retained rather than represented as LIVE/vendor acceptance.
+
+Commercial licensing remains deferred. Visual Baseline V1 is locked. WPCS cosmetic remediation remains stopped. Public inference and all public feature gates remain OFF. The commercial implementation estimate remains **89.15%**; Cycle 106 reports personal-use RC acceptance and does not change the historical weighted score. See [RC2 release](releases/personal-use-rc2.md), [rollback](releases/personal-use-rc2-rollback.md) and [checkpoint](checkpoints/native-cycle-106.md).

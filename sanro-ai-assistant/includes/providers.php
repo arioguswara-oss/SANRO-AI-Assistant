@@ -134,8 +134,9 @@ final class SANRO_AI_OpenRouter implements SANRO_AI_Provider {
 		if ( ! preg_match( '~\A[a-z0-9._-]+/[a-z0-9._-]+:free\z~D', $this->model ) || ! SANRO_AI_Input::credential( $this->key ) ) {
 			return false;
 		}
-		if ( ! defined( 'SANRO_AI_OPENROUTER_PRIVACY_VERIFIED' ) || SANRO_AI_OPENROUTER_PRIVACY_VERIFIED !== true
-			|| ! defined( 'SANRO_AI_OPENROUTER_NO_COST_VERIFIED' ) || SANRO_AI_OPENROUTER_NO_COST_VERIFIED !== true
+		$s = SANRO_AI_Settings::get();
+		if ( ( empty( $s['openrouter_privacy_verified'] ) && !( defined( 'SANRO_AI_OPENROUTER_PRIVACY_VERIFIED' ) && SANRO_AI_OPENROUTER_PRIVACY_VERIFIED === true ) )
+			|| ( empty( $s['openrouter_no_cost_verified'] ) && !( defined( 'SANRO_AI_OPENROUTER_NO_COST_VERIFIED' ) && SANRO_AI_OPENROUTER_NO_COST_VERIFIED === true ) )
 			|| ! function_exists( 'current_user_can' ) || ! current_user_can( 'manage_options' ) ) {
 			return false;
 		}
@@ -317,7 +318,7 @@ final class SANRO_AI_Providers {
 		}
 		check_admin_referer( 'sanro_ai_test' );
 		$s   = SANRO_AI_Settings::get();
-		$key = defined( 'SANRO_AI_OPENROUTER_KEY' ) ? ( is_string( SANRO_AI_OPENROUTER_KEY ) ? SANRO_AI_OPENROUTER_KEY : '' ) : '';
+		$key = class_exists( 'SANRO_AI_Credential_Vault' ) ? SANRO_AI_Credential_Vault::get( 'openrouter' ) : ( defined( 'SANRO_AI_OPENROUTER_KEY' ) ? ( is_string( SANRO_AI_OPENROUTER_KEY ) ? SANRO_AI_OPENROUTER_KEY : '' ) : '' );
 		SANRO_AI_Actions::diagnostic( SANRO_AI_Provider_Plan::run( $s, $key ) );
 		wp_safe_redirect( admin_url( 'admin.php?page=sanro-ai-settings' ) );
 		exit;

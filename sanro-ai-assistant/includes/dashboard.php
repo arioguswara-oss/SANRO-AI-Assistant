@@ -5,6 +5,7 @@ final class SANRO_AI_Dashboard {
 		add_menu_page( 'SANRO AI Assistant', 'SANRO AI', 'manage_options', 'sanro-ai', array( self::class, 'overview' ), 'dashicons-format-chat' );
 		add_submenu_page( 'sanro-ai', 'Dashboard', 'Dashboard', 'manage_options', 'sanro-ai', array( self::class, 'overview' ) );
 		add_submenu_page( 'sanro-ai', 'Agent / Widget / Providers', 'Pengaturan', 'manage_options', 'sanro-ai-settings', array( SANRO_AI_Settings::class, 'page' ) );
+		add_submenu_page( 'sanro-ai', 'Private Pilot', 'Private Pilot', 'manage_options', 'sanro-ai-private-pilot', array( SANRO_AI_Standalone::class, 'pilot_page' ) );
 		add_submenu_page( 'sanro-ai', 'Knowledge Base', 'Knowledge Base', 'manage_options', 'sanro-ai-knowledge', array( self::class, 'knowledge' ) );
 		add_submenu_page( 'sanro-ai', 'Actions', 'Actions', 'manage_options', 'sanro-ai-actions', array( self::class, 'actions' ) );
 		add_submenu_page( 'sanro-ai', 'Analytics', 'Analytics', 'manage_options', 'sanro-ai-analytics', array( self::class, 'analytics' ) );

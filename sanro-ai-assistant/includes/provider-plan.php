@@ -62,7 +62,9 @@ final class SANRO_AI_Provider_Plan {
 			$is_o     = $p['provider'] === 'openai';
 			$key      = $is_g ? ( is_string( SANRO_AI_GEMINI_KEY ) ? SANRO_AI_GEMINI_KEY : '' ) : ( $is_o ? ( is_string( SANRO_AI_OPENAI_KEY ) ? SANRO_AI_OPENAI_KEY : '' ) : $openrouter_key );
 			$circuit  = SANRO_AI_Usage::circuit( ( $is_g ? 'gemini:' : ( $is_o ? 'openai:' : '' ) ) . $p['model'] );
-			$verified = $is_g || $is_o || ( defined( 'SANRO_AI_OPENROUTER_PRIVACY_VERIFIED' ) && SANRO_AI_OPENROUTER_PRIVACY_VERIFIED === true && defined( 'SANRO_AI_OPENROUTER_NO_COST_VERIFIED' ) && SANRO_AI_OPENROUTER_NO_COST_VERIFIED === true );
+			$verified = $is_g || $is_o
+				|| ( ( ! empty( $s['openrouter_privacy_verified'] ) || ( defined( 'SANRO_AI_OPENROUTER_PRIVACY_VERIFIED' ) && SANRO_AI_OPENROUTER_PRIVACY_VERIFIED === true ) )
+					&& ( ! empty( $s['openrouter_no_cost_verified'] ) || ( defined( 'SANRO_AI_OPENROUTER_NO_COST_VERIFIED' ) && SANRO_AI_OPENROUTER_NO_COST_VERIFIED === true ) ) );
 			$state    = ! SANRO_AI_Input::credential( $key ) ? 'key_missing' : ( ! $verified ? 'verification_missing' : ( get_transient( $circuit ) ? 'circuit_open' : 'ready' ) );
 			$steps[]  = array(
 				'provider' => $p['provider'],

@@ -2,7 +2,9 @@
 function wp_unslash($value){return is_string($value)?stripslashes($value):$value;}
 // Synthetic provider adapter test; no credentials, network or customer data.
 define('ABSPATH',__DIR__);define('SANRO_AI_OPENROUTER_PRIVACY_VERIFIED',true);define('SANRO_AI_OPENROUTER_NO_COST_VERIFIED',true);
+function get_option($name,$default=false){return $default;}
 require_once __DIR__.'/../sanro-ai-assistant/includes/input.php';
+require_once __DIR__.'/../sanro-ai-assistant/includes/settings.php';
 function current_user_can($cap){return true;}
 final class SANRO_AI_Grounding {
     static function fixture(): array {return ['question'=>'Which fictional shop offers pickup?','sources'=>[

@@ -2,14 +2,11 @@
 
 Standalone WordPress & WooCommerce customer service plugin. Slug: `sanro-ai-assistant`. Target V1.0.0; initial development V0.1.0-dev. First deployment candidate: KaosCetak.id (staging first).
 
-## Current milestone — Personal Use RC1 / Cycle103
+## Current milestone — Personal Use RC2 / Cycle106
 
-**RC READY** — V0.11.11-dev personal-use candidate, exact Cycle102 source. Commercial licensing deferred, cosmetic WPCS stopped, Visual Sandra V1 LOCKED. Public inference/paid fallback/external tracking remain OFF; no LIVE deployment.
+**RC READY** — V0.11.12-dev personal-use candidate. Standalone provider and credential controls, default-off free-only fallback gates, secure credential vault and HTTPS administrator-only Private Pilot are included. Visual Sandra V1 remains locked; commercial licensing is deferred. Public inference, widget, provider test, guest/order and shipment gates remain OFF by default.
 
-Native AgenWebsite9.3.0 metadata with actual synthetic WooCommerce orders, customer ownership and OTP acceptance PASS: 41 runtime + 5 restoration/orchestrator checks, 12 targeted commands/92 assertions. Vendor version simulated; actual vendor runtime and real email delivery are not certified. Prior Groq wire/grounding and visual/HPOS/concurrency/rollback evidence reused; zero new API requests, budget day3/month3 and circuit retained.
-
-[RC package and acceptance limits](docs/releases/personal-use-rc1.md), [checkpoint](docs/checkpoints/native-cycle-103.md), [rollback](docs/releases/personal-use-rc1-rollback.md), [validation](docs/evidence/cycle-103/release-validation.json). ZIP: `dist/sanro-ai-assistant-0.11.11-dev-personal-use-rc1.zip` (41 files). SHA-256: `a7094e193370e9084126270459264db15356a03b67ab9b0abf6382ac309da1e1`. Internal version unchanged; distribution is RC1. Historical commercial scope estimate89.15% remains separate from personal-use RC acceptance.
-
+40 PHP workflow tests/693 assertions, 19 settings-section assertions and 59 isolated WordPress/WooCommerce candidate/restoration checks PASS. The synthetic runtime preserved a Sandra-shaped config, ownership/OTP/order metadata, and credential masking/encryption; original QA package/configuration was restored, with usage 3/3 and circuit unchanged. No real provider, email or courier request. QA used synthetic settings (14 KB IDs, 7 FAQ, 4 actions, WhatsApp); LIVE settings were not read or modified. AgenWebsite 9.3.0 was simulated because its plugin is absent in QA. [RC2 package and limits](docs/releases/personal-use-rc2.md), [Cycle106 checkpoint](docs/checkpoints/native-cycle-106.md), [rollback](docs/releases/personal-use-rc2-rollback.md), [evidence](docs/acceptance-cycle-106.md). ZIP: `dist/sanro-ai-assistant-0.11.12-dev-personal-use-rc2.zip`; SHA-256: `c040c662b0259b57340fe42facdb9923fd20a764efcc24091e58a7e5af181479`. Historical commercial-scope estimate89.15% remains separate from personal-use RC acceptance.
 ## Scope V1
 - Floating responsive chat, minimized icon bottom right, expand/minimize without losing session, no automatic popup by default; configurable page visibility, name, avatar, colors, greeting, tone, language and optional language detection.
 - Configurable quick actions (FAQ, AI question, direct action/link), WhatsApp human handover via wa.me, configurable number and message; optional sanitized conversation summary with consent.

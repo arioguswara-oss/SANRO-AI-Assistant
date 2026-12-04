@@ -23,6 +23,15 @@ final class SANRO_AI_Settings {
 			'model'              => '',
 			'fallback_model'     => '',
 			'provider_test'      => false,
+			'ai_provider'        => 'groq',
+			'ai_fallback'        => 'none',
+			'groq_model'         => 'openai/gpt-oss-20b',
+			'groq_privacy_verified' => false,
+			'groq_no_cost_verified' => false,
+			'openrouter_privacy_verified' => false,
+			'openrouter_no_cost_verified' => false,
+			'guest_verification' => false,
+			'order_lookup'       => false,
 			'ai_daily'           => 3,
 			'ai_monthly'         => 30,
 			'metrics_enabled'    => false,
@@ -39,7 +48,10 @@ final class SANRO_AI_Settings {
 		) + ( class_exists( 'SANRO_AI_Experience' ) ? SANRO_AI_Experience::defaults() : array() );
 	}
 	public static function get(): array {
-		return array_replace( self::defaults(), (array) get_option( self::OPTION, array() ) ); }
+		$s = array_replace( self::defaults(), (array) get_option( self::OPTION, array() ) );
+		$s['ai_daily'] = max( 1, min( 3, (int) $s['ai_daily'] ) );
+		$s['ai_monthly'] = max( 1, min( 30, (int) $s['ai_monthly'] ) );
+		return $s; }
 	public static function phone( string $value ): string {
 		$v = preg_replace( '/[\s()+.-]/', '', trim( $value ) );
 		if ( strpos( $v, '08' ) === 0 ) {
@@ -67,7 +79,7 @@ final class SANRO_AI_Settings {
 		$v = is_array( $input ) ? $input : array();
 		$d = self::defaults();
 		$s = $d;
-		foreach ( array( 'enabled', 'provider_test', 'metrics_enabled', 'ai_public_qa', 'shipment_verified', 'conversation_qa' ) as $k ) {
+		foreach ( array( 'enabled', 'provider_test', 'metrics_enabled', 'ai_public_qa', 'shipment_verified', 'conversation_qa', 'groq_privacy_verified', 'groq_no_cost_verified', 'openrouter_privacy_verified', 'openrouter_no_cost_verified', 'guest_verification', 'order_lookup' ) as $k ) {
 			$s[ $k ] = ! empty( $v[ $k ] );
 		}
 		foreach ( array( 'name', 'greeting', 'wa_message' ) as $k ) {
@@ -93,14 +105,18 @@ final class SANRO_AI_Settings {
 			$kb = implode( ',', array_map( 'absint', array_slice( $kb, 0, 60 ) ) );
 		}
 		$s['kb_pages']          = implode( ',', SANRO_AI_Knowledge::ids( is_string( $kb ) ? $kb : '' ) );
-		$s['ai_daily']          = max( 1, min( 20, (int) ( $v['ai_daily'] ?? 3 ) ) );
-		$s['ai_monthly']        = max( 1, min( 100, (int) ( $v['ai_monthly'] ?? 30 ) ) );
+		$s['ai_daily']          = max( 1, min( 3, (int) ( $v['ai_daily'] ?? 3 ) ) );
+		$s['ai_monthly']        = max( 1, min( 30, (int) ( $v['ai_monthly'] ?? 30 ) ) );
 		$s['fallback_model']    = SANRO_AI_Usage::free_model( $v['fallback_model'] ?? null ) ? trim( $v['fallback_model'] ) : '';
 		$s['model']             = preg_match( '~\A[a-z0-9._-]+/[a-z0-9._-]+:free\z~D', $model ) ? $model : '';
 		$gm                     = is_string( $v['gemini_model'] ?? null ) ? trim( $v['gemini_model'] ) : '';
 		$s['gemini_model']      = SANRO_AI_Gemini::valid_model( $gm ) ? $gm : '';
 		$om                     = is_string( $v['openai_model'] ?? null ) ? trim( $v['openai_model'] ) : '';
 		$s['openai_model']      = preg_match( '/\A[a-z0-9][a-z0-9._-]{0,79}\z/iD', $om ) ? $om : '';
+		$s['ai_provider']       = in_array( $v['ai_provider'] ?? '', array( 'groq', 'openrouter' ), true ) ? $v['ai_provider'] : 'groq';
+		$s['ai_fallback']       = in_array( $v['ai_fallback'] ?? 'none', array( 'none', 'openrouter-free' ), true ) ? $v['ai_fallback'] ?? 'none' : 'none';
+		$gmq                    = is_string( $v['groq_model'] ?? null ) ? trim( $v['groq_model'] ) : '';
+		$s['groq_model']        = $gmq === 'openai/gpt-oss-20b' ? $gmq : self::defaults()['groq_model'];
 		$s['shipment_awb']      = SANRO_AI_Feature_QA::meta_key( $v['shipment_awb'] ?? null, 'awb' );
 		$s['shipment_carrier']  = SANRO_AI_Feature_QA::meta_key( $v['shipment_carrier'] ?? null, 'carrier' );
 		$s['shipment_url_key']  = SANRO_AI_Feature_QA::meta_key( $v['shipment_url_key'] ?? null, 'url' );
@@ -223,7 +239,7 @@ final class SANRO_AI_Settings {
 		}
 		$s = self::get();
 		$o = self::OPTION;
-		echo '<div class="wrap"><h1>SANRO AI Assistant — Development</h1><p>Widget OFF secara default. AI pelanggan QA default OFF. Guest order hanya untuk QA HTTPS dengan konstanta SANRO_AI_GUEST_QA.</p><form method="post" action="options.php">';
+		echo '<div class="wrap"><h1>SANRO AI Assistant</h1><p>Widget publik dan AI pelanggan tetap OFF secara default. Mode pilot tersedia hanya untuk administrator terautentikasi.</p><form method="post" action="options.php">';
 		settings_fields( 'sanro_ai' );
 		echo '<h2>Widget dan tampilan</h2>';
 		self::render_toggle( $o, $s, 'enabled', 'Aktifkan widget' );
@@ -255,6 +271,14 @@ final class SANRO_AI_Settings {
 		self::render_kb_pages( $o, $s );
 		echo '<p><label>FAQ publik (satu baris per pertanyaan | jawaban)<br><textarea rows="6" class="large-text" name="' . esc_attr( $o . '[faq]' ) . '">' . esc_textarea( $s['faq'] ) . '</textarea></label></p>';
 		echo '<h2>AI Router — pelanggan tetap terkunci</h2>';
+		echo '<p><label>Provider utama <select name="' . esc_attr( $o ) . '[ai_provider]"><option value="groq" ' . selected( $s['ai_provider'], 'groq', false ) . '>Groq — Free First</option><option value="openrouter" ' . selected( $s['ai_provider'], 'openrouter', false ) . '>OpenRouter (:free only)</option></select></label></p>';
+		echo '<p><label>Provider fallback <select name="' . esc_attr( $o ) . '[ai_fallback]"><option value="none" ' . selected( $s['ai_fallback'], 'none', false ) . '>OFF — tanpa fallback (default)</option><option value="openrouter-free" ' . selected( $s['ai_fallback'], 'openrouter-free', false ) . '>OpenRouter :free (perlu privacy dan no-cost terverifikasi)</option></select></label></p>';
+		self::render_fields( $o, $s, array( 'groq_model' => 'Model Groq (terkunci ke model terverifikasi)' ) );
+		self::render_toggle( $o, $s, 'groq_privacy_verified', 'Saya sudah memeriksa dan menyetujui kebijakan privasi Groq untuk data yang diizinkan' );
+		self::render_toggle( $o, $s, 'groq_no_cost_verified', 'Saya telah memverifikasi biaya Rp0 untuk konfigurasi akun/provider ini' );
+		self::render_toggle( $o, $s, 'openrouter_privacy_verified', 'Privasi OpenRouter telah diverifikasi oleh admin' );
+		self::render_toggle( $o, $s, 'openrouter_no_cost_verified', 'Harga nol OpenRouter telah diverifikasi oleh admin' );
+		echo '<p>Provider bernama “free” tidak dianggap tanpa biaya secara otomatis. Verifikasi privasi dan biaya tetap OFF sampai admin mengaktifkannya secara eksplisit.</p>';
 		self::render_toggle( $o, $s, 'provider_test', 'Izinkan uji model (admin saja; gate no-cost wajib)' );
 		self::render_toggle( $o, $s, 'ai_public_qa', 'Izinkan pemilih sumber AI setelah seluruh gate provider, privacy, no-cost, consent, dan TLS diverifikasi' );
 		self::render_fields(
@@ -269,14 +293,17 @@ final class SANRO_AI_Settings {
 				'ai_monthly'     => 'Batas reservasi AI per bulan (UTC)',
 			)
 		);
-		echo '<p class="description">Inference publik Knowledge Base tetap terkunci kecuali SANRO_AI_PUBLIC_AI_QA=true, SANRO_AI_OPENROUTER_PRIVACY_VERIFIED=true, SANRO_AI_OPENROUTER_NO_COST_VERIFIED=true, model :free, key valid, widget aktif, dan HTTPS. Status gate saat ini: <strong>' . ( SANRO_AI_Feature_QA::public_ai_ready( $s ) ? 'memenuhi konfigurasi gate' : 'OFF / verifikasi belum lengkap' ) . '</strong>. Pemeriksaan ini tidak mengirim request.</p>';
+		echo '<p class="description">Jika Groq utama, OpenRouter :free hanya dicoba setelah kegagalan transport Groq, dengan consent per pertanyaan dan gate OpenRouter terpisah. Jika OpenRouter utama, model :free cadangan dipakai setelah model utama gagal. Abstain eksplisit tidak diteruskan ke fallback. Tidak ada paid fallback. Groq hanya menerima model openai/gpt-oss-20b.</p>';
+		echo '<p class="description">Public AI consent path: <strong>' . ( SANRO_AI_Feature_QA::public_ai_ready( $s ) ? 'siap; tetap memerlukan persetujuan per pesan' : 'OFF / verifikasi belum lengkap' ) . '</strong>. Pemeriksaan ini tidak mengirim request.</p>';
 		echo '<p><label>Urutan provider tes sintetis <select id="sa-setting-qa-provider-order" name="' . esc_attr( $o . '[qa_provider_order]' ) . '"><option value="openrouter" ' . selected( $s['qa_provider_order'], 'openrouter', false ) . '>OpenRouter saja</option><option value="openrouter_gemini" ' . selected( $s['qa_provider_order'], 'openrouter_gemini', false ) . '>OpenRouter lalu Gemini (QA berizin)</option><option value="openrouter_openai" ' . selected( $s['qa_provider_order'], 'openrouter_openai', false ) . '>OpenRouter lalu OpenAI-compatible (injected transport QA)</option><option value="writer_free" ' . selected( $s['qa_provider_order'], 'writer_free', false ) . '>Groq lalu Cloudflare (Writer Free First, synthetic QA)</option></select></label></p><p class="description">OpenAI-compatible QA default OFF; hanya masuk rencana dengan SANRO_AI_OPENAI_QA=true, SANRO_AI_OPENAI_NO_COST_VERIFIED=true, SANRO_AI_OPENAI_PRIVACY_VERIFIED=true, SANRO_AI_OPENAI_KEY, callable SANRO_AI_OPENAI_TRANSPORT, provider test aktif, izin admin, dan model valid. Tidak mengaktifkan inference pelanggan.</p><p>Status gate OpenAI-compatible: <strong>' . ( SANRO_AI_Provider_Plan::openai_ready( $s ) ? 'siap untuk tes sintetis admin' : 'OFF / konfigurasi belum memenuhi gate' ) . '</strong>. Pemeriksaan ini tidak mengirim request.</p>';
 		echo '<h2>Privasi dan pelaporan</h2>';
 		self::render_fields( $o, $s, array( 'review_days' => 'Retensi review (0 = hapus; 1–90 hari)' ) );
 		self::render_toggle( $o, $s, 'metrics_enabled', 'Aktifkan metrik agregat tanpa isi percakapan' );
 		self::render_toggle( $o, $s, 'conversation_qa', 'Simpan interaksi KB dengan persetujuan per pertanyaan (QA, retensi wajib)' );
-		echo '<h2>Tracking — konfigurasi lokal QA</h2>';
-		self::render_toggle( $o, $s, 'shipment_verified', 'Mapping resi sudah diverifikasi admin (memerlukan SANRO_AI_SHIPMENT_QA)' );
+		self::render_toggle( $o, $s, 'guest_verification', 'Izinkan verifikasi tamu (HTTPS, OTP, ownership tetap wajib)' );
+		self::render_toggle( $o, $s, 'order_lookup', 'Izinkan status order untuk pelanggan login (order milik akun saja)' );
+		echo '<h2>Tracking — native AgenWebsite</h2><p>AgenWebsite 9.3.0 terdeteksi otomatis. Gunakan metadata order yang disimpan plugin tersebut. Tidak ada daftar kurir atau API tambahan.</p>';
+		self::render_toggle( $o, $s, 'shipment_verified', 'Saya sudah memverifikasi pembacaan metadata resi native AgenWebsite' );
 		self::render_fields(
 			$o,
 			$s,
@@ -289,13 +316,30 @@ final class SANRO_AI_Settings {
 		);
 		$tracking_limits = SANRO_AI_Tracking_Cache::limits();
 		echo '<p class="description">Budget cache tracking: <strong>' . ( $tracking_limits === null ? 'OFF — konstanta QA atau batas harian/bulanan belum valid' : 'QA guards configured' ) . '</strong>' . ( $tracking_limits !== null ? ' Maksimum ' . (int) $tracking_limits[0] . ' reservasi per hari UTC dan ' . (int) $tracking_limits[1] . ' per bulan kalender UTC; batas per pesanan tetap 3 per jam.' : '' ) . ' Tetap memerlukan schema siap, capability admin, dan mapping metadata yang diverifikasi. Tampilan ini tidak membaca pesanan atau memanggil kurir.</p>';
-		echo '<p class="description">Jangan menebak metadata AgenWebsite atau kurir. Tidak ada API eksternal yang dikonfigurasi dari pengaturan ini.</p>';
+		echo '<p class="description">AgenWebsite 9.3.0 dipilih otomatis bila terdeteksi; kurir mengikuti order vendor. Mapping custom kosong secara default. Tidak ada API eksternal, polling atau webhook.</p>';
+		echo '<h2>Private Pilot</h2><p>Hanya administrator terautentikasi; tidak menampilkan widget publik dan tidak membaca order pelanggan. Customer, pembayaran, resi dan tracking diuji memakai fixture sintetis di QA.</p><p><a class="button" href="' . esc_url( admin_url( 'admin.php?page=sanro-ai-private-pilot' ) ) . '">Buka Private Pilot</a></p>';
 		echo '<h2>Business context dan quick actions</h2>';
 		SANRO_AI_Experience::fields( $s, $o );
 		$avatar = $s['avatar'] ? wp_get_attachment_image_url( $s['avatar'], 'thumbnail' ) : '';
 		echo '<template id="sa-preview-launch-icon">' . SANRO_AI_Icons::svg( 'chat' ) . '</template><section class="sa-admin-preview" aria-labelledby="sa-preview-title"><h2 id="sa-preview-title">Live preview widget</h2><p>Pratinjau lokal mengikuti pengaturan yang belum disimpan. Pratinjau avatar mengikuti gambar tersimpan; ID avatar yang baru diubah terlihat setelah disimpan.</p><div class="sa-admin-preview-controls" role="group" aria-label="Ukuran pratinjau"><button type="button" data-preview-viewport="desktop" aria-pressed="true">Desktop</button><button type="button" data-preview-viewport="mobile" aria-pressed="false">Mobile</button><button type="button" data-preview-toggle aria-expanded="true">Buka / tutup panel</button></div><div class="sa-admin-preview-stage" id="sa-preview-stage" data-viewport="desktop"><span class="sa-admin-preview-store">Pratinjau halaman toko</span><aside class="sa-admin-preview-widget sa-right" id="sa-preview-widget" style="--sa-preview-color:' . esc_attr( $s['color'] ) . ';--sa-preview-size:' . (int) $s['size'] . 'px;--sa-preview-radius:' . (int) $s['radius'] . 'px;--sa-preview-offset:' . (int) $s['offset'] . 'px;--sa-preview-mobile:' . (int) $s['mobile_offset'] . 'px;--sa-preview-mobile-side:' . (int) $s['mobile_side_offset'] . 'px" data-avatar="' . esc_url( $avatar ) . '" data-avatar-id="' . (int) $s['avatar'] . '" aria-label="Pratinjau widget"><button class="sa-admin-preview-launch" type="button" aria-label="Buka bantuan">' . ( $avatar ? '<img src="' . esc_url( $avatar ) . '" alt="">' : SANRO_AI_Icons::svg( 'chat' ) ) . '</button><section class="sa-admin-preview-panel"><header><strong>' . esc_html( $s['name'] ) . '</strong><a class="sa-preview-whatsapp" href="#preview-whatsapp" tabindex="-1" aria-label="WhatsApp" title="WhatsApp">' . SANRO_AI_Icons::svg( 'whatsapp' ) . '</a><span aria-hidden="true">×</span></header><div class="sa-admin-preview-messages"><p>' . esc_html( $s['greeting'] ) . '</p></div><div class="sa-admin-preview-form"><span>' . esc_html( SANRO_AI_Experience::label( $s, 'Tulis pertanyaan…', 'Ask a question…' ) ) . '</span><b>' . esc_html( SANRO_AI_Experience::label( $s, 'Kirim', 'Send' ) ) . '</b></div></section></aside></div><p class="description">Preview tidak mengirim request, memuat data toko, atau mengaktifkan AI.</p></section>';
 		submit_button();
-		echo '</form><h2>AI Provider — OpenRouter</h2><p>Key server-side: SANRO_AI_OPENROUTER_KEY di wp-config.php. Model harus berakhiran :free; jangan aktifkan sebelum memeriksa ketentuan model dan privasi. Tes hanya mengirim prompt sintetis. Model utama dahulu, cadangan maksimal satu kali. Paid fallback OFF.</p>';
+		echo '</form><h2>API credentials</h2><p>Key disimpan terpisah dalam option terenkripsi non-autoload. Nilai credential tidak pernah ditampilkan kembali.</p>';
+		foreach ( array( 'groq' => 'Groq', 'openrouter' => 'OpenRouter', 'gemini' => 'Gemini (legacy adapter)', 'openai' => 'OpenAI-compatible (legacy adapter)' ) as $provider => $label ) {
+			$credential_status = SANRO_AI_Credential_Vault::stored( $provider ) === SANRO_AI_Credential_Vault::DISABLED ? 'credential dihapus; legacy server key juga dinonaktifkan oleh plugin' : ( SANRO_AI_Credential_Vault::stored( $provider ) !== '' ? 'credential tersimpan terenkripsi (masked)' : ( SANRO_AI_Credential_Vault::configured( $provider ) ? 'credential server-side tersedia (masked)' : 'belum disetel' ) );
+			echo '<p><strong>' . esc_html( $label ) . ':</strong> ' . esc_html( $credential_status ) . '</p><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="sanro_ai_credential"><input type="hidden" name="provider" value="' . esc_attr( $provider ) . '">';
+			wp_nonce_field( 'sanro_ai_credential_' . $provider );
+			echo '<label>Ganti API key <input type="password" name="credential" value="" autocomplete="new-password" maxlength="512"></label> ';
+			submit_button( 'Simpan credential', 'secondary', 'submit', false );
+			echo '</form><form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="sanro_ai_credential"><input type="hidden" name="provider" value="' . esc_attr( $provider ) . '"><input type="hidden" name="operation" value="delete">';
+			wp_nonce_field( 'sanro_ai_credential_' . $provider );
+			submit_button( 'Hapus credential', 'delete', 'submit', false );
+			echo '</form>';
+		}
+		if ( isset( $_GET['connection_test'] ) && is_string( $_GET['connection_test'] ) ) { echo '<p class="notice notice-info">' . esc_html( 'Test Connection: ' . sanitize_key( wp_unslash( $_GET['connection_test'] ) ) ) . '</p>'; }
+		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="sanro_ai_connection_test">';
+		wp_nonce_field( 'sanro_ai_connection_test' );
+		submit_button( 'Test Connection (prompt sintetis; memakai budget)', 'secondary' );
+		echo '</form><p>Test Connection hanya dijalankan saat admin menekan tombol ini. Memerlukan HTTPS, credential, rate limit, budget, serta verifikasi privasi dan biaya provider. Hasil tidak mencatat key atau body.</p>';
 		echo '<form method="post" action="' . esc_url( admin_url( 'admin-post.php' ) ) . '"><input type="hidden" name="action" value="sanro_ai_test">';
 		wp_nonce_field( 'sanro_ai_test' );
 		submit_button( 'Test Connection', 'secondary' );
@@ -308,7 +352,7 @@ final class SANRO_AI_Settings {
 				echo '<p>' . esc_html( gmdate( 'Y-m-d H:i:s', (int) $event['time'] ) . ' UTC — ' . $event['event'] ) . '</p>';
 			}
 		}
-		$router_key = defined( 'SANRO_AI_OPENROUTER_KEY' ) ? (string) SANRO_AI_OPENROUTER_KEY : '';
+		$router_key = SANRO_AI_Credential_Vault::get( 'openrouter' );
 		echo '<p class="description">Writer Free First: kandidat Groq / Cloudflare, transport wajib diinjeksi untuk QA. Default OFF, membutuhkan gate privasi, no-cost, admin, dan cross-provider QA terpisah. Belum diaktifkan untuk pelanggan.</p>';
 		$route_preview = SANRO_AI_Provider_Plan::preview( $s, $router_key );
 		echo '<h3>Pratinjau urutan provider QA</h3><p>Pratinjau baca-saja; tidak mengirim request atau mengambil reservasi budget.</p>';

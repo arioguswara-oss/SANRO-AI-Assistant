@@ -10,10 +10,10 @@ function is_ssl(){return true;}function get_transient($k){return false;}function
 require __DIR__.'/../sanro-ai-assistant/includes/providers.php';require __DIR__.'/../sanro-ai-assistant/includes/router.php';
 require __DIR__.'/../sanro-ai-assistant/includes/feature-qa.php';
 function check($x,$s){if(!$x)throw new Exception($s);echo "PASS $s\n";}
-$s=['enabled'=>true,'ai_public_qa'=>true,'shipment_verified'=>true,'shipment_awb'=>'_test_awb','shipment_carrier'=>'_test_courier'];$settings=$s;$meta=['_test_awb'=>'ABC123456','_test_courier'=>'Synthetic Courier'];$order=new OrderFixture();$calls=[];$reserved=0;$budget=true;$responses=[];
+$s=['enabled'=>true,'ai_public_qa'=>true,'shipment_verified'=>false,'shipment_awb'=>'_test_awb','shipment_carrier'=>'_test_courier'];$settings=$s;$meta=['_test_awb'=>'ABC123456','_test_courier'=>'Synthetic Courier'];$order=new OrderFixture();$calls=[];$reserved=0;$budget=true;$responses=[];
 check(SANRO_AI_Feature_QA::shipment($order)===null,'shipping default off');check(SANRO_AI_Feature_QA::ranker($s)===null,'AI default off');
 check(SANRO_AI_Feature_QA::meta_key('_billing_phone','awb')==='','billing key rejected');check(SANRO_AI_Feature_QA::meta_key('_tracking_email','awb')==='','sensitive tracking key rejected');
-define('SANRO_AI_SHIPMENT_QA',true);define('SANRO_AI_PUBLIC_AI_QA',true);define('SANRO_AI_OPENROUTER_KEY','synthetic');
+define('SANRO_AI_SHIPMENT_QA',true);define('SANRO_AI_PUBLIC_AI_QA',true);define('SANRO_AI_OPENROUTER_KEY','synthetic');$s['shipment_verified']=true;$settings=$s;
 check(!SANRO_AI_Feature_QA::public_ai_ready($s)&&SANRO_AI_Feature_QA::ranker($s)===null,'public AI remains locked until privacy and zero-cost verification gates are set');
 define('SANRO_AI_OPENROUTER_PRIVACY_VERIFIED',true);define('SANRO_AI_OPENROUTER_NO_COST_VERIFIED',true);
 $GLOBALS['public_ready']=SANRO_AI_Feature_QA::public_ai_ready($s);check($GLOBALS['public_ready'],'public AI readiness requires the full explicit verified gate');

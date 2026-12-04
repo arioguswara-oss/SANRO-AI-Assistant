@@ -6,10 +6,13 @@ final class SANRO_AI_Feature_QA {
 		return defined( $constant ) && constant( $constant ) === true;
 	}
 	public static function public_ai_ready( array $s ): bool {
-		if ( class_exists( 'SANRO_AI_Groq_Knowledge' ) && self::enabled( 'SANRO_AI_PUBLIC_GROQ_QA' ) ) {
+		if ( class_exists( 'SANRO_AI_Groq_Knowledge' ) && ( $s['ai_provider'] ?? 'openrouter' ) === 'groq' ) {
 			return SANRO_AI_Groq_Knowledge::public_ready( $s );
 		}
-		return self::enabled( 'SANRO_AI_PUBLIC_AI_QA' ) && self::enabled( 'SANRO_AI_OPENROUTER_PRIVACY_VERIFIED' ) && self::enabled( 'SANRO_AI_OPENROUTER_NO_COST_VERIFIED' ) && ! empty( $s['ai_public_qa'] ) && ! empty( $s['enabled'] ) && defined( 'SANRO_AI_OPENROUTER_KEY' ) && is_ssl() && SANRO_AI_Usage::models( $s ) !== array() && SANRO_AI_Input::credential( SANRO_AI_OPENROUTER_KEY );
+	$key = class_exists( 'SANRO_AI_Credential_Vault' ) ? SANRO_AI_Credential_Vault::get( 'openrouter' ) : ( defined( 'SANRO_AI_OPENROUTER_KEY' ) && is_string( SANRO_AI_OPENROUTER_KEY ) ? SANRO_AI_OPENROUTER_KEY : '' );
+		$privacy = ! empty( $s['openrouter_privacy_verified'] ) || self::enabled( 'SANRO_AI_OPENROUTER_PRIVACY_VERIFIED' );
+		$no_cost = ! empty( $s['openrouter_no_cost_verified'] ) || self::enabled( 'SANRO_AI_OPENROUTER_NO_COST_VERIFIED' );
+		return $privacy && $no_cost && ! empty( $s['ai_public_qa'] ) && ! empty( $s['enabled'] ) && is_ssl() && SANRO_AI_Usage::models( $s ) !== array() && SANRO_AI_Input::credential( $key );
 	}
 	public static function meta_key( $value, string $kind ): string {
 		if ( ! is_string( $value ) || ! preg_match( '/\A[a-zA-Z0-9_.-]{1,100}\z/D', $value ) ) {
@@ -32,10 +35,8 @@ final class SANRO_AI_Feature_QA {
 		return $text === '0' || ( preg_match( '/\A[1-3]\z/D', $text ) && (int) $text <= $labels ) ? $text : null;
 	}
 	public static function shipment( $order ): ?array {
-		if ( ! self::enabled( 'SANRO_AI_SHIPMENT_QA' ) ) {
-			return null;
-		}
 		$s = SANRO_AI_Settings::get();
+		if ( empty( $s['shipment_verified'] ) && ! self::enabled( 'SANRO_AI_SHIPMENT_QA' ) ) { return null; }
 		if ( empty( $s['shipment_verified'] ) || ! is_object( $order ) || ! method_exists( $order, 'get_meta' ) ) {
 			return null;
 		}
@@ -73,13 +74,13 @@ final class SANRO_AI_Feature_QA {
 	}
 	public static function ranker( array $s ): ?callable {
 		// Groq owns its context/privacy/rate gates in Knowledge; never create an alternate lane.
-		if ( self::enabled( 'SANRO_AI_PUBLIC_GROQ_QA' ) ) {
+		if ( ( $s['ai_provider'] ?? 'openrouter' ) === 'groq' || self::enabled( 'SANRO_AI_PUBLIC_GROQ_QA' ) ) {
 			return null;
 		}
-		if ( ! self::public_ai_ready( $s ) ) {
+		if ( ( $s['ai_provider'] ?? 'openrouter' ) === 'groq' || ! self::public_ai_ready( $s ) ) {
 			return null;
 		}
-		$key   = ( is_string( SANRO_AI_OPENROUTER_KEY ) ? SANRO_AI_OPENROUTER_KEY : '' );
+		$key   = class_exists( 'SANRO_AI_Credential_Vault' ) ? SANRO_AI_Credential_Vault::get( 'openrouter' ) : ( is_string( SANRO_AI_OPENROUTER_KEY ) ? SANRO_AI_OPENROUTER_KEY : '' );
 		$steps = array();
 		foreach ( SANRO_AI_Usage::models( $s ) as $model ) {
 			$adapter = new SANRO_AI_OpenRouter( $model, $key );

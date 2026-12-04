@@ -184,7 +184,7 @@ final class SANRO_AI_Knowledge {
 	}
 	public static function answer( string $q, bool $ai_consent = false ): array {
 		// A selected Groq lane fails closed; never falls through to another provider.
-		if ( class_exists( 'SANRO_AI_Groq_Knowledge' ) && SANRO_AI_Feature_QA::enabled( 'SANRO_AI_PUBLIC_GROQ_QA' ) ) {
+		if ( class_exists( 'SANRO_AI_Groq_Knowledge' ) && ( SANRO_AI_Settings::get()['ai_provider'] ?? 'groq' ) === 'groq' && ! empty( SANRO_AI_Settings::get()['ai_public_qa'] ) ) {
 			$result = SANRO_AI_Groq_Knowledge::public_answer( $q, $ai_consent );
 			if ( $result['answer'] === null ) {
 				SANRO_AI_Metrics::record( 'no_match' );

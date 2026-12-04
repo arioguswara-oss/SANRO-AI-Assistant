@@ -1,0 +1,11 @@
+# Personal Use RC2 rollback
+
+This is a future authorized installation procedure; Cycle 106 did not change LIVE. RC2 adds standalone settings fields and separate encrypted, non-autoload credential options but no database schema migration.
+
+1. Before an authorized installation, save the current SANRO plugin directory, version, sanitized settings manifest and checksums outside the web root. Take a consistent backup using the site's existing procedure; keep keys, customer data, OTPs and database dumps private. Record WooCommerce HPOS mode, schema state and cron schedule.
+2. Verify the RC2 ZIP using `dist/SHA256SUMS`, then install only in the separately authorized environment. Keep widget, provider test, public AI, guest/order and shipment gates OFF until individually accepted.
+3. If reverting to RC1, stop SANRO requests and restore the exact previous plugin directory and matching SANRO settings. RC1 ignores the RC2 encrypted credential option; provider use will remain unavailable unless the existing server-side credential is configured. Do not copy credentials into logs, exports or GitHub. If a dashboard credential must be removed before downgrade, use RC2's delete action; it writes a non-autoload tombstone so any matching legacy constant stays suppressed while RC2 is active.
+4. Verify restored package bytes/version, settings, schema, cron, HPOS, deterministic FAQ, ownership denial and locked Sandra appearance. No schema downgrade is expected. Preserve the encrypted credential option and usage ledger unless a separate private cleanup decision is approved; do not restore an older whole database over newer customer activity.
+5. Never reset/refund provider usage or close a circuit during rollback. Confirm temporary QA guard, synthetic records and outbound exceptions are absent.
+
+Cycle 106 actually swapped the candidate package only in the isolated QA runtime, then restored the original package byte-for-byte and removed synthetic order/product/user/credential fixtures. Its database settings, schema, cron, HPOS, provider budget and circuit were checked after restoration. [Restoration evidence](../evidence/cycle-106/report-restored.json), [orchestrator evidence](../evidence/cycle-106/orchestrator.json).

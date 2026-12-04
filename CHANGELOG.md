@@ -1,5 +1,13 @@
 # Changelog
 
+## Personal Use RC2 — Cycle 106 / source 0.11.12-dev
+- Add standalone provider/model/key/fallback controls with Groq Free First, separately gated OpenRouter :free fallback, explicit privacy/no-cost checks and budget-bounded synthetic Test Connection; public inference remains OFF.
+- Store credentials as provider-bound AES-256-GCM in a separate non-autoload option; add masked status, replace/delete, tombstone compatibility for legacy server constants, capability and nonce checks.
+- Add HTTPS, administrator-only, nonce-protected, no-store Private Pilot for deterministic FAQ/KB, native catalog and WhatsApp status. Keep order/guest/tracking journeys on verified ownership routes and synthetic QA fixtures.
+- Move guest/order/shipment gates and mapping into plugin settings; auto-select source-verified AgenWebsite 9.3.0 metadata only after explicit verification. No additional courier service or polling.
+- Pass 40 workflow PHP programs/693 assertions, 19 admin-settings assertions and 59 actual isolated QA/restoration checks; no provider/email/courier request. Preserve Sandra Visual Baseline V1 and commercial-license deferral.
+
+
 ## Personal Use RC1 — Cycle103 / source 0.11.11-dev
 - Package the exact Cycle102 source for personal use; commercial licensing deferred and cosmetic WPCS remediation stopped. No product source changes in this release cycle.
 - Accept the source-verified AgenWebsite9.3.0 native metadata selector on real isolated WooCommerce synthetic orders, ownership and intercepted guest OTP/replay; no carrier API/polling/webhook. Vendor version simulated, actual vendor runtime not certified.

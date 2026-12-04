@@ -8,6 +8,7 @@ function is_email($v){return filter_var($v,FILTER_VALIDATE_EMAIL);}
 function absint($v){return abs((int)$v);}
 function sanitize_hex_color($v){return is_string($v)&&preg_match('/\A#(?:[a-f0-9]{3}|[a-f0-9]{6})\z/i',$v)?$v:'';}
 function get_current_user_id(){return 7;}
+function get_option($name,$default=false){return $default;}
 function wc_get_order($id){return $id===1?new WC_Order(7):new WC_Order(8);}
 function wc_get_orders($args){$GLOBALS['owned_order_query']=$args;return [new WC_Order(7),new WC_Order(8)];}
 class WC_Order {
