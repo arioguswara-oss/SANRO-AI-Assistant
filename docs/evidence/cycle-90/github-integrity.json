@@ -1,0 +1,108 @@
+{
+  "cycle": 90,
+  "branch": "develop",
+  "baseline_commit": "cc5b5879dd4717ad5ed8051b3c8d91c5fff5bbf0",
+  "baseline_tree": "392f42906abc96346dbeeef83f29866e259c3382",
+  "non_force_update": true,
+  "version": "0.11.2-dev",
+  "groq_wordpress_wire_status": "PASS: fixed synthetic admin only",
+  "authorized_attempts": 1,
+  "curl_sends": 1,
+  "http_status": 200,
+  "selection": "2",
+  "tokens": 187,
+  "usage_after": {
+    "day": 3,
+    "month": 3
+  },
+  "public_inference": false,
+  "source_changed": false,
+  "outbound_exception_persisted": false,
+  "uat_prepared": true,
+  "uat_executed": false,
+  "artifact_sha256": "bac46a1ecaae7252e3e9114c82ee155d72add43abe7873bb7d8ee4cce5ce9447",
+  "baseline_modified_file_blobs_verified": true,
+  "files": [
+    {
+      "path": "README.md",
+      "git_blob_sha": "bcb21c4eb471722561535fdba81a6eb643243978",
+      "sha256": "fe56c0c15fc7ce4fee0b7c4d2939d60074ac5bea3be32b076d1d5c563237ff08"
+    },
+    {
+      "path": "docs/acceptance-cycle-90.md",
+      "git_blob_sha": "29590e4f54490ac24c039cf9773dae3f8834b0bf",
+      "sha256": "b7e64254959251ca9b6c0ed0c5e3f7509c3556d21db2381db7893682c3ae7ada"
+    },
+    {
+      "path": "docs/checkpoints/native-cycle-90.md",
+      "git_blob_sha": "fee754c10c006154e3d15a813d246c89742251a0",
+      "sha256": "6c2fb98f1c308818fb73aef1f8cea7588e3c8d667371969a380c36420e0ef8eb"
+    },
+    {
+      "path": "docs/evidence/cycle-90/orchestrator.json",
+      "git_blob_sha": "756956c557c93fb657302cba1e0fe85ac747a9d3",
+      "sha256": "1ae7956648a3a911c6ddccb13e11b0d67cf348bc27c78917b72361521101b9cf"
+    },
+    {
+      "path": "docs/evidence/cycle-90/report-baseline.json",
+      "git_blob_sha": "bf92aabe303f316b525a3a8917cc472af70e70d2",
+      "sha256": "9f422213d3949d47284d874c0a459b1d5c2de6eb9761fd32e9f589ea95fb20b1"
+    },
+    {
+      "path": "docs/evidence/cycle-90/report-request.json",
+      "git_blob_sha": "62b52ab99ba6f18d1e5aba7452def7c665b198e1",
+      "sha256": "976e4d5f1447ee536593aa8edfd66570dc6ea7a88d5dbf8d5e62828f31da133a"
+    },
+    {
+      "path": "docs/evidence/cycle-90/report-restored.json",
+      "git_blob_sha": "728c2f063560d5110cfa849af7a3572f1a67d30b",
+      "sha256": "b757242b94af27a0c3cad8a82754f4e01ccb75436091827f78a3b562857e4295"
+    },
+    {
+      "path": "docs/evidence/cycle-90/validation.json",
+      "git_blob_sha": "c5970b1d0a883e89051925c60ed714391b3e10fc",
+      "sha256": "89c8d468133e7860a30bd2aa86b0dda41377e0b3d26e32342090f401bc23f9ff"
+    },
+    {
+      "path": "docs/feature-matrix-v1.md",
+      "git_blob_sha": "7e9c8910f5ff0e0161e1341a9e2e2d369c9bc1ca",
+      "sha256": "55ef83dc6000c7db05d6bc6619caf78244a93aceebe0badf7461c05927ace4b0"
+    },
+    {
+      "path": "docs/install-qa.md",
+      "git_blob_sha": "5de5c41fd193d56c19c6e5be07ee228ac48485c2",
+      "sha256": "db93f9e4b4c4378cc8c9016d39aa544594855747357387f94f0657b8065389ee"
+    },
+    {
+      "path": "docs/uat/cycle-90/buyer-results.csv",
+      "git_blob_sha": "fbac40ee71966fc19b1ced70ef725b268462b7b2",
+      "sha256": "147a6b944917d25fff355dae6b804d1f27fed54ac54d91490855912e4cf970ae"
+    },
+    {
+      "path": "docs/uat/cycle-90/buyer-uat.md",
+      "git_blob_sha": "fcbc487b909f34896a66518d41b3a84986c5bcc3",
+      "sha256": "ffcff8c3f167c91b71ec0ed9a2173fd8c9b9c3930deedc7ff63460fa574f35e6"
+    },
+    {
+      "path": "docs/uat/cycle-90/review.html",
+      "git_blob_sha": "f86cf736957e4bbb8d264afa9e29282cc9411f29",
+      "sha256": "ec6b17620963669d8afb67ad90ca6e0e9f653bc961789df630cb0832dd506881"
+    },
+    {
+      "path": "scripts/qa-cycle-90-guard.php",
+      "git_blob_sha": "2a02a6407fcd29aff4ecc3e479a55d163bd29c56",
+      "sha256": "b3fe87ff1dd726a67beb831b8363f6dae226733df27d50777b4e043c0c7f709f"
+    },
+    {
+      "path": "scripts/qa-cycle-90-runtime.php",
+      "git_blob_sha": "51e5618ad64233341cd13cd94a65e6568cbb49cf",
+      "sha256": "6f0b0aeeae1e0730abf94c65743e4e8a3292958656f769fc6a6f2ae21b95dfdd"
+    },
+    {
+      "path": "scripts/qa-cycle-90.py",
+      "git_blob_sha": "8a3b93b8852168283e051fe5800f35c69c83c241",
+      "sha256": "55dce0e443f1d3b7eb3135cf5ae699303b1b205db3fe4932c6daf243168b4f81"
+    }
+  ],
+  "note": "Every listed blob SHA verified on creation; manifest excludes itself and resulting commit to avoid self-reference. Final tree verified before non-force develop update."
+}

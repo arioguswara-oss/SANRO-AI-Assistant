@@ -2,13 +2,13 @@
 
 Standalone WordPress & WooCommerce customer service plugin. Slug: `sanro-ai-assistant`. Target V1.0.0; initial development V0.1.0-dev. First deployment candidate: KaosCetak.id (staging first).
 
-## Current milestone — Cycle 89
+## Current milestone — Cycle 90
 
-**V0.11.2-dev — 89.15% weighted implementation; prior scoped local runtime PASS; Groq WordPress wire acceptance BLOCKED; release NO-GO.**
+**V0.11.2-dev — 89.15% weighted implementation; Groq fixed synthetic WordPress runtime PASS; buyer visual UAT prepared; release NO-GO.**
 
-Prior theme/session/concurrency/privacy/HPOS/rollback and Cycle 88 offline evidence remain valid. Cycle 89 verifies Owner-provisioned WordPress cURL 8.18.0 without a network probe. The one authorized adapter attempt was blocked by local WordPress outbound policy (`http_request_not_executed`) before cURL; no retry. Public inference, other providers and production remain OFF.
+One authorized Groq request through official WordPress cURL returned HTTP 200, strict grounded source 2, completed stop, and 187 tokens. `WP_HTTP_BLOCK_EXTERNAL=true` remained active; the exact `api.groq.com` exception existed only in the QA process under a one-shot endpoint/payload guard. Original outbound policy/package/settings were restored. Application reservations remain 3/day and 3/month; no reset, retry or additional inference. Public inference and other providers remain OFF.
 
-Use the [Cycle 89 checkpoint](docs/checkpoints/native-cycle-89.md), [runtime acceptance report](docs/acceptance-cycle-89.md), [feature matrix](docs/feature-matrix-v1.md) and [QA instructions](docs/install-qa.md). Package remains `dist/sanro-ai-assistant-0.11.2-dev-qa.zip` from Cycle 88. QA was restored to V0.11.0-dev; daily/monthly reservations remain 2/2. Buyer visual UAT preparation remains conditional on Groq acceptance; the Aksita V1.3 lock and widget design are unchanged. Historical entries below describe prior states.
+Use the [Cycle 90 checkpoint](docs/checkpoints/native-cycle-90.md), [acceptance report](docs/acceptance-cycle-90.md), [buyer visual review packet](docs/uat/cycle-90/review.html), [UAT instructions/results](docs/uat/cycle-90/buyer-uat.md) and [feature matrix](docs/feature-matrix-v1.md). Aksita V1.3 remains LOCKED; widget design is unchanged and buyer UAT is not yet executed. Package remains the immutable Cycle 88 `dist/sanro-ai-assistant-0.11.2-dev-qa.zip`; runtime QA was restored to V0.11.0-dev. Historical entries below describe prior states.
 
 ## Scope V1
 - Floating responsive chat, minimized icon bottom right, expand/minimize without losing session, no automatic popup by default; configurable page visibility, name, avatar, colors, greeting, tone, language and optional language detection.

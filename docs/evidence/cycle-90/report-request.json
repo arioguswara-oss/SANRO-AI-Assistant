@@ -1,0 +1,204 @@
+{
+    "cycle": 90,
+    "phase": "request",
+    "checks": [
+        {
+            "check": "external deny remains true before process-only exception",
+            "pass": true
+        },
+        {
+            "check": "exact Groq host allowed by core policy; other provider denied; no HTTP probe",
+            "pass": true
+        },
+        {
+            "check": "cURL TLS capability verified locally before reservation",
+            "pass": true
+        },
+        {
+            "check": "no TLS verification or HTTP argument override filters",
+            "pass": true
+        },
+        {
+            "check": "actual installed Groq candidate loaded",
+            "pass": true
+        },
+        {
+            "check": "public inference remains OFF before synthetic QA",
+            "pass": true
+        },
+        {
+            "check": "official WordPress HTTPS transport available, no injected Groq transport",
+            "pass": true
+        },
+        {
+            "check": "only sanitized QA HTTP debug observer registered",
+            "pass": true
+        },
+        {
+            "check": "real WordPress admin capability gate",
+            "pass": true
+        },
+        {
+            "check": "Owner verified process gate SANRO_AI_CROSS_PROVIDER_QA",
+            "pass": true
+        },
+        {
+            "check": "Owner verified process gate SANRO_AI_GROQ_QA",
+            "pass": true
+        },
+        {
+            "check": "Owner verified process gate SANRO_AI_GROQ_PRIVACY_VERIFIED",
+            "pass": true
+        },
+        {
+            "check": "Owner verified process gate SANRO_AI_GROQ_NO_COST_VERIFIED",
+            "pass": true
+        },
+        {
+            "check": "Owner key loaded privately and valid for header",
+            "pass": true
+        },
+        {
+            "check": "CLOUDFLARE QA remains OFF",
+            "pass": true
+        },
+        {
+            "check": "CLOUDFLARE PRIVACY_VERIFIED remains OFF",
+            "pass": true
+        },
+        {
+            "check": "CLOUDFLARE NO_COST_VERIFIED remains OFF",
+            "pass": true
+        },
+        {
+            "check": "OPENAI QA remains OFF",
+            "pass": true
+        },
+        {
+            "check": "OPENAI PRIVACY_VERIFIED remains OFF",
+            "pass": true
+        },
+        {
+            "check": "OPENAI NO_COST_VERIFIED remains OFF",
+            "pass": true
+        },
+        {
+            "check": "OPENROUTER QA remains OFF",
+            "pass": true
+        },
+        {
+            "check": "OPENROUTER PRIVACY_VERIFIED remains OFF",
+            "pass": true
+        },
+        {
+            "check": "OPENROUTER NO_COST_VERIFIED remains OFF",
+            "pass": true
+        },
+        {
+            "check": "GEMINI QA remains OFF",
+            "pass": true
+        },
+        {
+            "check": "GEMINI PRIVACY_VERIFIED remains OFF",
+            "pass": true
+        },
+        {
+            "check": "GEMINI NO_COST_VERIFIED remains OFF",
+            "pass": true
+        },
+        {
+            "check": "QA request budgets not increased beyond existing defaults",
+            "pass": true
+        },
+        {
+            "check": "existing Groq circuit closed naturally; never reset",
+            "pass": true
+        },
+        {
+            "check": "existing real daily/monthly budget has room, no reset",
+            "pass": true
+        },
+        {
+            "check": "only verified Groq ready; Cloudflare gated; no active circuit",
+            "pass": true
+        },
+        {
+            "check": "preview and gates send no inference",
+            "pass": true
+        },
+        {
+            "check": "at most one exact Groq request allowed through official WordPress HTTP",
+            "pass": true
+        },
+        {
+            "check": "actual request uses WordPress cURL transport exactly once",
+            "pass": true
+        },
+        {
+            "check": "single real request consumes existing day and month reservation; not refunded",
+            "pass": true
+        },
+        {
+            "check": "HTTP 200 and strict grounded source two accepted",
+            "pass": true
+        },
+        {
+            "check": "reasoning excluded without relaxing shared parser",
+            "pass": true
+        },
+        {
+            "check": "settings unchanged and public inference still OFF",
+            "pass": true
+        }
+    ],
+    "passed": 37,
+    "error": null,
+    "plan_result": "groq_ok",
+    "usage_before": {
+        "day": 2,
+        "month": 2
+    },
+    "usage_after": {
+        "day": 3,
+        "month": 3
+    },
+    "policy": {
+        "external_block": true,
+        "accessible_hosts": "api.groq.com",
+        "groq_blocked": false,
+        "other_provider_blocked": true,
+        "process_only": true
+    },
+    "circuit_before": false,
+    "circuit_after": false,
+    "http": {
+        "allowed": 1,
+        "blocked": 0
+    },
+    "transport": null,
+    "curl_sends": 1,
+    "request": {
+        "model": "openai/gpt-oss-20b",
+        "max_completion_tokens": 128,
+        "reasoning_effort": "low",
+        "include_reasoning": false,
+        "timeout": 8,
+        "redirection": 0,
+        "sslverify": true,
+        "payload_sha256": "c9de5d181290e87a3cc9755a2e7dc24dae478554e60525f19cbb6f6a449d51f9"
+    },
+    "response": {
+        "status": 200,
+        "wp_error": null,
+        "curl_errno": null,
+        "provider_error_code": null,
+        "finish_reason": "stop",
+        "selection": "2",
+        "reasoning_field_present": false,
+        "usage": {
+            "prompt_tokens": 120,
+            "completion_tokens": 67,
+            "total_tokens": 187
+        }
+    }
+}

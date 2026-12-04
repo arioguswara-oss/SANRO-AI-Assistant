@@ -1,0 +1,27 @@
+{
+  "cycle": 90,
+  "new_php_syntax": "PASS (runtime, guard)",
+  "new_python_syntax": "PASS (ast.parse)",
+  "evidence_consistency": "PASS",
+  "unchanged_zip_checksum": "PASS",
+  "changed_file_credential_pattern_scan": "PASS",
+  "plugin_source_changed": false,
+  "uat_local_links": "PASS",
+  "uat_cases": 10,
+  "uat_status": "PENDING / PREPARED ONLY",
+  "uat_external_assets_or_scripts": false,
+  "baseline_checks": 7,
+  "request_checks": 37,
+  "restoration_checks": 13,
+  "orchestrator_checks": 5,
+  "cycle88_regression_reused": {
+    "commands_passed": 117,
+    "synthetic_assertions": 483,
+    "rerun": false
+  },
+  "authorized_attempts": 1,
+  "curl_sends": 1,
+  "retry": false,
+  "public_inference": false,
+  "diff_whitespace_check": "PASS after normalizing CSV line endings to LF"
+}

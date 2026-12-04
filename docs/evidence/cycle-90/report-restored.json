@@ -1,0 +1,77 @@
+{
+    "cycle": 90,
+    "phase": "restored",
+    "checks": [
+        {
+            "check": "process host exception gone; original outbound deny policy restored",
+            "pass": true
+        },
+        {
+            "check": "original QA package and schema restored",
+            "pass": true
+        },
+        {
+            "check": "settings cron and HPOS unchanged",
+            "pass": true
+        },
+        {
+            "check": "SANRO_AI_CROSS_PROVIDER_QA not persisted",
+            "pass": true
+        },
+        {
+            "check": "SANRO_AI_GROQ_QA not persisted",
+            "pass": true
+        },
+        {
+            "check": "SANRO_AI_GROQ_PRIVACY_VERIFIED not persisted",
+            "pass": true
+        },
+        {
+            "check": "SANRO_AI_GROQ_NO_COST_VERIFIED not persisted",
+            "pass": true
+        },
+        {
+            "check": "SANRO_AI_CLOUDFLARE_QA not persisted",
+            "pass": true
+        },
+        {
+            "check": "SANRO_AI_PUBLIC_AI_QA not persisted",
+            "pass": true
+        },
+        {
+            "check": "public inference remains unavailable after restore",
+            "pass": true
+        },
+        {
+            "check": "real reservations retained instead of restoring/refunding counters",
+            "pass": true
+        },
+        {
+            "check": "consumed budget exactly retained after restoration",
+            "pass": true
+        },
+        {
+            "check": "circuit state retained without manual reset",
+            "pass": true
+        }
+    ],
+    "passed": 13,
+    "error": null,
+    "plan_result": null,
+    "usage_before": null,
+    "usage_after": {
+        "day": 3,
+        "month": 3
+    },
+    "policy": null,
+    "circuit_before": null,
+    "circuit_after": false,
+    "http": {
+        "allowed": 0,
+        "blocked": 0
+    },
+    "transport": null,
+    "curl_sends": 0,
+    "request": null,
+    "response": null
+}

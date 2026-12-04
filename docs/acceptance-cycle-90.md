@@ -1,0 +1,27 @@
+# Cycle 90 — Groq outbound runtime acceptance
+
+2026-12-04. Baseline **V0.11.2-dev**, GitHub develop **cc5b5879dd4717ad5ed8051b3c8d91c5fff5bbf0** (Cycle 89). Remote baseline verified before work; local mapped commit `6d9b099` retained. No local changes overwritten.
+
+**PASS for the fixed synthetic Groq admin adapter through actual WordPress cURL.** One request returned **HTTP 200**, `groq_ok`, strict grounded source **2**, `finish_reason=stop`, no reasoning field, **120 prompt + 67 completion = 187 total tokens**. No retry. Public inference remains OFF. Buyer visual UAT preparation is complete; its execution and Owner acceptance remain pending. Release/LIVE NO-GO; weighted implementation **89.15%** unchanged.
+
+## Five tasks
+
+1. **Narrow outbound policy:** `WP_HTTP_BLOCK_EXTERNAL=true` stayed active. `WP_ACCESSIBLE_HOSTS='api.groq.com'` was defined only in the request's WP-CLI process, never wp-config/options/wrapper. MU guard denied every other HTTP request and all email; only exact HTTPS POST `/openai/v1/chat/completions`, safe URL handling, zero redirects and exact synthetic payload were allowed once. No wildcard or TLS bypass.
+2. **Before reservation:** core `WP_Http::block_request` confirmed Groq permitted and Cloudflare denied; cURL SSL capability and official helper available; no TLS/HTTP-argument override filters; existing Groq circuit closed naturally; daily/monthly **2/2** below existing **3/day, 30/month** ceilings. Preview performed no HTTP and left Cloudflare unverified. These were local evaluations, not cURL/HTTP/quota probes. [Baseline 7/7 PASS](evidence/cycle-90/report-baseline.json).
+3. **One actual request:** installed candidate bytes matched the immutable V0.11.2-dev source/ZIP. Existing administrator, verified Free Tier/ZDR/no-cost process flags and private credential gated the fixed model `openai/gpt-oss-20b`. Payload remained only synthetic terms and approved synthetic titles, `reasoning_effort=low`, `include_reasoning=false`, 128 completion tokens, temperature 0, eight-second timeout, 64 KiB response bound, TLS verification. Persistent one-shot marker consumed before transport. Official cURL send hook observed **exactly one** send; strict parser unchanged. [Request 37/37 PASS](evidence/cycle-90/report-request.json).
+4. **Restoration:** process-only exception gone; core denies Groq again. Original V0.11.0-dev QA package restored byte for byte; settings/cron/HPOS/schema preserved. wp-config/wrapper unchanged; temporary guard removed; key/verification flags not persisted. Reservations **2/2 → 3/3** retained exactly, no refund/reset. Circuit false before/after and after restoration; no manual circuit reset. [Restoration 13/13 PASS](evidence/cycle-90/report-restored.json), [orchestrator 5/5 PASS](evidence/cycle-90/orchestrator.json).
+5. **Evidence and buyer preparation:** checkpoint/matrix/current status consolidated for develop. Since Groq PASS, prepared [offline visual review](uat/cycle-90/review.html), [buyer session instructions](uat/cycle-90/buyer-uat.md), and [10-case result sheet](uat/cycle-90/buyer-results.csv), all visual outcomes PENDING. Existing Cycle 85 desktop/mobile screenshots are explicitly labeled historical, not new screenshots or Aksita parity evidence. No widget design/source changes, fresh visual-suite rerun or reference/live modification.
+
+## Reuse and scope
+
+Cycle 88 **117/117 offline command checks, 483 synthetic assertion executions PASS**, package and Owner Free Tier/ZDR/model/quota/credential evidence are reused. Prior valid runtime/browser/restoration and Cycle 85–86 theme/session/concurrency/privacy/rollback evidence remains within its original scope. No provisioning, dependency install, account/quota check, earlier passed cURL HTTP test or urllib method repeated. New harness syntax, report consistency, artifact checksum, credential-pattern scan and UAT links/result rows were checked. [Validation](evidence/cycle-90/validation.json).
+
+Unchanged artifact: `dist/sanro-ai-assistant-0.11.2-dev-qa.zip`, **37 plugin files**, SHA-256 **bac46a1ecaae7252e3e9114c82ee155d72add43abe7873bb7d8ee4cce5ce9447**. No rebuild or version bump. The 62 checks across baseline/request/restore/orchestrator are assertion checks, not a feature-completion count.
+
+The Cycle 89 policy blocker is resolved for this explicitly authorized process and synthetic fixture. This does not authorize persistent outbound access, arbitrary prompts, customer AI, another provider or another request. The daily application allowance is now 3/3 consumed; no budget increase or reset. All historical request markers remain consumed.
+
+## Buyer visual gate
+
+[Aksita WhatsApp Bridge V1.3 / revision 3](benchmarks/aksita-widget-v1.md) remains LOCKED. The packet maps one launcher/preset, identity/header WhatsApp, mobile dynamic viewport, physical keyboard/orientation/safe areas, editor clearance, session/accessibility, fallback, settings/theme/cache and buyer decision to concrete review cases. Actual buyer theme/Studio, approved logo/WhatsApp target, physical-device evidence and Owner sign-off must be supplied during the future session; unavailable targets are BLOCKED, never inferred PASS from desktop emulation. No new provider call is needed for visual UAT.
+
+Credential was read only from the existing private file into PHP process memory. No credential/raw body/header logging, real email/customer data, additional provider/courier/license request, cost expansion, public port, sudo, security weakening, merge or LIVE deployment.
