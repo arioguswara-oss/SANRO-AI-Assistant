@@ -1,0 +1,395 @@
+{
+  "cycle": 112,
+  "implementation_commit": "0b1b560f0e1eff6f310506737a13b07dbc19f8d7",
+  "branch": "develop",
+  "expected_parent": "bb296a8e1a2954e00d1d2058645beed269df1586",
+  "lease_verified": true,
+  "uploaded_git_blobs_verified": 64,
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha": "8754ff08706c5c41143b2dc0594e1748560b073a",
+      "sha256": "fe6c615f9250ecdecbc484489b93720942ed5ec0a8a21fe368b404bdb6283554",
+      "size": 27629
+    },
+    {
+      "path": "README.md",
+      "sha": "23507964f44d1eaf2a33087fddf4a6e48958d4d7",
+      "sha256": "af7c2f1b39e013facd79987fbd77dfbc2b72c0f5312bdc1aa4be0f9dd3815adb",
+      "size": 36127
+    },
+    {
+      "path": "dist/SHA256SUMS",
+      "sha": "c8f6a754a399465e59d9defad61a2b95207d6d55",
+      "sha256": "121d1544713b80acd5cfab5d143baf01a018e0fa86936bb236baf7c3ac118ae8",
+      "size": 9143
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.11.15-dev-personal-use-rc5.zip",
+      "sha": "ea0f80ead5e6065b5382a380d49d1f4d27d5b6c9",
+      "sha256": "5b1e7159c76c4d64737f8b4c13b516f5381fc87063f249799d03811894ae5eda",
+      "size": 108181
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.11.15-dev-qa.zip",
+      "sha": "ea0f80ead5e6065b5382a380d49d1f4d27d5b6c9",
+      "sha256": "5b1e7159c76c4d64737f8b4c13b516f5381fc87063f249799d03811894ae5eda",
+      "size": 108181
+    },
+    {
+      "path": "docs/checkpoints/native-cycle-112.md",
+      "sha": "1a26f711f1657ff3cbad2e71dec265ac0a4b2a6b",
+      "sha256": "f9ba2ac3ccecc8f8e5686d1ac3926df34fbdde7284666688443bae73e395aa2f",
+      "size": 5155
+    },
+    {
+      "path": "docs/evidence/cycle-112/README.md",
+      "sha": "16953a17b6c2904394020c4efeb7a6409ba3150b",
+      "sha256": "7e1b6fe1d4c1c67bcdfde00ad7b39798d8040d68e15a1a43cb02caa0ebcaad06",
+      "size": 4051
+    },
+    {
+      "path": "docs/evidence/cycle-112/administrator-ai-controls-390.jpg",
+      "sha": "8e3baa00d7287db3f4d3340ff74d498e96c09f28",
+      "sha256": "4e9592cd4d87ae16dbbd831b3521cc935518c9e0a083c027bb476003c5358988",
+      "size": 238886
+    },
+    {
+      "path": "docs/evidence/cycle-112/administrator-diagnostics-390.jpg",
+      "sha": "d8a7eca9cabe8033540fda9fdd09105f63508833",
+      "sha256": "57dd30aae90eb804da2b82740e10cd3360da8a928a0733069fd8ce1a67593667",
+      "size": 75842
+    },
+    {
+      "path": "docs/evidence/cycle-112/browser-private.json",
+      "sha": "c3a091ad98b56d08feaf096bbe6a909c689e2ebf",
+      "sha256": "eb84ff04da8434def22eac3866e5210fcf16521256c10b03e5f08b8ddfba3da1",
+      "size": 5153
+    },
+    {
+      "path": "docs/evidence/cycle-112/browser-public.json",
+      "sha": "0dcf74b37293784c585808d3574205f68a9ea02d",
+      "sha256": "2115cf1b3f0b6bcba88b5edcf38b3a850269ac991fd59c3d01558a0eaf8952cf",
+      "size": 3760
+    },
+    {
+      "path": "docs/evidence/cycle-112/buyer-auto-ai-390.jpg",
+      "sha": "3ebb23669a9bc6aa1879c097e123a23eb4799835",
+      "sha256": "de87569f9fceda925cb4cc37f64d5b292783103808900493a9927fe6ff16841a",
+      "size": 35519
+    },
+    {
+      "path": "docs/evidence/cycle-112/buyer-seamless-1440.jpg",
+      "sha": "cc310fbf9ef3f29ac7e4bd126c603c801863b391",
+      "sha256": "a0c65202ce9436216b8c1ee7dcf1235da6fc8122157e76359481c037a6e2c921",
+      "size": 100545
+    },
+    {
+      "path": "docs/evidence/cycle-112/buyer-seamless-320.jpg",
+      "sha": "f2f49d00925a8bec6b7a8c32e8ef93331c333f3b",
+      "sha256": "8eada8be618aa31b8afe9305587a47b5fedac1a97af5692a640301a3e053b1f2",
+      "size": 34983
+    },
+    {
+      "path": "docs/evidence/cycle-112/buyer-seamless-360.jpg",
+      "sha": "04e735304b239a028eb47edd9b34822b5514c4a9",
+      "sha256": "4c879505b96435c80ee1bb5f25c60b77536fd7b54ee73ef672380595c8c586cb",
+      "size": 36577
+    },
+    {
+      "path": "docs/evidence/cycle-112/buyer-seamless-390.jpg",
+      "sha": "795a4f05e8bf99f2b44445d4f378f03da7a61fc8",
+      "sha256": "95798b6b8fb52f31193646d40381f4e24483d567a0258a961e91b5fdcd2fc545",
+      "size": 38356
+    },
+    {
+      "path": "docs/evidence/cycle-112/cleanup-independent.json",
+      "sha": "8ec04bcfe90edbe01d3187103da2c314cb0508e2",
+      "sha256": "1fd56e255c0651692b845f5408a531094037f933eb0cd83683293171e114c602",
+      "size": 261
+    },
+    {
+      "path": "docs/evidence/cycle-112/lint-preservation.json",
+      "sha": "ebebaab725fb2b489d494e5a4c636f885a376639",
+      "sha256": "da10d3e27a062f680614b1b0217cda034d4498cdfee75d8b616a978f181bf20a",
+      "size": 11808
+    },
+    {
+      "path": "docs/evidence/cycle-112/orchestrator.json",
+      "sha": "263c4eee3dfacf2a00c6c1fb52797e5d439f36e0",
+      "sha256": "e184deec9d98bb48c3bcad69b14e1ac18f0a72fd9d65c42249ae16788bf6c3bb",
+      "size": 943
+    },
+    {
+      "path": "docs/evidence/cycle-112/private-auto-ai-390.jpg",
+      "sha": "20667d681efb910bb6f57e7437ab865abadc8e90",
+      "sha256": "adbfc1aa07f774393235d7da95239e733bd62b4b723625d22b3f732a34f4f373",
+      "size": 58927
+    },
+    {
+      "path": "docs/evidence/cycle-112/private-native-1440.jpg",
+      "sha": "1611cf0e080cb1a06f1e5a7c29fb64bfe8608c41",
+      "sha256": "91fbcef8ca748e2d6dd9d48d5a59ded26447541c81a9df32a23a6ee40bb6b355",
+      "size": 92022
+    },
+    {
+      "path": "docs/evidence/cycle-112/private-native-320.jpg",
+      "sha": "13ca07ee36cef4a906d2d5e7027795a3d73f068c",
+      "sha256": "9468e8b24dc97cc224b902c786ee3a9b13aa0fb689f06e8d7486f4b510e85321",
+      "size": 56046
+    },
+    {
+      "path": "docs/evidence/cycle-112/private-native-360.jpg",
+      "sha": "1db9aaa200872782ec9cd98e61433df502a07727",
+      "sha256": "d85099c172207b42589f0853c1d6e5704f926eb0ed582169c840099edb2f3049",
+      "size": 58560
+    },
+    {
+      "path": "docs/evidence/cycle-112/private-native-390.jpg",
+      "sha": "526b3ee234e5b5f8f0b9621cfdc00bd7c96f4d8c",
+      "sha256": "c844374b747c3ad2733e02dbb7b83e8d5a371f913ad23362ec3759a11bb6b508",
+      "size": 59177
+    },
+    {
+      "path": "docs/evidence/cycle-112/release-validation.json",
+      "sha": "c3a955b186a4e166fd914d5202a23746a3e2c1fb",
+      "sha256": "78309c1537d6aef2fba0eceb8e7c9af23485f593cb301323fcd858613c57a5d2",
+      "size": 2446
+    },
+    {
+      "path": "docs/evidence/cycle-112/report-after-browser.json",
+      "sha": "426be29500f670ffe7a2af56c54c5e924d63a98d",
+      "sha256": "c9292deee99090d8d41e12d2071bdd13ad3fd2681f15232cb114f6860beb23fb",
+      "size": 626
+    },
+    {
+      "path": "docs/evidence/cycle-112/report-after-public.json",
+      "sha": "08409197ced4cb7113879b688474551c05be1166",
+      "sha256": "745452f13863f86db9948b5098d0ed5bd343a4f5ae37d7b4da04d2efaa2b9844",
+      "size": 1302
+    },
+    {
+      "path": "docs/evidence/cycle-112/report-baseline.json",
+      "sha": "ba944b6e9185ad5d1cc9090d37bb3c244e207ffe",
+      "sha256": "4b89d11f0dfd862dcae0df17dcf5da28aeb2d15d677f570f00455db36fef2f91",
+      "size": 426
+    },
+    {
+      "path": "docs/evidence/cycle-112/report-candidate.json",
+      "sha": "1e85faef79108eb649e133391aa9b0e0b846cd35",
+      "sha256": "72cf6a427215962985dcf0ede0b8711746503c281121557f29d3c42081eb9d89",
+      "size": 3060
+    },
+    {
+      "path": "docs/evidence/cycle-112/report-cleanup.json",
+      "sha": "34ad6d66f1bb90a92f30703efaa2bb2dbce7e821",
+      "sha256": "58673b7a92f6d8d387acfd8808247d53ecaa8c11b46e724ceb4680317e97e904",
+      "size": 564
+    },
+    {
+      "path": "docs/evidence/cycle-112/report-fixtures.json",
+      "sha": "bb4d60a7129b1568c40a0c14489175100d500814",
+      "sha256": "645a9ee35e5297905432366165e91df5f0325ce71404aa99f06c3ba949b3003a",
+      "size": 1114
+    },
+    {
+      "path": "docs/evidence/cycle-112/report-private-reuse.json",
+      "sha": "4138a4d1cf6930c05b31391da450b16943c9a3f8",
+      "sha256": "8a2bf131ad0120a7078f899c3e9abc725a229ca6b7782058c18792b0c2865c6d",
+      "size": 513
+    },
+    {
+      "path": "docs/evidence/cycle-112/report-public-fixtures.json",
+      "sha": "3d76c5ed9faf301e8e64ca1a68f8006e80933aaa",
+      "sha256": "83f76170f456df5ac4a7e83e67fab5de9a01403d412822b92eab55306cf68806",
+      "size": 511
+    },
+    {
+      "path": "docs/evidence/cycle-112/report-public-reuse.json",
+      "sha": "6d9c03ec9c8fa8e6446a6706168fa81b292881ac",
+      "sha256": "6cf3651e98e4098809a8212afa209e86eaca37f698682d98f5f9f505157baea8",
+      "size": 511
+    },
+    {
+      "path": "docs/evidence/cycle-112/report-restored.json",
+      "sha": "4b2f6f411e35fdbbf06ab65c2df8ff7b8bd4fbd3",
+      "sha256": "c816516d319daa448f1bd040cc0fe800d56d9be074af1fc6032495bc254142fc",
+      "size": 2323
+    },
+    {
+      "path": "docs/evidence/cycle-112/report-rollback.json",
+      "sha": "f6cb0dce281caee791b4fbc2c3da3f31c6be1385",
+      "sha256": "499dac3cfc51d7320b5f1f62b7cfcdb6fabe3307e2cefa9edc4f8c7620cc8ecf",
+      "size": 835
+    },
+    {
+      "path": "docs/evidence/cycle-112/source-selection-proof.json",
+      "sha": "8793c8fcc51da21bbe47a98cfd87b2060519f630",
+      "sha256": "80e61f0df409ee04f275ecf432b0c61194d1d1da3d9cc8c20a2b0c26ce73c593",
+      "size": 1172
+    },
+    {
+      "path": "docs/evidence/cycle-112/targeted-unit.json",
+      "sha": "9aaab2577c69f3961f52b81e5d09130f3567c3e0",
+      "sha256": "f6478806127fb7f6cc92fb23c4a7a52f3d6990fb3b92a487cf2ac0a04072ee6f",
+      "size": 1436
+    },
+    {
+      "path": "docs/evidence/cycle-112/transport.json",
+      "sha": "269f83de96c02a41e7738959e39d45a343d14b81",
+      "sha256": "2726f1eb262c2ef1b2b512b7502d311aa9720b20679a0ccc869dfd3d8839b00f",
+      "size": 314
+    },
+    {
+      "path": "docs/feature-matrix-v1.md",
+      "sha": "4948791e8a20ea27afa84800c3caf7226d95c7eb",
+      "sha256": "fdee6b958bbde59f2bf1d2a40a5695b4e15e2c36d010546a748eb287b0f09db9",
+      "size": 30300
+    },
+    {
+      "path": "docs/releases/personal-use-rc5-rollback.md",
+      "sha": "881ef0ee0f2353a849628640b377e1bafd4c7ad3",
+      "sha256": "7b41bb439eff5a58760b7686b2f3482dda313a9b2c2871e4157d812b2eddbe1d",
+      "size": 1830
+    },
+    {
+      "path": "docs/releases/personal-use-rc5.md",
+      "sha": "c7c99ad077e00873c36755d66390a9411e1a5b25",
+      "sha256": "7c903ae20f39d2722338192379c3ffad7635670d054e1aa0ba3be1a03cb29b3b",
+      "size": 3277
+    },
+    {
+      "path": "sanro-ai-assistant/assets/private-chat.js",
+      "sha": "7a2518130e3133aec1de14aafbf74ae9de3fd5bb",
+      "sha256": "43f47a72e178f1c665b15e1a0e6f19a31b03574a2fe1a6155b2b351e613c253b",
+      "size": 4018
+    },
+    {
+      "path": "sanro-ai-assistant/assets/widget.js",
+      "sha": "b7f6ae5c397164f98978bfaef6efc0287d3b4734",
+      "sha256": "5a2b9a7b40b7943bb179ffab66c675fb8547dac68932d2bfa08333e6d5c3475e",
+      "size": 23410
+    },
+    {
+      "path": "sanro-ai-assistant/includes/admin-ui.php",
+      "sha": "636cdf5f15436872901a6c65470c6245b0d76730",
+      "sha256": "18be68d2571fbf8f21c2e5405df4d86588ef423d27fe4f1632ee7083b1be2035",
+      "size": 29428
+    },
+    {
+      "path": "sanro-ai-assistant/includes/chat.php",
+      "sha": "fd631510be3ed7903f64654dc185acf21f940c33",
+      "sha256": "554c865bc101fd732666eea46ffec138df4e540d9585b0935c88ca60d0bf310c",
+      "size": 9131
+    },
+    {
+      "path": "sanro-ai-assistant/includes/feature-qa.php",
+      "sha": "b35527cfa370aa3a382178d719acc1f3d1b380b9",
+      "sha256": "39a16efc03e117335ecad3cea5f2c1348e40630726af3c6e97e4489e3009aa14",
+      "size": 5207
+    },
+    {
+      "path": "sanro-ai-assistant/includes/groq-knowledge.php",
+      "sha": "2b1146eaaa69e082fccbba7a63d937a5d331a2b5",
+      "sha256": "35976a0922b217ccf3417e22d69ea2b77fac57110abc13d188a5e67e08dca0b1",
+      "size": 11406
+    },
+    {
+      "path": "sanro-ai-assistant/includes/knowledge.php",
+      "sha": "7fc185428f9585275cb456765c9c6fa5d2945378",
+      "sha256": "d6b6d144dc436976d3050e446834732e2728eacbab0ac05924e76529574d496d",
+      "size": 6728
+    },
+    {
+      "path": "sanro-ai-assistant/includes/private-chat.php",
+      "sha": "6799fcb5d5a7907eec36c848712c4a89943a7890",
+      "sha256": "5e7a58f18fb0d47f5505a0be8b79f71d620c9ea7eb2c3612edbf3a1a40082919",
+      "size": 6232
+    },
+    {
+      "path": "sanro-ai-assistant/includes/settings.php",
+      "sha": "64cc3a51473196a0c4bd4d724875c98e6c261571",
+      "sha256": "42db9ceda52056bcc389955f7943a74dbab56914b85f0dde72a43d3a34b9ead9",
+      "size": 29608
+    },
+    {
+      "path": "sanro-ai-assistant/includes/widget.php",
+      "sha": "83008b059cc9fbfde6e33c5329d2f5abddb0eaea",
+      "sha256": "e2369205636f8b0c1fbbbcdae1c2f10fcd7fa01017695d46902abd8c165c2208",
+      "size": 7650
+    },
+    {
+      "path": "sanro-ai-assistant/sanro-ai-assistant.php",
+      "sha": "dca743747ee98f95ceb85d1b282ca1d407370774",
+      "sha256": "ad64e1a0154f3ef0f2d074835477ae8f75a892c8fe7b9b3dc4d78740e79d78b9",
+      "size": 5079
+    },
+    {
+      "path": "scripts/qa-cycle-112-browser.cjs",
+      "sha": "bac676b3ba216d656aebda113fc5b5c60dfb347f",
+      "sha256": "c4fbcdbeb8cfd4634f112b4f1540f901a5e93b34d5fb4c3e55e5c3ef84f44986",
+      "size": 13025
+    },
+    {
+      "path": "scripts/qa-cycle-112-guard.php",
+      "sha": "6b67921da1307f767f26fd6d5878604184223c20",
+      "sha256": "b721321b6b41ec4af59c07b05295264dd6c5cfc7b29f2bdf3b1526161c31459e",
+      "size": 2575
+    },
+    {
+      "path": "scripts/qa-cycle-112-router.php",
+      "sha": "e521fb01a5957786ebdb08783071bfd187ce76a7",
+      "sha256": "9c95220028e469f785ee7618307bb941ed755594c34004114cbaa4725f25ea40",
+      "size": 1065
+    },
+    {
+      "path": "scripts/qa-cycle-112-runtime.php",
+      "sha": "28eae057844e1e63fa0cb2b6d93f8cb6b13249e9",
+      "sha256": "f595c2368e37e1355ba23e396c8fe9c5fa2dd7d1b12162f0a8f92535e4bc6fdd",
+      "size": 14953
+    },
+    {
+      "path": "scripts/qa-cycle-112.py",
+      "sha": "98eded24473e5242a3d10fa7a6e685cce1d23f1e",
+      "sha256": "d6607dd68c3cad420af69e89cfc8ed0ebcf7ce0dcc8cf3868a13152403ddb547",
+      "size": 11014
+    },
+    {
+      "path": "tests/functional-router-e2e-smoke.php",
+      "sha": "3094e3b14c106cac2b196b9a6a624126038f7ccb",
+      "sha256": "20cd323e480452dc52fb9c241b11cb7595df81b1dc0d66f16d3060370c65e02a",
+      "size": 155
+    },
+    {
+      "path": "tests/groq-knowledge-smoke.php",
+      "sha": "8141cab3a9f6a1586bcd19009ea25bc6b2a8f1dd",
+      "sha256": "a2a051d2386778992e7beb689fb2a0aef9ae5c19596c91dafdf1ef25c580d2d0",
+      "size": 14197
+    },
+    {
+      "path": "tests/groq-public-smoke.php",
+      "sha": "9237c3ecf58515168abfc0cc78768e95b563ba8b",
+      "sha256": "2a3d0b8fccc6101436a3deb4709a03cfebff85ba09e9a9c834faebc7cf25fab2",
+      "size": 3737
+    },
+    {
+      "path": "tests/knowledge-ai-consent-smoke.php",
+      "sha": "3094e3b14c106cac2b196b9a6a624126038f7ccb",
+      "sha256": "20cd323e480452dc52fb9c241b11cb7595df81b1dc0d66f16d3060370c65e02a",
+      "size": 155
+    },
+    {
+      "path": "tests/private-chat-smoke.php",
+      "sha": "289d9f7ff4f004b432cd36410173376840773286",
+      "sha256": "092cf8f6bf077eb75135a826ce32c9cf9db927c884bb9e77978a2f5ad1504e72",
+      "size": 12013
+    },
+    {
+      "path": "tests/widget-faq-smoke.cjs",
+      "sha": "63367dbcd63f844140609fcf401077e9d8b011b5",
+      "sha256": "a6b6d4afeec6aa931e308feb59adfbaf76f23169c3d66a74ce5c923241750e90",
+      "size": 9466
+    }
+  ]
+}
+
