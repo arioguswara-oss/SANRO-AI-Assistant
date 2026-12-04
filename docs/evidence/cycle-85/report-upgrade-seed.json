@@ -1,0 +1,11 @@
+{
+    "phase": "upgrade-seed",
+    "checks": [
+        {
+            "check": "previous 0.10.57 package activates on isolated QA",
+            "pass": true
+        }
+    ],
+    "passed": 1,
+    "error": null
+}

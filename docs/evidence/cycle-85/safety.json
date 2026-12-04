@@ -1,0 +1,13 @@
+{
+  "events": {
+    "mail_blocked": 3,
+    "http_blocked": 27,
+    "synthetic_otp_captured": 1
+  },
+  "real_mail_sent": 0,
+  "external_wp_http_requests_allowed": 0,
+  "temporary_mu_guard_removed": true,
+  "public_listeners_created": false,
+  "private_backup_retained_for_recovery": "/tmp/sanro-qa85-3_l670_p",
+  "persistent_wp_config_changed": false
+}

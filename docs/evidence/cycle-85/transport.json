@@ -1,0 +1,10 @@
+{
+  "bound_addresses": [
+    "127.0.0.1:47279",
+    "127.0.0.1:37993"
+  ],
+  "public_listener_created": false,
+  "certificate_sha256": "4f03b4aa9d904016981d1300f67b0695d60148985d6b33055e11e8ebef2c17f8",
+  "tls_verification": "Python/Node local trust root; Chromium exact SPKI pin",
+  "theme": "twentytwentyfive"
+}

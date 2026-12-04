@@ -1,0 +1,106 @@
+{
+  "cycle": 85,
+  "checks": [
+    {
+      "check": "existing QA installation reused",
+      "pass": true
+    },
+    {
+      "check": "temporary safety guard path unused",
+      "pass": true
+    },
+    {
+      "check": "only authorized existing QA database selected",
+      "pass": true
+    },
+    {
+      "check": "installed current plugin matches checkout before acceptance",
+      "pass": true
+    },
+    {
+      "check": "loopback HTTPS handshake verifies local certificate and WordPress returns 200",
+      "pass": true
+    },
+    {
+      "check": "otp: all workers have distinct real DB connections",
+      "pass": true
+    },
+    {
+      "check": "eight simultaneous OTP consumers disclose exactly once",
+      "pass": true
+    },
+    {
+      "check": "denied: all workers have distinct real DB connections",
+      "pass": true
+    },
+    {
+      "check": "separate-connection advisory lock prevents every competing acquire",
+      "pass": true
+    },
+    {
+      "check": "advisory lock holder released cleanly",
+      "pass": true
+    },
+    {
+      "check": "tracking: all workers have distinct real DB connections",
+      "pass": true
+    },
+    {
+      "check": "eight simultaneous tracking acquires grant exactly one lease",
+      "pass": true
+    },
+    {
+      "check": "rate: all workers have distinct real DB connections",
+      "pass": true
+    },
+    {
+      "check": "concurrent request-rate decisions never exceed cap three (conservative under-admission allowed)",
+      "pass": true
+    },
+    {
+      "check": "budget: all workers have distinct real DB connections",
+      "pass": true
+    },
+    {
+      "check": "atomic daily budget grants exactly three of eight",
+      "pass": true
+    },
+    {
+      "check": "monthly: all workers have distinct real DB connections",
+      "pass": true
+    },
+    {
+      "check": "atomic monthly budget grants exactly two of eight",
+      "pass": true
+    },
+    {
+      "check": "upgraded package bytes match original current candidate",
+      "pass": true
+    },
+    {
+      "check": "previous package restored byte for byte",
+      "pass": true
+    },
+    {
+      "check": "full previous database dump matches after restore before any WP request",
+      "pass": true
+    },
+    {
+      "check": "full original DB restored byte-for-byte in deterministic dump before WP verification",
+      "pass": true
+    },
+    {
+      "check": "original installed plugin files restored byte for byte",
+      "pass": true
+    }
+  ],
+  "passed": 23,
+  "error": null,
+  "restoration_error": null,
+  "private_recovery_directory": "/tmp/sanro-qa85-3_l670_p",
+  "cycle84_checks_reused": {
+    "runtime": 48,
+    "browser": 29,
+    "restoration": 13
+  }
+}

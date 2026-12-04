@@ -1,0 +1,43 @@
+{
+    "phase": "retention",
+    "checks": [
+        {
+            "check": "no review persistence without per-turn consent",
+            "pass": true
+        },
+        {
+            "check": "PII-shaped question refused before persistence",
+            "pass": true
+        },
+        {
+            "check": "consented safe question persists in real DB",
+            "pass": true
+        },
+        {
+            "check": "scheduled cleanup removes expired and over-retention conversation rows",
+            "pass": true
+        },
+        {
+            "check": "scheduled cleanup removes expired OTP and rate rows",
+            "pass": true
+        },
+        {
+            "check": "scheduled cleanup removes old manual review only",
+            "pass": true
+        },
+        {
+            "check": "retention reduction purges immediately without waiting for cron",
+            "pass": true
+        },
+        {
+            "check": "zero retention purges conversations and manual review immediately",
+            "pass": true
+        },
+        {
+            "check": "zero retention prevents further writes",
+            "pass": true
+        }
+    ],
+    "passed": 9,
+    "error": null
+}

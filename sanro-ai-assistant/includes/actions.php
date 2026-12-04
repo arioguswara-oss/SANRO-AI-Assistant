@@ -15,30 +15,28 @@ final class SANRO_AI_Actions {
             KEY expires (expires)
         ) $charset;");
     }
-    // Atomic fixed window; adapted from Customer Access Bridge V0.1.4-reference.
-    static function rate(string $bucket,string $subject,int $max,int $seconds=60): bool {
-        if (class_exists('SANRO_AI_Schema')&&!SANRO_AI_Schema::ready()) return false;
-        global $wpdb;
-        $w=intdiv(time(),$seconds); $table=self::table();
-        $key=hash_hmac('sha256',$bucket.':'.$subject.':'.$w,wp_salt('auth'));
-        $ok=$wpdb->query($wpdb->prepare("INSERT INTO $table (digest,expires,attempts) VALUES (%s,%d,1) ON DUPLICATE KEY UPDATE attempts=attempts+1",$key,($w+2)*$seconds));
-        if ($ok===false) return false;
-        $n=$wpdb->get_var($wpdb->prepare("SELECT attempts FROM $table WHERE digest=%s",$key));
+    // Reserve an admitted slot atomically; a later SELECT can observe another request's increment.
+    private static function reserve_rate(string $key,int $expires,int $max): bool {
+        global $wpdb; $table=self::table();
+        if ($wpdb->query($wpdb->prepare("INSERT IGNORE INTO $table (digest,expires,attempts) VALUES (%s,%d,0)",$key,$expires))===false) return false;
+        $allowed=$wpdb->query($wpdb->prepare("UPDATE $table SET attempts=attempts+1 WHERE digest=%s AND attempts<%d",$key,$max))===1;
         $wpdb->query($wpdb->prepare("DELETE FROM $table WHERE expires<=%d LIMIT 100",time()));
-        return $n!==null && (int)$n<=$max;
+        return $allowed;
+    }
+    // Atomic fixed window; count admitted slots rather than all denied attempts.
+    static function rate(string $bucket,string $subject,int $max,int $seconds=60): bool {
+        if ($max<1||$seconds<1||(class_exists('SANRO_AI_Schema')&&!SANRO_AI_Schema::ready())) return false;
+        $w=intdiv(time(),$seconds);
+        $key=hash_hmac('sha256',$bucket.':'.$subject.':'.$w,wp_salt('auth'));
+        return self::reserve_rate($key,($w+2)*$seconds,$max);
     }
     // Calendar-month budget for settings explicitly described as monthly.
     static function rate_month(string $bucket,string $subject,int $max): bool {
         if ($max<1||(class_exists('SANRO_AI_Schema')&&!SANRO_AI_Schema::ready())) return false;
-        global $wpdb;
         $date=new DateTimeImmutable('now',new DateTimeZone('UTC')); $month=$date->format('Y-m');
-        $expires=$date->modify('first day of next month')->setTime(0,0)->getTimestamp()+86400; $table=self::table();
+        $expires=$date->modify('first day of next month')->setTime(0,0)->getTimestamp()+86400;
         $key=hash_hmac('sha256',$bucket.':'.$subject.':'.$month,wp_salt('auth'));
-        $ok=$wpdb->query($wpdb->prepare("INSERT INTO $table (digest,expires,attempts) VALUES (%s,%d,1) ON DUPLICATE KEY UPDATE attempts=attempts+1",$key,$expires));
-        if ($ok===false) return false;
-        $n=$wpdb->get_var($wpdb->prepare("SELECT attempts FROM $table WHERE digest=%s",$key));
-        $wpdb->query($wpdb->prepare("DELETE FROM $table WHERE expires<=%d LIMIT 100",time()));
-        return $n!==null&&(int)$n<=$max;
+        return self::reserve_rate($key,$expires,$max);
     }
     static function diagnostic(string $event): void {
         if (!in_array($event,['provider_ok','provider_denied','provider_failed','provider_rate','provider_circuit','gemini_ok','gemini_failed','openai_ok'],true)) return;

@@ -1,0 +1,15 @@
+# Cycle 86 checkpoint — atomic rate correction and runtime closure
+
+2026-12-04. Automatic continuation from [Cycle 85](native-cycle-85.md), authorized by the Owner while productive work remains. Baseline GitHub develop: `8f62aba354e4d434d1f2138944fc2d1011a80bbb`. New development artifact: **V0.11.1-dev**. Weighted implementation remains **89.15%**; tests and defect repair add no new scope points.
+
+Completed three related tasks (within the five-task limit):
+
+1. Fix **RT-85-01** in fixed-window and calendar-month rate admission: initialize zero then conditionally increment below the cap; grant from affected rows, without a shared post-increment read. Denied attempts do not consume beyond the admitted cap; database/schema/invalid-input failures deny.
+2. Activate actual candidate ZIP on the existing QA runtime and validate affected consumers with separate-connection barriers. Eight workers admit **3 fixed-window slots, 2 monthly slots, 1 OTP disclosure and 1 tracking lease**. **28/28 runtime/candidate/restoration assertions PASS**, plus **7/7 independent checks** after guard removal. Original complete DB and V0.11.0-dev package restored byte for byte before final WP verification. Cycle 84/85 valid HTTP/theme/cookie/HPOS/schema/privacy/rollback evidence reused.
+3. Run source regression, build reproducible package and reconcile documentation/matrix. **112/112 command checks, 428 synthetic assertions PASS**. ZIP integrity, all **36** source files, actual installed byte equality and reproducible rebuild PASS. Historical packages/evidence preserved; static runner now accepts a destination rather than overwriting Cycle 83 by default.
+
+Artifact: `dist/sanro-ai-assistant-0.11.1-dev-qa.zip`. SHA-256: **9edb072f461781bdab6d119bbf788402b73e0b7ce5ab5317e00993671ef36d29**. [Package evidence](../evidence/cycle-86/package-integrity.json), [concurrency](../evidence/cycle-86/concurrency.json), [regression](../evidence/cycle-86/static.json), [independent restoration](../evidence/cycle-86/final-restoration-independent.json), [acceptance/report](../acceptance-cycle-85.md), [matrix](../feature-matrix-v1.md).
+
+Safety: existing runtime only; no real mail/customer data or allowed external HTTP. Nine WP HTTP attempts blocked in this candidate run. Provider/courier/license authority stays gated. Temporary guard removed; runtime returns to V0.11.0-dev, original settings, HPOS ON, schema/cron and default gates. No sudo, public port, extra cost, merge, force push or LIVE deployment.
+
+**Scoped local runtime closure: PASS. RC/release/LIVE: NO-GO.** Material blockers: missing persistent-cache backend and actual WPCS binary, unsupplied Studio/Aksita/physical-device targets, external provider/carrier/license authority and Owner release acceptance. No remaining independently productive authorized source milestone was identified; stop micro-development here. Integration target **develop**, non-force with Cycle 84 head as parent; local detached/GitHub commit mapping retained. Final response identifies the resulting GitHub commit; the checkpoint does not embed its own hash.

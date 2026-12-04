@@ -1,0 +1,10 @@
+{
+  "version": "0.11.1-dev",
+  "archive_sha256": "9edb072f461781bdab6d119bbf788402b73e0b7ce5ab5317e00993671ef36d29",
+  "installed_files": 36,
+  "installed_matches_source": true,
+  "previous_valid_results_reused": [
+    "Cycle 84 48 runtime/29 browser/13 restoration",
+    "Cycle 85 real HTTP/HTTPS/theme/cookie/logout/privacy/DB-package rollback"
+  ]
+}

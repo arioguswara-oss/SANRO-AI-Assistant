@@ -1,0 +1,15 @@
+{
+    "phase": "candidate",
+    "checks": [
+        {
+            "check": "corrected candidate activates and schema verifies",
+            "pass": true
+        },
+        {
+            "check": "corrected package preserves existing database data",
+            "pass": true
+        }
+    ],
+    "passed": 2,
+    "error": null
+}

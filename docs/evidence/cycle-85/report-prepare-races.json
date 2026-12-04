@@ -1,0 +1,11 @@
+{
+    "phase": "prepare-races",
+    "checks": [
+        {
+            "check": "fresh synthetic race inputs prepared without transport",
+            "pass": true
+        }
+    ],
+    "passed": 1,
+    "error": null
+}

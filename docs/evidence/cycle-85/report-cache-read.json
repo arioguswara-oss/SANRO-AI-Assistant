@@ -1,0 +1,11 @@
+{
+    "phase": "cache-read",
+    "checks": [
+        {
+            "check": "no persistent object-cache service/drop-in available across processes",
+            "pass": true
+        }
+    ],
+    "passed": 1,
+    "error": null
+}

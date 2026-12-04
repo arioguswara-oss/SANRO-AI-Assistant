@@ -1,0 +1,33 @@
+{
+  "cycle": 85,
+  "checks": [
+    {
+      "check": "actual Twenty Twenty-Five theme serves over local TLS",
+      "pass": true
+    },
+    {
+      "check": "actual theme loads installed widget JS and CSS",
+      "pass": true
+    },
+    {
+      "check": "real HTTPS does not enable provider inference",
+      "pass": true
+    },
+    {
+      "check": "theme widget to HTTP REST to grounded KB to DOM end-to-end",
+      "pass": true
+    },
+    {
+      "check": "theme widget to native Woo catalog over real REST",
+      "pass": true
+    },
+    {
+      "check": "real HTTPS REST consent persists review and returns no-store",
+      "pass": true
+    }
+  ],
+  "passed": 6,
+  "errors": [],
+  "external_attempts_blocked": [],
+  "method": "Real theme/navigation/REST/wp-login/wp-logout and cookies. Loopback TLS leaf pinned by SPKI in Chromium; API client verifies local CA. No blanket certificate bypass."
+}

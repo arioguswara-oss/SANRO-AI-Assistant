@@ -1,0 +1,8 @@
+{
+  "version": "0.11.1-dev",
+  "archive_integrity": true,
+  "files": 36,
+  "source_bytes_match": true,
+  "sha256": "9edb072f461781bdab6d119bbf788402b73e0b7ce5ab5317e00993671ef36d29",
+  "rebuild_reproducible": true
+}

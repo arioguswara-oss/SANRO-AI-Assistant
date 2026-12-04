@@ -2,13 +2,13 @@
 
 Standalone WordPress & WooCommerce customer service plugin. Slug: `sanro-ai-assistant`. Target V1.0.0; initial development V0.1.0-dev. First deployment candidate: KaosCetak.id (staging first).
 
-## Current milestone — Cycle 83
+## Current milestone — Cycles 85–86
 
-**V0.11.0-dev — 89.15% weighted implementation; runtime acceptance BLOCKED; release NO-GO.**
+**V0.11.1-dev — 89.15% weighted implementation; scoped local runtime PASS; release NO-GO.**
 
-One functional milestone integrates the grounded response engine/router with synthetic providers, the carrier engine/cache lifecycle, schema repair safeguards, customer schema gating and a default-off site-bound license adapter contract. Real provider/courier calls, public inference, license activation and production remain disabled.
+Existing QA now verifies real WordPress theme/HTTP/HTTPS/REST, customer cookies/logout, separate-connection OTP/tracking locks/budgets, retention cleanup, HPOS and matched database/package rollback. Cycle 86 fixes a rate-counter race that could reject every concurrent request despite available slots. Real provider/courier calls, public inference, license activation and production remain disabled.
 
-Use the [feature matrix](docs/feature-matrix-v1.md), [Cycle 83 checkpoint](docs/checkpoints/native-cycle-83.md), [comprehensive audit](docs/audit-cycle-83.md), [QA installation/configuration](docs/install-qa.md) and [acceptance/blocker/rollback report](docs/acceptance-cycle-83.md). The latest standalone package is `dist/sanro-ai-assistant-0.11.0-dev-qa.zip`; historical checkpoint entries below describe prior states.
+Use the [feature matrix](docs/feature-matrix-v1.md), [Cycle 86 checkpoint](docs/checkpoints/native-cycle-86.md), [Cycle 85 runtime/rollback report](docs/acceptance-cycle-85.md), [source audit](docs/audit-cycle-83.md) and [QA instructions](docs/install-qa.md). Latest standalone package: `dist/sanro-ai-assistant-0.11.1-dev-qa.zip`. The QA runtime was restored to its original V0.11.0-dev after testing; historical entries below describe prior states.
 
 ## Scope V1
 - Floating responsive chat, minimized icon bottom right, expand/minimize without losing session, no automatic popup by default; configurable page visibility, name, avatar, colors, greeting, tone, language and optional language detection.

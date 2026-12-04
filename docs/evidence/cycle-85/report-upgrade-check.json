@@ -1,0 +1,19 @@
+{
+    "phase": "upgrade-check",
+    "checks": [
+        {
+            "check": "current package upgrade verifies real schema",
+            "pass": true
+        },
+        {
+            "check": "upgrade preserves pre-upgrade DB data",
+            "pass": true
+        },
+        {
+            "check": "upgrade schedules cleanup cron",
+            "pass": true
+        }
+    ],
+    "passed": 3,
+    "error": null
+}

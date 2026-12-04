@@ -1,0 +1,35 @@
+{
+    "phase": "restore-check",
+    "checks": [
+        {
+            "check": "original current package and schema restored",
+            "pass": true
+        },
+        {
+            "check": "original settings and HPOS restored",
+            "pass": true
+        },
+        {
+            "check": "original cron timestamp restored exactly",
+            "pass": true
+        },
+        {
+            "check": "all synthetic customer and upgrade data removed by matched snapshot",
+            "pass": true
+        },
+        {
+            "check": "default customer/provider gates retained",
+            "pass": true
+        },
+        {
+            "check": "mail remains blocked",
+            "pass": true
+        },
+        {
+            "check": "no final database error",
+            "pass": true
+        }
+    ],
+    "passed": 7,
+    "error": null
+}

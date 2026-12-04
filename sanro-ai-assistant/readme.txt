@@ -1,7 +1,7 @@
 === SANRO AI Assistant ===
 Contributors: sanro
 Requires PHP: 8.0
-Stable tag: 0.11.0-dev
+Stable tag: 0.11.1-dev
 License: GPLv2 or later
 
 Standalone SANRO storefront assistant for WordPress and WooCommerce.
@@ -14,9 +14,13 @@ Standalone SANRO storefront assistant for WordPress and WooCommerce.
 See the repository file docs/install-qa.md for the complete QA procedure and known limitations.
 
 == Important ==
-This is a development QA build, not a production release. Runtime acceptance is BLOCKED. Public Knowledge Base AI ranking remains locked until the public-QA, provider-privacy and no-cost verification gates are independently verified; free-form customer answers are not implemented. Gemini requires both its QA and no-cost verification gates because the API has no hard zero-price cap. Keep unverified gates unset. Do not use production customer data or shipment metadata.
+This is a development QA build, not a production release. Local runtime acceptance has bounded evidence; release acceptance remains NO-GO. Public Knowledge Base AI ranking remains locked until the public-QA, provider-privacy and no-cost verification gates are independently verified; free-form customer answers are not implemented. Gemini requires both its QA and no-cost verification gates because the API has no hard zero-price cap. Keep unverified gates unset. Do not use production customer data or shipment metadata.
 
 == Changelog ==
+
+= 0.11.1-dev =
+* Reserve fixed-window and calendar-month rate slots with atomic conditional increments, avoiding concurrent under-admission.
+* Preserve default-off provider, guest, tracking and commercial license gates.
 
 = 0.11.0-dev =
 * Shared gated source-selection router and grounded response engine with synthetic end-to-end coverage.

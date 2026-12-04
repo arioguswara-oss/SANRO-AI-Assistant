@@ -1,0 +1,32 @@
+{
+  "otp": {
+    "workers": 8,
+    "unique_connections": 8,
+    "allowed": 1
+  },
+  "advisory_lock_denial": {
+    "workers": 8,
+    "unique_connections": 8,
+    "allowed": 0
+  },
+  "tracking": {
+    "workers": 8,
+    "unique_connections": 8,
+    "allowed": 1
+  },
+  "rate": {
+    "workers": 8,
+    "unique_connections": 8,
+    "allowed": 0
+  },
+  "budget": {
+    "workers": 8,
+    "unique_connections": 8,
+    "allowed": 3
+  },
+  "monthly": {
+    "workers": 8,
+    "unique_connections": 8,
+    "allowed": 2
+  }
+}

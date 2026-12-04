@@ -15,8 +15,9 @@ for command in commands:
         checks.append({'command':command,'exit_code':result.returncode,'output':result.stdout+result.stderr})
     except subprocess.TimeoutExpired:
         checks.append({'command':command,'exit_code':124,'output':'timeout'})
-report={'scope':'Offline static and synthetic only; WordPress/WooCommerce/MySQL/browser acceptance BLOCKED','passed':sum(c['exit_code']==0 for c in checks),'failed':sum(c['exit_code']!=0 for c in checks),'assertions_passed':sum(c['output'].count('PASS ') for c in checks if c['exit_code']==0),'checks':checks}
-path=root/'docs/evidence/cycle-83-static.json'
+report={'scope':'Offline static and synthetic only; runtime acceptance is recorded separately','passed':sum(c['exit_code']==0 for c in checks),'failed':sum(c['exit_code']!=0 for c in checks),'assertions_passed':sum(c['output'].count('PASS ') for c in checks if c['exit_code']==0),'checks':checks}
+path=root/(sys.argv[1] if len(sys.argv)>1 else 'docs/evidence/latest-static.json')
+path.parent.mkdir(parents=True,exist_ok=True)
 path.write_text(json.dumps(report,indent=2)+'\n')
 print(json.dumps({k:v for k,v in report.items() if k!='checks'}))
 for check in checks:

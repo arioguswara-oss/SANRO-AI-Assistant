@@ -1,0 +1,11 @@
+{
+    "phase": "cache-write",
+    "checks": [
+        {
+            "check": "same-process object cache works",
+            "pass": true
+        }
+    ],
+    "passed": 1,
+    "error": null
+}

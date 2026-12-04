@@ -1,0 +1,7 @@
+{
+  "shim": "/home/sanro/sanro-ai-qa/wordpress/wp-content/plugins/woocommerce/vendor/bin/phpcs",
+  "shim_exit_code": 0,
+  "target_exists": false,
+  "stderr": "PHP Warning:  include(/home/sanro/sanro-ai-qa/wordpress/wp-content/plugins/woocommerce/vendor/bin/../../bin/composer/phpcs/vendor/squizlabs/php_codesniffer/bin/phpcs): Failed to open stream: No such file or directory in /home/sanro/sanro-ai-qa/wordpress/wp-content/plugins/woocommerce/vendor/bin/phpcs on line 119\nPHP Warning:  include(): Failed opening '/home/sanro/sanro-ai-qa/wordpress/wp-content/plugins/woocommerce/vendor/bin/../../bin/composer/phpcs/vendor/squizlabs/php_codesniffer/bin/phpcs' for inclusion (include_path='.:/usr/share/php') in /home/sanro/sanro-ai-qa/wordpress/wp-content/plugins/woocommerce/vendor/bin/phpcs on line 119\n",
+  "status": "UNAVAILABLE: Composer shim exists but its PHP_CodeSniffer target is absent; no dependencies installed"
+}

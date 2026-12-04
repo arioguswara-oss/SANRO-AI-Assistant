@@ -1,0 +1,15 @@
+{
+    "phase": "fixtures",
+    "checks": [
+        {
+            "check": "synthetic browser customer created",
+            "pass": true
+        },
+        {
+            "check": "fixtures preserve schema and cron",
+            "pass": true
+        }
+    ],
+    "passed": 2,
+    "error": null
+}

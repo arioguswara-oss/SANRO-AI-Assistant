@@ -1,0 +1,65 @@
+{
+  "cycle": 86,
+  "checks": [
+    {
+      "check": "previous Cycle 85 temporary guard removed",
+      "pass": true
+    },
+    {
+      "check": "only existing isolated QA database used",
+      "pass": true
+    },
+    {
+      "check": "installed corrected candidate matches all checkout source bytes",
+      "pass": true
+    },
+    {
+      "check": "rate: eight distinct DB connections",
+      "pass": true
+    },
+    {
+      "check": "rate: concurrent admission count exactly 3",
+      "pass": true
+    },
+    {
+      "check": "month-rate: eight distinct DB connections",
+      "pass": true
+    },
+    {
+      "check": "month-rate: concurrent admission count exactly 2",
+      "pass": true
+    },
+    {
+      "check": "otp: eight distinct DB connections",
+      "pass": true
+    },
+    {
+      "check": "otp: concurrent admission count exactly 1",
+      "pass": true
+    },
+    {
+      "check": "tracking: eight distinct DB connections",
+      "pass": true
+    },
+    {
+      "check": "tracking: concurrent admission count exactly 1",
+      "pass": true
+    },
+    {
+      "check": "original complete database restored exactly after candidate upgrade",
+      "pass": true
+    },
+    {
+      "check": "original V0.11.0 package restored byte for byte",
+      "pass": true
+    }
+  ],
+  "passed": 13,
+  "error": null,
+  "restoration_error": null,
+  "real_mail_sent": 0,
+  "external_http_allowed": 0,
+  "blocked_http_attempts": 9,
+  "temporary_guard_removed": true,
+  "private_recovery_directory": "/tmp/sanro-qa85-cycle86-ssozzxq9"
+}

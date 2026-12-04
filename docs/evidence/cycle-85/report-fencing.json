@@ -1,0 +1,35 @@
+{
+    "phase": "fencing",
+    "checks": [
+        {
+            "check": "winning lease stores under actual SQL advisory lock",
+            "pass": true
+        },
+        {
+            "check": "foreign unexpired writer fenced by direct SQL lease read",
+            "pass": true
+        },
+        {
+            "check": "replaced writer cannot overwrite live successor",
+            "pass": true
+        },
+        {
+            "check": "successor stores terminal delivery",
+            "pass": true
+        },
+        {
+            "check": "terminal marker survives ordinary cache deletion across DB-backed transients",
+            "pass": true
+        },
+        {
+            "check": "old release cannot delete successor lease",
+            "pass": true
+        },
+        {
+            "check": "day and month budgets remain exactly capped after concurrent reservations",
+            "pass": true
+        }
+    ],
+    "passed": 7,
+    "error": null
+}

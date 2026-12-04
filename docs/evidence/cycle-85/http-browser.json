@@ -1,0 +1,103 @@
+{
+  "cycle": 85,
+  "checks": [
+    {
+      "check": "actual Twenty Twenty-Five theme serves over local TLS",
+      "pass": true
+    },
+    {
+      "check": "actual theme loads installed widget JS and CSS",
+      "pass": true
+    },
+    {
+      "check": "real HTTPS does not enable provider inference",
+      "pass": true
+    },
+    {
+      "check": "theme widget to HTTP REST to grounded KB to DOM end-to-end",
+      "pass": true
+    },
+    {
+      "check": "theme widget to native Woo catalog over real REST",
+      "pass": true
+    },
+    {
+      "check": "real HTTPS REST consent persists review and returns no-store",
+      "pass": true
+    },
+    {
+      "check": "real HTTPS guest OTP UI consumes synthetic captured mail through REST",
+      "pass": true
+    },
+    {
+      "check": "actual wp-login establishes Secure HttpOnly customer cookie",
+      "pass": true
+    },
+    {
+      "check": "cookie-authenticated AJAX returns per-session WP REST nonce",
+      "pass": true
+    },
+    {
+      "check": "real cookie plus nonce reads owned order over HTTPS",
+      "pass": true
+    },
+    {
+      "check": "real cookie cannot read foreign order",
+      "pass": true
+    },
+    {
+      "check": "cookie without REST nonce denied",
+      "pass": true
+    },
+    {
+      "check": "foreign Origin cannot retrieve session nonce",
+      "pass": true
+    },
+    {
+      "check": "actual widget discovers cookie-owned recent order",
+      "pass": true
+    },
+    {
+      "check": "actual signed-in widget details use session and ownership endpoints",
+      "pass": true
+    },
+    {
+      "check": "real wp_logout clears customer cookie",
+      "pass": true
+    },
+    {
+      "check": "logout invalidates subsequent owned-order access",
+      "pass": true
+    },
+    {
+      "check": "captured pre-logout cookie and nonce cannot replay destroyed session",
+      "pass": true
+    },
+    {
+      "check": "actual plain HTTP theme hides customer controls despite test QA flags",
+      "pass": true
+    },
+    {
+      "check": "actual plain HTTP REST denies guest OTP",
+      "pass": true
+    },
+    {
+      "check": "actual theme mobile widget fits viewport",
+      "pass": true
+    },
+    {
+      "check": "actual theme mobile has no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "no JavaScript page errors in real theme/session flow",
+      "pass": true
+    }
+  ],
+  "passed": 23,
+  "errors": [],
+  "external_attempts_blocked": [
+    "https://secure.gravatar.com"
+  ],
+  "method": "Real theme/navigation/REST/wp-login/wp-logout and cookies. Loopback TLS leaf pinned by SPKI in Chromium; API client verifies local CA. No blanket certificate bypass."
+}

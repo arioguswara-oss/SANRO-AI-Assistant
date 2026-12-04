@@ -1,0 +1,21 @@
+{
+  "cycle": 85,
+  "checks": [
+    {
+      "check": "actual Twenty Twenty-Five theme serves over local TLS",
+      "pass": true
+    },
+    {
+      "check": "actual theme loads installed widget JS and CSS",
+      "pass": true
+    },
+    {
+      "check": "real HTTPS does not enable provider inference",
+      "pass": true
+    }
+  ],
+  "passed": 3,
+  "errors": [],
+  "external_attempts_blocked": [],
+  "method": "Real theme/navigation/REST/wp-login/wp-logout and cookies. Loopback TLS leaf pinned by SPKI in Chromium; API client verifies local CA. No blanket certificate bypass."
+}

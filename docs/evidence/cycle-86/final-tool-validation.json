@@ -1,0 +1,71 @@
+{
+  "checks": [
+    {
+      "command": [
+        "php",
+        "-l",
+        "scripts/qa-cycle-85-guard.php"
+      ],
+      "exit_code": 0,
+      "output": "No syntax errors detected in scripts/qa-cycle-85-guard.php\n"
+    },
+    {
+      "command": [
+        "php",
+        "-l",
+        "scripts/qa-cycle-85-router.php"
+      ],
+      "exit_code": 0,
+      "output": "No syntax errors detected in scripts/qa-cycle-85-router.php\n"
+    },
+    {
+      "command": [
+        "php",
+        "-l",
+        "scripts/qa-cycle-85-runtime.php"
+      ],
+      "exit_code": 0,
+      "output": "No syntax errors detected in scripts/qa-cycle-85-runtime.php\n"
+    },
+    {
+      "command": [
+        "node",
+        "--check",
+        "scripts/qa-cycle-85-browser.cjs"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": [
+        "python-compile",
+        "scripts/qa-cycle-85.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python-compile",
+        "scripts/qa-cycle-86.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "command": [
+        "python-compile",
+        "scripts/qa-static.py"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "all_pass": true
+}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.1-dev — Cycle 86 runtime correction
+- Fix a shared fixed-window/calendar-month rate race: reserve admitted slots with a conditional atomic SQL increment instead of reading a counter another connection can advance.
+- Eight simultaneous connections now receive exactly three fixed-window and two monthly slots; OTP still discloses once and tracking grants one lease.
+- Reuse Cycle 84 and Cycle 85 theme/TLS/cookie/privacy/upgrade/rollback evidence. Validate the corrected package and restore the original complete QA database/package.
+- Keep provider/courier/commercial-license gates closed; release remains NO-GO. WPCS and persistent object cache are unavailable in this runtime.
+
 ## 0.11.0-dev — Cycle 83 functional closure milestone
 - Integrate the grounded response engine with a shared default-off router, injected synthetic provider evidence, bounded fallback, circuits and budget reservations.
 - Add an internal carrier adapter engine with finally-based lease release, serialized DB lock acquisition/store, delivered history protection and cached order snapshots.

@@ -1,0 +1,11 @@
+{
+    "phase": "candidate-baseline",
+    "checks": [
+        {
+            "check": "Cycle 86 starts from restored Cycle 85 runtime",
+            "pass": true
+        }
+    ],
+    "passed": 1,
+    "error": null
+}

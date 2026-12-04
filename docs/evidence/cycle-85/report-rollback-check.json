@@ -1,0 +1,19 @@
+{
+    "phase": "rollback-check",
+    "checks": [
+        {
+            "check": "matched previous package restored",
+            "pass": true
+        },
+        {
+            "check": "full previous DB snapshot restored, post-upgrade mutation removed",
+            "pass": true
+        },
+        {
+            "check": "matched rollback schema and cron restored",
+            "pass": true
+        }
+    ],
+    "passed": 3,
+    "error": null
+}

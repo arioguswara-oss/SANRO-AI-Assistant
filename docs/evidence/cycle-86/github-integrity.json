@@ -1,0 +1,322 @@
+{
+  "cycles": [
+    85,
+    86
+  ],
+  "branch": "develop",
+  "baseline_commit": "8f62aba354e4d434d1f2138944fc2d1011a80bbb",
+  "baseline_tree": "2da1f07044be3d44724e59d3d4ea745fa7ab5f1e",
+  "non_force_update": true,
+  "source_version": "0.11.1-dev",
+  "restored_qa_version": "0.11.0-dev",
+  "implementation_percent": 89.15,
+  "assertion_checks": {
+    "cycle84_reused": {
+      "runtime": 48,
+      "browser": 29,
+      "restoration": 13
+    },
+    "cycle85": 83,
+    "cycle86": 28,
+    "final_independent_restoration": 7,
+    "static_commands": 112,
+    "static_synthetic_assertions": 428
+  },
+  "files_verified": [
+    {
+      "path": "CHANGELOG.md",
+      "git_blob_sha": "9dd480e40322847f7ac1ddb36378e4f9c8c15875",
+      "remote_matches": true
+    },
+    {
+      "path": "README.md",
+      "git_blob_sha": "cbdd4c88c590c2344e3fd37fb635df00aca8e439",
+      "remote_matches": true
+    },
+    {
+      "path": "dist/SHA256SUMS",
+      "git_blob_sha": "56663a04a984d56d10cae2c23977dbf7499ec8ae",
+      "remote_matches": true
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.11.1-dev-qa.zip",
+      "git_blob_sha": "0fd9d87e0b14d186254467b42d737711d4ee9877",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/acceptance-cycle-85.md",
+      "git_blob_sha": "6c3f28a7db78f8d9f8b5593ea598d989cdbffe89",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/checkpoints/native-cycle-85.md",
+      "git_blob_sha": "6e3b1a9121ead49d895a21d345bcfee4cbd8e6c2",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/checkpoints/native-cycle-86.md",
+      "git_blob_sha": "95189976402404208c299edce0d540c40de61fc8",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/attempt-1-orchestrator.json",
+      "git_blob_sha": "2071bb482a878a2d35c4f2c4a9ecb365bfaeb3ff",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/attempt-2-browser.json",
+      "git_blob_sha": "8766be3d9f3ab11ff86ddf5bb557a7079edeb422",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/attempt-2-orchestrator.json",
+      "git_blob_sha": "322ead299a18b3cbc94927b79a1ce62f45c89855",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/attempt-3-browser.json",
+      "git_blob_sha": "c18c6a1af0278b0dd717b581ffa885ec3f3dfa7e",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/attempt-3-orchestrator.json",
+      "git_blob_sha": "1a98a90ad18a5054d3cd1ff8c14c264477858e24",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/cache-availability.json",
+      "git_blob_sha": "146aa3bca10f79631db9db5ae351ec36bc2bc18f",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/concurrency.json",
+      "git_blob_sha": "ea78a803d2caddcf27bf37142d25ca5e71b78927",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/http-browser.json",
+      "git_blob_sha": "8a1c8817492500495f9f1e30857ece8958dce3b4",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/orchestrator.json",
+      "git_blob_sha": "4318cf014fb3b11b0d272c512a1ecff863aca1ee",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/report-cache-read.json",
+      "git_blob_sha": "6aafe18f6cc5f6fe4dc6563942105660c5878c24",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/report-cache-write.json",
+      "git_blob_sha": "ee85665c567a33eadd94e9fc6a396d17d95ae675",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/report-config.json",
+      "git_blob_sha": "7e8488359a628ba5efa5192e68666d76869b2243",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/report-fencing.json",
+      "git_blob_sha": "25f9193b0a6cac95268c8ff42a4ae83836f51f29",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/report-fixtures.json",
+      "git_blob_sha": "a6a62ee4ec2c177c45b3dc07194e4679935e9659",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/report-prepare-races.json",
+      "git_blob_sha": "122f54f5eea0b1aef9c08fcccaeee99191544b23",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/report-restore-check.json",
+      "git_blob_sha": "76c4662eab14ffde8ad29ecd07cda18d24c010cf",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/report-retention.json",
+      "git_blob_sha": "c4ccb6a09162c88e84eeeaa94dfceb29d6050be2",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/report-rollback-check.json",
+      "git_blob_sha": "c444793217fe032887c2fe8a8d63d513a74dcf67",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/report-upgrade-check.json",
+      "git_blob_sha": "a65ccd9c86a0773ae895e8967e51868bbd08bebc",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/report-upgrade-seed.json",
+      "git_blob_sha": "6e7ec73194a7593759306af24f4ff459f96d40ed",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/safety.json",
+      "git_blob_sha": "6206d5ad86c8485d02a2418924de9075bd6ecbc8",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/theme-desktop.png",
+      "git_blob_sha": "65697f46fec1a2fb16147ac4ba3305fa841ec514",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/theme-mobile.png",
+      "git_blob_sha": "a3a5fb903efa9a1e9bec67c2a8755b1ac3c741a8",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/transport.json",
+      "git_blob_sha": "0d4d7aaef28b4e2bdc9e37330bda03f198a71b82",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/upgrade-rollback.json",
+      "git_blob_sha": "54ad7d4f3093ef3460993accd43b0c97e7cd1d25",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-85/wpcs-availability.json",
+      "git_blob_sha": "f1c92190e9c9c57dd8e70b89e8fca07ae38f3d78",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-86/candidate-package.json",
+      "git_blob_sha": "354c8073d79cdf4b1a033686374a64fbf42c25e3",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-86/concurrency.json",
+      "git_blob_sha": "ec9f75e12f9e41c86bd5ae5d853bee1262dd84a8",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-86/final-restoration-independent.json",
+      "git_blob_sha": "76c4662eab14ffde8ad29ecd07cda18d24c010cf",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-86/final-tool-validation.json",
+      "git_blob_sha": "cbb874cf76997e513cc7a5640d4a54d3ea0fe3a2",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-86/orchestrator.json",
+      "git_blob_sha": "15ca7def57557de5ac97f8696b7dade270c9ff2b",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-86/package-integrity.json",
+      "git_blob_sha": "707010c574552c28a4c4501269e6fe84ec1ccee0",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-86/report-candidate-baseline.json",
+      "git_blob_sha": "c2a552bf918aadcb3fbc9d7753bc9e0dac1cf99b",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-86/report-candidate.json",
+      "git_blob_sha": "4f64159151afa358abb98ab72e130090064ef7eb",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-86/report-config.json",
+      "git_blob_sha": "7e8488359a628ba5efa5192e68666d76869b2243",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-86/report-fixtures.json",
+      "git_blob_sha": "a6a62ee4ec2c177c45b3dc07194e4679935e9659",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-86/report-prepare-races.json",
+      "git_blob_sha": "122f54f5eea0b1aef9c08fcccaeee99191544b23",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-86/report-restore-check.json",
+      "git_blob_sha": "76c4662eab14ffde8ad29ecd07cda18d24c010cf",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/evidence/cycle-86/static.json",
+      "git_blob_sha": "86aedb659972a7dd90e753746f7911d03413247b",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/feature-matrix-v1.md",
+      "git_blob_sha": "d81e7bda9b5cb78ecb835f7eabef483daf64b23b",
+      "remote_matches": true
+    },
+    {
+      "path": "docs/install-qa.md",
+      "git_blob_sha": "7279fb536bf4b9a9281bc090a77d476e001c0c65",
+      "remote_matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/includes/actions.php",
+      "git_blob_sha": "bdb52754a01c9a920692a21d45f47ee7ef489661",
+      "remote_matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/readme.txt",
+      "git_blob_sha": "9fb7ac367e1685df0fd2c43b0dd1d11988f2259b",
+      "remote_matches": true
+    },
+    {
+      "path": "sanro-ai-assistant/sanro-ai-assistant.php",
+      "git_blob_sha": "b77a421fa6d2d91f42a254d95c1ed29f4b785ac6",
+      "remote_matches": true
+    },
+    {
+      "path": "scripts/qa-cycle-85-browser.cjs",
+      "git_blob_sha": "8a13ff0aa907a0da2705d9abf270733e0c260ef1",
+      "remote_matches": true
+    },
+    {
+      "path": "scripts/qa-cycle-85-guard.php",
+      "git_blob_sha": "b1329b39dc243eed056e319ad8a51dcd41121a5d",
+      "remote_matches": true
+    },
+    {
+      "path": "scripts/qa-cycle-85-router.php",
+      "git_blob_sha": "e0e590dd014745d95f6986ab1c32133698395a03",
+      "remote_matches": true
+    },
+    {
+      "path": "scripts/qa-cycle-85-runtime.php",
+      "git_blob_sha": "06899c76d84fb98459662b980339f0e1fb26b17b",
+      "remote_matches": true
+    },
+    {
+      "path": "scripts/qa-cycle-85.py",
+      "git_blob_sha": "1a5b4f609d61a7fb2e56b8ebb5d9b988e8653e3f",
+      "remote_matches": true
+    },
+    {
+      "path": "scripts/qa-cycle-86.py",
+      "git_blob_sha": "122dab21320c9100353b6a2970bc395d2b59df45",
+      "remote_matches": true
+    },
+    {
+      "path": "scripts/qa-static.py",
+      "git_blob_sha": "5720ad8981b492c3c000a58a5cddcf141b416cdc",
+      "remote_matches": true
+    },
+    {
+      "path": "tests/actions-calendar-rate-smoke.php",
+      "git_blob_sha": "558ee1e35e9c42a47f506ab7312c0fb843fc2c32",
+      "remote_matches": true
+    }
+  ]
+}

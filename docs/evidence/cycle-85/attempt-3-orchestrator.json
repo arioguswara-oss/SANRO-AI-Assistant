@@ -1,0 +1,42 @@
+{
+  "cycle": 85,
+  "checks": [
+    {
+      "check": "existing QA installation reused",
+      "pass": true
+    },
+    {
+      "check": "temporary safety guard path unused",
+      "pass": true
+    },
+    {
+      "check": "only authorized existing QA database selected",
+      "pass": true
+    },
+    {
+      "check": "installed current plugin matches checkout before acceptance",
+      "pass": true
+    },
+    {
+      "check": "loopback HTTPS handshake verifies local certificate and WordPress returns 200",
+      "pass": true
+    },
+    {
+      "check": "full original DB restored byte-for-byte in deterministic dump before WP verification",
+      "pass": true
+    },
+    {
+      "check": "original installed plugin files restored byte for byte",
+      "pass": true
+    }
+  ],
+  "passed": 7,
+  "error": "http-tls: command failed in http-tls",
+  "restoration_error": null,
+  "private_recovery_directory": "/tmp/sanro-qa85-5j04836v",
+  "cycle84_checks_reused": {
+    "runtime": 48,
+    "browser": 29,
+    "restoration": 13
+  }
+}

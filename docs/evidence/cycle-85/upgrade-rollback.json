@@ -1,0 +1,10 @@
+{
+  "previous_version": "0.10.57-dev",
+  "candidate": "0.11.0-dev",
+  "previous_zip_sha256": "3683b71f7798f6ce16f1617a02efe1945574fed5d889633ff29f9e85b86f3601",
+  "candidate_zip_sha256": "8d4168c98132073943a68b9b3661233dd6ce09053cd3026168313245853db1f8",
+  "previous_database_snapshot_sha256": "eea9ce5cebeed984279a76d5aba0576c160f7b011a66cec9495318d11998e910",
+  "matched_package_restore": true,
+  "matched_database_restore": true,
+  "backup_location": "private mode-0700 /tmp run; database and credentials excluded from evidence"
+}

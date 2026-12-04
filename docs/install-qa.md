@@ -4,10 +4,10 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 
 ## Package and environment
 
-- Use `dist/sanro-ai-assistant-0.11.0-dev-qa.zip` and verify its SHA-256 against the Cycle 83 checkpoint before upload.
+- Use `dist/sanro-ai-assistant-0.11.1-dev-qa.zip` and verify its SHA-256 against the Cycle 86 checkpoint before upload. Historical packages remain immutable.
 - The plugin header requires PHP 8.0 or later. WordPress/WooCommerce minimum supported versions have not yet been established by runtime testing.
 - A working PHP MySQL driver (`mysqli` or `pdo_mysql`) and a disposable MariaDB/MySQL database are required for plugin activation/schema setup. Do not use customer or production data.
-- Runtime acceptance is currently BLOCKED. Upload/activation instructions below are for a future isolated QA host when that environment is available.
+- Scoped runtime acceptance now exists on the reused isolated WP 7.1.5/Woo 11.3.1 installation. See [Cycle 85](acceptance-cycle-85.md) and [Cycle 86](checkpoints/native-cycle-86.md). Do not repeat provisioning or already-valid checks. Release acceptance remains NO-GO.
 - WooCommerce HPOS compatibility is declared through the official feature API after order access was reviewed for CRUD usage; this declaration is not runtime acceptance. Verify order flows with HPOS both enabled and disabled on isolated QA before release.
 - OpenAI-compatible provider QA remains disabled unless provider terms/privacy and zero-cost eligibility have been verified and all explicit admin gates are set. It requires a callable transport supplied in server configuration. Connection tests send a fixed synthetic grounding fixture; explicit internal admin source-selection QA may send only matched terms and approved public titles. The public factory never selects this adapter. Do not configure a transport that can make paid requests; public inference is not implemented.
 - Public Knowledge Base AI title-ranking is locked unless `SANRO_AI_PUBLIC_AI_QA`, `SANRO_AI_OPENROUTER_PRIVACY_VERIFIED`, and `SANRO_AI_OPENROUTER_NO_COST_VERIFIED` are explicitly true, plus the admin setting, valid free model/key, widget enablement and HTTPS. Keep all verification constants unset until independent evidence is available.
@@ -16,7 +16,7 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 - Admins can choose published Knowledge Base pages from a bounded title picker; selection is capped at 30 pages. Private/password-protected pages are never used as public sources.
 - The Knowledge Base picker can search additional public page titles through a same-origin, admin-only nonce-protected AJAX endpoint; results are capped at 20 per query and only title/ID fields are returned.
 - Dashboard source readiness also verifies the effective filtered permalink against the storefront origin; a public page with an external filtered link is excluded from the ready count.
-- Saving conversation retention as `0` invokes the cleanup routine immediately; DB deletion still needs isolated WordPress runtime acceptance.
+- Saving conversation retention as `0` invokes cleanup immediately; actual DB deletion, shorter-retention purge and cron cleanup passed in Cycle 85.
 - Until schema verification succeeds, Usage and Analytics show zeros and avoid reading/writing rate-table-backed data.
 - With review retention set to `0`, the manual Conversation Review form is hidden and direct storage POSTs are rejected. Set a positive retention period before adding any manually reviewed question.
 - Gemini API has no request-level zero-price cap. Both `SANRO_AI_GEMINI_FREE_QA=true` and `SANRO_AI_GEMINI_NO_COST_VERIFIED=true` are required for synthetic admin test/fallback, along with the key/model/admin gates. Keep both unset until no-cost eligibility is independently verified.
@@ -39,11 +39,11 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 - Cycle 29 tracking cache is local infrastructure only. It remains default-deny unless `SANRO_AI_TRACKING_QA`, positive bounded daily/monthly budget constants, verified shipment metadata, admin capability and schema readiness are all present. It makes no courier request. Cache TTL is five minutes; delivered marker/history is capped to 90 days and refreshes are capped per order/hour.
 - Cached tracking events are validated, deduplicated and sorted chronologically; only the ten newest validated events are retained in a snapshot. This does not provide external tracking refresh or carrier metadata mapping.
 - Do not enable guest OTP or logged-in order access until HTTPS, email delivery, schema, ownership, expiry, replay and rate-limit flows pass on synthetic orders.
-- Logged-in order discovery uses a capped WooCommerce query for the current customer and returns only recent order IDs and normalized states; runtime ordering/HPOS behavior remains unverified. Manual order-number lookup still checks ownership server-side.
+- Logged-in order discovery uses a capped WooCommerce query for the current customer and returns only recent order IDs and normalized states. HPOS ON/OFF and real cookie/nonce ownership passed locally; broader multi-order/payment lifecycle compatibility remains open.
 - Recent-order suggestion labels localize recognized Woo statuses and show a generic Unknown label for any unrecognized value.
-- HPOS, install/upgrade, cache compatibility, browser rendering and WooCommerce CRUD behavior are not runtime-accepted yet.
+- HPOS ON/OFF, native Woo CRUD, real theme rendering, previous-package upgrade and full matched DB/package rollback have scoped local PASS evidence. Persistent object cache is absent; it is not certified. Physical-device keyboard, Studio/Aksita and broader compatibility remain open.
 - License activation is not implemented; commercial terms remain pending Owner approval.
-- See [V1 feature matrix](feature-matrix-v1.md), [Cycle 31 checkpoint](checkpoints/native-cycle-31.md), and repository `README.md` for current status.
+- See [V1 feature matrix](feature-matrix-v1.md), [Cycle 86 checkpoint](checkpoints/native-cycle-86.md), and repository `README.md` for current status.
 
 - Product and variation labels are byte-bounded while retaining valid UTF-8; targeted synthetic smoke evidence covers a multibyte boundary.
 
@@ -51,7 +51,7 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 
 - OpenAI-compatible synthetic QA accepts only one normally completed assistant response with no refusal and a bounded grounded choice; tests use injected transport and do not send provider requests.
 
-- Tracking cache writes revalidate the refresh lease expiry; delayed workers cannot write stale snapshots or extend delivered-state retention after lease expiry. This remains source/synthetic evidence until runtime acceptance.
+- Tracking cache writes revalidate the refresh lease expiry. Cycle 85 separate-connection advisory locks, foreign/replaced writer fencing and terminal DB-backed transient persistence pass; persistent object-cache topology remains unverified.
 
 - The gated KB ranker accepts exactly one completed assistant response with no refusal and a bounded exact index; ambiguous, malformed, truncated and oversized output fails closed. Public gates remain unset.
 
