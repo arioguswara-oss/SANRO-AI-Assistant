@@ -1,0 +1,19 @@
+{
+    "cycle": 89,
+    "diagnostic": "read-only policy evaluation, not a second request",
+    "curl_version": "8.18.0",
+    "wordpress_curl_ssl": true,
+    "wp_http_block_external": true,
+    "wp_accessible_hosts_defined": false,
+    "groq_blocked_by_local_policy": true,
+    "usage": {
+        "day": 2,
+        "month": 2
+    },
+    "groq_failure_circuit_active": true,
+    "cycle88_marker_retained": true,
+    "cycle89_marker_retained": true,
+    "public_inference_ready": false,
+    "network_requests": 0,
+    "configuration_changed": false
+}

@@ -1,0 +1,98 @@
+{
+  "cycle": 89,
+  "branch": "develop",
+  "baseline_commit": "adb18260afcf15f744201ff4856f5b4632171b97",
+  "baseline_tree": "5483f73361271408f5b914393117de8938ad3cc4",
+  "non_force_update": true,
+  "version": "0.11.2-dev",
+  "groq_wordpress_wire_status": "BLOCKED: http_request_not_executed before cURL",
+  "authorized_wordpress_attempts": 1,
+  "curl_sends": 0,
+  "retry": false,
+  "usage_after": {
+    "day": 2,
+    "month": 2
+  },
+  "public_inference": false,
+  "source_changed": false,
+  "artifact_sha256": "bac46a1ecaae7252e3e9114c82ee155d72add43abe7873bb7d8ee4cce5ce9447",
+  "baseline_modified_file_blobs_verified": true,
+  "files": [
+    {
+      "path": "README.md",
+      "git_blob_sha": "6800c1c1674bca6d46c0f911babee93a234bec70",
+      "sha256": "4a794ee75755f3a30b79dda6b4b59834d30737784cee910127468a5df7bb4738"
+    },
+    {
+      "path": "docs/acceptance-cycle-89.md",
+      "git_blob_sha": "40b117610b5c1b4db68fc939f77c8f3cf12bc435",
+      "sha256": "d372c81bd0975557e1e25a86cade3eaff9f2623a5c20563b2f0027fae587ba17"
+    },
+    {
+      "path": "docs/checkpoints/native-cycle-89.md",
+      "git_blob_sha": "48411b68b33b7c3354f55e0c64e58f3eb0d04014",
+      "sha256": "8f2ae1d4d2b060c2cba23f7220b9b61656d4d9dc6f40b9bbc74fed3c0b25a1d9"
+    },
+    {
+      "path": "docs/evidence/cycle-89/local-policy-diagnostics.json",
+      "git_blob_sha": "ede1eeed9fb730cbd4e86b80bc55b5bae7a5f43a",
+      "sha256": "c4dc9153193465ba6a506994e0219de5dbebdbd14a931d4566f3d248e1b9bade"
+    },
+    {
+      "path": "docs/evidence/cycle-89/orchestrator.json",
+      "git_blob_sha": "cec8571392c8806316445d4342ffbd5b6298d7ea",
+      "sha256": "7780d676b4cfd1b0315f1f4b009e701a4e8fcc2158ee83508f0410fccd62aee9"
+    },
+    {
+      "path": "docs/evidence/cycle-89/report-baseline.json",
+      "git_blob_sha": "4cc08b6710e18dbf5bb88088e3fd38974fc09241",
+      "sha256": "499330f90ccbf0968a9c600be6427b81ce0b1dcb4702632b7434ca64df6c2d32"
+    },
+    {
+      "path": "docs/evidence/cycle-89/report-request.json",
+      "git_blob_sha": "703ca2d9ac23a0b43e26f7a8fd86c88a60ffb073",
+      "sha256": "f4b13cf5cf94170bb4b77b932f64c2bf2966bfbdcda806c932df688d2e843ae2"
+    },
+    {
+      "path": "docs/evidence/cycle-89/report-restored.json",
+      "git_blob_sha": "6c941a3e7cfe5338e42be1c094bab6a080262007",
+      "sha256": "cb7327ab2b85eb41a8426979765c536369c47cf90a4a204f8fe08e6fff741909"
+    },
+    {
+      "path": "docs/evidence/cycle-89/validation.json",
+      "git_blob_sha": "8afdd8a1948828388425da0953569cb6bc26052b",
+      "sha256": "98cdf31cff0675a90ad93671733797f4fbd3f2473cd8d2953fe5bcff1715afcf"
+    },
+    {
+      "path": "docs/feature-matrix-v1.md",
+      "git_blob_sha": "3c0345f7b4aa5951601c55542b556d4e5d60074f",
+      "sha256": "a6306171d74ab1b9a6b23b31ca457cfdc27862987e2aa8111c0c292af578ee5e"
+    },
+    {
+      "path": "docs/install-qa.md",
+      "git_blob_sha": "cf75aca055529ed5d06c89b7715ec1ad9275c13b",
+      "sha256": "73d907143f6d00882a69decacca193435b4a5d61e6ac7d01e0fc348c6bff1d8f"
+    },
+    {
+      "path": "scripts/qa-cycle-89-diagnostics.php",
+      "git_blob_sha": "126c5dacdc62c209df4518376456797c09b53f0c",
+      "sha256": "9012c812fb840aa55349c29abe04f4bcca41f949a345b10c97e4dc0deb4addc5"
+    },
+    {
+      "path": "scripts/qa-cycle-89-guard.php",
+      "git_blob_sha": "a54a49d82a098c916eb01d1d53c638e45380ad8b",
+      "sha256": "fe87aff3dd445f9375d3a8a29c90339c6ec8e044b4e1203329351654fce66df0"
+    },
+    {
+      "path": "scripts/qa-cycle-89-runtime.php",
+      "git_blob_sha": "27ac3a87956c4453568eb1e21effb4d5cf2f8447",
+      "sha256": "a3eaf30c02a7932bdc0f7513cf2bae96f0a7e73e126cb7de143b633cceca4456"
+    },
+    {
+      "path": "scripts/qa-cycle-89.py",
+      "git_blob_sha": "63420d69aa8caafd808506c4ff4413f8bdf7b3c6",
+      "sha256": "08699c7757a55a6f0d973c64de649f5563412a5969efbc546e30d115df831926"
+    }
+  ],
+  "note": "All listed GitHub blob SHAs verified on creation. This manifest excludes its own hash and commit hash to avoid self-reference. Final tree is checked before non-force develop update."
+}

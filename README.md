@@ -2,13 +2,13 @@
 
 Standalone WordPress & WooCommerce customer service plugin. Slug: `sanro-ai-assistant`. Target V1.0.0; initial development V0.1.0-dev. First deployment candidate: KaosCetak.id (staging first).
 
-## Current milestone — Cycle 88
+## Current milestone — Cycle 89
 
 **V0.11.2-dev — 89.15% weighted implementation; prior scoped local runtime PASS; Groq WordPress wire acceptance BLOCKED; release NO-GO.**
 
-Prior theme/session/concurrency/privacy/HPOS/rollback evidence remains valid. Cycle 88 consolidates Cycle 87's provider candidates and adds gated Groq synthetic admin QA through official WordPress HTTP with low reasoning effort and reasoning excluded. The one authorized WordPress attempt returned WP_Error without an HTTP status; it was not retried. Cloudflare/other providers, public inference, license activation and production stay OFF.
+Prior theme/session/concurrency/privacy/HPOS/rollback and Cycle 88 offline evidence remain valid. Cycle 89 verifies Owner-provisioned WordPress cURL 8.18.0 without a network probe. The one authorized adapter attempt was blocked by local WordPress outbound policy (`http_request_not_executed`) before cURL; no retry. Public inference, other providers and production remain OFF.
 
-Use the [Cycle 88 checkpoint](docs/checkpoints/native-cycle-88.md), [provider acceptance report](docs/acceptance-cycle-88.md), [feature matrix](docs/feature-matrix-v1.md) and [QA instructions](docs/install-qa.md). Latest standalone package: `dist/sanro-ai-assistant-0.11.2-dev-qa.zip`. QA was restored to V0.11.0-dev; the actual attempt's daily/monthly reservations were retained. Historical entries below describe prior states.
+Use the [Cycle 89 checkpoint](docs/checkpoints/native-cycle-89.md), [runtime acceptance report](docs/acceptance-cycle-89.md), [feature matrix](docs/feature-matrix-v1.md) and [QA instructions](docs/install-qa.md). Package remains `dist/sanro-ai-assistant-0.11.2-dev-qa.zip` from Cycle 88. QA was restored to V0.11.0-dev; daily/monthly reservations remain 2/2. Buyer visual UAT preparation remains conditional on Groq acceptance; the Aksita V1.3 lock and widget design are unchanged. Historical entries below describe prior states.
 
 ## Scope V1
 - Floating responsive chat, minimized icon bottom right, expand/minimize without losing session, no automatic popup by default; configurable page visibility, name, avatar, colors, greeting, tone, language and optional language detection.

@@ -1,6 +1,6 @@
 # SANRO AI Assistant V1 feature matrix
 
-Status as of Cycle 88 (2026-12-04). This is an evidence-based implementation estimate, not release acceptance.
+Status as of Cycle 89 (2026-12-04). This is an evidence-based implementation estimate, not release acceptance.
 
 ## Weighting method
 
@@ -71,3 +71,7 @@ The Cycle 83 reconciliation above is historical. Runtime availability was resolv
 ## Cycle 88 provider acceptance update
 
 Owner evidence permits one fixed synthetic Groq admin QA attempt with Free $0/ZDR/model and quota verification. Default official WordPress safe HTTP now sends low reasoning effort and excludes reasoning, behind strict gates and unchanged limits. Offline grounding/fallback/circuit/cost regression passes. Actual attempt returned WP_Error with no HTTP status; the circuit opened and one day/month reservation was retained. No retry or public inference. Cloudflare and other providers remain OFF. Source-only integration does not earn public-inference completion or additional weighted points: 89.15% remains unchanged. See [Cycle 88 report](acceptance-cycle-88.md).
+
+## Cycle 89 runtime acceptance update
+
+WordPress cURL 8.18.0 / TLS capability PASS without network requests. One newly authorized synthetic adapter attempt failed with `http_request_not_executed`: QA has `WP_HTTP_BLOCK_EXTERNAL=true` and no `WP_ACCESSIBLE_HOSTS`, so the core policy blocked Groq before cURL. No HTTP response, provider token usage or accepted selection; no retry or security-policy change. Budget reservations are retained at 2/day and 2/month; public inference and other providers remain OFF. Original package/settings/cron/HPOS restored. Weighted implementation remains **89.15%**, Groq wire acceptance BLOCKED, release NO-GO. Buyer visual UAT preparation is deferred by the conditional acceptance gate; locked Aksita V1.3 is preserved. [Cycle 89 evidence](acceptance-cycle-89.md).

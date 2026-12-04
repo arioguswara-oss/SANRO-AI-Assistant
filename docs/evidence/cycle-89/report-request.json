@@ -1,0 +1,155 @@
+{
+    "cycle": 89,
+    "phase": "request",
+    "checks": [
+        {
+            "check": "actual installed Groq candidate loaded",
+            "pass": true
+        },
+        {
+            "check": "public inference remains OFF before synthetic QA",
+            "pass": true
+        },
+        {
+            "check": "official WordPress HTTPS transport available, no injected Groq transport",
+            "pass": true
+        },
+        {
+            "check": "only sanitized QA HTTP debug observer registered",
+            "pass": true
+        },
+        {
+            "check": "real WordPress admin capability gate",
+            "pass": true
+        },
+        {
+            "check": "Owner verified process gate SANRO_AI_CROSS_PROVIDER_QA",
+            "pass": true
+        },
+        {
+            "check": "Owner verified process gate SANRO_AI_GROQ_QA",
+            "pass": true
+        },
+        {
+            "check": "Owner verified process gate SANRO_AI_GROQ_PRIVACY_VERIFIED",
+            "pass": true
+        },
+        {
+            "check": "Owner verified process gate SANRO_AI_GROQ_NO_COST_VERIFIED",
+            "pass": true
+        },
+        {
+            "check": "Owner key loaded privately and valid for header",
+            "pass": true
+        },
+        {
+            "check": "CLOUDFLARE QA remains OFF",
+            "pass": true
+        },
+        {
+            "check": "CLOUDFLARE PRIVACY_VERIFIED remains OFF",
+            "pass": true
+        },
+        {
+            "check": "CLOUDFLARE NO_COST_VERIFIED remains OFF",
+            "pass": true
+        },
+        {
+            "check": "OPENAI QA remains OFF",
+            "pass": true
+        },
+        {
+            "check": "OPENAI PRIVACY_VERIFIED remains OFF",
+            "pass": true
+        },
+        {
+            "check": "OPENAI NO_COST_VERIFIED remains OFF",
+            "pass": true
+        },
+        {
+            "check": "OPENROUTER QA remains OFF",
+            "pass": true
+        },
+        {
+            "check": "OPENROUTER PRIVACY_VERIFIED remains OFF",
+            "pass": true
+        },
+        {
+            "check": "OPENROUTER NO_COST_VERIFIED remains OFF",
+            "pass": true
+        },
+        {
+            "check": "GEMINI QA remains OFF",
+            "pass": true
+        },
+        {
+            "check": "GEMINI PRIVACY_VERIFIED remains OFF",
+            "pass": true
+        },
+        {
+            "check": "GEMINI NO_COST_VERIFIED remains OFF",
+            "pass": true
+        },
+        {
+            "check": "QA request budgets not increased beyond existing defaults",
+            "pass": true
+        },
+        {
+            "check": "existing real daily/monthly budget has room, no reset",
+            "pass": true
+        },
+        {
+            "check": "only verified Groq ready; Cloudflare gated; no active circuit",
+            "pass": true
+        },
+        {
+            "check": "preview and gates send no inference",
+            "pass": true
+        },
+        {
+            "check": "at most one exact Groq request allowed through official WordPress HTTP",
+            "pass": true
+        },
+        {
+            "check": "actual request uses WordPress cURL transport exactly once",
+            "pass": false
+        }
+    ],
+    "passed": 27,
+    "error": "QA gate or result failed",
+    "plan_result": "provider_failed",
+    "usage_before": {
+        "day": 1,
+        "month": 1
+    },
+    "usage_after": {
+        "day": 2,
+        "month": 2
+    },
+    "http": {
+        "allowed": 1,
+        "blocked": 0
+    },
+    "transport": null,
+    "curl_sends": 0,
+    "request": {
+        "model": "openai/gpt-oss-20b",
+        "max_completion_tokens": 128,
+        "reasoning_effort": "low",
+        "include_reasoning": false,
+        "timeout": 8,
+        "redirection": 0,
+        "sslverify": true,
+        "payload_sha256": "c9de5d181290e87a3cc9755a2e7dc24dae478554e60525f19cbb6f6a449d51f9"
+    },
+    "response": {
+        "status": 0,
+        "wp_error": "http_request_not_executed",
+        "curl_errno": null,
+        "provider_error_code": null,
+        "finish_reason": null,
+        "selection": null,
+        "reasoning_field_present": false,
+        "usage": []
+    }
+}

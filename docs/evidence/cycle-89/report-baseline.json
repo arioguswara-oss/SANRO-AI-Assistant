@@ -1,0 +1,43 @@
+{
+    "cycle": 89,
+    "phase": "baseline",
+    "checks": [
+        {
+            "check": "reuse ready existing schema without provisioning",
+            "pass": true
+        },
+        {
+            "check": "authorized single request not yet consumed",
+            "pass": true
+        },
+        {
+            "check": "HTTP credentials cannot enter WordPress debug log",
+            "pass": true
+        },
+        {
+            "check": "Owner provisioned cURL 8.18.0 supports WordPress TLS without network probe",
+            "pass": true
+        },
+        {
+            "check": "transport verification sends zero HTTP requests",
+            "pass": true
+        }
+    ],
+    "passed": 5,
+    "error": null,
+    "plan_result": null,
+    "usage_before": null,
+    "usage_after": null,
+    "http": {
+        "allowed": 0,
+        "blocked": 0
+    },
+    "transport": {
+        "curl_version": "8.18.0",
+        "wordpress_curl_ssl": true,
+        "network_requests": 0
+    },
+    "curl_sends": 0,
+    "request": null,
+    "response": null
+}

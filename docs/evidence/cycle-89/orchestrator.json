@@ -1,0 +1,30 @@
+{
+  "cycle": 89,
+  "checks": [
+    {
+      "check": "temporary outbound guard path unused",
+      "pass": true
+    },
+    {
+      "check": "one-request marker absent before work",
+      "pass": true
+    },
+    {
+      "check": "installed candidate exactly matches packaged source",
+      "pass": true
+    },
+    {
+      "check": "original QA package restored byte for byte",
+      "pass": true
+    }
+  ],
+  "error": "QA request failed; see sanitized phase report",
+  "restoration_error": null,
+  "persistent_request_marker_exists": true,
+  "real_budget_refunded": false,
+  "temporary_guard_removed": true,
+  "key_copied_or_logged": false,
+  "private_package_backup": "/tmp/sanro-qa89-vzsc05sg",
+  "public_inference_enabled": false,
+  "other_providers_enabled": false
+}
