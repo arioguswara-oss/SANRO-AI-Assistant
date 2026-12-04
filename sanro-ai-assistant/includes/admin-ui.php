@@ -6,7 +6,7 @@ final class SANRO_AI_Admin_UI {
 	public static function sections(): array {
 		return array(
 			'appearance' => array( 'name', 'greeting', 'side', 'size', 'radius', 'offset', 'mobile_offset', 'mobile_side_offset', 'color', 'avatar', 'language', 'tone' ),
-			'ai' => array( 'ai_provider', 'ai_fallback', 'provider_test' ),
+			'ai' => array( 'ai_provider', 'ai_fallback', 'provider_test', 'ai_private_enabled', 'ai_public_qa', 'ai_customer_consent_required', 'ai_daily', 'ai_monthly' ),
 			'groq' => array( 'groq_model', 'groq_privacy_verified', 'groq_no_cost_verified' ),
 			'openrouter' => array( 'model', 'fallback_model', 'openrouter_privacy_verified', 'openrouter_no_cost_verified' ),
 			'knowledge' => array( 'faq', 'kb_pages', 'show_faq_buttons', 'refusal' ),
@@ -14,7 +14,7 @@ final class SANRO_AI_Admin_UI {
 			'orders' => array( 'guest_verification', 'order_lookup' ),
 			'whatsapp' => array( 'phone', 'wa_message' ),
 			'review' => array( 'review_days' ),
-			'advanced' => array( 'enabled', 'ai_public_qa', 'ai_daily', 'ai_monthly', 'metrics_enabled', 'conversation_qa', 'qa_provider_order', 'visibility', 'visible_pages', 'shipment_verified', 'shipment_awb', 'shipment_carrier', 'shipment_url_key', 'shipment_url_host', 'gemini_model', 'openai_model' ),
+			'advanced' => array( 'enabled', 'metrics_enabled', 'conversation_qa', 'qa_provider_order', 'visibility', 'visible_pages', 'shipment_verified', 'shipment_awb', 'shipment_carrier', 'shipment_url_key', 'shipment_url_host', 'gemini_model', 'openai_model' ),
 		);
 	}
 	public static function pages(): array {
@@ -179,7 +179,7 @@ final class SANRO_AI_Admin_UI {
 		if ( $page === 'sanro-ai' ) { self::dashboard( $s ); }
 		elseif ( $page === 'sanro-ai-providers' ) {
 			echo '<section class="sa-card"><h2>Pilihan AI</h2><p>Groq diprioritaskan dengan prinsip Free First. FAQ dan katalog tetap dapat digunakan tanpa AI. Menyimpan API key tidak mengaktifkan koneksi atau widget publik.</p>';
-			self::form( 'ai' ); self::select( $s, 'ai_provider', 'Provider utama', array( 'groq'=>'Groq — prioritas Free First', 'openrouter'=>'OpenRouter — hanya akses gratis terverifikasi' ) ); self::select( $s, 'ai_fallback', 'Provider cadangan', array( 'none'=>'Nonaktif (disarankan)', 'openrouter-free'=>'OpenRouter gratis terverifikasi' ) ); self::toggle( $s, 'provider_test', 'Izinkan tes koneksi oleh administrator (tetap dibatasi penggunaan)' ); self::endform( 'Simpan pilihan AI' ); echo '</section>'; self::provider( 'groq', $s ); self::provider( 'openrouter', $s );
+			self::form( 'ai' ); self::select( $s, 'ai_provider', 'Provider utama', array( 'groq'=>'Groq — prioritas Free First', 'openrouter'=>'OpenRouter — hanya akses gratis terverifikasi' ) ); self::select( $s, 'ai_fallback', 'Provider cadangan', array( 'none'=>'Nonaktif (disarankan)', 'openrouter-free'=>'OpenRouter gratis terverifikasi' ) ); self::toggle( $s, 'provider_test', 'Izinkan tes koneksi oleh administrator (tetap dibatasi penggunaan)' ); self::toggle( $s, 'ai_private_enabled', 'Izinkan AI otomatis pada Chat Privat administrator' ); self::toggle( $s, 'ai_public_qa', 'Izinkan AI otomatis untuk pelanggan (widget publik diaktifkan terpisah)' ); self::toggle( $s, 'ai_customer_consent_required', 'Situs mewajibkan persetujuan pemrosesan data pelanggan sebelum AI publik' ); echo '<p class="sa-help">Izin operasional AI ditentukan administrator. Persetujuan pelanggan untuk data pribadi tetap terpisah. Jika diwajibkan, AI publik menunggu bukti persetujuan dari integrasi privasi server situs; default menolak tanpa bukti. Riwayat dan ringkasan WhatsApp tetap memerlukan persetujuan tersendiri.</p>'; self::field( $s, 'ai_daily', 'Batas request harian (maksimal 3)', 'number' ); self::field( $s, 'ai_monthly', 'Batas request bulanan (maksimal 30)', 'number' ); self::endform( 'Simpan pilihan AI' ); echo '</section>'; self::provider( 'groq', $s ); self::provider( 'openrouter', $s );
 		} elseif ( $page === 'sanro-ai-settings' ) {
 			echo '<section class="sa-card"><h2>Identitas & tampilan asisten</h2><p>Visual Sandra tetap menjadi baseline yang disetujui. Perubahan hanya diterapkan jika Anda menyimpan bagian ini.</p>'; self::form( 'appearance' );
 			foreach ( array( 'name'=>'Nama asisten', 'greeting'=>'Salam pembuka' ) as $k=>$label ) { self::field( $s, $k, $label ); }
@@ -201,14 +201,13 @@ final class SANRO_AI_Admin_UI {
 	}
 	private static function advanced( array $s ): void {
 		echo '<section class="sa-card"><h2>Aktivasi publik & proteksi</h2><p>Pengaturan ini bersifat teknis. Aktivasi harus dilakukan secara sadar setelah tinjauan hasil uji. Panduan tidak pernah mengaktifkannya otomatis.</p>'; self::form( 'advanced' );
-		foreach ( array( 'enabled'=>'Aktifkan widget publik', 'ai_public_qa'=>'Izinkan gate inference publik (seluruh proteksi lain tetap wajib)', 'metrics_enabled'=>'Aktifkan metrik agregat', 'conversation_qa'=>'Izinkan gate riwayat QA (consent dan retensi tetap wajib)' ) as $k=>$label ) { self::toggle( $s, $k, $label ); }
-		self::field( $s, 'ai_daily', 'Batas request harian (maksimal 3)', 'number' ); self::field( $s, 'ai_monthly', 'Batas request bulanan (maksimal 30)', 'number' );
-		self::select( $s, 'visibility', 'Visibilitas widget', array( 'all'=>'Semua halaman yang aman', 'selected'=>'Hanya halaman terpilih' ) ); self::field( $s, 'visible_pages', 'ID halaman visibilitas (koma)' );
+		foreach ( array( 'enabled'=>'Aktifkan widget publik', 'metrics_enabled'=>'Aktifkan metrik agregat', 'conversation_qa'=>'Izinkan gate riwayat QA (consent dan retensi tetap wajib)' ) as $k=>$label ) { self::toggle( $s, $k, $label ); }
+				self::select( $s, 'visibility', 'Visibilitas widget', array( 'all'=>'Semua halaman yang aman', 'selected'=>'Hanya halaman terpilih' ) ); self::field( $s, 'visible_pages', 'ID halaman visibilitas (koma)' );
 		echo '<details><summary>Mapping resi khusus</summary><p>Kosongkan mapping untuk deteksi native AgenWebsite 9.3.0. Jangan menebak nama metadata.</p>'; self::toggle( $s, 'shipment_verified', 'Metadata tracking telah diverifikasi' ); foreach ( array( 'shipment_awb'=>'Metadata nomor resi', 'shipment_carrier'=>'Metadata kurir', 'shipment_url_key'=>'Metadata tautan tracking', 'shipment_url_host'=>'Host tautan tracking yang diizinkan' ) as $k=>$label ) { self::field( $s, $k, $label ); } echo '</details><details><summary>Adapter server-side & urutan QA</summary><p>Gemini dan OpenAI-compatible adalah adapter lanjutan dengan transport terinjeksi. Tidak tersedia tes koneksi HTTP mandiri dari panel ini. Credential existing tetap pada provider asalnya.</p>';
 		self::field( $s, 'gemini_model', 'Model Gemini legacy' ); self::field( $s, 'openai_model', 'Model OpenAI-compatible legacy' ); self::select( $s, 'qa_provider_order', 'Urutan QA legacy', array( 'openrouter'=>'OpenRouter', 'openrouter_gemini'=>'OpenRouter → Gemini terinjeksi', 'openrouter_openai'=>'OpenRouter → OpenAI terinjeksi', 'writer_free'=>'Writer gratis terverifikasi' ) ); echo '</details>'; self::endform( 'Simpan pengaturan lanjutan' ); echo '</section>';
 		echo '<section class="sa-card"><h2>Credential adapter lanjutan</h2><p>API key tetap terpisah menurut provider. Tes mandiri belum tersedia untuk adapter ini.</p>';
 		foreach ( array( 'gemini'=>'Gemini', 'openai'=>'OpenAI-compatible' ) as $provider=>$label ) {
 			echo '<details><summary>' . esc_html( $label ) . ' — ' . ( SANRO_AI_Credential_Vault::get( $provider ) !== '' ? 'API key tersedia' : 'Belum ada API key' ) . '</summary><form action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" method="post"><input type="hidden" name="action" value="sanro_ai_credential"><input type="hidden" name="provider" value="' . esc_attr( $provider ) . '">'; wp_nonce_field( 'sanro_ai_credential_' . $provider ); echo '<label class="sa-field">API key pengganti ' . esc_html( $label ) . '<input name="credential" type="password" value="" autocomplete="new-password" maxlength="512"></label><div class="sa-buttons"><button class="button" name="operation" value="save">Simpan ' . esc_html( $label ) . '</button><button class="button sa-danger" name="operation" value="delete">Hapus API key ' . esc_html( $label ) . '</button></div></form></details>';
-		} echo '</section><section class="sa-card"><h2>Alat pendukung</h2><div class="sa-buttons">'; self::link( 'sanro-ai-private-pilot', 'Uji privat tanpa AI' ); self::link( 'sanro-ai-analytics', 'Statistik agregat' ); echo '</div><p>Lisensi komersial ditunda untuk penggunaan pribadi.</p></section>';
+		} echo '</section><section class="sa-card"><h2>Alat pendukung</h2><div class="sa-buttons">'; self::link( 'sanro-ai-private-pilot', 'Chat Privat Sandra' ); self::link( 'sanro-ai-analytics', 'Statistik agregat' ); echo '</div><p>Lisensi komersial ditunda untuk penggunaan pribadi.</p></section>';
 	}
 }

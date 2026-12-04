@@ -1,0 +1,45 @@
+{
+    "cycle": 112,
+    "phase": "after-public",
+    "checks": [
+        {
+            "check": "external deny remains unchanged",
+            "pass": true
+        },
+        {
+            "check": "one runtime/private/public selector each; exactly three synthetic quota reservations",
+            "pass": true
+        },
+        {
+            "check": "public chat does not modify any administrator setting",
+            "pass": true
+        },
+        {
+            "check": "exhausted shared synthetic budget fails closed with no reservation",
+            "pass": true
+        },
+        {
+            "check": "native service remains available with exhausted AI budget",
+            "pass": true
+        },
+        {
+            "check": "public responses contain no provider diagnostics",
+            "pass": true
+        },
+        {
+            "check": "required personal-data consent is distinct and defaults closed without trusted server evidence",
+            "pass": true
+        },
+        {
+            "check": "private chat shares the exhausted public/native usage caps",
+            "pass": true
+        }
+    ],
+    "error": null,
+    "actual_provider_requests": 0,
+    "accounting_scope": "disposable synthetic SQL table",
+    "usage": {
+        "day": 3,
+        "month": 3
+    }
+}

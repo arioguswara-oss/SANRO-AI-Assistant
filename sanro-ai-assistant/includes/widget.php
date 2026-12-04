@@ -92,13 +92,13 @@ final class SANRO_AI_Widget {
 		if ( $wa ) {
 			echo '<label class="sa-handover-consent"><input type="checkbox"><span data-i18n="handover">' . esc_html( SANRO_AI_Experience::label( $s, 'Sertakan FAQ yang dibuka pada sesi ini dalam pesan WhatsApp (tanpa chat bebas atau data pesanan).', 'Include FAQs viewed this session in the WhatsApp message (no free chat or order data).' ) ) . '</span></label>';
 		}
-		if ( SANRO_AI_Feature_QA::public_ai_ready( $s ) ) {
-			echo '<label class="sa-ai-consent"><input type="checkbox"><span data-i18n="aiConsent">Izinkan AI memilih sumber; kata kunci yang cocok dan judul halaman publik dikirim ke provider. Pertanyaan lengkap dan data pesanan tidak dikirim. Untuk pertanyaan ini saja.</span></label>';
-		}
+
 		echo '</div><form class="sa-form"><input type="text" maxlength="160" aria-label="' . esc_attr( SANRO_AI_Experience::label( $s, 'Pertanyaan atau nama produk', 'Question or product name' ) ) . '" placeholder="' . esc_attr( SANRO_AI_Experience::label( $s, 'Tulis pertanyaan…', 'Ask a question…' ) ) . '" required><button type="submit" data-i18n="send">' . esc_html( SANRO_AI_Experience::label( $s, 'Kirim', 'Send' ) ) . '</button></form>';
 		if ( SANRO_AI_Conversation::enabled( $s ) ) {
 			echo '<label class="sa-consent"><input type="checkbox" class="sa-review-consent"><span class="sa-review-consent-copy">' . esc_html( SANRO_AI_Experience::label( $s, 'Simpan pertanyaan umum dan jawaban ini untuk evaluasi toko selama maksimal ' . SANRO_AI_Conversation::days( $s ) . ' hari. Jangan masukkan data pribadi.', 'Save this general question and its answer for store review for up to ' . SANRO_AI_Conversation::days( $s ) . ' days. Do not enter personal data.' ) ) . '</span></label>';
 		}
-		echo '<small>Powered by Sanrotech.com</small></section></aside>';
+		echo '<small>Jangan kirim data pribadi. ';
+		if ( function_exists( 'get_privacy_policy_url' ) && get_privacy_policy_url() !== '' ) { echo '<a href="' . esc_url( get_privacy_policy_url() ) . '" target="_blank" rel="noopener noreferrer">Privasi</a> · '; }
+		echo 'Powered by Sanrotech.com</small></section></aside>';
 	}
 }

@@ -69,7 +69,7 @@ final class SANRO_AI_Knowledge {
 		if ( ! is_string( $q ) ) {
 			return new WP_Error( 'sanro_invalid', 'Permintaan tidak valid.', array( 'status' => 400 ) );
 		}
-		$result = self::answer( $q, ( $body['ai_consent'] ?? false ) === true );
+		$result = self::answer( $q );
 		if ( ( $body['review_consent'] ?? false ) === true ) {
 			$result['review_saved'] = SANRO_AI_Conversation::record( $q, $result, true );
 		}
@@ -182,31 +182,6 @@ final class SANRO_AI_Knowledge {
 			'source' => null,
 		);
 	}
-	public static function answer( string $q, bool $ai_consent = false ): array {
-		// A selected Groq lane fails closed; never falls through to another provider.
-		if ( class_exists( 'SANRO_AI_Groq_Knowledge' ) && ( SANRO_AI_Settings::get()['ai_provider'] ?? 'groq' ) === 'groq' && ! empty( SANRO_AI_Settings::get()['ai_public_qa'] ) ) {
-			$result = SANRO_AI_Groq_Knowledge::public_answer( $q, $ai_consent );
-			if ( $result['answer'] === null ) {
-				SANRO_AI_Metrics::record( 'no_match' );
-			}
-			return $result;
-		}
-		$sources = array();
-		$answer  = self::native_answer( $q, $sources );
-		if ( $answer['answer'] !== null ) {
-			return $answer;
-		}
-		$ranker = $ai_consent ? SANRO_AI_Feature_QA::ranker( SANRO_AI_Settings::get() ) : null;
-		if ( $ranker !== null ) {
-			$related = SANRO_AI_Response::answer( $q, array(), $sources, $ranker );
-			if ( $related['answer'] !== null ) {
-				SANRO_AI_Metrics::record( 'page_hit' );
-				return $related; }
-		}
-		SANRO_AI_Metrics::record( 'no_match' );
-		return array(
-			'answer' => null,
-			'source' => null,
-		);
-	}
+	/** Deprecated second argument retained for callers; operational permission is administrator-owned. */
+	public static function answer( string $q, bool $obsolete_consent = false ): array { return SANRO_AI_Chat::public_answer( $q ); }
 }

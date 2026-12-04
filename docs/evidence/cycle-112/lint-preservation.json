@@ -1,0 +1,535 @@
+[
+  {
+    "file": "sanro-ai-assistant/sanro-ai-assistant.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/chat.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/tracking-cache.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/customer.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/grounding.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/usage.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/private-chat.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/actions.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/knowledge-url.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/schema.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/widget.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/knowledge.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/provider-plan.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/feature-qa.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/review.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/credential-vault.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/woocommerce.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/groq-knowledge.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/input.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/gemini.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/tracking-engine.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/experience.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/metrics.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/conversation.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/providers.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/customer-session.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/dashboard.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/writer-providers.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/admin-ui.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/response.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/license.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/tracking-link.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/settings.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/standalone.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/icons.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/retrieval.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/catalog.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/agenwebsite-tracking.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/includes/router.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/admin-assets-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/whatsapp-safety-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/groq-public-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/conversation-session-router-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/admin-schema-readiness-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/knowledge-source-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/gemini-provider-synthetic-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/catalog-variations-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/settings-kb-picker-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/input-text-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/groq-knowledge-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/schema-tracking-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/groq-wordpress-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/standalone-auth-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/admin-provider-binding-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/admin-settings-sections-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/session-origin-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/retrieval-response-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/provider-preview-config-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/private-pilot-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/review-retention-gate-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/agenwebsite-tracking-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/credential-vault-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/provider-plan-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/experience-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/license-identity-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/dashboard-readiness-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/credential-boundary-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/tracking-cache-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/provider-default-gates-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/writer-providers-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/openai-compatible-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/groq-admin-test-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/functional-router-e2e-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/knowledge-ai-consent-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/agenwebsite-native-route-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/otp-flow-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/woocommerce-hpos-declaration-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/private-chat-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/tracking-metadata-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/gemini-provider-gate-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/widget-visibility-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/settings-kb-search-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/catalog-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/catalog-action-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/actions-calendar-rate-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/knowledge-grounding-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/functional-tracking-e2e-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/usage-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/feature-qa-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "tests/provider-router-smoke.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "scripts/qa-cycle-112-runtime.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "scripts/qa-cycle-112-guard.php",
+    "check": "php-lint",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/assets/widget.js",
+    "check": "node-syntax",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/assets/private-chat.js",
+    "check": "node-syntax",
+    "pass": true
+  },
+  {
+    "file": "scripts/qa-cycle-112-browser.cjs",
+    "check": "node-syntax",
+    "pass": true
+  },
+  {
+    "file": "scripts/qa-cycle-112.py",
+    "check": "python-syntax",
+    "pass": true
+  },
+  {
+    "file": "sanro-ai-assistant/assets/widget.css",
+    "check": "locked-style-or-valid-backend-identical",
+    "pass": true,
+    "sha256": "e5e13f0e44d28d55aa86c82791550cb58575bf38c0ce96940088ce98c72f50c2"
+  },
+  {
+    "file": "sanro-ai-assistant/assets/private-chat.css",
+    "check": "locked-style-or-valid-backend-identical",
+    "pass": true,
+    "sha256": "eb62de4223e1fc975f706c78fa95009f1fa1d129a6ee8f1cd64be50a7cb581bb"
+  },
+  {
+    "file": "sanro-ai-assistant/includes/icons.php",
+    "check": "locked-style-or-valid-backend-identical",
+    "pass": true,
+    "sha256": "8585f9414440ca53d69cb3093fb0860eb659d75b4975469c26271676da272155"
+  },
+  {
+    "file": "sanro-ai-assistant/includes/customer-session.php",
+    "check": "locked-style-or-valid-backend-identical",
+    "pass": true,
+    "sha256": "1f8e250a082ce1c065f009cd4eb291fe8c974bb0cf2d0acdcd702fe39cce2c9c"
+  },
+  {
+    "file": "sanro-ai-assistant/includes/customer.php",
+    "check": "locked-style-or-valid-backend-identical",
+    "pass": true,
+    "sha256": "700717d3866c71e3d66c0e623196a36ea8c9cb81147c37f75db44ff56cc4a489"
+  },
+  {
+    "file": "sanro-ai-assistant/includes/agenwebsite-tracking.php",
+    "check": "locked-style-or-valid-backend-identical",
+    "pass": true,
+    "sha256": "d7debbfdfa88e2a8c88cb590d5009a690933c3e1fc0270c5d4065e51571a2f5d"
+  },
+  {
+    "file": "sanro-ai-assistant/includes/usage.php",
+    "check": "locked-style-or-valid-backend-identical",
+    "pass": true,
+    "sha256": "17a90d4a504776d64e353344f39c71704d3cdc66a31e0e3d176b577d7e3b13f7"
+  },
+  {
+    "file": "sanro-ai-assistant/includes/credential-vault.php",
+    "check": "locked-style-or-valid-backend-identical",
+    "pass": true,
+    "sha256": "28ed8c3dabd27d15a2e4ae0104b3543ba6f9e255a08eba94be70fd31468f0ef7"
+  }
+]

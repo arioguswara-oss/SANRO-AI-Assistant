@@ -1,10 +1,10 @@
 # SANRO AI Assistant
 
-Cycle 110 Personal Use RC4 (0.11.14-dev): Sandra private conversation with native FAQ/approved KB/WooCommerce and consent-bound AI source selection. See [actual private-chat preview](docs/evidence/cycle-110/README.md), [release](docs/releases/personal-use-rc4.md) and [rollback](docs/releases/personal-use-rc4-rollback.md). Review pending; LIVE stays RC3. Customer widget and inference gates are unchanged.
+Cycle112 Personal Use RC5 (0.11.15-dev): administrator-controlled private/public AI, automatic native-first Sandra chat and no per-question operational checkbox. **RC5 READY for Owner functional review**; LIVE remains Owner-reported RC4. [Actual preview](docs/evidence/cycle-112/README.md), [release](docs/releases/personal-use-rc5.md), [checkpoint](docs/checkpoints/native-cycle-112.md), [rollback](docs/releases/personal-use-rc5-rollback.md). New AI grants default OFF; existing stored gates are preserved, not silently enabled. No actual provider request or LIVE deployment.
 
 Standalone WordPress & WooCommerce customer service plugin. Slug: `sanro-ai-assistant`. Target V1.0.0; initial development V0.1.0-dev. First deployment candidate: KaosCetak.id (staging first).
 
-## Current milestone — Personal Use RC2 / Cycle106
+## Historical milestone — Personal Use RC2 / Cycle106
 
 **RC READY** — V0.11.12-dev personal-use candidate. Standalone provider and credential controls, default-off free-only fallback gates, secure credential vault and HTTPS administrator-only Private Pilot are included. Visual Sandra V1 remains locked; commercial licensing is deferred. Public inference, widget, provider test, guest/order and shipment gates remain OFF by default.
 

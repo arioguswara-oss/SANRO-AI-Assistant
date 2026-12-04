@@ -1,0 +1,108 @@
+{
+  "cycle": 112,
+  "version": "0.11.15-dev",
+  "sha256": "5b1e7159c76c4d64737f8b4c13b516f5381fc87063f249799d03811894ae5eda",
+  "checks": [
+    {
+      "check": "RC5 and QA packages byte-identical after reproducible rebuild",
+      "pass": true
+    },
+    {
+      "check": "all 50 packaged files equal final plugin source",
+      "pass": true
+    },
+    {
+      "check": "ZIP CRC integrity",
+      "pass": true
+    },
+    {
+      "check": "50 standalone plugin files; no QA guard/test/credential",
+      "pass": true
+    },
+    {
+      "check": "qa-cycle-112-runtime.php final syntax",
+      "pass": true
+    },
+    {
+      "check": "qa-cycle-112-guard.php final syntax",
+      "pass": true
+    },
+    {
+      "check": "qa-cycle-112-router.php final syntax",
+      "pass": true
+    },
+    {
+      "check": "final browser harness syntax",
+      "pass": true
+    },
+    {
+      "check": "final orchestrator syntax",
+      "pass": true
+    },
+    {
+      "check": "browser-private.json complete and all PASS",
+      "pass": true
+    },
+    {
+      "check": "browser-public.json complete and all PASS",
+      "pass": true
+    },
+    {
+      "check": "report-after-browser.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "report-after-public.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "report-baseline.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "report-candidate.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "report-cleanup.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "report-fixtures.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "report-private-reuse.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "report-public-fixtures.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "report-public-reuse.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "report-restored.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "report-rollback.json final phase PASS",
+      "pass": true
+    },
+    {
+      "check": "orchestrator restored QA and removed guard",
+      "pass": true
+    },
+    {
+      "check": "independent disposable table cleanup",
+      "pass": true
+    },
+    {
+      "check": "three synthetic grounded selector receipts; no actual network",
+      "pass": true
+    }
+  ],
+  "real_provider_requests": 0
+}

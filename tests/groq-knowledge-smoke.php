@@ -1,5 +1,6 @@
 <?php
 function wp_unslash($value){return is_string($value)?stripslashes($value):$value;}
+// Legacy explicit-consent adapter contract; operational public chat is tested in groq-public-smoke.
 // Real native KB/response/router/Groq selector, synthetic WP/SQL-budget/HTTP fixtures only.
 define('ABSPATH',__DIR__);$calls=[];$circuits=[];$reservations=0;$budget=true;$rate=true;$admin=true;$tls=true;$response=null;
 $settings=['enabled'=>true,'provider_test'=>true,'ai_public_qa'=>false,'groq_model'=>'openai/gpt-oss-20b','ai_daily'=>3,'ai_monthly'=>30,'kb_pages'=>'1,2'];$wa=true;
@@ -54,16 +55,16 @@ check(SANRO_AI_Groq_Knowledge::request_body(['panduan','ukuran'],['Panduan Ukura
 reset_case();$posts[]=(object)['ID'=>99,'post_type'=>'page','post_status'=>'publish','post_password'=>'','post_title'=>'Panduan Ukuran Rahasia','post_content'=>'Panduan ukuran tidak disetujui.'];
 check(count(SANRO_AI_Knowledge::sources('panduan ukuran'))===2,'unexpected public post injected outside explicit page IDs excluded');
 $wa=false;reset_case();$r=$make()->answer('cuaca luar konteks',true);check(!$r['handover']['available']&&$r['handover']['url']==='','missing WhatsApp target is reported without inventing a phone');
-reset_case();check(SANRO_AI_Knowledge::answer('panduan ukuran',true)['answer']===null&&$calls===[]&&$reservations===0,'ordinary public KB keeps Groq disabled when public inference gate is OFF');
+reset_case();check(SANRO_AI_Groq_Knowledge::public_answer('panduan ukuran',true)['answer']===null&&$calls===[]&&$reservations===0,'ordinary public KB keeps Groq disabled when public inference gate is OFF');
 $GLOBALS['settings']=array_replace($settings,['ai_public_qa'=>true,'groq_privacy_verified'=>true,'groq_no_cost_verified'=>true,'ai_provider'=>'groq','ai_fallback'=>'openrouter-free','fallback_model'=>'vendor/model:free','openrouter_privacy_verified'=>true,'openrouter_no_cost_verified'=>true]);$GLOBALS['vault_keys']=['groq'=>'synthetic-groq-key','openrouter'=>'synthetic-openrouter-key'];$GLOBALS['fallback_calls']=[];$GLOBALS['groq_public_calls']=[];$GLOBALS['fallback_response']=reply('2');$GLOBALS['public_primary_response']=new RuntimeException('synthetic primary outage');reset_case(new RuntimeException('synthetic primary outage'));
-$fallback=SANRO_AI_Knowledge::answer('panduan ukuran',true);
+$fallback=SANRO_AI_Groq_Knowledge::public_answer('panduan ukuran',true);
 check(str_contains($fallback['answer']??'','Sumber terkait (pilihan AI')&&count($groq_public_calls)===1&&count($fallback_calls)===1&&$reservations===2,'explicit Groq-to-OpenRouter-free fallback follows only a transport failure and reserves each call');
 $fallback_body=json_decode($fallback_calls[0][1]['body'],true);$fallback_data=json_decode($fallback_body['messages'][1]['content'],true);
 check($fallback_calls[0][0]==='https://openrouter.ai/api/v1/chat/completions'&&$fallback_calls[0][1]['sslverify']===true&&$fallback_body['model']==='vendor/model:free'&&$fallback_body['provider']['max_price']===['prompt'=>0,'completion'=>0]&&$fallback_body['provider']['zdr']===true,'fallback uses verified TLS, strict zero-price request and ZDR contract');
 check(array_keys($fallback_data)===['matched_terms','approved_titles']&&!str_contains($fallback_calls[0][1]['body'],'sumber kedua')&&!str_contains($fallback_calls[0][1]['body'],'synthetic-openrouter-key'),'fallback sends only matched vocabulary and approved titles without key or source excerpt');
-$GLOBALS['fallback_calls']=[];$GLOBALS['groq_public_calls']=[];reset_case();$no_consent=SANRO_AI_Knowledge::answer('panduan ukuran',false);
+$GLOBALS['fallback_calls']=[];$GLOBALS['groq_public_calls']=[];reset_case();$no_consent=SANRO_AI_Groq_Knowledge::public_answer('panduan ukuran',false);
 check(($no_consent['answer']??null)===null&&$groq_public_calls===[]&&$fallback_calls===[]&&$reservations===0,'fallback requires fresh per-question consent before either provider request');
-$GLOBALS['fallback_calls']=[];$GLOBALS['groq_public_calls']=[];$GLOBALS['public_primary_response']=reply('0');reset_case(reply('0'));$abstain=SANRO_AI_Knowledge::answer('panduan ukuran',true);
+$GLOBALS['fallback_calls']=[];$GLOBALS['groq_public_calls']=[];$GLOBALS['public_primary_response']=reply('0');reset_case(reply('0'));$abstain=SANRO_AI_Groq_Knowledge::public_answer('panduan ukuran',true);
 check(($abstain['answer']??null)===null&&$groq_public_calls!==[]&&$fallback_calls===[]&&$reservations===1,'explicit source-selection abstention does not enter a fallback lane');
-$GLOBALS['settings']['openrouter_no_cost_verified']=false;$GLOBALS['fallback_calls']=[];$GLOBALS['groq_public_calls']=[];$GLOBALS['public_primary_response']=new RuntimeException('synthetic primary outage');reset_case(new RuntimeException('synthetic primary outage'));SANRO_AI_Knowledge::answer('panduan ukuran',true);
+$GLOBALS['settings']['openrouter_no_cost_verified']=false;$GLOBALS['fallback_calls']=[];$GLOBALS['groq_public_calls']=[];$GLOBALS['public_primary_response']=new RuntimeException('synthetic primary outage');reset_case(new RuntimeException('synthetic primary outage'));SANRO_AI_Groq_Knowledge::public_answer('panduan ukuran',true);
 check(count($groq_public_calls)===1&&$fallback_calls===[]&&$reservations===1,'unverified fallback provider cannot run and does not reserve a second call');

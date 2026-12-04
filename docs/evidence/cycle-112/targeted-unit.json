@@ -1,0 +1,92 @@
+[
+  {
+    "test": "private-chat",
+    "exit": 0,
+    "assertions": 48,
+    "error": null
+  },
+  {
+    "test": "groq-public",
+    "exit": 0,
+    "assertions": 66,
+    "error": null
+  },
+  {
+    "test": "groq-knowledge",
+    "exit": 0,
+    "assertions": 85,
+    "error": null
+  },
+  {
+    "test": "groq-admin-test",
+    "exit": 0,
+    "assertions": 5,
+    "error": null
+  },
+  {
+    "test": "credential-vault",
+    "exit": 0,
+    "assertions": 9,
+    "error": null
+  },
+  {
+    "test": "admin-provider-binding",
+    "exit": 0,
+    "assertions": 17,
+    "error": null
+  },
+  {
+    "test": "provider-preview-config",
+    "exit": 0,
+    "assertions": 2,
+    "error": null
+  },
+  {
+    "test": "feature-qa",
+    "exit": 0,
+    "assertions": 26,
+    "error": null
+  },
+  {
+    "test": "catalog-action",
+    "exit": 0,
+    "assertions": 9,
+    "error": null
+  },
+  {
+    "test": "admin-settings-sections",
+    "exit": 0,
+    "assertions": 19,
+    "error": null
+  },
+  {
+    "test": "standalone-auth",
+    "exit": 0,
+    "assertions": 3,
+    "error": null
+  },
+  {
+    "test": "review-retention-gate",
+    "exit": 0,
+    "assertions": 3,
+    "error": null
+  },
+  {
+    "test": "widget-visibility",
+    "exit": 0,
+    "assertions": 10,
+    "error": null
+  },
+  {
+    "test": "session-origin",
+    "exit": 0,
+    "assertions": 21,
+    "error": null
+  },
+  {
+    "test": "widget-faq JS",
+    "exit": 0,
+    "assertions": 1,
+    "error": null
+  }
+]

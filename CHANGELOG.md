@@ -1,5 +1,11 @@
 # Changelog
 
+## Personal Use RC5 — Cycle112 / source 0.11.15-dev
+- Move operational AI permission to administrator-owned independent private/public switches, default OFF; separate Test Connection authorization and customer-data consent policy. Preserve existing configuration, vault, budget and circuit.
+- Remove per-question operational consent from buyer and Private Pilot. Share automatic greeting/FAQ/WooCommerce/KB/source-selection/WhatsApp routing, with diagnostics confined to administration and locked widget styling retained.
+- Keep official excerpts authoritative, provider payload minimized to approved matched vocabulary/titles, ownership verification unchanged, selected verified free provider only, no automatic fallback/retry or paid lane.
+- Validate actual existing WordPress/WooCommerce HTTPS private/public synthetic chat, 320/360/390/1440 Chromium, last-slot/exhausted-budget fallback, scoped settings preservation, RC4 rollback and full QA restoration. No real AI request, public deployment or quota reset.
+
 ## Personal Use RC4 — Cycle110 / source 0.11.14-dev
 - Replace the JSON-only Private Pilot with conversational Sandra bubbles, greeting, FAQ/quick actions, native product prices/stock, send/clear and WhatsApp handover. Mount the unchanged locked widget CSS privately; public widget source stays untouched.
 - Establish private execution only through authenticated manage_options + HTTPS + same-origin AJAX + nonce. Reuse production retrieval, response, router and provider selection without requiring or modifying public enable flags.

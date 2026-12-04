@@ -6,6 +6,7 @@ final class SANRO_AI_Feature_QA {
 		return defined( $constant ) && constant( $constant ) === true;
 	}
 	public static function public_ai_ready( array $s ): bool {
+		if ( class_exists( 'SANRO_AI_Chat' ) ) { return SANRO_AI_Chat::can_select( false, $s ); }
 		if ( class_exists( 'SANRO_AI_Groq_Knowledge' ) && ( $s['ai_provider'] ?? 'openrouter' ) === 'groq' ) {
 			return SANRO_AI_Groq_Knowledge::public_ready( $s );
 		}

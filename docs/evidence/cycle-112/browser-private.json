@@ -1,0 +1,216 @@
+{
+  "cycle": 112,
+  "phase": "private",
+  "completed": true,
+  "reusedNativeMatrix": true,
+  "checks": [
+    {
+      "check": "1440px private no-store actual admin page",
+      "pass": true
+    },
+    {
+      "check": "1440px no operational buyer checkbox or public launcher",
+      "pass": true
+    },
+    {
+      "check": "1440px key absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "1440px automatic local greeting",
+      "pass": true
+    },
+    {
+      "check": "1440px native FAQ before AI",
+      "pass": true
+    },
+    {
+      "check": "1440px automatic native product price/stock",
+      "pass": true
+    },
+    {
+      "check": "1440px no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "1440px chat contains no technical provider or operational permission copy",
+      "pass": true
+    },
+    {
+      "check": "390px private no-store actual admin page",
+      "pass": true
+    },
+    {
+      "check": "390px no operational buyer checkbox or public launcher",
+      "pass": true
+    },
+    {
+      "check": "390px key absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "390px automatic local greeting",
+      "pass": true
+    },
+    {
+      "check": "390px native FAQ before AI",
+      "pass": true
+    },
+    {
+      "check": "390px automatic native product price/stock",
+      "pass": true
+    },
+    {
+      "check": "390px no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "390px chat contains no technical provider or operational permission copy",
+      "pass": true
+    },
+    {
+      "check": "360px private no-store actual admin page",
+      "pass": true
+    },
+    {
+      "check": "360px no operational buyer checkbox or public launcher",
+      "pass": true
+    },
+    {
+      "check": "360px key absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "360px automatic local greeting",
+      "pass": true
+    },
+    {
+      "check": "360px native FAQ before AI",
+      "pass": true
+    },
+    {
+      "check": "360px automatic native product price/stock",
+      "pass": true
+    },
+    {
+      "check": "360px no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "360px chat contains no technical provider or operational permission copy",
+      "pass": true
+    },
+    {
+      "check": "320px private no-store actual admin page",
+      "pass": true
+    },
+    {
+      "check": "320px no operational buyer checkbox or public launcher",
+      "pass": true
+    },
+    {
+      "check": "320px key absent from DOM",
+      "pass": true
+    },
+    {
+      "check": "320px automatic local greeting",
+      "pass": true
+    },
+    {
+      "check": "320px native FAQ before AI",
+      "pass": true
+    },
+    {
+      "check": "320px automatic native product price/stock",
+      "pass": true
+    },
+    {
+      "check": "320px no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "320px chat contains no technical provider or operational permission copy",
+      "pass": true
+    },
+    {
+      "check": "private deterministic KB before AI",
+      "pass": true
+    },
+    {
+      "check": "private AI automatically selected official source with no operational consent",
+      "pass": true
+    },
+    {
+      "check": "private buyer-like answer has official excerpt without technical AI prefix",
+      "pass": true
+    },
+    {
+      "check": "private request does not submit buyer operational permission",
+      "pass": true
+    },
+    {
+      "check": "out-of-business local WhatsApp fallback",
+      "pass": true
+    },
+    {
+      "check": "private administrator cannot bypass order ownership",
+      "pass": true
+    },
+    {
+      "check": "input HTML never executes",
+      "pass": true
+    },
+    {
+      "check": "clear erases in-memory private chat",
+      "pass": true
+    },
+    {
+      "check": "foreign origin denied",
+      "pass": true
+    },
+    {
+      "check": "invalid nonce denied",
+      "pass": true
+    },
+    {
+      "check": "subscriber cannot use administrator nonce",
+      "pass": true
+    },
+    {
+      "check": "anonymous private route denied",
+      "pass": true
+    },
+    {
+      "check": "client private/consent flag cannot enable public route",
+      "pass": true
+    },
+    {
+      "check": "administrator controls separate private and public grants",
+      "pass": true
+    },
+    {
+      "check": "saving provider card preserves independent operational grants",
+      "pass": true
+    }
+  ],
+  "captures": [
+    "private-native-1440.jpg",
+    "private-native-390.jpg",
+    "private-native-360.jpg",
+    "private-native-320.jpg",
+    "private-auto-ai-390.jpg",
+    "administrator-diagnostics-390.jpg",
+    "administrator-ai-controls-390.jpg"
+  ],
+  "errors": [],
+  "external_blocked": [
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com",
+    "https://secure.gravatar.com"
+  ],
+  "actual_provider_requests": 0,
+  "scope": "Actual Chromium existing WP/WC HTTPS, synthetic provider and disposable accounting; public gates enabled only in isolated fixture phase"
+}

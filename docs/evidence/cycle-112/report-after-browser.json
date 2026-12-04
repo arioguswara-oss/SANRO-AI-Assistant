@@ -1,0 +1,25 @@
+{
+    "cycle": 112,
+    "phase": "after-browser",
+    "checks": [
+        {
+            "check": "external deny remains unchanged",
+            "pass": true
+        },
+        {
+            "check": "browser conversation does not modify any setting or ciphertext",
+            "pass": true
+        },
+        {
+            "check": "runtime plus browser source selection use exactly two synthetic reservations",
+            "pass": true
+        }
+    ],
+    "error": null,
+    "actual_provider_requests": 0,
+    "accounting_scope": "disposable synthetic SQL table",
+    "usage": {
+        "day": 2,
+        "month": 2
+    }
+}

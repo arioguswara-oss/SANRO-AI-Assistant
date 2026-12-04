@@ -1,0 +1,45 @@
+{
+    "cycle": 112,
+    "phase": "fixtures",
+    "checks": [
+        {
+            "check": "external deny remains unchanged",
+            "pass": true
+        },
+        {
+            "check": "RC4 baseline package loaded for before capture",
+            "pass": true
+        },
+        {
+            "check": "synthetic administrator created",
+            "pass": true
+        },
+        {
+            "check": "synthetic subscriber created",
+            "pass": true
+        },
+        {
+            "check": "synthetic encrypted groq credential seeded",
+            "pass": true
+        },
+        {
+            "check": "synthetic encrypted openrouter credential seeded",
+            "pass": true
+        },
+        {
+            "check": "synthetic encrypted gemini credential seeded",
+            "pass": true
+        },
+        {
+            "check": "synthetic encrypted openai credential seeded",
+            "pass": true
+        }
+    ],
+    "error": null,
+    "actual_provider_requests": 0,
+    "accounting_scope": "original real namespace",
+    "usage": {
+        "day": 3,
+        "month": 3
+    }
+}

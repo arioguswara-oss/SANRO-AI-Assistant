@@ -1,0 +1,11 @@
+{
+    "cycle": 112,
+    "checks": [
+        {
+            "check": "independent read-only database check: no disposable Cycle112 accounting table remains",
+            "pass": true
+        }
+    ],
+    "remaining_tables": 0,
+    "actual_provider_requests": 0
+}

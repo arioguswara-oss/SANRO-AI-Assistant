@@ -29,6 +29,8 @@ final class SANRO_AI_Settings {
 			'model'              => '',
 			'fallback_model'     => '',
 			'provider_test'      => false,
+			'ai_private_enabled' => false,
+			'ai_customer_consent_required' => false,
 			'ai_provider'        => 'groq',
 			'ai_fallback'        => 'none',
 			'groq_model'         => 'openai/gpt-oss-20b',
@@ -85,7 +87,7 @@ final class SANRO_AI_Settings {
 		$v = is_array( $input ) ? $input : array();
 		$d = self::defaults();
 		$s = $d;
-		foreach ( array( 'enabled', 'provider_test', 'metrics_enabled', 'ai_public_qa', 'shipment_verified', 'conversation_qa', 'groq_privacy_verified', 'groq_no_cost_verified', 'openrouter_privacy_verified', 'openrouter_no_cost_verified', 'guest_verification', 'order_lookup' ) as $k ) {
+		foreach ( array( 'enabled', 'ai_private_enabled', 'ai_customer_consent_required', 'provider_test', 'metrics_enabled', 'ai_public_qa', 'shipment_verified', 'conversation_qa', 'groq_privacy_verified', 'groq_no_cost_verified', 'openrouter_privacy_verified', 'openrouter_no_cost_verified', 'guest_verification', 'order_lookup' ) as $k ) {
 			$s[ $k ] = ! empty( $v[ $k ] );
 		}
 		foreach ( array( 'name', 'greeting', 'wa_message' ) as $k ) {

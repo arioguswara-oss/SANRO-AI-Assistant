@@ -1,0 +1,151 @@
+{
+  "cycle": 112,
+  "phase": "public",
+  "completed": true,
+  "reusedNativeMatrix": true,
+  "checks": [
+    {
+      "check": "1440px anonymous public automatic greeting",
+      "pass": true
+    },
+    {
+      "check": "1440px public operational checkbox removed",
+      "pass": true
+    },
+    {
+      "check": "1440px purpose-specific WhatsApp data consent retained",
+      "pass": true
+    },
+    {
+      "check": "1440px buyer sees no provider diagnostics",
+      "pass": true
+    },
+    {
+      "check": "1440px public no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "1440px locked launcher size/color/position/radius preserved",
+      "pass": true
+    },
+    {
+      "check": "390px anonymous public automatic greeting",
+      "pass": true
+    },
+    {
+      "check": "390px public operational checkbox removed",
+      "pass": true
+    },
+    {
+      "check": "390px purpose-specific WhatsApp data consent retained",
+      "pass": true
+    },
+    {
+      "check": "390px buyer sees no provider diagnostics",
+      "pass": true
+    },
+    {
+      "check": "390px public no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "390px locked launcher size/color/position/radius preserved",
+      "pass": true
+    },
+    {
+      "check": "360px anonymous public automatic greeting",
+      "pass": true
+    },
+    {
+      "check": "360px public operational checkbox removed",
+      "pass": true
+    },
+    {
+      "check": "360px purpose-specific WhatsApp data consent retained",
+      "pass": true
+    },
+    {
+      "check": "360px buyer sees no provider diagnostics",
+      "pass": true
+    },
+    {
+      "check": "360px public no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "360px locked launcher size/color/position/radius preserved",
+      "pass": true
+    },
+    {
+      "check": "320px anonymous public automatic greeting",
+      "pass": true
+    },
+    {
+      "check": "320px public operational checkbox removed",
+      "pass": true
+    },
+    {
+      "check": "320px purpose-specific WhatsApp data consent retained",
+      "pass": true
+    },
+    {
+      "check": "320px buyer sees no provider diagnostics",
+      "pass": true
+    },
+    {
+      "check": "320px public no horizontal overflow",
+      "pass": true
+    },
+    {
+      "check": "320px locked launcher size/color/position/radius preserved",
+      "pass": true
+    },
+    {
+      "check": "public FAQ remains immediate and local",
+      "pass": true
+    },
+    {
+      "check": "public text intent routes automatically to native WooCommerce",
+      "pass": true
+    },
+    {
+      "check": "public deterministic Knowledge Base answer",
+      "pass": true
+    },
+    {
+      "check": "public automatic AI source selection returns official answer without technical prefix",
+      "pass": true
+    },
+    {
+      "check": "public request contains no buyer operational permission",
+      "pass": true
+    },
+    {
+      "check": "public response contains no provider diagnostic metadata",
+      "pass": true
+    },
+    {
+      "check": "unsupported public question falls back locally",
+      "pass": true
+    },
+    {
+      "check": "buyer order response uses ownership verification without private/admin bypass copy",
+      "pass": true
+    },
+    {
+      "check": "no Chromium public page errors",
+      "pass": true
+    }
+  ],
+  "captures": [
+    "buyer-seamless-1440.jpg",
+    "buyer-seamless-390.jpg",
+    "buyer-seamless-360.jpg",
+    "buyer-seamless-320.jpg",
+    "buyer-auto-ai-390.jpg"
+  ],
+  "errors": [],
+  "external_blocked": [],
+  "actual_provider_requests": 0,
+  "scope": "Actual Chromium existing WP/WC HTTPS, synthetic provider and disposable accounting; public gates enabled only in isolated fixture phase"
+}
