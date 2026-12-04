@@ -1,0 +1,121 @@
+{
+    "cycle": 102,
+    "phase": "fixtures",
+    "checks": [
+        {
+            "check": "external deny policy unchanged",
+            "pass": true
+        },
+        {
+            "check": "public inference and Groq public gate OFF",
+            "pass": true
+        },
+        {
+            "check": "latest packaged candidate loaded",
+            "pass": true
+        },
+        {
+            "check": "vendor plugin not installed in fixture runtime",
+            "pass": true
+        },
+        {
+            "check": "fixture gate not persisted: SANRO_AI_SHIPMENT_QA",
+            "pass": true
+        },
+        {
+            "check": "fixture gate not persisted: SANRO_AI_LOGIN_QA",
+            "pass": true
+        },
+        {
+            "check": "fixture gate not persisted: SANRO_AI_GUEST_QA",
+            "pass": true
+        },
+        {
+            "check": "run-owned synthetic customer created",
+            "pass": true
+        },
+        {
+            "check": "synthetic WooCommerce order created",
+            "pass": true
+        },
+        {
+            "check": "synthetic WooCommerce order created",
+            "pass": true
+        },
+        {
+            "check": "deterministic native FAQ with public AI OFF",
+            "pass": true
+        },
+        {
+            "check": "valid synthetic owner session",
+            "pass": true
+        },
+        {
+            "check": "owner snapshot reads persisted WooCommerce vendor metadata",
+            "pass": true
+        },
+        {
+            "check": "owner verified JNE link",
+            "pass": true
+        },
+        {
+            "check": "foreign order denied",
+            "pass": true
+        },
+        {
+            "check": "conflicting stored resi cannot disclose stale tracking status",
+            "pass": true
+        },
+        {
+            "check": "missing resi omitted from verified snapshot",
+            "pass": true
+        },
+        {
+            "check": "logged-out owner route denied",
+            "pass": true
+        },
+        {
+            "check": "guest OTP behind existing gates",
+            "pass": true
+        },
+        {
+            "check": "synthetic OTP intercepted in memory only",
+            "pass": true
+        },
+        {
+            "check": "verified guest receives actual WC metadata snapshot",
+            "pass": true
+        },
+        {
+            "check": "guest unsupported direct link omitted",
+            "pass": true
+        },
+        {
+            "check": "OTP replay denied",
+            "pass": true
+        },
+        {
+            "check": "admin opt-out stops shipment read",
+            "pass": true
+        },
+        {
+            "check": "provider counters and circuit unchanged",
+            "pass": true
+        },
+        {
+            "check": "no outgoing HTTP attempted by candidate",
+            "pass": true
+        }
+    ],
+    "passed": 26,
+    "error": null,
+    "fixture_transport_calls": 0,
+    "usage": {
+        "day": 3,
+        "month": 3
+    },
+    "http_attempts_blocked": 0,
+    "mail_short_circuits": 1,
+    "actual_provider_requests": 0,
+    "scope": "Actual isolated WordPress/WooCommerce CRUD and ownership fixtures; simulated vendor version, no vendor runtime or provider transport"
+}

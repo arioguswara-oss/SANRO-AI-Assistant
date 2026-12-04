@@ -1,6 +1,8 @@
 # SANRO AI Assistant V1 feature matrix
 
-Status as of Cycle98 (2026-12-04). This is an evidence-based implementation estimate, not release acceptance.
+Current personal-use status as of Cycle103: **RC READY**, source V0.11.11-dev, public inference OFF. Commercial license deferred and cosmetic WPCS backlog informational. Native AgenWebsite9.3.0 source contract accepted on actual WC synthetic orders with simulated vendor version; actual vendor runtime remains untested. 12 targeted commands/92 assertions and41 runtime +5 orchestrator checks PASS. No new provider request; day/month3/3 and circuit preserved. [Release and explicit limits](releases/personal-use-rc1.md), [checkpoint](checkpoints/native-cycle-103.md), [rollback](releases/personal-use-rc1-rollback.md).
+
+The weighted table and deliverable inventory below are the historical full-commercial Cycle98 implementation snapshot, retained without inflating/reweighting89.15%. Its license/WPCS/vendor-source blockers are superseded for the personal RC by Owner decisions and Cycles100–103 evidence. Remaining actual vendor/device/cache/Studio/public-AI acceptance limits are explicitly retained in the RC packet. Historical NO-GO labels below are not the current default-off personal RC packaging decision.
 
 ## Weighting method
 

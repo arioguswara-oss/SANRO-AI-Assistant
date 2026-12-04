@@ -2,13 +2,13 @@
 
 Standalone WordPress & WooCommerce customer service plugin. Slug: `sanro-ai-assistant`. Target V1.0.0; initial development V0.1.0-dev. First deployment candidate: KaosCetak.id (staging first).
 
-## Current milestone — Cycle98
+## Current milestone — Personal Use RC1 / Cycle103
 
-**V0.11.9-dev — Cycles95–98 scoped security/runtime remediation and guarded standards batches complete; public inference OFF, Visual Baseline V1 LOCKED, implementation89.15%, release NO-GO.**
+**RC READY** — V0.11.11-dev personal-use candidate, exact Cycle102 source. Commercial licensing deferred, cosmetic WPCS stopped, Visual Sandra V1 LOCKED. Public inference/paid fallback/external tracking remain OFF; no LIVE deployment.
 
-All119 original security/DB findings reviewed. Credential/peer/Origin hardening plus controlled format/structural batches reduce WPCS16,596errors/703warnings→**556/79**, still FAIL without suppression.197 implicit-public methods are explicit;22 structural passes have matching normalized AST,10 guard checks and37 affected programs/687 assertions PASS.14 final-package WordPress smoke checks PASS; QA restored, budget day3/month3/circuit retained, no actual provider/mail/key access. CSS/JS/design unchanged, Studio untouched. Residual documentation/naming/style and external acceptance gaps remain visible.
+Native AgenWebsite9.3.0 metadata with actual synthetic WooCommerce orders, customer ownership and OTP acceptance PASS: 41 runtime + 5 restoration/orchestrator checks, 12 targeted commands/92 assertions. Vendor version simulated; actual vendor runtime and real email delivery are not certified. Prior Groq wire/grounding and visual/HPOS/concurrency/rollback evidence reused; zero new API requests, budget day3/month3 and circuit retained.
 
-[Cycle98 acceptance](docs/acceptance-cycle-98.md), [checkpoint](docs/checkpoints/native-cycle-98.md), [119-finding security audit](docs/security-audit-cycle-95.md), [remaining standards](docs/evidence/cycle-98/remaining-standards.json), [matrix](docs/feature-matrix-v1.md). Latest40-file ZIP `dist/sanro-ai-assistant-0.11.9-dev-qa.zip`, SHA-256 `2741bd13b03b25d259029266f1575082dc9d1a323ee57e1993cd8b911f3620dc`.
+[RC package and acceptance limits](docs/releases/personal-use-rc1.md), [checkpoint](docs/checkpoints/native-cycle-103.md), [rollback](docs/releases/personal-use-rc1-rollback.md), [validation](docs/evidence/cycle-103/release-validation.json). ZIP: `dist/sanro-ai-assistant-0.11.11-dev-personal-use-rc1.zip` (41 files). SHA-256: `a7094e193370e9084126270459264db15356a03b67ab9b0abf6382ac309da1e1`. Internal version unchanged; distribution is RC1. Historical commercial scope estimate89.15% remains separate from personal-use RC acceptance.
 
 ## Scope V1
 - Floating responsive chat, minimized icon bottom right, expand/minimize without losing session, no automatic popup by default; configurable page visibility, name, avatar, colors, greeting, tone, language and optional language detection.

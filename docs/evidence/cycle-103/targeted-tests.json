@@ -1,0 +1,106 @@
+[
+  {
+    "command": [
+      "php",
+      "-l",
+      "sanro-ai-assistant/includes/agenwebsite-tracking.php"
+    ],
+    "exit_code": 0,
+    "output": "No syntax errors detected in sanro-ai-assistant/includes/agenwebsite-tracking.php\n"
+  },
+  {
+    "command": [
+      "php",
+      "-l",
+      "sanro-ai-assistant/includes/feature-qa.php"
+    ],
+    "exit_code": 0,
+    "output": "No syntax errors detected in sanro-ai-assistant/includes/feature-qa.php\n"
+  },
+  {
+    "command": [
+      "php",
+      "-l",
+      "scripts/qa-cycle-102-runtime.php"
+    ],
+    "exit_code": 0,
+    "output": "No syntax errors detected in scripts/qa-cycle-102-runtime.php\n"
+  },
+  {
+    "command": [
+      "php",
+      "-l",
+      "scripts/qa-cycle-102-guard.php"
+    ],
+    "exit_code": 0,
+    "output": "No syntax errors detected in scripts/qa-cycle-102-guard.php\n"
+  },
+  {
+    "command": [
+      "php",
+      "tests/agenwebsite-tracking-smoke.php"
+    ],
+    "exit_code": 0,
+    "output": "PASS missing metadata\nPASS native matching pair and stored status\nPASS JNE source URL\nPASS fulfillment fallback\nPASS conflicting AWB suppresses cached status\nPASS conflicting carrier suppresses status\nPASS manual AWB conservative stale-status guard\nPASS untrackable courier returns resi only\nPASS unknown vendor state omitted\nPASS vendor tracking completed only\nPASS POS source URL\nPASS guest unknown direct link omitted\nPASS foreign user order URL omitted\nPASS owner native order link\nPASS order key link omitted\nPASS cross origin link omitted\nPASS malformed AWB rejected\n"
+  },
+  {
+    "command": [
+      "php",
+      "tests/agenwebsite-native-route-smoke.php",
+      "supported"
+    ],
+    "exit_code": 0,
+    "output": "PASS automatic vendor selection, stored state\nPASS guest no invented courier URL\nPASS owner native tracking page through real validator\nPASS foreign native URL omitted\nPASS order key URL denied\nPASS foreign host denied\nPASS approved metadata link\nPASS host deception denied\nPASS JNE direct source link\nPASS POS direct source link\nPASS fulfillment pair fallback\nPASS conflicting AWB no stale status\nPASS explicit carrier completed\nPASS manual resi no stale status\nPASS untrackable resi only\nPASS admin verification required\nPASS incomplete custom mapping does not auto-select\nPASS standalone generic mapping preserved\nPASS explicit vendor mapping retained\nPASS missing resi omitted\n"
+  },
+  {
+    "command": [
+      "php",
+      "tests/agenwebsite-native-route-smoke.php",
+      "absent"
+    ],
+    "exit_code": 0,
+    "output": "PASS automatic selector denied: absent\n"
+  },
+  {
+    "command": [
+      "php",
+      "tests/agenwebsite-native-route-smoke.php",
+      "unsupported"
+    ],
+    "exit_code": 0,
+    "output": "PASS automatic selector denied: unsupported\n"
+  },
+  {
+    "command": [
+      "php",
+      "tests/agenwebsite-native-route-smoke.php",
+      "disabled"
+    ],
+    "exit_code": 0,
+    "output": "PASS automatic selector denied: disabled\n"
+  },
+  {
+    "command": [
+      "php",
+      "tests/feature-qa-smoke.php"
+    ],
+    "exit_code": 0,
+    "output": "PASS shipping default off\nPASS AI default off\nPASS billing key rejected\nPASS sensitive tracking key rejected\nPASS public AI remains locked until privacy and zero-cost verification gates are set\nPASS public AI readiness requires the full explicit verified gate\nPASS mapped shipment no inferred status\nPASS unverified mapping denied\nPASS non scalar rejected\nPASS double opt-in gate\nPASS numeric term denied\nPASS unsafe title denied\nPASS duplicate source titles abstain without consuming a provider reservation\nPASS case and whitespace variants are treated as duplicate titles locally\nPASS ranker accepts one completed assistant index\nPASS ranker rejects multiple choices\nPASS ranker rejects refusal\nPASS ranker rejects truncated output\nPASS ranker rejects non-assistant output\nPASS ranker rejects oversized output\nPASS ranker shares tool-call rejection with provider adapters\nPASS abstention no retry\nPASS privacy and zero price request guard\nPASS shared router sends only matched terms and approved titles with bounded generation\nPASS bounded free fallback\nPASS budget denies request\n"
+  },
+  {
+    "command": [
+      "php",
+      "tests/tracking-metadata-smoke.php"
+    ],
+    "exit_code": 0,
+    "output": "PASS verified metadata read\nPASS exact approved HTTPS host link\nPASS carrier status is not inferred\nPASS off-host URL omitted\nPASS tracking key cannot reuse AWB metadata\n"
+  },
+  {
+    "command": [
+      "php",
+      "tests/schema-tracking-smoke.php"
+    ],
+    "exit_code": 0,
+    "output": "PASS unmigrated schema not ready\nPASS unauthorized migration denied\nPASS missing table prevents marker\nPASS missing column denied\nPASS missing primary key denied\nPASS verified schema migration\nPASS upgrade idempotent and cron scheduled\nPASS canonical host\nPASS nonpublic host names rejected\nPASS approved HTTPS link\nPASS reject http://tracking.example.com/ABC123\nPASS reject https://evil.example.com/ABC123\nPASS reject https://tracking.example.com.evil.example.com/ABC123\nPASS reject https://user@tracking.example.com/ABC123\nPASS reject https://tracking.example.com:444/ABC123\nPASS reject https://tracking.example.com/ABC123#fragment\nPASS reject https://tracking.example.com/\\evil\nPASS future database version cannot be downgraded\nPASS stale ready marker is invalidated before failed repair\nPASS active migration lease prevents competing installer\nPASS expired lease is reclaimed and verified upgrade releases lock\n"
+  }
+]

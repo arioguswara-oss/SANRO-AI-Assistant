@@ -1,5 +1,18 @@
 # Changelog
 
+## Personal Use RC1 — Cycle103 / source 0.11.11-dev
+- Package the exact Cycle102 source for personal use; commercial licensing deferred and cosmetic WPCS remediation stopped. No product source changes in this release cycle.
+- Accept the source-verified AgenWebsite9.3.0 native metadata selector on real isolated WooCommerce synthetic orders, ownership and intercepted guest OTP/replay; no carrier API/polling/webhook. Vendor version simulated, actual vendor runtime not certified.
+- Record 12 targeted commands/92 assertions and 41 runtime + 5 orchestrator checks PASS, exact package/restoration and immutable checksum/rollback. Reuse prior Groq/visual/HPOS/concurrency evidence; no new API request or budget/circuit reset. Public inference and paid fallback remain OFF.
+
+## 0.11.11-dev — Cycle101–102 native personal-use candidate
+- Auto-select verified AgenWebsite9.3.0 contract only with empty mapping fields and existing shipment/verification gates; preserve explicit/custom mappings and configured courier metadata.
+- Prepare isolated synthetic runtime acceptance runner with outbound/mail deny and cleanup/restoration.
+
+## 0.11.10-dev — Cycle100 native tracking metadata
+- Read verified vendor AWB/courier and allowlisted stored shipment state via WooCommerce CRUD after ownership verification; suppress stale state for conflicting/manual AWB.
+- Use source-derived JNE/POS links, verified metadata or authenticated native order page; never invent guest URLs or expose an order key. No vendor source bundled.
+
 ## 0.11.9-dev — Cycle98 guarded structural standards remediation
 - Add conventional braces/array syntax and explicitly public access on197 previously implicit-public methods, in small batches with normalized AST identity and impacted regression.
 - Add process-local audit AST guard and positive/negative checks; preserve SQL/gates/markup/access/call order and reject unexpected changes. No runtime AST dependency.

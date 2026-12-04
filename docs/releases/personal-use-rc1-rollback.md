@@ -1,0 +1,11 @@
+# Personal Use RC1 rollback
+
+This procedure prepares a future authorized installation; no LIVE installation or rollback was performed. The RC source/version is unchanged from Cycle 102 and introduces no schema migration.
+
+1. Before an authorized installation, save the currently installed SANRO plugin directory, version, sanitized settings manifest and checksums outside the web root. Take a consistent private database snapshot using the site's existing backup procedure. Keep credentials, OTPs, customer data and database dumps out of GitHub. Record HPOS mode, schema state and cron schedule. Preserve SANRO Studio, AgenWebsite, Aksita and their configuration.
+2. Verify the RC ZIP SHA-256 against `dist/SHA256SUMS`. Keep public inference, other providers and external tracking OFF. Install only within the separately approved environment/window.
+3. If rollback is needed, stop new SANRO requests and restore the exact previous plugin directory and SANRO settings from the matched backup. This RC requires no database downgrade. Verify schema, scheduled cleanup, HPOS mode, deterministic FAQ, ownership denial and the approved visual baseline.
+4. Do not reset/refund provider usage or close a circuit manually. A full database restore can erase usage and customer changes: use it only in an explicitly authorized isolated recovery window, with a matched package/database snapshot and preservation of the newer budget/circuit ledger. Do not restore an old snapshot onto a busy production store.
+5. Confirm temporary QA files/guards, fixture customers/orders and outbound exceptions are absent. Retain the immutable RC ZIP, rollback manifest and recovery evidence privately as appropriate.
+
+Cycle 103 exercised temporary exact-package installation and original-package restoration on the existing isolated QA database. [Nine restoration checks](../evidence/cycle-102/report-restored.json), [cleanup](../evidence/cycle-102/report-cleanup.json) and [five orchestrator checks](../evidence/cycle-102/orchestrator.json) PASS. Original package bytes, settings, schema, cron, HPOS, wp-config and wrapper restored; day/month usage stayed 3/3 and circuit unchanged. Previous Cycles 85–86 matched full-database/package recovery evidence remains valid and was not rerun.

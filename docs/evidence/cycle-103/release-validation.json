@@ -1,0 +1,75 @@
+{
+  "baseline_github": "91c8cb911a1d632824f3c79c1b65818f97dae207",
+  "source_version": "0.11.11-dev",
+  "release_channel": "Personal Use RC1",
+  "status": "RC READY \u2014 default-off personal-use candidate; not LIVE acceptance",
+  "zip": "dist/sanro-ai-assistant-0.11.11-dev-personal-use-rc1.zip",
+  "sha256": "a7094e193370e9084126270459264db15356a03b67ab9b0abf6382ac309da1e1",
+  "files": 41,
+  "zip_source_bytes_match": true,
+  "same_bytes_as_qa_zip": true,
+  "product_source_changes": false,
+  "targeted_commands": 12,
+  "targeted_assertions": 92,
+  "targeted_failures": 0,
+  "runtime": [
+    {
+      "report": "docs/evidence/cycle-102/report-baseline.json",
+      "phase": "baseline",
+      "passed": 3,
+      "total": 3,
+      "error": null
+    },
+    {
+      "report": "docs/evidence/cycle-102/report-cleanup.json",
+      "phase": "cleanup",
+      "passed": 3,
+      "total": 3,
+      "error": null
+    },
+    {
+      "report": "docs/evidence/cycle-102/report-fixtures.json",
+      "phase": "fixtures",
+      "passed": 26,
+      "total": 26,
+      "error": null
+    },
+    {
+      "report": "docs/evidence/cycle-102/report-restored.json",
+      "phase": "restored",
+      "passed": 9,
+      "total": 9,
+      "error": null
+    }
+  ],
+  "runtime_checks": 41,
+  "orchestrator_checks": 5,
+  "usage_day": 3,
+  "usage_month": 3,
+  "actual_provider_requests": 0,
+  "mail_delivery": 0,
+  "public_inference": false,
+  "budget_or_circuit_reset": false,
+  "vendor_version_simulated": "9.3.0",
+  "vendor_runtime_executed": false,
+  "ci": {
+    "baseline_head_runs": [],
+    "prior_job_145041619155_steps": [],
+    "remote_ci_success_claimed": false
+  },
+  "reused": [
+    "Cycle90 official WordPress Groq wire acceptance",
+    "Cycle93-94 synthetic grounded Groq/privacy/consent/cost gates",
+    "Cycle95 security dispositions",
+    "Cycle84-86 TLS/cookies/HPOS/concurrency/retention/upgrade/rollback",
+    "Cycle91-92 locked buyer visual acceptance"
+  ],
+  "remaining_limits": [
+    "Actual AgenWebsite runtime/courier entitlement not exercised; source-verified metadata fixtures on real WC CRUD only",
+    "Real OTP delivery not tested; synthetic interception only",
+    "Public Groq deliberately disabled; existing day budget exhausted",
+    "Physical-device, production-theme and SANRO Studio integration not newly certified",
+    "Historical GitHub CI failure has no available steps; no baseline-head run returned"
+  ],
+  "optimizer": "Targeted changes/dependency tests only; reused valid evidence; five related release tasks. No separate SANRO TOKEN OPTIMIZER V1 specification located in checkout or searched local skill/vault paths."
+}

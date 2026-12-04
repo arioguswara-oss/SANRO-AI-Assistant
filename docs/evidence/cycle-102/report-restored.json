@@ -1,0 +1,53 @@
+{
+    "cycle": 102,
+    "phase": "restored",
+    "checks": [
+        {
+            "check": "external deny policy unchanged",
+            "pass": true
+        },
+        {
+            "check": "public inference and Groq public gate OFF",
+            "pass": true
+        },
+        {
+            "check": "original QA package and schema restored",
+            "pass": true
+        },
+        {
+            "check": "settings cron and HPOS restored",
+            "pass": true
+        },
+        {
+            "check": "real provider budget and circuit not reset or refunded",
+            "pass": true
+        },
+        {
+            "check": "process-only fixture gates not persisted",
+            "pass": true
+        },
+        {
+            "check": "owned synthetic order removed",
+            "pass": true
+        },
+        {
+            "check": "owned synthetic order removed",
+            "pass": true
+        },
+        {
+            "check": "owned synthetic customer removed",
+            "pass": true
+        }
+    ],
+    "passed": 9,
+    "error": null,
+    "fixture_transport_calls": 0,
+    "usage": {
+        "day": 3,
+        "month": 3
+    },
+    "http_attempts_blocked": 0,
+    "mail_short_circuits": 0,
+    "actual_provider_requests": 0,
+    "scope": "Actual isolated WordPress/WooCommerce CRUD and ownership fixtures; simulated vendor version, no vendor runtime or provider transport"
+}
