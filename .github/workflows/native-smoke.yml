@@ -24,6 +24,9 @@ jobs:
       - run: php tests/widget-visibility-smoke.php
       - run: php tests/groq-knowledge-smoke.php
       - run: php tests/groq-public-smoke.php
+      - run: php tests/credential-boundary-smoke.php
+      - run: php tests/session-origin-smoke.php
+      - run: php tests/input-text-smoke.php
       - run: php tests/license-identity-smoke.php
       - run: php tests/smoke.php
 

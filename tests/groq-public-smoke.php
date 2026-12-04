@@ -1,4 +1,5 @@
 <?php
+function wp_unslash($value){return is_string($value)?stripslashes($value):$value;}
 // Existing REST callback through real native KB/router/Groq; synthetic WordPress HTTP only.
 define('ABSPATH',__DIR__);$calls=[];$circuits=[];$reservations=0;$budget=true;$rate=true;$admin=true;$tls=true;$response=null;
 $settings=['enabled'=>true,'provider_test'=>true,'ai_public_qa'=>false,'ai_daily'=>3,'ai_monthly'=>30,'kb_pages'=>'1,2'];$wa=true;

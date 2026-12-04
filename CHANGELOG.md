@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.6-dev — Cycle95 security/DB audit and remediation
+- Review all119 security/database findings with source-flow evidence, retaining intentional SQL and false positives in the scanner report without blanket exclusions.
+- Harden opaque credentials with strict type/printable ASCII/size checks before reservation/transport; normalize bounded server-peer IP identities and reject malformed Origin before nonce responses.
+- Apply three controlled whitespace batches with executable-token identity proofs and affected regression; preserve locked visual/Studio source.
+- Verify exact candidate on existing QA with synthetic OTP/ownership/REST/provider-denial fixtures and restoration, preserving budget/circuit/public-off gates. Record WPCS reduction and remaining failure; package/checkpoint updated.
+
 ## 0.11.5-dev — Cycle94 final integration closure
 - Wire the existing public knowledge callback and consent readiness to separately gated Groq; all runtime/public defaults stay OFF. Keep native resolution first and strict source-only context, request/token/rate/budget/circuit guards; no alternate provider fallback.
 - Add offline signed site-bound license candidate verification using an explicit pinned public key, strict canonical bounded payload, expiry and schema validation. No issuer, activation, remote call, persistence or enforcement.

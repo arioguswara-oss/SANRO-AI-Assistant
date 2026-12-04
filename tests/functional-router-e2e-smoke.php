@@ -1,4 +1,5 @@
 <?php
+function wp_unslash($value){return is_string($value)?stripslashes($value):$value;}
 // Real KB/response/router/provider classes, synthetic WordPress data and transport only.
 define('ABSPATH',__DIR__);$calls=[];$reserved=0;$budget=true;$responses=[];$circuits=[];$tls=true;
 function absint($v){return abs((int)$v);}function sanitize_text_field($v){return trim(strip_tags($v));}

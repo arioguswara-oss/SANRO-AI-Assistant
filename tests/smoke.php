@@ -1,6 +1,8 @@
 <?php
+function wp_unslash($value){return is_string($value)?stripslashes($value):$value;}
 // Isolated unit smoke test; no WordPress installation, network or real customer data.
 define('ABSPATH',__DIR__.'/');
+require_once __DIR__.'/../sanro-ai-assistant/includes/input.php';
 class WP_Error {}
 function is_email($v){return filter_var($v,FILTER_VALIDATE_EMAIL);}
 function absint($v){return abs((int)$v);}

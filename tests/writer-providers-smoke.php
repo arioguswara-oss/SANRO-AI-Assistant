@@ -1,6 +1,8 @@
 <?php
+function wp_unslash($value){return is_string($value)?stripslashes($value):$value;}
 // Network-free fixture: no credentials, no provider request.
 define('ABSPATH',__DIR__);
+require_once __DIR__.'/../sanro-ai-assistant/includes/input.php';
 $GLOBALS['admin']=true;$GLOBALS['budget']=true;$GLOBALS['reserved']=0;$GLOBALS['calls']=[];$GLOBALS['transients']=[];$GLOBALS['responses']=[];
 function current_user_can($cap){return $GLOBALS['admin'];}
 function get_transient($key){return $GLOBALS['transients'][$key]??false;}

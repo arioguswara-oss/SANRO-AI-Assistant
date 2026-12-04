@@ -1,0 +1,41 @@
+{
+    "cycle": 95,
+    "phase": "smoke",
+    "checks": [
+        {
+            "check": "external deny policy unchanged",
+            "pass": true
+        },
+        {
+            "check": "public inference and Groq public gate OFF",
+            "pass": true
+        },
+        {
+            "check": "final whitespace-clean ZIP loaded",
+            "pass": true
+        },
+        {
+            "check": "final provider and credential boundary load",
+            "pass": true
+        },
+        {
+            "check": "final canonical peer code load",
+            "pass": true
+        },
+        {
+            "check": "final load retains budget and circuit",
+            "pass": true
+        }
+    ],
+    "passed": 6,
+    "error": null,
+    "fixture_transport_calls": 0,
+    "usage": {
+        "day": 3,
+        "month": 3
+    },
+    "http_attempts_blocked": 0,
+    "mail_short_circuits": 0,
+    "actual_provider_requests": 0,
+    "scope": "in-process existing WordPress candidate checks; no new HTTP listener or real provider transport"
+}

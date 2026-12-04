@@ -1,0 +1,26 @@
+{
+  "baseline": "9c8f0f3667c9f9b0e416b5d1e3db161fb3f36ffd",
+  "before": {
+    "errors": 16596,
+    "warnings": 703,
+    "fixable": 16447
+  },
+  "after": {
+    "errors": 12679,
+    "warnings": 531,
+    "fixable": 12375
+  },
+  "delta": {
+    "errors": -3917,
+    "warnings": -172,
+    "fixable": -4072
+  },
+  "security_db_before": 119,
+  "security_db_after": 111,
+  "baseline_findings_reviewed": 119,
+  "scanner_exclusions": [],
+  "blanket_suppression": false,
+  "formatting_batches": 3,
+  "formatting_executable_tokens_identical": true,
+  "wpcs": "FAIL; findings remain counted"
+}

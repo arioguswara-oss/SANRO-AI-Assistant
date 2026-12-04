@@ -1,6 +1,8 @@
 <?php
+function wp_unslash($value){return is_string($value)?stripslashes($value):$value;}
 // OpenAI-compatible adapter fixture; injected transport is synthetic and performs no network request.
 define('ABSPATH',__DIR__);define('SANRO_AI_OPENAI_QA',true);define('SANRO_AI_OPENAI_NO_COST_VERIFIED',true);define('SANRO_AI_OPENAI_PRIVACY_VERIFIED',true);
+require_once __DIR__.'/../sanro-ai-assistant/includes/input.php';
 final class SANRO_AI_Grounding {
     static function fixture(): array {return ['question'=>'Which synthetic store offers pickup?','sources'=>[
         ['answer'=>'Synthetic store A offers delivery.'],['answer'=>'Synthetic store B offers pickup.'],['answer'=>'Synthetic store C is closed.']

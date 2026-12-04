@@ -1,0 +1,29 @@
+{
+    "cycle": 95,
+    "phase": "baseline",
+    "checks": [
+        {
+            "check": "external deny policy unchanged",
+            "pass": true
+        },
+        {
+            "check": "public inference and Groq public gate OFF",
+            "pass": true
+        },
+        {
+            "check": "reuse ready existing schema",
+            "pass": true
+        }
+    ],
+    "passed": 3,
+    "error": null,
+    "fixture_transport_calls": 0,
+    "usage": {
+        "day": 3,
+        "month": 3
+    },
+    "http_attempts_blocked": 0,
+    "mail_short_circuits": 0,
+    "actual_provider_requests": 0,
+    "scope": "in-process existing WordPress candidate checks; no new HTTP listener or real provider transport"
+}

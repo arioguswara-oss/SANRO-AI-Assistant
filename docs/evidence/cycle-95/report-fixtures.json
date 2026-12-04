@@ -1,0 +1,153 @@
+{
+    "cycle": 95,
+    "phase": "fixtures",
+    "checks": [
+        {
+            "check": "external deny policy unchanged",
+            "pass": true
+        },
+        {
+            "check": "public inference and Groq public gate OFF",
+            "pass": true
+        },
+        {
+            "check": "latest packaged candidate loaded",
+            "pass": true
+        },
+        {
+            "check": "real WordPress peer validator accepts synthetic IPv4",
+            "pass": true
+        },
+        {
+            "check": "real WordPress canonical IPv6 peer",
+            "pass": true
+        },
+        {
+            "check": "malformed peer cannot create a forwarded-header rate identity",
+            "pass": true
+        },
+        {
+            "check": "malformed peer cannot create a forwarded-header rate identity",
+            "pass": true
+        },
+        {
+            "check": "malformed peer cannot create a forwarded-header rate identity",
+            "pass": true
+        },
+        {
+            "check": "real runtime refuses malformed synthetic credential",
+            "pass": true
+        },
+        {
+            "check": "real runtime refuses malformed synthetic credential",
+            "pass": true
+        },
+        {
+            "check": "real runtime refuses malformed synthetic credential",
+            "pass": true
+        },
+        {
+            "check": "real runtime refuses malformed synthetic credential",
+            "pass": true
+        },
+        {
+            "check": "real runtime refuses malformed synthetic credential",
+            "pass": true
+        },
+        {
+            "check": "run-owned synthetic customer created",
+            "pass": true
+        },
+        {
+            "check": "run-owned approved KB page created",
+            "pass": true
+        },
+        {
+            "check": "run-owned approved KB page created",
+            "pass": true
+        },
+        {
+            "check": "synthetic order created",
+            "pass": true
+        },
+        {
+            "check": "synthetic order created",
+            "pass": true
+        },
+        {
+            "check": "actual in-process REST returns deterministic native source",
+            "pass": true
+        },
+        {
+            "check": "actual in-process REST returns deterministic native source",
+            "pass": true
+        },
+        {
+            "check": "public REST cannot infer while public gates OFF",
+            "pass": true
+        },
+        {
+            "check": "knowledge route rejects GET",
+            "pass": true
+        },
+        {
+            "check": "actual candidate session nonce permits owned synthetic order",
+            "pass": true
+        },
+        {
+            "check": "foreign synthetic order denied",
+            "pass": true
+        },
+        {
+            "check": "invalid session nonce denied",
+            "pass": true
+        },
+        {
+            "check": "logged-out session denied",
+            "pass": true
+        },
+        {
+            "check": "guest OTP remains behind QA/TLS/schema gates",
+            "pass": true
+        },
+        {
+            "check": "synthetic OTP captured in memory with mail transport short-circuited",
+            "pass": true
+        },
+        {
+            "check": "actual candidate OTP consumes once and returns synthetic snapshot",
+            "pass": true
+        },
+        {
+            "check": "actual candidate OTP replay denied",
+            "pass": true
+        },
+        {
+            "check": "existing exhausted QA daily budget reused without reset",
+            "pass": true
+        },
+        {
+            "check": "real safety chain denies before synthetic transport with exhausted cap",
+            "pass": true
+        },
+        {
+            "check": "private synthetic question never reaches provider transport",
+            "pass": true
+        },
+        {
+            "check": "public OFF and real usage unchanged after candidate checks",
+            "pass": true
+        }
+    ],
+    "passed": 34,
+    "error": null,
+    "fixture_transport_calls": 0,
+    "usage": {
+        "day": 3,
+        "month": 3
+    },
+    "http_attempts_blocked": 0,
+    "mail_short_circuits": 1,
+    "actual_provider_requests": 0,
+    "scope": "in-process existing WordPress candidate checks; no new HTTP listener or real provider transport"
+}

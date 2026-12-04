@@ -1,0 +1,8 @@
+{
+  "functional_fixture_zip_sha256": "a863cb6ef01bc531e2d0e3bfbcd100b690c70f5eff79a6e34cc5f27d124079ea",
+  "final_zip_sha256": "5bac58fda81905da1ef9a455cb1efcc17ea87dbd1b74f70d83de95ebbe61168b",
+  "only_changes": "9 trailing whitespace characters in Gemini/Groq/providers PHP; all executable tokens/literals identical",
+  "proof": "format-trailing-whitespace.json",
+  "final_exact_zip_load": "final-load/orchestrator.json",
+  "full_otp_fixture_not_repeated_after_whitespace_cleanup": true
+}

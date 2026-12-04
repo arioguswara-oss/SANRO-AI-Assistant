@@ -1,6 +1,8 @@
 <?php
+function wp_unslash($value){return is_string($value)?stripslashes($value):$value;}
 // Isolated synthetic test. No WordPress, network, real credential or database.
 define('ABSPATH',__DIR__); function wp_salt($x){return 'synthetic';}
+require_once __DIR__.'/../sanro-ai-assistant/includes/input.php';
 function get_transient($k){return $GLOBALS['trans'][$k]??false;} function set_transient($k,$v,$t){$GLOBALS['trans'][$k]=$v;} function delete_transient($k){unset($GLOBALS['trans'][$k]);}
 class SANRO_AI_Actions {static function table(){return 'rate';}}
 class SANRO_AI_OpenRouter {function __construct(private $m,private $k){} function test_connection(){ $GLOBALS['calls'][]=$this->m;return $this->m==='test/backup:free';}}

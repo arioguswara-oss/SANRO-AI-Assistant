@@ -1,0 +1,19 @@
+{
+  "files": [
+    "sanro-ai-assistant/includes/gemini.php",
+    "sanro-ai-assistant/includes/groq-knowledge.php",
+    "sanro-ai-assistant/includes/providers.php"
+  ],
+  "lines_trimmed": 9,
+  "pre_tokens": {
+    "sanro-ai-assistant/includes/gemini.php": "ddc76750d559fca845c08dd149fb44e2ba486f08aaccef6ab3fa0b49e4f1391c",
+    "sanro-ai-assistant/includes/groq-knowledge.php": "51ea6c3475ae69e06a7cfccde5bc171efb076fdeb13e7fc5155a4de395c813f9",
+    "sanro-ai-assistant/includes/providers.php": "69251f6e962d397f8a3e47efe21db7e3827e18a67f517489dcb831522f2a0d33"
+  },
+  "post_tokens": {
+    "sanro-ai-assistant/includes/gemini.php": "ddc76750d559fca845c08dd149fb44e2ba486f08aaccef6ab3fa0b49e4f1391c",
+    "sanro-ai-assistant/includes/groq-knowledge.php": "51ea6c3475ae69e06a7cfccde5bc171efb076fdeb13e7fc5155a4de395c813f9",
+    "sanro-ai-assistant/includes/providers.php": "69251f6e962d397f8a3e47efe21db7e3827e18a67f517489dcb831522f2a0d33"
+  },
+  "executable_tokens_identical": true
+}

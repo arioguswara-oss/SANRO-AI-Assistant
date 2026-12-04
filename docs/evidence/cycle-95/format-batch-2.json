@@ -1,0 +1,30 @@
+{
+  "files": [
+    "sanro-ai-assistant/includes/groq-knowledge.php",
+    "sanro-ai-assistant/includes/gemini.php",
+    "sanro-ai-assistant/includes/feature-qa.php"
+  ],
+  "sniffs": [
+    "WordPress.WhiteSpace.OperatorSpacing",
+    "Generic.WhiteSpace.DisallowSpaceIndent",
+    "PEAR.Functions.FunctionCallSignature",
+    "Generic.Functions.FunctionCallArgumentSpacing",
+    "Squiz.Strings.ConcatenationSpacing",
+    "Universal.WhiteSpace.CommaSpacing",
+    "NormalizedArrays.Arrays.ArrayBraceSpacing",
+    "Generic.Formatting.MultipleStatementAlignment"
+  ],
+  "pre_tokens": {
+    "sanro-ai-assistant/includes/groq-knowledge.php": "51ea6c3475ae69e06a7cfccde5bc171efb076fdeb13e7fc5155a4de395c813f9",
+    "sanro-ai-assistant/includes/gemini.php": "ddc76750d559fca845c08dd149fb44e2ba486f08aaccef6ab3fa0b49e4f1391c",
+    "sanro-ai-assistant/includes/feature-qa.php": "f2169bcec70edd7c4b77becf9835ad25e5be76eb4955b4178fdc39eae054ccd3"
+  },
+  "post_tokens": {
+    "sanro-ai-assistant/includes/groq-knowledge.php": "51ea6c3475ae69e06a7cfccde5bc171efb076fdeb13e7fc5155a4de395c813f9",
+    "sanro-ai-assistant/includes/gemini.php": "ddc76750d559fca845c08dd149fb44e2ba486f08aaccef6ab3fa0b49e4f1391c",
+    "sanro-ai-assistant/includes/feature-qa.php": "f2169bcec70edd7c4b77becf9835ad25e5be76eb4955b4178fdc39eae054ccd3"
+  },
+  "executable_tokens_identical": true,
+  "phpcbf_exit_code": 1,
+  "output": "\nPHPCBF RESULT SUMMARY\n--------------------------------------------------------------------------------\nFILE                                                            FIXED  REMAINING\n--------------------------------------------------------------------------------\n....sAFRQA/work/sanro-ai-assistant/includes/groq-knowledge.php  566    0\n...o-ai-c13.sAFRQA/work/sanro-ai-assistant/includes/gemini.php  405    0\n...-c13.sAFRQA/work/sanro-ai-assistant/includes/feature-qa.php  373    0\n--------------------------------------------------------------------------------\nA TOTAL OF 1344 ERRORS WERE FIXED IN 3 FILES\n--------------------------------------------------------------------------------\n\nTime: 910ms; Memory: 14MB\n\n\n"
+}

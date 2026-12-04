@@ -20,7 +20,7 @@ with tempfile.TemporaryDirectory(prefix='sanro-standards-') as private:
         if not report.exists():
             results.append({'name':name,'exit_code':run.returncode,'scanner_failed':True,'output':run.stdout+run.stderr});continue
         raw=report.read_text().replace(str(root)+'/', '')
-        data=json.loads(raw);sources=collections.Counter();locations=[]
+        data=json.loads(raw);data['files']={path.removeprefix(str(root)+'/'):value for path,value in data['files'].items()};sources=collections.Counter();locations=[]
         for path,file in data['files'].items():
             for message in file['messages']:
                 sources[message['source']]+=1

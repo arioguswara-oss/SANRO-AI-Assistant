@@ -1,6 +1,8 @@
 <?php
+function wp_unslash($value){return is_string($value)?stripslashes($value):$value;}
 // Deterministic database/mail fixtures; not a real MySQL concurrency test.
 define('ABSPATH',__DIR__);define('ARRAY_A','ARRAY_A');
+require_once __DIR__.'/../sanro-ai-assistant/includes/input.php';
 class WP_Error {} function is_email($x){return filter_var($x,FILTER_VALIDATE_EMAIL);}function wp_salt($x){return 'synthetic-only';}function wp_mail($email,$subject,$body){$GLOBALS['mail'][]=[$email,$body];return $GLOBALS['mail_ok'];}
 class SANRO_AI_Settings{static function phone(string $v){return str_starts_with($v,'08')?'62'.substr($v,1):$v;}}
 class SANRO_AI_Actions{static function denied(){return new WP_Error;}static function rate(...$a){return $GLOBALS['rate'];}static function snapshot($o){return ['order_status'=>'processing'];}}

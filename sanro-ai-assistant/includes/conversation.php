@@ -37,7 +37,7 @@ final class SANRO_AI_Conversation {
     static function record(string $q,array $result,$consent): bool {
         $s=SANRO_AI_Settings::get();
         if ($consent!==true||!self::enabled($s)||!self::safe_question($q)) return false;
-        if (!SANRO_AI_Actions::rate('review-global','all',100,86400)||!SANRO_AI_Actions::rate('review-ip',(string)($_SERVER['REMOTE_ADDR']??'unknown'),5,3600)) return false;
+        if (!SANRO_AI_Actions::rate('review-global','all',100,86400)||!SANRO_AI_Actions::rate('review-ip',SANRO_AI_Input::peer(),5,3600)) return false;
         global $wpdb; $now=time(); $answer=$result['answer']??null;
         $answer=is_string($answer)?wp_trim_words($answer,100,'…'):'';
         return $wpdb->insert(self::table(),['created'=>$now,'expires'=>$now+self::days($s)*86400,'question'=>$q,'answer'=>$answer],['%d','%d','%s','%s'])===1;

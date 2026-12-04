@@ -59,7 +59,7 @@ final class SANRO_AI_Actions {
     }
     static function catalog_gate() {
         if (!SANRO_AI_Settings::get()['enabled']) return new WP_Error('sanro_unavailable','Layanan tidak tersedia.',['status'=>403]);
-        if (!self::rate('catalog-global','all',120) || !self::rate('catalog-ip',(string)($_SERVER['REMOTE_ADDR']??'unknown'),12)) return new WP_Error('sanro_limit','Coba lagi nanti.',['status'=>429]);
+        if (!self::rate('catalog-global','all',120) || !self::rate('catalog-ip',SANRO_AI_Input::peer(),12)) return new WP_Error('sanro_limit','Coba lagi nanti.',['status'=>429]);
         return true;
     }
     static function catalog($req) {

@@ -4,7 +4,7 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 
 ## Package and environment
 
-- Use `dist/sanro-ai-assistant-0.11.5-dev-qa.zip` and verify its SHA-256 against the Cycle94 checkpoint before upload. Historical packages remain immutable.
+- Use `dist/sanro-ai-assistant-0.11.6-dev-qa.zip` and verify its SHA-256 against the Cycle95 checkpoint before upload. Historical packages remain immutable.
 - The plugin header requires PHP 8.0 or later. WordPress/WooCommerce minimum supported versions have not yet been established by runtime testing.
 - A working PHP MySQL driver (`mysqli` or `pdo_mysql`) and a disposable MariaDB/MySQL database are required for plugin activation/schema setup. Do not use customer or production data.
 - Scoped runtime acceptance now exists on the reused isolated WP 7.1.5/Woo 11.3.1 installation. See [Cycle 85](acceptance-cycle-85.md) and [Cycle 86](checkpoints/native-cycle-86.md). Do not repeat provisioning or already-valid checks. Release acceptance remains NO-GO.
@@ -123,3 +123,10 @@ The existing KB endpoint and existing consent readiness recognize Groq only behi
 Offline license candidate validation requires a trusted explicit public key and signed bounded canonical envelope; no production key, issuer, activation or enforcement is configured. Owner policy/authority decisions remain pending. Metadata placeholders in AgenWebsite email docs are not verified WooCommerce keys: leave shipment mapping OFF until a matching authoritative source contract is supplied.
 
 [Cycle94 acceptance](acceptance-cycle-94.md), [audit gaps](audit-cycle-94.md), [checkpoint](checkpoints/native-cycle-94.md). WPCS now executes and FAILS; zero findings from the older PHPCompatibility engine do not certify all PHP versions. Latest40-file ZIP SHA-256 `e33f9825cbbd283974e9b74d73a20c8743fb36584e9bec588a3ed1b10aab7540`. No QA installation, actual provider request, visual/Studio change, cost or LIVE deployment occurred this cycle.
+
+
+## Cycle95 audited QA candidate
+
+Use the V0.11.6-dev package/checksum in [Cycle95 checkpoint](checkpoints/native-cycle-95.md). Credentials are strict bounded printable ASCII; invalid types/control/whitespace/non-ASCII are refused without trimming or reservation. Peer limits use server REMOTE_ADDR only; trusted proxy deployment must configure the server correctly, never inject a forwarded-header bypass. Origin parsing rejects malformed/scalar/size/control/foreign forms; public AI gates still OFF. No real key is required for the audit harness.
+
+`python3 scripts/qa-cycle-95.py` is only for the existing isolated DB/path with exclusive QA lock, outbound/mail guard, run-owned synthetic resources, exact ZIP/source-byte check and finally-based restoration. It does not reset provider usage/circuit or operational fixture admission counters. Successful real-provider selection is not attempted at exhausted3/day usage. [Restoration](evidence/cycle-95/report-restored.json) and [audit](security-audit-cycle-95.md). Historical evidence and ZIPs remain immutable. WPCS remains FAIL after controlled improvement; no RC/public activation implied.

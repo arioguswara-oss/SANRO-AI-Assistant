@@ -1,5 +1,7 @@
 <?php
+function wp_unslash($value){return is_string($value)?stripslashes($value):$value;}
 define('ABSPATH',__DIR__);
+require_once __DIR__.'/../sanro-ai-assistant/includes/input.php';
 class SANRO_AI_Settings {static function get(){return $GLOBALS['settings'];}}
 class SANRO_AI_Usage {static function models($s){return ['test/a:free','test/b:free'];}static function circuit($m){return $m;}static function reserve($s){$GLOBALS['reserved']++;return $GLOBALS['budget'];}}
 class OrderFixture {function get_meta($k,$single){return $GLOBALS['meta'][$k]??null;}}

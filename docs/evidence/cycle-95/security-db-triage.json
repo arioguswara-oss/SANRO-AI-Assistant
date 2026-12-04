@@ -1,0 +1,2093 @@
+{
+  "baseline": "9c8f0f3667c9f9b0e416b5d1e3db161fb3f36ffd",
+  "reviewed": 119,
+  "counts": {
+    "intentional SQL, not an injection finding": 59,
+    "hardened, scanner flow consolidated": 10,
+    "false positive for injection; identifier flow verified": 20,
+    "performance advisory retained": 1,
+    "false positive for mutation/CSRF; read-only input": 8,
+    "false positive; downstream strict validation traced": 13,
+    "false positive; static SVG return contract verified": 4,
+    "false positive; strict method validation": 2,
+    "hardened Origin boundary": 2
+  },
+  "note": "Every baseline finding has a recorded source-flow disposition. Intentional SQL/performance advice is not standards PASS; no scanner exclusion or suppression applied. New helper findings are separately assessed in acceptance.",
+  "findings": [
+    {
+      "id": "C95-SDB001",
+      "baseline_file": "sanro-ai-assistant/includes/tracking-cache.php",
+      "baseline_line": 66,
+      "baseline_column": 21,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "guarded",
+      "baseline_line_sha256": "3a2d7774ad61a302cd69a4cfac8de074ee410ea42afa60385e243e1a5d344136",
+      "baseline_code": "        if ((string)$wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s,0)',$name))!=='1') return $denied;",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB002",
+      "baseline_file": "sanro-ai-assistant/includes/tracking-cache.php",
+      "baseline_line": 66,
+      "baseline_column": 21,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "guarded",
+      "baseline_line_sha256": "3a2d7774ad61a302cd69a4cfac8de074ee410ea42afa60385e243e1a5d344136",
+      "baseline_code": "        if ((string)$wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s,0)',$name))!=='1') return $denied;",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB003",
+      "baseline_file": "sanro-ai-assistant/includes/tracking-cache.php",
+      "baseline_line": 68,
+      "baseline_column": 19,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "guarded",
+      "baseline_line_sha256": "4a70643570880f504618cbb726b0256f2854c887408508172cf3e7a8e687e911",
+      "baseline_code": "        finally { $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)',$name)); }",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB004",
+      "baseline_file": "sanro-ai-assistant/includes/tracking-cache.php",
+      "baseline_line": 68,
+      "baseline_column": 19,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "guarded",
+      "baseline_line_sha256": "4a70643570880f504618cbb726b0256f2854c887408508172cf3e7a8e687e911",
+      "baseline_code": "        finally { $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)',$name)); }",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB005",
+      "baseline_file": "sanro-ai-assistant/includes/tracking-cache.php",
+      "baseline_line": 86,
+      "baseline_column": 41,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "acquire_locked",
+      "baseline_line_sha256": "aca82d3211b0b923b2f133122363f40ff8e8fda66b52cce518c147a8cb1f906e",
+      "baseline_code": "            if (!isset($wpdb->options)||$wpdb->query($wpdb->prepare(\"DELETE FROM {$wpdb->options} WHERE option_name=%s AND option_value=%s\",$name,$old))!==1) return null;",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB006",
+      "baseline_file": "sanro-ai-assistant/includes/tracking-cache.php",
+      "baseline_line": 106,
+      "baseline_column": 13,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "store_locked",
+      "baseline_line_sha256": "5d3f73524173556d1eb5d76bb18cb0026b3ffe82d168a6b64370f0551297d5e8",
+      "baseline_code": "        if ($wpdb->get_var($wpdb->prepare(\"SELECT option_value FROM {$wpdb->options} WHERE option_name=%s\",self::lock_name($key)))!==$token) return false;",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB007",
+      "baseline_file": "sanro-ai-assistant/includes/tracking-cache.php",
+      "baseline_line": 106,
+      "baseline_column": 13,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "store_locked",
+      "baseline_line_sha256": "5d3f73524173556d1eb5d76bb18cb0026b3ffe82d168a6b64370f0551297d5e8",
+      "baseline_code": "        if ($wpdb->get_var($wpdb->prepare(\"SELECT option_value FROM {$wpdb->options} WHERE option_name=%s\",self::lock_name($key)))!==$token) return false;",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB008",
+      "baseline_file": "sanro-ai-assistant/includes/tracking-cache.php",
+      "baseline_line": 122,
+      "baseline_column": 18,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "release",
+      "baseline_line_sha256": "ade35a079ac46d884e5f5bbea7ebf1e46add54d30b340e9a7a8575eb65a317ca",
+      "baseline_code": "        $deleted=$wpdb->query($wpdb->prepare(\"DELETE FROM {$wpdb->options} WHERE option_name=%s AND option_value=%s\",$name,$lease));",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB009",
+      "baseline_file": "sanro-ai-assistant/includes/customer.php",
+      "baseline_line": 59,
+      "baseline_column": 22,
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "method": "start",
+      "baseline_line_sha256": "4cf06555f234a03cd180d986b64e8286abcbd077c5e1c38380d518a341ab365e",
+      "baseline_code": "        $ip=(string)($_SERVER['REMOTE_ADDR']??'unknown');",
+      "disposition": "hardened, scanner flow consolidated",
+      "reason": "Old bytes only entered an HMAC rate identity, never SQL/output. Shared bounded scalar/IP validator now normalizes IPv6, rejects malformed peer data and ignores forwarded headers. New helper flow checked separately; no budget/rate reset.",
+      "evidence": [
+        "sanro-ai-assistant/includes/input.php",
+        "tests/input-text-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB010",
+      "baseline_file": "sanro-ai-assistant/includes/customer.php",
+      "baseline_line": 59,
+      "baseline_column": 22,
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "method": "start",
+      "baseline_line_sha256": "4cf06555f234a03cd180d986b64e8286abcbd077c5e1c38380d518a341ab365e",
+      "baseline_code": "        $ip=(string)($_SERVER['REMOTE_ADDR']??'unknown');",
+      "disposition": "hardened, scanner flow consolidated",
+      "reason": "Old bytes only entered an HMAC rate identity, never SQL/output. Shared bounded scalar/IP validator now normalizes IPv6, rejects malformed peer data and ignores forwarded headers. New helper flow checked separately; no budget/rate reset.",
+      "evidence": [
+        "sanro-ai-assistant/includes/input.php",
+        "tests/input-text-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB011",
+      "baseline_file": "sanro-ai-assistant/includes/customer.php",
+      "baseline_line": 63,
+      "baseline_column": 31,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "start",
+      "baseline_line_sha256": "d86a3f767219972d237353e4b091a2d75a3d61ebc349a639a392acc6f00a8c58",
+      "baseline_code": "        $table=self::table(); $wpdb->query($wpdb->prepare(\"DELETE FROM $table WHERE expires<=%d LIMIT 100\",time()));",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB012",
+      "baseline_file": "sanro-ai-assistant/includes/customer.php",
+      "baseline_line": 63,
+      "baseline_column": 31,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "start",
+      "baseline_line_sha256": "d86a3f767219972d237353e4b091a2d75a3d61ebc349a639a392acc6f00a8c58",
+      "baseline_code": "        $table=self::table(); $wpdb->query($wpdb->prepare(\"DELETE FROM $table WHERE expires<=%d LIMIT 100\",time()));",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB013",
+      "baseline_file": "sanro-ai-assistant/includes/customer.php",
+      "baseline_line": 63,
+      "baseline_column": 59,
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "method": "start",
+      "baseline_line_sha256": "d86a3f767219972d237353e4b091a2d75a3d61ebc349a639a392acc6f00a8c58",
+      "baseline_code": "        $table=self::table(); $wpdb->query($wpdb->prepare(\"DELETE FROM $table WHERE expires<=%d LIMIT 100\",time()));",
+      "disposition": "false positive for injection; identifier flow verified",
+      "reason": "Identifier is a plugin table helper using the WordPress-validated prefix or wpdb-owned options table; callers cannot supply table names. Variable values use placeholders. Schema introspection also regex validates names. Statement/lock semantics retained.",
+      "evidence": [
+        "sanro-ai-assistant/includes/customer.php",
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB014",
+      "baseline_file": "sanro-ai-assistant/includes/customer.php",
+      "baseline_line": 69,
+      "baseline_column": 13,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "start",
+      "baseline_line_sha256": "b0709880a20f7e2d46afcf8619406d4f2d811055794be05a0a056b65cb8188fa",
+      "baseline_code": "        $ok=$wpdb->insert($table,['challenge'=>$challenge,'proof'=>self::digest('otp',$token.':'.$otp),'billing'=>self::digest('billing',$email),'order_id'=>(int)$id,'expires'=>time()+self::TTL,'attempts'=>0],['%s','%s','%s','%d','%d','%d']);",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB015",
+      "baseline_file": "sanro-ai-assistant/includes/customer.php",
+      "baseline_line": 70,
+      "baseline_column": 139,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "start",
+      "baseline_line_sha256": "2c7e6f562d877d97b1657c70f443056180ad0683f087a493ab066ef029e0bf9c",
+      "baseline_code": "        if ($ok===1 && !wp_mail($email,'Kode verifikasi pesanan','Kode verifikasi: '.$otp.'. Berlaku 5 menit. Jangan bagikan kode ini.')) $wpdb->delete($table,['challenge'=>$challenge],['%s']);",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB016",
+      "baseline_file": "sanro-ai-assistant/includes/customer.php",
+      "baseline_line": 70,
+      "baseline_column": 139,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "start",
+      "baseline_line_sha256": "2c7e6f562d877d97b1657c70f443056180ad0683f087a493ab066ef029e0bf9c",
+      "baseline_code": "        if ($ok===1 && !wp_mail($email,'Kode verifikasi pesanan','Kode verifikasi: '.$otp.'. Berlaku 5 menit. Jangan bagikan kode ini.')) $wpdb->delete($table,['challenge'=>$challenge],['%s']);",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB017",
+      "baseline_file": "sanro-ai-assistant/includes/customer.php",
+      "baseline_line": 77,
+      "baseline_column": 91,
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "method": "verify",
+      "baseline_line_sha256": "7b3ad6e5b6199f9bfbd32403f2067fac6de925601c780e40ef2bfa60d578a552",
+      "baseline_code": "        if (!self::rate('verify-global','all',300,3600)||!self::rate('verify-ip',(string)($_SERVER['REMOTE_ADDR']??'unknown'),20,600)) return self::limited();",
+      "disposition": "hardened, scanner flow consolidated",
+      "reason": "Old bytes only entered an HMAC rate identity, never SQL/output. Shared bounded scalar/IP validator now normalizes IPv6, rejects malformed peer data and ignores forwarded headers. New helper flow checked separately; no budget/rate reset.",
+      "evidence": [
+        "sanro-ai-assistant/includes/input.php",
+        "tests/input-text-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB018",
+      "baseline_file": "sanro-ai-assistant/includes/customer.php",
+      "baseline_line": 77,
+      "baseline_column": 91,
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "method": "verify",
+      "baseline_line_sha256": "7b3ad6e5b6199f9bfbd32403f2067fac6de925601c780e40ef2bfa60d578a552",
+      "baseline_code": "        if (!self::rate('verify-global','all',300,3600)||!self::rate('verify-ip',(string)($_SERVER['REMOTE_ADDR']??'unknown'),20,600)) return self::limited();",
+      "disposition": "hardened, scanner flow consolidated",
+      "reason": "Old bytes only entered an HMAC rate identity, never SQL/output. Shared bounded scalar/IP validator now normalizes IPv6, rejects malformed peer data and ignores forwarded headers. New helper flow checked separately; no budget/rate reset.",
+      "evidence": [
+        "sanro-ai-assistant/includes/input.php",
+        "tests/input-text-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB019",
+      "baseline_file": "sanro-ai-assistant/includes/customer.php",
+      "baseline_line": 79,
+      "baseline_column": 12,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "verify",
+      "baseline_line_sha256": "ddf2748d161f6aa52de302c672d51a7af360e2a1f75b1696a2643c95973cd8be",
+      "baseline_code": "        $n=$wpdb->query($wpdb->prepare(\"UPDATE $table SET attempts=attempts+1 WHERE challenge=%s AND expires>%d AND attempts<5\",$challenge,$now));",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB020",
+      "baseline_file": "sanro-ai-assistant/includes/customer.php",
+      "baseline_line": 79,
+      "baseline_column": 12,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "verify",
+      "baseline_line_sha256": "ddf2748d161f6aa52de302c672d51a7af360e2a1f75b1696a2643c95973cd8be",
+      "baseline_code": "        $n=$wpdb->query($wpdb->prepare(\"UPDATE $table SET attempts=attempts+1 WHERE challenge=%s AND expires>%d AND attempts<5\",$challenge,$now));",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB021",
+      "baseline_file": "sanro-ai-assistant/includes/customer.php",
+      "baseline_line": 79,
+      "baseline_column": 40,
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "method": "verify",
+      "baseline_line_sha256": "ddf2748d161f6aa52de302c672d51a7af360e2a1f75b1696a2643c95973cd8be",
+      "baseline_code": "        $n=$wpdb->query($wpdb->prepare(\"UPDATE $table SET attempts=attempts+1 WHERE challenge=%s AND expires>%d AND attempts<5\",$challenge,$now));",
+      "disposition": "false positive for injection; identifier flow verified",
+      "reason": "Identifier is a plugin table helper using the WordPress-validated prefix or wpdb-owned options table; callers cannot supply table names. Variable values use placeholders. Schema introspection also regex validates names. Statement/lock semantics retained.",
+      "evidence": [
+        "sanro-ai-assistant/includes/customer.php",
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB022",
+      "baseline_file": "sanro-ai-assistant/includes/customer.php",
+      "baseline_line": 81,
+      "baseline_column": 14,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "verify",
+      "baseline_line_sha256": "b174add23b2559c6e8eacca803a9c31fe074cfbad3f79298d382ea0b6e08104a",
+      "baseline_code": "        $row=$wpdb->get_row($wpdb->prepare(\"SELECT proof,billing,order_id FROM $table WHERE challenge=%s AND expires>%d\",$challenge,$now),ARRAY_A);",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB023",
+      "baseline_file": "sanro-ai-assistant/includes/customer.php",
+      "baseline_line": 81,
+      "baseline_column": 14,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "verify",
+      "baseline_line_sha256": "b174add23b2559c6e8eacca803a9c31fe074cfbad3f79298d382ea0b6e08104a",
+      "baseline_code": "        $row=$wpdb->get_row($wpdb->prepare(\"SELECT proof,billing,order_id FROM $table WHERE challenge=%s AND expires>%d\",$challenge,$now),ARRAY_A);",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB024",
+      "baseline_file": "sanro-ai-assistant/includes/customer.php",
+      "baseline_line": 81,
+      "baseline_column": 44,
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "method": "verify",
+      "baseline_line_sha256": "b174add23b2559c6e8eacca803a9c31fe074cfbad3f79298d382ea0b6e08104a",
+      "baseline_code": "        $row=$wpdb->get_row($wpdb->prepare(\"SELECT proof,billing,order_id FROM $table WHERE challenge=%s AND expires>%d\",$challenge,$now),ARRAY_A);",
+      "disposition": "false positive for injection; identifier flow verified",
+      "reason": "Identifier is a plugin table helper using the WordPress-validated prefix or wpdb-owned options table; callers cannot supply table names. Variable values use placeholders. Schema introspection also regex validates names. Statement/lock semantics retained.",
+      "evidence": [
+        "sanro-ai-assistant/includes/customer.php",
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB025",
+      "baseline_file": "sanro-ai-assistant/includes/customer.php",
+      "baseline_line": 84,
+      "baseline_column": 13,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "verify",
+      "baseline_line_sha256": "fd6bd827c82826df97fd5baf3d5074fa652cf0391cf9937f657c45cce35447ae",
+      "baseline_code": "        if ($wpdb->query($wpdb->prepare(\"DELETE FROM $table WHERE challenge=%s AND expires>%d AND proof=%s\",$challenge,time(),$row['proof']))!==1) return SANRO_AI_Actions::denied();",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB026",
+      "baseline_file": "sanro-ai-assistant/includes/customer.php",
+      "baseline_line": 84,
+      "baseline_column": 13,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "verify",
+      "baseline_line_sha256": "fd6bd827c82826df97fd5baf3d5074fa652cf0391cf9937f657c45cce35447ae",
+      "baseline_code": "        if ($wpdb->query($wpdb->prepare(\"DELETE FROM $table WHERE challenge=%s AND expires>%d AND proof=%s\",$challenge,time(),$row['proof']))!==1) return SANRO_AI_Actions::denied();",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB027",
+      "baseline_file": "sanro-ai-assistant/includes/customer.php",
+      "baseline_line": 84,
+      "baseline_column": 41,
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "method": "verify",
+      "baseline_line_sha256": "fd6bd827c82826df97fd5baf3d5074fa652cf0391cf9937f657c45cce35447ae",
+      "baseline_code": "        if ($wpdb->query($wpdb->prepare(\"DELETE FROM $table WHERE challenge=%s AND expires>%d AND proof=%s\",$challenge,time(),$row['proof']))!==1) return SANRO_AI_Actions::denied();",
+      "disposition": "false positive for injection; identifier flow verified",
+      "reason": "Identifier is a plugin table helper using the WordPress-validated prefix or wpdb-owned options table; callers cannot supply table names. Variable values use placeholders. Schema introspection also regex validates names. Statement/lock semantics retained.",
+      "evidence": [
+        "sanro-ai-assistant/includes/customer.php",
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB028",
+      "baseline_file": "sanro-ai-assistant/includes/usage.php",
+      "baseline_line": 26,
+      "baseline_column": 13,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "reserve_period",
+      "baseline_line_sha256": "44c93ae78e3cbea69352ebfe370f7761662e670facf1a7481995773cfabc1c7c",
+      "baseline_code": "        $ok=$wpdb->query($wpdb->prepare(\"INSERT IGNORE INTO $table (digest,expires,attempts) VALUES (%s,%d,0)\",$key,$expires));",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB029",
+      "baseline_file": "sanro-ai-assistant/includes/usage.php",
+      "baseline_line": 26,
+      "baseline_column": 13,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "reserve_period",
+      "baseline_line_sha256": "44c93ae78e3cbea69352ebfe370f7761662e670facf1a7481995773cfabc1c7c",
+      "baseline_code": "        $ok=$wpdb->query($wpdb->prepare(\"INSERT IGNORE INTO $table (digest,expires,attempts) VALUES (%s,%d,0)\",$key,$expires));",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB030",
+      "baseline_file": "sanro-ai-assistant/includes/usage.php",
+      "baseline_line": 26,
+      "baseline_column": 41,
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "method": "reserve_period",
+      "baseline_line_sha256": "44c93ae78e3cbea69352ebfe370f7761662e670facf1a7481995773cfabc1c7c",
+      "baseline_code": "        $ok=$wpdb->query($wpdb->prepare(\"INSERT IGNORE INTO $table (digest,expires,attempts) VALUES (%s,%d,0)\",$key,$expires));",
+      "disposition": "false positive for injection; identifier flow verified",
+      "reason": "Identifier is a plugin table helper using the WordPress-validated prefix or wpdb-owned options table; callers cannot supply table names. Variable values use placeholders. Schema introspection also regex validates names. Statement/lock semantics retained.",
+      "evidence": [
+        "sanro-ai-assistant/includes/usage.php",
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB031",
+      "baseline_file": "sanro-ai-assistant/includes/usage.php",
+      "baseline_line": 29,
+      "baseline_column": 16,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "reserve_period",
+      "baseline_line_sha256": "6a2e9a4ae269e6d7c35425188079ffa0f47232acffbd5414730cad691b666360",
+      "baseline_code": "        return $wpdb->query($wpdb->prepare(\"UPDATE $table SET attempts=attempts+1 WHERE digest=%s AND attempts<%d\",$key,$cap))===1;",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB032",
+      "baseline_file": "sanro-ai-assistant/includes/usage.php",
+      "baseline_line": 29,
+      "baseline_column": 16,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "reserve_period",
+      "baseline_line_sha256": "6a2e9a4ae269e6d7c35425188079ffa0f47232acffbd5414730cad691b666360",
+      "baseline_code": "        return $wpdb->query($wpdb->prepare(\"UPDATE $table SET attempts=attempts+1 WHERE digest=%s AND attempts<%d\",$key,$cap))===1;",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB033",
+      "baseline_file": "sanro-ai-assistant/includes/usage.php",
+      "baseline_line": 29,
+      "baseline_column": 44,
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "method": "reserve_period",
+      "baseline_line_sha256": "6a2e9a4ae269e6d7c35425188079ffa0f47232acffbd5414730cad691b666360",
+      "baseline_code": "        return $wpdb->query($wpdb->prepare(\"UPDATE $table SET attempts=attempts+1 WHERE digest=%s AND attempts<%d\",$key,$cap))===1;",
+      "disposition": "false positive for injection; identifier flow verified",
+      "reason": "Identifier is a plugin table helper using the WordPress-validated prefix or wpdb-owned options table; callers cannot supply table names. Variable values use placeholders. Schema introspection also regex validates names. Statement/lock semantics retained.",
+      "evidence": [
+        "sanro-ai-assistant/includes/usage.php",
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB034",
+      "baseline_file": "sanro-ai-assistant/includes/usage.php",
+      "baseline_line": 40,
+      "baseline_column": 21,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "count",
+      "baseline_line_sha256": "46cae895aad0b5cb54c812d5e3ee971807e5cf9f9c43ede1e68c594b566e1bd0",
+      "baseline_code": "        return (int)$wpdb->get_var($wpdb->prepare(\"SELECT attempts FROM $table WHERE digest=%s\",$key));",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB035",
+      "baseline_file": "sanro-ai-assistant/includes/usage.php",
+      "baseline_line": 40,
+      "baseline_column": 21,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "count",
+      "baseline_line_sha256": "46cae895aad0b5cb54c812d5e3ee971807e5cf9f9c43ede1e68c594b566e1bd0",
+      "baseline_code": "        return (int)$wpdb->get_var($wpdb->prepare(\"SELECT attempts FROM $table WHERE digest=%s\",$key));",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB036",
+      "baseline_file": "sanro-ai-assistant/includes/usage.php",
+      "baseline_line": 40,
+      "baseline_column": 51,
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "method": "count",
+      "baseline_line_sha256": "46cae895aad0b5cb54c812d5e3ee971807e5cf9f9c43ede1e68c594b566e1bd0",
+      "baseline_code": "        return (int)$wpdb->get_var($wpdb->prepare(\"SELECT attempts FROM $table WHERE digest=%s\",$key));",
+      "disposition": "false positive for injection; identifier flow verified",
+      "reason": "Identifier is a plugin table helper using the WordPress-validated prefix or wpdb-owned options table; callers cannot supply table names. Variable values use placeholders. Schema introspection also regex validates names. Statement/lock semantics retained.",
+      "evidence": [
+        "sanro-ai-assistant/includes/usage.php",
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB037",
+      "baseline_file": "sanro-ai-assistant/includes/actions.php",
+      "baseline_line": 21,
+      "baseline_column": 13,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "reserve_rate",
+      "baseline_line_sha256": "b2ab923df55071b02e8da48515eebbfbdea71ef6caedcdbd9802063aeebd43dc",
+      "baseline_code": "        if ($wpdb->query($wpdb->prepare(\"INSERT IGNORE INTO $table (digest,expires,attempts) VALUES (%s,%d,0)\",$key,$expires))===false) return false;",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB038",
+      "baseline_file": "sanro-ai-assistant/includes/actions.php",
+      "baseline_line": 21,
+      "baseline_column": 13,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "reserve_rate",
+      "baseline_line_sha256": "b2ab923df55071b02e8da48515eebbfbdea71ef6caedcdbd9802063aeebd43dc",
+      "baseline_code": "        if ($wpdb->query($wpdb->prepare(\"INSERT IGNORE INTO $table (digest,expires,attempts) VALUES (%s,%d,0)\",$key,$expires))===false) return false;",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB039",
+      "baseline_file": "sanro-ai-assistant/includes/actions.php",
+      "baseline_line": 21,
+      "baseline_column": 41,
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "method": "reserve_rate",
+      "baseline_line_sha256": "b2ab923df55071b02e8da48515eebbfbdea71ef6caedcdbd9802063aeebd43dc",
+      "baseline_code": "        if ($wpdb->query($wpdb->prepare(\"INSERT IGNORE INTO $table (digest,expires,attempts) VALUES (%s,%d,0)\",$key,$expires))===false) return false;",
+      "disposition": "false positive for injection; identifier flow verified",
+      "reason": "Identifier is a plugin table helper using the WordPress-validated prefix or wpdb-owned options table; callers cannot supply table names. Variable values use placeholders. Schema introspection also regex validates names. Statement/lock semantics retained.",
+      "evidence": [
+        "sanro-ai-assistant/includes/actions.php",
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB040",
+      "baseline_file": "sanro-ai-assistant/includes/actions.php",
+      "baseline_line": 22,
+      "baseline_column": 18,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "reserve_rate",
+      "baseline_line_sha256": "45ac1cd86ea467ce239a79c9372406b7c537b1beab81e1453d2ea660eb94008c",
+      "baseline_code": "        $allowed=$wpdb->query($wpdb->prepare(\"UPDATE $table SET attempts=attempts+1 WHERE digest=%s AND attempts<%d\",$key,$max))===1;",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB041",
+      "baseline_file": "sanro-ai-assistant/includes/actions.php",
+      "baseline_line": 22,
+      "baseline_column": 18,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "reserve_rate",
+      "baseline_line_sha256": "45ac1cd86ea467ce239a79c9372406b7c537b1beab81e1453d2ea660eb94008c",
+      "baseline_code": "        $allowed=$wpdb->query($wpdb->prepare(\"UPDATE $table SET attempts=attempts+1 WHERE digest=%s AND attempts<%d\",$key,$max))===1;",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB042",
+      "baseline_file": "sanro-ai-assistant/includes/actions.php",
+      "baseline_line": 22,
+      "baseline_column": 46,
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "method": "reserve_rate",
+      "baseline_line_sha256": "45ac1cd86ea467ce239a79c9372406b7c537b1beab81e1453d2ea660eb94008c",
+      "baseline_code": "        $allowed=$wpdb->query($wpdb->prepare(\"UPDATE $table SET attempts=attempts+1 WHERE digest=%s AND attempts<%d\",$key,$max))===1;",
+      "disposition": "false positive for injection; identifier flow verified",
+      "reason": "Identifier is a plugin table helper using the WordPress-validated prefix or wpdb-owned options table; callers cannot supply table names. Variable values use placeholders. Schema introspection also regex validates names. Statement/lock semantics retained.",
+      "evidence": [
+        "sanro-ai-assistant/includes/actions.php",
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB043",
+      "baseline_file": "sanro-ai-assistant/includes/actions.php",
+      "baseline_line": 23,
+      "baseline_column": 9,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "reserve_rate",
+      "baseline_line_sha256": "17c99af917e7581f813b7a464507db45b6ce6f5d00eb2556820690974e2b7d62",
+      "baseline_code": "        $wpdb->query($wpdb->prepare(\"DELETE FROM $table WHERE expires<=%d LIMIT 100\",time()));",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB044",
+      "baseline_file": "sanro-ai-assistant/includes/actions.php",
+      "baseline_line": 23,
+      "baseline_column": 9,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "reserve_rate",
+      "baseline_line_sha256": "17c99af917e7581f813b7a464507db45b6ce6f5d00eb2556820690974e2b7d62",
+      "baseline_code": "        $wpdb->query($wpdb->prepare(\"DELETE FROM $table WHERE expires<=%d LIMIT 100\",time()));",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB045",
+      "baseline_file": "sanro-ai-assistant/includes/actions.php",
+      "baseline_line": 23,
+      "baseline_column": 37,
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "method": "reserve_rate",
+      "baseline_line_sha256": "17c99af917e7581f813b7a464507db45b6ce6f5d00eb2556820690974e2b7d62",
+      "baseline_code": "        $wpdb->query($wpdb->prepare(\"DELETE FROM $table WHERE expires<=%d LIMIT 100\",time()));",
+      "disposition": "false positive for injection; identifier flow verified",
+      "reason": "Identifier is a plugin table helper using the WordPress-validated prefix or wpdb-owned options table; callers cannot supply table names. Variable values use placeholders. Schema introspection also regex validates names. Statement/lock semantics retained.",
+      "evidence": [
+        "sanro-ai-assistant/includes/actions.php",
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB046",
+      "baseline_file": "sanro-ai-assistant/includes/actions.php",
+      "baseline_line": 62,
+      "baseline_column": 90,
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "method": "catalog_gate",
+      "baseline_line_sha256": "34e2d850f6fdbce826c629c492dc531bccbcdbca575e1b86a8d58aaf40cb6e1f",
+      "baseline_code": "        if (!self::rate('catalog-global','all',120) || !self::rate('catalog-ip',(string)($_SERVER['REMOTE_ADDR']??'unknown'),12)) return new WP_Error('sanro_limit','Coba lagi nanti.',['status'=>429]);",
+      "disposition": "hardened, scanner flow consolidated",
+      "reason": "Old bytes only entered an HMAC rate identity, never SQL/output. Shared bounded scalar/IP validator now normalizes IPv6, rejects malformed peer data and ignores forwarded headers. New helper flow checked separately; no budget/rate reset.",
+      "evidence": [
+        "sanro-ai-assistant/includes/input.php",
+        "tests/input-text-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB047",
+      "baseline_file": "sanro-ai-assistant/includes/actions.php",
+      "baseline_line": 62,
+      "baseline_column": 90,
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "method": "catalog_gate",
+      "baseline_line_sha256": "34e2d850f6fdbce826c629c492dc531bccbcdbca575e1b86a8d58aaf40cb6e1f",
+      "baseline_code": "        if (!self::rate('catalog-global','all',120) || !self::rate('catalog-ip',(string)($_SERVER['REMOTE_ADDR']??'unknown'),12)) return new WP_Error('sanro_limit','Coba lagi nanti.',['status'=>429]);",
+      "disposition": "hardened, scanner flow consolidated",
+      "reason": "Old bytes only entered an HMAC rate identity, never SQL/output. Shared bounded scalar/IP validator now normalizes IPv6, rejects malformed peer data and ignores forwarded headers. New helper flow checked separately; no budget/rate reset.",
+      "evidence": [
+        "sanro-ai-assistant/includes/input.php",
+        "tests/input-text-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB048",
+      "baseline_file": "sanro-ai-assistant/includes/actions.php",
+      "baseline_line": 78,
+      "baseline_column": 25,
+      "source": "WordPress.DB.SlowDBQuery.slow_db_query_tax_query",
+      "method": "products",
+      "baseline_line_sha256": "c81e14f8728f1882527c72df6776048e52911543dcf111a9f1bf7c4ac2208f4f",
+      "baseline_code": "        if ($ids) $args['tax_query']=[['taxonomy'=>'product_visibility','field'=>'term_taxonomy_id','terms'=>array_values($ids),'operator'=>'NOT IN']];",
+      "disposition": "performance advisory retained",
+      "reason": "Native catalog tax_query enforces search visibility with fixed maximum five results. Removal would weaken hidden-product exclusion. Broader catalog/load topology remains outside this scoped audit.",
+      "evidence": [
+        "tests/catalog-action-smoke.php",
+        "docs/acceptance-cycle-85.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB049",
+      "baseline_file": "sanro-ai-assistant/includes/schema.php",
+      "baseline_line": 13,
+      "baseline_column": 61,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "verify",
+      "baseline_line_sha256": "f1e52d21cf4e04dcef6d207aed3ce9ab915c288c4a5877a12a8aea7d5fef51e0",
+      "baseline_code": "            if (!preg_match('/\\A[a-zA-Z0-9_]+\\z/D',$table)||$wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s',$wpdb->esc_like($table)))!==$table) return false;",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Schema introspection and compare-and-delete schema lease require current database state; introspection names are regex validated, the options table is wpdb-owned and lock values use placeholders.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/admin-schema-readiness-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB050",
+      "baseline_file": "sanro-ai-assistant/includes/schema.php",
+      "baseline_line": 13,
+      "baseline_column": 61,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "verify",
+      "baseline_line_sha256": "f1e52d21cf4e04dcef6d207aed3ce9ab915c288c4a5877a12a8aea7d5fef51e0",
+      "baseline_code": "            if (!preg_match('/\\A[a-zA-Z0-9_]+\\z/D',$table)||$wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s',$wpdb->esc_like($table)))!==$table) return false;",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Schema introspection and compare-and-delete schema lease require current database state; introspection names are regex validated, the options table is wpdb-owned and lock values use placeholders.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/admin-schema-readiness-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB051",
+      "baseline_file": "sanro-ai-assistant/includes/schema.php",
+      "baseline_line": 14,
+      "baseline_column": 22,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "verify",
+      "baseline_line_sha256": "9297dbf53ea5665c195068f5e855fb71ec7a4d481dfd5131d6e758293cfca215",
+      "baseline_code": "            $columns=$wpdb->get_col(\"SHOW COLUMNS FROM `$table`\",0);",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Schema introspection and compare-and-delete schema lease require current database state; introspection names are regex validated, the options table is wpdb-owned and lock values use placeholders.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/admin-schema-readiness-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB052",
+      "baseline_file": "sanro-ai-assistant/includes/schema.php",
+      "baseline_line": 14,
+      "baseline_column": 22,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "verify",
+      "baseline_line_sha256": "9297dbf53ea5665c195068f5e855fb71ec7a4d481dfd5131d6e758293cfca215",
+      "baseline_code": "            $columns=$wpdb->get_col(\"SHOW COLUMNS FROM `$table`\",0);",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Schema introspection and compare-and-delete schema lease require current database state; introspection names are regex validated, the options table is wpdb-owned and lock values use placeholders.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/admin-schema-readiness-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB053",
+      "baseline_file": "sanro-ai-assistant/includes/schema.php",
+      "baseline_line": 14,
+      "baseline_column": 37,
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "method": "verify",
+      "baseline_line_sha256": "9297dbf53ea5665c195068f5e855fb71ec7a4d481dfd5131d6e758293cfca215",
+      "baseline_code": "            $columns=$wpdb->get_col(\"SHOW COLUMNS FROM `$table`\",0);",
+      "disposition": "false positive for injection; identifier flow verified",
+      "reason": "Identifier is a plugin table helper using the WordPress-validated prefix or wpdb-owned options table; callers cannot supply table names. Variable values use placeholders. Schema introspection also regex validates names. Statement/lock semantics retained.",
+      "evidence": [
+        "sanro-ai-assistant/includes/schema.php",
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB054",
+      "baseline_file": "sanro-ai-assistant/includes/schema.php",
+      "baseline_line": 16,
+      "baseline_column": 19,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "verify",
+      "baseline_line_sha256": "34f36343596d282ec1cbbdee0b24843086a8110ce5e81bd17c2842fbe32ad592",
+      "baseline_code": "            $keys=$wpdb->get_results(\"SHOW INDEX FROM `$table` WHERE Key_name='PRIMARY'\",ARRAY_A);",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Schema introspection and compare-and-delete schema lease require current database state; introspection names are regex validated, the options table is wpdb-owned and lock values use placeholders.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/admin-schema-readiness-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB055",
+      "baseline_file": "sanro-ai-assistant/includes/schema.php",
+      "baseline_line": 16,
+      "baseline_column": 19,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "verify",
+      "baseline_line_sha256": "34f36343596d282ec1cbbdee0b24843086a8110ce5e81bd17c2842fbe32ad592",
+      "baseline_code": "            $keys=$wpdb->get_results(\"SHOW INDEX FROM `$table` WHERE Key_name='PRIMARY'\",ARRAY_A);",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Schema introspection and compare-and-delete schema lease require current database state; introspection names are regex validated, the options table is wpdb-owned and lock values use placeholders.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/admin-schema-readiness-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB056",
+      "baseline_file": "sanro-ai-assistant/includes/schema.php",
+      "baseline_line": 16,
+      "baseline_column": 38,
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "method": "verify",
+      "baseline_line_sha256": "34f36343596d282ec1cbbdee0b24843086a8110ce5e81bd17c2842fbe32ad592",
+      "baseline_code": "            $keys=$wpdb->get_results(\"SHOW INDEX FROM `$table` WHERE Key_name='PRIMARY'\",ARRAY_A);",
+      "disposition": "false positive for injection; identifier flow verified",
+      "reason": "Identifier is a plugin table helper using the WordPress-validated prefix or wpdb-owned options table; callers cannot supply table names. Variable values use placeholders. Schema introspection also regex validates names. Statement/lock semantics retained.",
+      "evidence": [
+        "sanro-ai-assistant/includes/schema.php",
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB057",
+      "baseline_file": "sanro-ai-assistant/includes/schema.php",
+      "baseline_line": 18,
+      "baseline_column": 21,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "verify",
+      "baseline_line_sha256": "3bb84e980d465e37876c20e0fe23f5fd70adfaff745130363995d7f5c85bd86b",
+      "baseline_code": "            $expiry=$wpdb->get_results(\"SHOW INDEX FROM `$table` WHERE Key_name='expires'\",ARRAY_A);",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Schema introspection and compare-and-delete schema lease require current database state; introspection names are regex validated, the options table is wpdb-owned and lock values use placeholders.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/admin-schema-readiness-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB058",
+      "baseline_file": "sanro-ai-assistant/includes/schema.php",
+      "baseline_line": 18,
+      "baseline_column": 21,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "verify",
+      "baseline_line_sha256": "3bb84e980d465e37876c20e0fe23f5fd70adfaff745130363995d7f5c85bd86b",
+      "baseline_code": "            $expiry=$wpdb->get_results(\"SHOW INDEX FROM `$table` WHERE Key_name='expires'\",ARRAY_A);",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Schema introspection and compare-and-delete schema lease require current database state; introspection names are regex validated, the options table is wpdb-owned and lock values use placeholders.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/admin-schema-readiness-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB059",
+      "baseline_file": "sanro-ai-assistant/includes/schema.php",
+      "baseline_line": 18,
+      "baseline_column": 40,
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "method": "verify",
+      "baseline_line_sha256": "3bb84e980d465e37876c20e0fe23f5fd70adfaff745130363995d7f5c85bd86b",
+      "baseline_code": "            $expiry=$wpdb->get_results(\"SHOW INDEX FROM `$table` WHERE Key_name='expires'\",ARRAY_A);",
+      "disposition": "false positive for injection; identifier flow verified",
+      "reason": "Identifier is a plugin table helper using the WordPress-validated prefix or wpdb-owned options table; callers cannot supply table names. Variable values use placeholders. Schema introspection also regex validates names. Statement/lock semantics retained.",
+      "evidence": [
+        "sanro-ai-assistant/includes/schema.php",
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB060",
+      "baseline_file": "sanro-ai-assistant/includes/schema.php",
+      "baseline_line": 25,
+      "baseline_column": 13,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "release_lock",
+      "baseline_line_sha256": "b6c3276b5bb36cf30cb07d1050616d91a3f445f67ded627c8168ff286c918103",
+      "baseline_code": "        if ($wpdb->query($wpdb->prepare(\"DELETE FROM {$wpdb->options} WHERE option_name=%s AND option_value=%s\",'sanro_ai_schema_lock',$value))===1) wp_cache_delete('sanro_ai_schema_lock','options');",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Schema introspection and compare-and-delete schema lease require current database state; introspection names are regex validated, the options table is wpdb-owned and lock values use placeholders.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/admin-schema-readiness-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB061",
+      "baseline_file": "sanro-ai-assistant/includes/widget.php",
+      "baseline_line": 8,
+      "baseline_column": 19,
+      "source": "WordPress.Security.NonceVerification.Recommended",
+      "method": "visible",
+      "baseline_line_sha256": "4cecd0a4346a02a579c1ff899347d70d223111dfb54c96a114da2ff3fddb7630",
+      "baseline_code": "        if (isset($_GET['sanro_studio_editor']) && $_GET['sanro_studio_editor']!=='1') return false;",
+      "disposition": "false positive for mutation/CSRF; read-only input",
+      "reason": "Read-only exact editor marker/admin asset-page selection or escaped numeric import result notice. Does not authorize a write. Import/delete/settings handlers independently enforce capability and nonce. Invalid editor marker hides the widget.",
+      "evidence": [
+        "sanro-ai-assistant/includes/widget.php",
+        "tests/widget-visibility-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB062",
+      "baseline_file": "sanro-ai-assistant/includes/widget.php",
+      "baseline_line": 8,
+      "baseline_column": 52,
+      "source": "WordPress.Security.NonceVerification.Recommended",
+      "method": "visible",
+      "baseline_line_sha256": "4cecd0a4346a02a579c1ff899347d70d223111dfb54c96a114da2ff3fddb7630",
+      "baseline_code": "        if (isset($_GET['sanro_studio_editor']) && $_GET['sanro_studio_editor']!=='1') return false;",
+      "disposition": "false positive for mutation/CSRF; read-only input",
+      "reason": "Read-only exact editor marker/admin asset-page selection or escaped numeric import result notice. Does not authorize a write. Import/delete/settings handlers independently enforce capability and nonce. Invalid editor marker hides the widget.",
+      "evidence": [
+        "sanro-ai-assistant/includes/widget.php",
+        "tests/widget-visibility-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB063",
+      "baseline_file": "sanro-ai-assistant/includes/widget.php",
+      "baseline_line": 23,
+      "baseline_column": 78,
+      "source": "WordPress.Security.NonceVerification.Recommended",
+      "method": "render",
+      "baseline_line_sha256": "84a51920fe2e80c988d2e7a829b48cc882510e79fc4aa12a8013d3486a8da028",
+      "baseline_code": "        echo '<aside id=\"sanro-ai-widget\" class=\"sa-'.esc_attr($s['side']).(($_GET['sanro_studio_editor']??null)==='1'?' sa-editor':'').'\" style=\"'.esc_attr($style).'\" aria-label=\"Bantuan toko\">';",
+      "disposition": "false positive for mutation/CSRF; read-only input",
+      "reason": "Read-only exact editor marker/admin asset-page selection or escaped numeric import result notice. Does not authorize a write. Import/delete/settings handlers independently enforce capability and nonce. Invalid editor marker hides the widget.",
+      "evidence": [
+        "sanro-ai-assistant/includes/widget.php",
+        "tests/widget-visibility-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB064",
+      "baseline_file": "sanro-ai-assistant/includes/widget.php",
+      "baseline_line": 23,
+      "baseline_column": 78,
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "method": "render",
+      "baseline_line_sha256": "84a51920fe2e80c988d2e7a829b48cc882510e79fc4aa12a8013d3486a8da028",
+      "baseline_code": "        echo '<aside id=\"sanro-ai-widget\" class=\"sa-'.esc_attr($s['side']).(($_GET['sanro_studio_editor']??null)==='1'?' sa-editor':'').'\" style=\"'.esc_attr($style).'\" aria-label=\"Bantuan toko\">';",
+      "disposition": "false positive; downstream strict validation traced",
+      "reason": "Editor marker is only compared to exact string1, never output directly. Arrays/other values fail the comparison; class fragment is a literal. Setting-driven class/style values are separately escaped.",
+      "evidence": [
+        "sanro-ai-assistant/includes/widget.php",
+        "tests/widget-visibility-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB065",
+      "baseline_file": "sanro-ai-assistant/includes/widget.php",
+      "baseline_line": 23,
+      "baseline_column": 78,
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "method": "render",
+      "baseline_line_sha256": "84a51920fe2e80c988d2e7a829b48cc882510e79fc4aa12a8013d3486a8da028",
+      "baseline_code": "        echo '<aside id=\"sanro-ai-widget\" class=\"sa-'.esc_attr($s['side']).(($_GET['sanro_studio_editor']??null)==='1'?' sa-editor':'').'\" style=\"'.esc_attr($style).'\" aria-label=\"Bantuan toko\">';",
+      "disposition": "false positive; downstream strict validation traced",
+      "reason": "Editor marker is only compared to exact string1, never output directly. Arrays/other values fail the comparison; class fragment is a literal. Setting-driven class/style values are separately escaped.",
+      "evidence": [
+        "sanro-ai-assistant/includes/widget.php",
+        "tests/widget-visibility-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB066",
+      "baseline_file": "sanro-ai-assistant/includes/widget.php",
+      "baseline_line": 26,
+      "baseline_column": 80,
+      "source": "WordPress.Security.EscapeOutput.OutputNotEscaped",
+      "method": "render",
+      "baseline_line_sha256": "9ad64fb32594d219e513ea3fc5071c95b7333ea8c9b1d74cc809f56b6c475a70",
+      "baseline_code": "        if ($avatar) echo '<img src=\"'.esc_url($avatar).'\" alt=\"\">'; else echo SANRO_AI_Icons::svg('chat');",
+      "disposition": "false positive; static SVG return contract verified",
+      "reason": "Only hardcoded chat/WhatsApp names reach Icons::svg; markup/path strings are local constants selected by an exact allowlist. No user SVG interpolation. Escaping that HTML would break the approved icon; locked renderer unchanged.",
+      "evidence": [
+        "sanro-ai-assistant/includes/icons.php",
+        "tests/widget-visibility-smoke.php",
+        "docs/acceptance-cycle-92.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB067",
+      "baseline_file": "sanro-ai-assistant/includes/widget.php",
+      "baseline_line": 28,
+      "baseline_column": 154,
+      "source": "WordPress.Security.EscapeOutput.OutputNotEscaped",
+      "method": "render",
+      "baseline_line_sha256": "9b408bdac8c7a8c293fc5e024bc7f768df6a09496d21f1503103e8926c692c94",
+      "baseline_code": "        if ($wa) echo '<a class=\"sa-whatsapp\" href=\"'.esc_url($wa).'\" target=\"_blank\" rel=\"noopener noreferrer\" aria-label=\"WhatsApp\" title=\"WhatsApp\">'.SANRO_AI_Icons::svg('whatsapp').'</a>';",
+      "disposition": "false positive; static SVG return contract verified",
+      "reason": "Only hardcoded chat/WhatsApp names reach Icons::svg; markup/path strings are local constants selected by an exact allowlist. No user SVG interpolation. Escaping that HTML would break the approved icon; locked renderer unchanged.",
+      "evidence": [
+        "sanro-ai-assistant/includes/icons.php",
+        "tests/widget-visibility-smoke.php",
+        "docs/acceptance-cycle-92.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB068",
+      "baseline_file": "sanro-ai-assistant/includes/review.php",
+      "baseline_line": 18,
+      "baseline_column": 17,
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "method": "save",
+      "baseline_line_sha256": "d17f9873a1e50ab322422d7165683ea213c1b6497251215eb99c75210ef41f24",
+      "baseline_code": "        $delete=$_POST['delete']??null;",
+      "disposition": "false positive; downstream strict validation traced",
+      "reason": "Capability and nonce precede POST reads. Delete token must be exactly32 lowercase hex characters; question must be scalar/bounded then wp_unslash/sanitize_text_field before PII refusal/persistence.",
+      "evidence": [
+        "sanro-ai-assistant/includes/review.php",
+        "tests/review-retention-gate-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB069",
+      "baseline_file": "sanro-ai-assistant/includes/review.php",
+      "baseline_line": 18,
+      "baseline_column": 17,
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "method": "save",
+      "baseline_line_sha256": "d17f9873a1e50ab322422d7165683ea213c1b6497251215eb99c75210ef41f24",
+      "baseline_code": "        $delete=$_POST['delete']??null;",
+      "disposition": "false positive; downstream strict validation traced",
+      "reason": "Capability and nonce precede POST reads. Delete token must be exactly32 lowercase hex characters; question must be scalar/bounded then wp_unslash/sanitize_text_field before PII refusal/persistence.",
+      "evidence": [
+        "sanro-ai-assistant/includes/review.php",
+        "tests/review-retention-gate-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB070",
+      "baseline_file": "sanro-ai-assistant/includes/review.php",
+      "baseline_line": 22,
+      "baseline_column": 16,
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "method": "save",
+      "baseline_line_sha256": "66233eb844097077f908e15b3486ec3365e05645abe1cd1671c7c1332a0db484",
+      "baseline_code": "            $q=$_POST['question']??null;",
+      "disposition": "false positive; downstream strict validation traced",
+      "reason": "Capability and nonce precede POST reads. Delete token must be exactly32 lowercase hex characters; question must be scalar/bounded then wp_unslash/sanitize_text_field before PII refusal/persistence.",
+      "evidence": [
+        "sanro-ai-assistant/includes/review.php",
+        "tests/review-retention-gate-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB071",
+      "baseline_file": "sanro-ai-assistant/includes/review.php",
+      "baseline_line": 22,
+      "baseline_column": 16,
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "method": "save",
+      "baseline_line_sha256": "66233eb844097077f908e15b3486ec3365e05645abe1cd1671c7c1332a0db484",
+      "baseline_code": "            $q=$_POST['question']??null;",
+      "disposition": "false positive; downstream strict validation traced",
+      "reason": "Capability and nonce precede POST reads. Delete token must be exactly32 lowercase hex characters; question must be scalar/bounded then wp_unslash/sanitize_text_field before PII refusal/persistence.",
+      "evidence": [
+        "sanro-ai-assistant/includes/review.php",
+        "tests/review-retention-gate-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB072",
+      "baseline_file": "sanro-ai-assistant/includes/groq-knowledge.php",
+      "baseline_line": 90,
+      "baseline_column": 68,
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "method": "answer",
+      "baseline_line_sha256": "c911ea81f09ca51023bb7576c587e418e8199f17489f1c6117579433e1301c38",
+      "baseline_code": "                    &&SANRO_AI_Actions::rate('groq-kb-ip',(string)($_SERVER['REMOTE_ADDR']??'unknown'),1,60)",
+      "disposition": "hardened, scanner flow consolidated",
+      "reason": "Old bytes only entered an HMAC rate identity, never SQL/output. Shared bounded scalar/IP validator now normalizes IPv6, rejects malformed peer data and ignores forwarded headers. New helper flow checked separately; no budget/rate reset.",
+      "evidence": [
+        "sanro-ai-assistant/includes/input.php",
+        "tests/input-text-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB073",
+      "baseline_file": "sanro-ai-assistant/includes/groq-knowledge.php",
+      "baseline_line": 90,
+      "baseline_column": 68,
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "method": "answer",
+      "baseline_line_sha256": "c911ea81f09ca51023bb7576c587e418e8199f17489f1c6117579433e1301c38",
+      "baseline_code": "                    &&SANRO_AI_Actions::rate('groq-kb-ip',(string)($_SERVER['REMOTE_ADDR']??'unknown'),1,60)",
+      "disposition": "hardened, scanner flow consolidated",
+      "reason": "Old bytes only entered an HMAC rate identity, never SQL/output. Shared bounded scalar/IP validator now normalizes IPv6, rejects malformed peer data and ignores forwarded headers. New helper flow checked separately; no budget/rate reset.",
+      "evidence": [
+        "sanro-ai-assistant/includes/input.php",
+        "tests/input-text-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB074",
+      "baseline_file": "sanro-ai-assistant/includes/metrics.php",
+      "baseline_line": 12,
+      "baseline_column": 9,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "record",
+      "baseline_line_sha256": "d5829795b5f6a0ff800b3d488b7ab7473a5a1746581044ba46a18172ae051fc8",
+      "baseline_code": "        $wpdb->query($wpdb->prepare(\"INSERT INTO $table (digest,expires,attempts) VALUES (%s,%d,1) ON DUPLICATE KEY UPDATE attempts=attempts+1\",$key,time()+8*86400));",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB075",
+      "baseline_file": "sanro-ai-assistant/includes/metrics.php",
+      "baseline_line": 12,
+      "baseline_column": 9,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "record",
+      "baseline_line_sha256": "d5829795b5f6a0ff800b3d488b7ab7473a5a1746581044ba46a18172ae051fc8",
+      "baseline_code": "        $wpdb->query($wpdb->prepare(\"INSERT INTO $table (digest,expires,attempts) VALUES (%s,%d,1) ON DUPLICATE KEY UPDATE attempts=attempts+1\",$key,time()+8*86400));",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB076",
+      "baseline_file": "sanro-ai-assistant/includes/metrics.php",
+      "baseline_line": 12,
+      "baseline_column": 37,
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "method": "record",
+      "baseline_line_sha256": "d5829795b5f6a0ff800b3d488b7ab7473a5a1746581044ba46a18172ae051fc8",
+      "baseline_code": "        $wpdb->query($wpdb->prepare(\"INSERT INTO $table (digest,expires,attempts) VALUES (%s,%d,1) ON DUPLICATE KEY UPDATE attempts=attempts+1\",$key,time()+8*86400));",
+      "disposition": "false positive for injection; identifier flow verified",
+      "reason": "Identifier is a plugin table helper using the WordPress-validated prefix or wpdb-owned options table; callers cannot supply table names. Variable values use placeholders. Schema introspection also regex validates names. Statement/lock semantics retained.",
+      "evidence": [
+        "sanro-ai-assistant/includes/metrics.php",
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB077",
+      "baseline_file": "sanro-ai-assistant/includes/metrics.php",
+      "baseline_line": 20,
+      "baseline_column": 34,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "report",
+      "baseline_line_sha256": "9c511e2e977632db200e4584a027f6faa47a70ebd6ab849a98e9937cee95f23a",
+      "baseline_code": "            $result[$event]=(int)$wpdb->get_var($wpdb->prepare(\"SELECT attempts FROM $table WHERE digest=%s AND expires>%d\",$key,time()));",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB078",
+      "baseline_file": "sanro-ai-assistant/includes/metrics.php",
+      "baseline_line": 20,
+      "baseline_column": 34,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "report",
+      "baseline_line_sha256": "9c511e2e977632db200e4584a027f6faa47a70ebd6ab849a98e9937cee95f23a",
+      "baseline_code": "            $result[$event]=(int)$wpdb->get_var($wpdb->prepare(\"SELECT attempts FROM $table WHERE digest=%s AND expires>%d\",$key,time()));",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "DB freshness and atomic conditional writes/lease fencing must not be replaced by cached state; native wpdb calls keep placeholders and fixed internal table names.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB079",
+      "baseline_file": "sanro-ai-assistant/includes/metrics.php",
+      "baseline_line": 20,
+      "baseline_column": 64,
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "method": "report",
+      "baseline_line_sha256": "9c511e2e977632db200e4584a027f6faa47a70ebd6ab849a98e9937cee95f23a",
+      "baseline_code": "            $result[$event]=(int)$wpdb->get_var($wpdb->prepare(\"SELECT attempts FROM $table WHERE digest=%s AND expires>%d\",$key,time()));",
+      "disposition": "false positive for injection; identifier flow verified",
+      "reason": "Identifier is a plugin table helper using the WordPress-validated prefix or wpdb-owned options table; callers cannot supply table names. Variable values use placeholders. Schema introspection also regex validates names. Statement/lock semantics retained.",
+      "evidence": [
+        "sanro-ai-assistant/includes/metrics.php",
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB080",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 18,
+      "baseline_column": 13,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "install",
+      "baseline_line_sha256": "66a361a5338950d6d2886d76d66afd766f1dc2569264b6fe6140fdc269999900",
+      "baseline_code": "        if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s',$wpdb->esc_like($table)))===$table) update_option('sanro_ai_conversation_schema',1,false);",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Privacy cleanup and the bounded administrator-only conversation view need fresh DB results. Values use typed wpdb operations/placeholders; table name comes only from the internal prefix helper. No untrusted SQL identifier or public query.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/conversation-session-router-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB081",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 18,
+      "baseline_column": 13,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "install",
+      "baseline_line_sha256": "66a361a5338950d6d2886d76d66afd766f1dc2569264b6fe6140fdc269999900",
+      "baseline_code": "        if ($wpdb->get_var($wpdb->prepare('SHOW TABLES LIKE %s',$wpdb->esc_like($table)))===$table) update_option('sanro_ai_conversation_schema',1,false);",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Privacy cleanup and the bounded administrator-only conversation view need fresh DB results. Values use typed wpdb operations/placeholders; table name comes only from the internal prefix helper. No untrusted SQL identifier or public query.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/conversation-session-router-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB082",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 40,
+      "baseline_column": 116,
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "method": "record",
+      "baseline_line_sha256": "ba0ebc44af067ff75e7c785a0f2dd81d99511c1669a509cc38515581e475e5f6",
+      "baseline_code": "        if (!SANRO_AI_Actions::rate('review-global','all',100,86400)||!SANRO_AI_Actions::rate('review-ip',(string)($_SERVER['REMOTE_ADDR']??'unknown'),5,3600)) return false;",
+      "disposition": "hardened, scanner flow consolidated",
+      "reason": "Old bytes only entered an HMAC rate identity, never SQL/output. Shared bounded scalar/IP validator now normalizes IPv6, rejects malformed peer data and ignores forwarded headers. New helper flow checked separately; no budget/rate reset.",
+      "evidence": [
+        "sanro-ai-assistant/includes/input.php",
+        "tests/input-text-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB083",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 40,
+      "baseline_column": 116,
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "method": "record",
+      "baseline_line_sha256": "ba0ebc44af067ff75e7c785a0f2dd81d99511c1669a509cc38515581e475e5f6",
+      "baseline_code": "        if (!SANRO_AI_Actions::rate('review-global','all',100,86400)||!SANRO_AI_Actions::rate('review-ip',(string)($_SERVER['REMOTE_ADDR']??'unknown'),5,3600)) return false;",
+      "disposition": "hardened, scanner flow consolidated",
+      "reason": "Old bytes only entered an HMAC rate identity, never SQL/output. Shared bounded scalar/IP validator now normalizes IPv6, rejects malformed peer data and ignores forwarded headers. New helper flow checked separately; no budget/rate reset.",
+      "evidence": [
+        "sanro-ai-assistant/includes/input.php",
+        "tests/input-text-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB084",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 43,
+      "baseline_column": 16,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "record",
+      "baseline_line_sha256": "e01bcd63bd02e043351b718e3626eaccbbbfa0947cde71440177b690b871f3ec",
+      "baseline_code": "        return $wpdb->insert(self::table(),['created'=>$now,'expires'=>$now+self::days($s)*86400,'question'=>$q,'answer'=>$answer],['%d','%d','%s','%s'])===1;",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Privacy cleanup and the bounded administrator-only conversation view need fresh DB results. Values use typed wpdb operations/placeholders; table name comes only from the internal prefix helper. No untrusted SQL identifier or public query.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/conversation-session-router-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB085",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 48,
+      "baseline_column": 22,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "cleanup",
+      "baseline_line_sha256": "4f40cdee8ffc952827228ec7a928209aa1c94eab12f4fe5deb71f3c07e41f72d",
+      "baseline_code": "        if ($days>0) $wpdb->query($wpdb->prepare(\"DELETE FROM $table WHERE expires<=%d OR created<%d\",$now,$now-$days*86400));",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Privacy cleanup and the bounded administrator-only conversation view need fresh DB results. Values use typed wpdb operations/placeholders; table name comes only from the internal prefix helper. No untrusted SQL identifier or public query.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/conversation-session-router-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB086",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 48,
+      "baseline_column": 22,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "cleanup",
+      "baseline_line_sha256": "4f40cdee8ffc952827228ec7a928209aa1c94eab12f4fe5deb71f3c07e41f72d",
+      "baseline_code": "        if ($days>0) $wpdb->query($wpdb->prepare(\"DELETE FROM $table WHERE expires<=%d OR created<%d\",$now,$now-$days*86400));",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Privacy cleanup and the bounded administrator-only conversation view need fresh DB results. Values use typed wpdb operations/placeholders; table name comes only from the internal prefix helper. No untrusted SQL identifier or public query.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/conversation-session-router-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB087",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 48,
+      "baseline_column": 50,
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "method": "cleanup",
+      "baseline_line_sha256": "4f40cdee8ffc952827228ec7a928209aa1c94eab12f4fe5deb71f3c07e41f72d",
+      "baseline_code": "        if ($days>0) $wpdb->query($wpdb->prepare(\"DELETE FROM $table WHERE expires<=%d OR created<%d\",$now,$now-$days*86400));",
+      "disposition": "false positive for injection; identifier flow verified",
+      "reason": "Identifier is a plugin table helper using the WordPress-validated prefix or wpdb-owned options table; callers cannot supply table names. Variable values use placeholders. Schema introspection also regex validates names. Statement/lock semantics retained.",
+      "evidence": [
+        "sanro-ai-assistant/includes/conversation.php",
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB088",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 49,
+      "baseline_column": 14,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "cleanup",
+      "baseline_line_sha256": "a34618cfa18bf8ac2bc7d4d9e4fad2c55fa5908c5d3bb4b8ed4788b4a5ee3b9c",
+      "baseline_code": "        else $wpdb->query(\"DELETE FROM $table\");",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Privacy cleanup and the bounded administrator-only conversation view need fresh DB results. Values use typed wpdb operations/placeholders; table name comes only from the internal prefix helper. No untrusted SQL identifier or public query.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/conversation-session-router-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB089",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 49,
+      "baseline_column": 14,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "cleanup",
+      "baseline_line_sha256": "a34618cfa18bf8ac2bc7d4d9e4fad2c55fa5908c5d3bb4b8ed4788b4a5ee3b9c",
+      "baseline_code": "        else $wpdb->query(\"DELETE FROM $table\");",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Privacy cleanup and the bounded administrator-only conversation view need fresh DB results. Values use typed wpdb operations/placeholders; table name comes only from the internal prefix helper. No untrusted SQL identifier or public query.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/conversation-session-router-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB090",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 49,
+      "baseline_column": 27,
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "method": "cleanup",
+      "baseline_line_sha256": "a34618cfa18bf8ac2bc7d4d9e4fad2c55fa5908c5d3bb4b8ed4788b4a5ee3b9c",
+      "baseline_code": "        else $wpdb->query(\"DELETE FROM $table\");",
+      "disposition": "false positive for injection; identifier flow verified",
+      "reason": "Identifier is a plugin table helper using the WordPress-validated prefix or wpdb-owned options table; callers cannot supply table names. Variable values use placeholders. Schema introspection also regex validates names. Statement/lock semantics retained.",
+      "evidence": [
+        "sanro-ai-assistant/includes/conversation.php",
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB091",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 51,
+      "baseline_column": 9,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "cleanup",
+      "baseline_line_sha256": "422c84d48876cf5ff1f831f0a6eabb35231d00c9dde7c01e2140ed720560135c",
+      "baseline_code": "        $wpdb->query($wpdb->prepare(\"DELETE FROM $otp WHERE expires<=%d\",$now));",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Privacy cleanup and the bounded administrator-only conversation view need fresh DB results. Values use typed wpdb operations/placeholders; table name comes only from the internal prefix helper. No untrusted SQL identifier or public query.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/conversation-session-router-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB092",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 51,
+      "baseline_column": 9,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "cleanup",
+      "baseline_line_sha256": "422c84d48876cf5ff1f831f0a6eabb35231d00c9dde7c01e2140ed720560135c",
+      "baseline_code": "        $wpdb->query($wpdb->prepare(\"DELETE FROM $otp WHERE expires<=%d\",$now));",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Privacy cleanup and the bounded administrator-only conversation view need fresh DB results. Values use typed wpdb operations/placeholders; table name comes only from the internal prefix helper. No untrusted SQL identifier or public query.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/conversation-session-router-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB093",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 51,
+      "baseline_column": 37,
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "method": "cleanup",
+      "baseline_line_sha256": "422c84d48876cf5ff1f831f0a6eabb35231d00c9dde7c01e2140ed720560135c",
+      "baseline_code": "        $wpdb->query($wpdb->prepare(\"DELETE FROM $otp WHERE expires<=%d\",$now));",
+      "disposition": "false positive for injection; identifier flow verified",
+      "reason": "Identifier is a plugin table helper using the WordPress-validated prefix or wpdb-owned options table; callers cannot supply table names. Variable values use placeholders. Schema introspection also regex validates names. Statement/lock semantics retained.",
+      "evidence": [
+        "sanro-ai-assistant/includes/conversation.php",
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB094",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 52,
+      "baseline_column": 9,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "cleanup",
+      "baseline_line_sha256": "3719d5d5ef16897e61d29d37dc55bfc19d258dcdd3613691e6663f0ac6b65bd4",
+      "baseline_code": "        $wpdb->query($wpdb->prepare(\"DELETE FROM $rate WHERE expires<=%d\",$now));",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Privacy cleanup and the bounded administrator-only conversation view need fresh DB results. Values use typed wpdb operations/placeholders; table name comes only from the internal prefix helper. No untrusted SQL identifier or public query.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/conversation-session-router-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB095",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 52,
+      "baseline_column": 9,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "cleanup",
+      "baseline_line_sha256": "3719d5d5ef16897e61d29d37dc55bfc19d258dcdd3613691e6663f0ac6b65bd4",
+      "baseline_code": "        $wpdb->query($wpdb->prepare(\"DELETE FROM $rate WHERE expires<=%d\",$now));",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Privacy cleanup and the bounded administrator-only conversation view need fresh DB results. Values use typed wpdb operations/placeholders; table name comes only from the internal prefix helper. No untrusted SQL identifier or public query.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/conversation-session-router-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB096",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 52,
+      "baseline_column": 37,
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "method": "cleanup",
+      "baseline_line_sha256": "3719d5d5ef16897e61d29d37dc55bfc19d258dcdd3613691e6663f0ac6b65bd4",
+      "baseline_code": "        $wpdb->query($wpdb->prepare(\"DELETE FROM $rate WHERE expires<=%d\",$now));",
+      "disposition": "false positive for injection; identifier flow verified",
+      "reason": "Identifier is a plugin table helper using the WordPress-validated prefix or wpdb-owned options table; callers cannot supply table names. Variable values use placeholders. Schema introspection also regex validates names. Statement/lock semantics retained.",
+      "evidence": [
+        "sanro-ai-assistant/includes/conversation.php",
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB097",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 58,
+      "baseline_column": 13,
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "method": "delete",
+      "baseline_line_sha256": "0691201da28b30396f07f3e5cdca60b06fd0838df8f2386f304e77794d6e32f2",
+      "baseline_code": "        $id=$_POST['id']??null; if (!is_string($id)||!preg_match('/\\A[1-9][0-9]{0,15}\\z/D',$id)) wp_die('Invalid record');",
+      "disposition": "false positive; downstream strict validation traced",
+      "reason": "Capability and nonce precede ID read; exact positive numeric regex/length then int cast precede typed wpdb delete. Slashed/malformed input is rejected rather than coerced.",
+      "evidence": [
+        "sanro-ai-assistant/includes/conversation.php",
+        "tests/review-retention-gate-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB098",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 58,
+      "baseline_column": 13,
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "method": "delete",
+      "baseline_line_sha256": "0691201da28b30396f07f3e5cdca60b06fd0838df8f2386f304e77794d6e32f2",
+      "baseline_code": "        $id=$_POST['id']??null; if (!is_string($id)||!preg_match('/\\A[1-9][0-9]{0,15}\\z/D',$id)) wp_die('Invalid record');",
+      "disposition": "false positive; downstream strict validation traced",
+      "reason": "Capability and nonce precede ID read; exact positive numeric regex/length then int cast precede typed wpdb delete. Slashed/malformed input is rejected rather than coerced.",
+      "evidence": [
+        "sanro-ai-assistant/includes/conversation.php",
+        "tests/review-retention-gate-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB099",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 59,
+      "baseline_column": 23,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "delete",
+      "baseline_line_sha256": "4000a37ad7031edb9e6e17cc9178e28e4ca340ab9068447a9e1cb4c21b54ee2f",
+      "baseline_code": "        global $wpdb; $wpdb->delete(self::table(),['id'=>(int)$id],['%d']);",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Privacy cleanup and the bounded administrator-only conversation view need fresh DB results. Values use typed wpdb operations/placeholders; table name comes only from the internal prefix helper. No untrusted SQL identifier or public query.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/conversation-session-router-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB100",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 59,
+      "baseline_column": 23,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "delete",
+      "baseline_line_sha256": "4000a37ad7031edb9e6e17cc9178e28e4ca340ab9068447a9e1cb4c21b54ee2f",
+      "baseline_code": "        global $wpdb; $wpdb->delete(self::table(),['id'=>(int)$id],['%d']);",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Privacy cleanup and the bounded administrator-only conversation view need fresh DB results. Values use typed wpdb operations/placeholders; table name comes only from the internal prefix helper. No untrusted SQL identifier or public query.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/conversation-session-router-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB101",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 66,
+      "baseline_column": 15,
+      "source": "WordPress.DB.DirectDatabaseQuery.DirectQuery",
+      "method": "render",
+      "baseline_line_sha256": "52e03bcb7a3f9213dc776da8c8605fd0c7256ac7825aafc271bfbbf710c618e7",
+      "baseline_code": "        $rows=$wpdb->get_results(\"SELECT id,created,question,answer FROM $table ORDER BY id DESC LIMIT 100\",ARRAY_A);",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Privacy cleanup and the bounded administrator-only conversation view need fresh DB results. Values use typed wpdb operations/placeholders; table name comes only from the internal prefix helper. No untrusted SQL identifier or public query.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/conversation-session-router-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB102",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 66,
+      "baseline_column": 15,
+      "source": "WordPress.DB.DirectDatabaseQuery.NoCaching",
+      "method": "render",
+      "baseline_line_sha256": "52e03bcb7a3f9213dc776da8c8605fd0c7256ac7825aafc271bfbbf710c618e7",
+      "baseline_code": "        $rows=$wpdb->get_results(\"SELECT id,created,question,answer FROM $table ORDER BY id DESC LIMIT 100\",ARRAY_A);",
+      "disposition": "intentional SQL, not an injection finding",
+      "reason": "Privacy cleanup and the bounded administrator-only conversation view need fresh DB results. Values use typed wpdb operations/placeholders; table name comes only from the internal prefix helper. No untrusted SQL identifier or public query.",
+      "evidence": [
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md",
+        "tests/conversation-session-router-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB103",
+      "baseline_file": "sanro-ai-assistant/includes/conversation.php",
+      "baseline_line": 66,
+      "baseline_column": 34,
+      "source": "WordPress.DB.PreparedSQL.InterpolatedNotPrepared",
+      "method": "render",
+      "baseline_line_sha256": "52e03bcb7a3f9213dc776da8c8605fd0c7256ac7825aafc271bfbbf710c618e7",
+      "baseline_code": "        $rows=$wpdb->get_results(\"SELECT id,created,question,answer FROM $table ORDER BY id DESC LIMIT 100\",ARRAY_A);",
+      "disposition": "false positive for injection; identifier flow verified",
+      "reason": "Identifier is a plugin table helper using the WordPress-validated prefix or wpdb-owned options table; callers cannot supply table names. Variable values use placeholders. Schema introspection also regex validates names. Statement/lock semantics retained.",
+      "evidence": [
+        "sanro-ai-assistant/includes/conversation.php",
+        "docs/acceptance-cycle-85.md",
+        "docs/checkpoints/native-cycle-86.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB104",
+      "baseline_file": "sanro-ai-assistant/includes/customer-session.php",
+      "baseline_line": 9,
+      "baseline_column": 54,
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "method": "nonce",
+      "baseline_line_sha256": "b1d12a33c36dfa78826b68a860780ae12dc7028f68d7b8d04b19e55995f19afc",
+      "baseline_code": "        if (!self::enabled()||!is_user_logged_in()||($_SERVER['REQUEST_METHOD']??'')!=='POST') wp_send_json_error(['message'=>'Akses tidak tersedia.'],403);",
+      "disposition": "false positive; strict method validation",
+      "reason": "Origin now scalar/size bounded and unslashed before parsing; userinfo/query/fragment/path and foreign origins fail closed. Method already uses exact POST equality and rejects arrays/missing/non-POST; no unslash can authorize a different method. TLS/authentication precede nonce generation.",
+      "evidence": [
+        "tests/session-origin-smoke.php",
+        "tests/conversation-session-router-smoke.php",
+        "docs/acceptance-cycle-85.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB105",
+      "baseline_file": "sanro-ai-assistant/includes/customer-session.php",
+      "baseline_line": 9,
+      "baseline_column": 54,
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "method": "nonce",
+      "baseline_line_sha256": "b1d12a33c36dfa78826b68a860780ae12dc7028f68d7b8d04b19e55995f19afc",
+      "baseline_code": "        if (!self::enabled()||!is_user_logged_in()||($_SERVER['REQUEST_METHOD']??'')!=='POST') wp_send_json_error(['message'=>'Akses tidak tersedia.'],403);",
+      "disposition": "false positive; strict method validation",
+      "reason": "Origin now scalar/size bounded and unslashed before parsing; userinfo/query/fragment/path and foreign origins fail closed. Method already uses exact POST equality and rejects arrays/missing/non-POST; no unslash can authorize a different method. TLS/authentication precede nonce generation.",
+      "evidence": [
+        "tests/session-origin-smoke.php",
+        "tests/conversation-session-router-smoke.php",
+        "docs/acceptance-cycle-85.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB106",
+      "baseline_file": "sanro-ai-assistant/includes/customer-session.php",
+      "baseline_line": 10,
+      "baseline_column": 17,
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "method": "nonce",
+      "baseline_line_sha256": "32ab0b251b86531356a7faa5b86298f9c43d602610c6cab25a4d83fbec2843a6",
+      "baseline_code": "        $origin=$_SERVER['HTTP_ORIGIN']??'';",
+      "disposition": "hardened Origin boundary",
+      "reason": "Origin now scalar/size bounded and unslashed before parsing; userinfo/query/fragment/path and foreign origins fail closed. Method already uses exact POST equality and rejects arrays/missing/non-POST; no unslash can authorize a different method. TLS/authentication precede nonce generation.",
+      "evidence": [
+        "tests/session-origin-smoke.php",
+        "tests/conversation-session-router-smoke.php",
+        "docs/acceptance-cycle-85.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB107",
+      "baseline_file": "sanro-ai-assistant/includes/customer-session.php",
+      "baseline_line": 10,
+      "baseline_column": 17,
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "method": "nonce",
+      "baseline_line_sha256": "32ab0b251b86531356a7faa5b86298f9c43d602610c6cab25a4d83fbec2843a6",
+      "baseline_code": "        $origin=$_SERVER['HTTP_ORIGIN']??'';",
+      "disposition": "hardened Origin boundary",
+      "reason": "Origin now scalar/size bounded and unslashed before parsing; userinfo/query/fragment/path and foreign origins fail closed. Method already uses exact POST equality and rejects arrays/missing/non-POST; no unslash can authorize a different method. TLS/authentication precede nonce generation.",
+      "evidence": [
+        "tests/session-origin-smoke.php",
+        "tests/conversation-session-router-smoke.php",
+        "docs/acceptance-cycle-85.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB108",
+      "baseline_file": "sanro-ai-assistant/includes/dashboard.php",
+      "baseline_line": 35,
+      "baseline_column": 19,
+      "source": "WordPress.Security.NonceVerification.Recommended",
+      "method": "knowledge",
+      "baseline_line_sha256": "f085a4a8adee7e179f82cd07718e86c49973b306f1d62699fc5a718ec7789776",
+      "baseline_code": "        if (isset($_GET['imported'],$_GET['rejected'])) echo '<p>Disetujui: '.esc_html((string)absint($_GET['imported'])).'; ditolak: '.esc_html((string)absint($_GET['rejected'])).'.</p>';",
+      "disposition": "false positive for mutation/CSRF; read-only input",
+      "reason": "Read-only exact editor marker/admin asset-page selection or escaped numeric import result notice. Does not authorize a write. Import/delete/settings handlers independently enforce capability and nonce. Invalid editor marker hides the widget.",
+      "evidence": [
+        "sanro-ai-assistant/includes/dashboard.php",
+        "tests/admin-assets-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB109",
+      "baseline_file": "sanro-ai-assistant/includes/dashboard.php",
+      "baseline_line": 35,
+      "baseline_column": 37,
+      "source": "WordPress.Security.NonceVerification.Recommended",
+      "method": "knowledge",
+      "baseline_line_sha256": "f085a4a8adee7e179f82cd07718e86c49973b306f1d62699fc5a718ec7789776",
+      "baseline_code": "        if (isset($_GET['imported'],$_GET['rejected'])) echo '<p>Disetujui: '.esc_html((string)absint($_GET['imported'])).'; ditolak: '.esc_html((string)absint($_GET['rejected'])).'.</p>';",
+      "disposition": "false positive for mutation/CSRF; read-only input",
+      "reason": "Read-only exact editor marker/admin asset-page selection or escaped numeric import result notice. Does not authorize a write. Import/delete/settings handlers independently enforce capability and nonce. Invalid editor marker hides the widget.",
+      "evidence": [
+        "sanro-ai-assistant/includes/dashboard.php",
+        "tests/admin-assets-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB110",
+      "baseline_file": "sanro-ai-assistant/includes/dashboard.php",
+      "baseline_line": 35,
+      "baseline_column": 103,
+      "source": "WordPress.Security.NonceVerification.Recommended",
+      "method": "knowledge",
+      "baseline_line_sha256": "f085a4a8adee7e179f82cd07718e86c49973b306f1d62699fc5a718ec7789776",
+      "baseline_code": "        if (isset($_GET['imported'],$_GET['rejected'])) echo '<p>Disetujui: '.esc_html((string)absint($_GET['imported'])).'; ditolak: '.esc_html((string)absint($_GET['rejected'])).'.</p>';",
+      "disposition": "false positive for mutation/CSRF; read-only input",
+      "reason": "Read-only exact editor marker/admin asset-page selection or escaped numeric import result notice. Does not authorize a write. Import/delete/settings handlers independently enforce capability and nonce. Invalid editor marker hides the widget.",
+      "evidence": [
+        "sanro-ai-assistant/includes/dashboard.php",
+        "tests/admin-assets-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB111",
+      "baseline_file": "sanro-ai-assistant/includes/dashboard.php",
+      "baseline_line": 35,
+      "baseline_column": 161,
+      "source": "WordPress.Security.NonceVerification.Recommended",
+      "method": "knowledge",
+      "baseline_line_sha256": "f085a4a8adee7e179f82cd07718e86c49973b306f1d62699fc5a718ec7789776",
+      "baseline_code": "        if (isset($_GET['imported'],$_GET['rejected'])) echo '<p>Disetujui: '.esc_html((string)absint($_GET['imported'])).'; ditolak: '.esc_html((string)absint($_GET['rejected'])).'.</p>';",
+      "disposition": "false positive for mutation/CSRF; read-only input",
+      "reason": "Read-only exact editor marker/admin asset-page selection or escaped numeric import result notice. Does not authorize a write. Import/delete/settings handlers independently enforce capability and nonce. Invalid editor marker hides the widget.",
+      "evidence": [
+        "sanro-ai-assistant/includes/dashboard.php",
+        "tests/admin-assets-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB112",
+      "baseline_file": "sanro-ai-assistant/includes/dashboard.php",
+      "baseline_line": 46,
+      "baseline_column": 12,
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "method": "import_urls",
+      "baseline_line_sha256": "baa180ccffba912fda29ead3816720ef781986c35bd7858d7f6a8486bf4b9ca2",
+      "baseline_code": "        $v=$_POST['urls']??null;if (!is_string($v)||strlen($v)>16384) wp_die('Input tidak valid.');",
+      "disposition": "false positive; downstream strict validation traced",
+      "reason": "Administrator/import nonce precede bounded scalar URL read, wp_unslash and same-origin published-page allowlist resolution; no outbound fetch.",
+      "evidence": [
+        "sanro-ai-assistant/includes/dashboard.php",
+        "tests/knowledge-source-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB113",
+      "baseline_file": "sanro-ai-assistant/includes/dashboard.php",
+      "baseline_line": 46,
+      "baseline_column": 12,
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "method": "import_urls",
+      "baseline_line_sha256": "baa180ccffba912fda29ead3816720ef781986c35bd7858d7f6a8486bf4b9ca2",
+      "baseline_code": "        $v=$_POST['urls']??null;if (!is_string($v)||strlen($v)>16384) wp_die('Input tidak valid.');",
+      "disposition": "false positive; downstream strict validation traced",
+      "reason": "Administrator/import nonce precede bounded scalar URL read, wp_unslash and same-origin published-page allowlist resolution; no outbound fetch.",
+      "evidence": [
+        "sanro-ai-assistant/includes/dashboard.php",
+        "tests/knowledge-source-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB114",
+      "baseline_file": "sanro-ai-assistant/includes/settings.php",
+      "baseline_line": 66,
+      "baseline_column": 15,
+      "source": "WordPress.Security.NonceVerification.Recommended",
+      "method": "admin_assets",
+      "baseline_line_sha256": "22f25c4e4ca75f149ff474eb4ab4596c23351cc35788c02702bfbb4204e87706",
+      "baseline_code": "        $page=$_GET['page']??'';",
+      "disposition": "false positive for mutation/CSRF; read-only input",
+      "reason": "Read-only exact editor marker/admin asset-page selection or escaped numeric import result notice. Does not authorize a write. Import/delete/settings handlers independently enforce capability and nonce. Invalid editor marker hides the widget.",
+      "evidence": [
+        "sanro-ai-assistant/includes/settings.php",
+        "tests/admin-assets-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB115",
+      "baseline_file": "sanro-ai-assistant/includes/settings.php",
+      "baseline_line": 66,
+      "baseline_column": 15,
+      "source": "WordPress.Security.ValidatedSanitizedInput.MissingUnslash",
+      "method": "admin_assets",
+      "baseline_line_sha256": "22f25c4e4ca75f149ff474eb4ab4596c23351cc35788c02702bfbb4204e87706",
+      "baseline_code": "        $page=$_GET['page']??'';",
+      "disposition": "false positive; downstream strict validation traced",
+      "reason": "Admin assets use manage_options then string check, wp_unslash and sanitize_key. Page search enforces capability/AJAX nonce, wp_unslash and bounded UTF-8 Input::text; only public page IDs/titles returned.",
+      "evidence": [
+        "sanro-ai-assistant/includes/settings.php",
+        "tests/settings-kb-search-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB116",
+      "baseline_file": "sanro-ai-assistant/includes/settings.php",
+      "baseline_line": 66,
+      "baseline_column": 15,
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "method": "admin_assets",
+      "baseline_line_sha256": "22f25c4e4ca75f149ff474eb4ab4596c23351cc35788c02702bfbb4204e87706",
+      "baseline_code": "        $page=$_GET['page']??'';",
+      "disposition": "false positive; downstream strict validation traced",
+      "reason": "Admin assets use manage_options then string check, wp_unslash and sanitize_key. Page search enforces capability/AJAX nonce, wp_unslash and bounded UTF-8 Input::text; only public page IDs/titles returned.",
+      "evidence": [
+        "sanro-ai-assistant/includes/settings.php",
+        "tests/settings-kb-search-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB117",
+      "baseline_file": "sanro-ai-assistant/includes/settings.php",
+      "baseline_line": 76,
+      "baseline_column": 48,
+      "source": "WordPress.Security.ValidatedSanitizedInput.InputNotSanitized",
+      "method": "search_kb_pages",
+      "baseline_line_sha256": "65693af36e1bc37b2721d043c7652e1cef001cf85815f8bb6c326e0de50f8077",
+      "baseline_code": "        $raw=isset($_POST['query'])?wp_unslash($_POST['query']):'';",
+      "disposition": "false positive; downstream strict validation traced",
+      "reason": "Admin assets use manage_options then string check, wp_unslash and sanitize_key. Page search enforces capability/AJAX nonce, wp_unslash and bounded UTF-8 Input::text; only public page IDs/titles returned.",
+      "evidence": [
+        "sanro-ai-assistant/includes/settings.php",
+        "tests/settings-kb-search-smoke.php"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB118",
+      "baseline_file": "sanro-ai-assistant/includes/settings.php",
+      "baseline_line": 144,
+      "baseline_column": 55,
+      "source": "WordPress.Security.EscapeOutput.OutputNotEscaped",
+      "method": "page",
+      "baseline_line_sha256": "f37a03831e01b53ddce6c6253ad8f6d8d72ee74fed015da4fb8ad5d62cf7247d",
+      "baseline_code": "        echo '<template id=\"sa-preview-launch-icon\">'.SANRO_AI_Icons::svg('chat').'</template><section class=\"sa-admin-preview\" aria-labelledby=\"sa-preview-title\"><h2 id=\"sa-preview-title\">Live preview widget</h2><p>Pratinjau lokal mengikuti pengaturan yang belum disimpan. Pratinjau avatar mengikuti gambar tersimpan; ID avatar yang baru diubah terlihat setelah disimpan.</p><div class=\"sa-admin-preview-controls\" role=\"group\" aria-label=\"Ukuran pratinjau\"><button type=\"button\" data-preview-viewpor",
+      "disposition": "false positive; static SVG return contract verified",
+      "reason": "Only hardcoded chat/WhatsApp names reach Icons::svg; markup/path strings are local constants selected by an exact allowlist. No user SVG interpolation. Escaping that HTML would break the approved icon; locked renderer unchanged.",
+      "evidence": [
+        "sanro-ai-assistant/includes/icons.php",
+        "tests/widget-visibility-smoke.php",
+        "docs/acceptance-cycle-92.md"
+      ],
+      "suppressed": false
+    },
+    {
+      "id": "C95-SDB119",
+      "baseline_file": "sanro-ai-assistant/includes/settings.php",
+      "baseline_line": 144,
+      "baseline_column": 1722,
+      "source": "WordPress.Security.EscapeOutput.OutputNotEscaped",
+      "method": "page",
+      "baseline_line_sha256": "f37a03831e01b53ddce6c6253ad8f6d8d72ee74fed015da4fb8ad5d62cf7247d",
+      "baseline_code": "        echo '<template id=\"sa-preview-launch-icon\">'.SANRO_AI_Icons::svg('chat').'</template><section class=\"sa-admin-preview\" aria-labelledby=\"sa-preview-title\"><h2 id=\"sa-preview-title\">Live preview widget</h2><p>Pratinjau lokal mengikuti pengaturan yang belum disimpan. Pratinjau avatar mengikuti gambar tersimpan; ID avatar yang baru diubah terlihat setelah disimpan.</p><div class=\"sa-admin-preview-controls\" role=\"group\" aria-label=\"Ukuran pratinjau\"><button type=\"button\" data-preview-viewpor",
+      "disposition": "false positive; static SVG return contract verified",
+      "reason": "Only hardcoded chat/WhatsApp names reach Icons::svg; markup/path strings are local constants selected by an exact allowlist. No user SVG interpolation. Escaping that HTML would break the approved icon; locked renderer unchanged.",
+      "evidence": [
+        "sanro-ai-assistant/includes/icons.php",
+        "tests/widget-visibility-smoke.php",
+        "docs/acceptance-cycle-92.md"
+      ],
+      "suppressed": false
+    }
+  ]
+}

@@ -1,6 +1,8 @@
 <?php
+function wp_unslash($value){return is_string($value)?stripslashes($value):$value;}
 // Synthetic router plan test; provider adapters are stubs and never use network.
 define('ABSPATH',__DIR__);define('SANRO_AI_OPENROUTER_PRIVACY_VERIFIED',true);define('SANRO_AI_OPENROUTER_NO_COST_VERIFIED',true);
+require_once __DIR__.'/../sanro-ai-assistant/includes/input.php';
 define('SANRO_AI_GEMINI_FREE_QA',true);
 define('SANRO_AI_CROSS_PROVIDER_QA',true);
 define('SANRO_AI_GEMINI_KEY','synthetic-gemini-key');

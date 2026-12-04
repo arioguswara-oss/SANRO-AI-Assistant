@@ -56,7 +56,7 @@ final class SANRO_AI_Customer {
         $b=$req->get_json_params();
         $id=is_array($b)?($b['order_id']??null):null; $identifier=is_array($b)?($b['identifier']??null):null;
         if (!is_string($id)||!preg_match('/\A[1-9][0-9]{0,15}\z/D',$id)||!is_string($identifier)||strlen($identifier)>254) return SANRO_AI_Actions::denied();
-        $ip=(string)($_SERVER['REMOTE_ADDR']??'unknown');
+        $ip=SANRO_AI_Input::peer();
         if (!self::rate('start-global','all',60,3600)||!self::rate('start-ip',$ip,5,600)||!self::rate('start-order',$id,3,900)) return self::limited();
         $token=bin2hex(random_bytes(32)); $challenge=self::digest('challenge',$token);
         $result=['challenge'=>$token,'message'=>'Jika data sesuai, kode dikirim ke email pembelian.'];
@@ -74,7 +74,7 @@ final class SANRO_AI_Customer {
         global $wpdb;
         $b=$req->get_json_params(); $token=is_array($b)?($b['challenge']??null):null; $otp=is_array($b)?($b['otp']??null):null;
         if (!is_string($token)||!preg_match('/\A[a-f0-9]{64}\z/D',$token)||!is_string($otp)||!preg_match('/\A[0-9]{6}\z/D',$otp)) return SANRO_AI_Actions::denied();
-        if (!self::rate('verify-global','all',300,3600)||!self::rate('verify-ip',(string)($_SERVER['REMOTE_ADDR']??'unknown'),20,600)) return self::limited();
+        if (!self::rate('verify-global','all',300,3600)||!self::rate('verify-ip',SANRO_AI_Input::peer(),20,600)) return self::limited();
         $table=self::table(); $challenge=self::digest('challenge',$token); $now=time();
         $n=$wpdb->query($wpdb->prepare("UPDATE $table SET attempts=attempts+1 WHERE challenge=%s AND expires>%d AND attempts<5",$challenge,$now));
         if ($n!==1) return SANRO_AI_Actions::denied();

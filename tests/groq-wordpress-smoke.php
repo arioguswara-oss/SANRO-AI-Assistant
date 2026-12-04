@@ -1,6 +1,8 @@
 <?php
+function wp_unslash($value){return is_string($value)?stripslashes($value):$value;}
 // No network: the WordPress HTTP helper below is a deterministic fixture.
 define('ABSPATH',__DIR__);
+require_once __DIR__.'/../sanro-ai-assistant/includes/input.php';
 $GLOBALS['admin']=true;$GLOBALS['calls']=[];$GLOBALS['transients']=[];$GLOBALS['budget']=true;$GLOBALS['reservations']=0;$GLOBALS['response']=null;
 class WP_Error {}
 function current_user_can($cap){return $GLOBALS['admin'];}

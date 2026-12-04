@@ -1,0 +1,30 @@
+{
+  "files": [
+    "sanro-ai-assistant/includes/usage.php",
+    "sanro-ai-assistant/includes/provider-plan.php",
+    "sanro-ai-assistant/includes/writer-providers.php"
+  ],
+  "sniffs": [
+    "WordPress.WhiteSpace.OperatorSpacing",
+    "Generic.WhiteSpace.DisallowSpaceIndent",
+    "PEAR.Functions.FunctionCallSignature",
+    "Generic.Functions.FunctionCallArgumentSpacing",
+    "Squiz.Strings.ConcatenationSpacing",
+    "Universal.WhiteSpace.CommaSpacing",
+    "NormalizedArrays.Arrays.ArrayBraceSpacing",
+    "Generic.Formatting.MultipleStatementAlignment"
+  ],
+  "pre_tokens": {
+    "sanro-ai-assistant/includes/usage.php": "f3d99a64dd4ea57f2ff20600d336e651f09d56d32f738b9f17d632f0fc017cd2",
+    "sanro-ai-assistant/includes/provider-plan.php": "0c72a79be04ddd56d456004934b2793b1593c842424a107397baf6a135c7cfe8",
+    "sanro-ai-assistant/includes/writer-providers.php": "e35e86d380db1c981ada484caa22f829f6affb48c7088f74fd79fd6320b070ac"
+  },
+  "post_tokens": {
+    "sanro-ai-assistant/includes/usage.php": "f3d99a64dd4ea57f2ff20600d336e651f09d56d32f738b9f17d632f0fc017cd2",
+    "sanro-ai-assistant/includes/provider-plan.php": "0c72a79be04ddd56d456004934b2793b1593c842424a107397baf6a135c7cfe8",
+    "sanro-ai-assistant/includes/writer-providers.php": "e35e86d380db1c981ada484caa22f829f6affb48c7088f74fd79fd6320b070ac"
+  },
+  "executable_tokens_identical": true,
+  "phpcbf_exit_code": 1,
+  "output": "\nPHPCBF RESULT SUMMARY\n--------------------------------------------------------------------------------\nFILE                                                            FIXED  REMAINING\n--------------------------------------------------------------------------------\n...ro-ai-c13.sAFRQA/work/sanro-ai-assistant/includes/usage.php  270    0\n...3.sAFRQA/work/sanro-ai-assistant/includes/provider-plan.php  556    0\n...AFRQA/work/sanro-ai-assistant/includes/writer-providers.php  486    0\n--------------------------------------------------------------------------------\nA TOTAL OF 1312 ERRORS WERE FIXED IN 3 FILES\n--------------------------------------------------------------------------------\n\nTime: 659ms; Memory: 12MB\n\n\n"
+}

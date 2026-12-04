@@ -1,6 +1,8 @@
 <?php
+function wp_unslash($value){return is_string($value)?stripslashes($value):$value;}
 // Synthetic fixtures, no network or real customer data.
 define('ABSPATH',__DIR__);define('ARRAY_A','ARRAY_A');
+require_once __DIR__.'/../sanro-ai-assistant/includes/input.php';
 function is_ssl(){return true;} function get_option($k,$d){return $k==='sanro_ai_conversation_schema'?1:$d;} function wp_trim_words($x,$n,$more){return $x;} function is_user_logged_in(){return $GLOBALS['uid']>0;} function get_current_user_id(){return $GLOBALS['uid'];} function wp_verify_nonce($n,$a){return $n==='valid'&&$a==='wp_rest';}
 class WP_Error {} class SANRO_AI_Settings {static function get(){return $GLOBALS['s'];}} class SANRO_AI_Actions {static function denied(){return new WP_Error();}static function rate(...$x){return $GLOBALS['rate'];}static function table(){return 'wp_sanro_ai_rate';}static function owned_order($id){return $id===1&&get_current_user_id()===7?['order_status'=>'processing']:self::denied();}} class SANRO_AI_Customer {static function table(){return 'wp_sanro_ai_customer';}static function limited(){return new WP_Error();}} class SANRO_AI_Review {static function rows(){return [];}}
 class DB {public $prefix='wp_';public $rows=[];public $queries=[];function insert($table,$data,$formats){$this->rows[]=$data;return 1;}function prepare($sql,...$args){return [$sql,$args];}function query($query){$this->queries[]=$query;if(is_array($query)&&str_starts_with($query[0],'DELETE FROM wp_sanro_ai_conversation WHERE expires')){$this->rows=[];}elseif($query==='DELETE FROM wp_sanro_ai_conversation'){$this->rows=[];}return 1;}}

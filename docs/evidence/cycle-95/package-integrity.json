@@ -1,0 +1,20 @@
+{
+  "version": "0.11.6-dev",
+  "zip": "dist/sanro-ai-assistant-0.11.6-dev-qa.zip",
+  "sha256": "5bac58fda81905da1ef9a455cb1efcc17ea87dbd1b74f70d83de95ebbe61168b",
+  "files": 40,
+  "source_bytes_match": true,
+  "locked_visual_files_unchanged": [
+    "assets/widget.css",
+    "assets/widget.js",
+    "assets/admin-preview.css",
+    "assets/admin-preview.js",
+    "includes/widget.php",
+    "includes/settings.php",
+    "includes/icons.php"
+  ],
+  "schema_changed": false,
+  "studio_changed": false,
+  "wp_prefix_validator_reviewed": "WordPress7.1.5 class-wpdb.php:set_prefix at line998 rejects non-alphanumeric/underscore prefix",
+  "core_wpdb_sha256": "e15403e90032dd0508811301505e491d4212de5152581a98f51b744a1a3903bd"
+}
