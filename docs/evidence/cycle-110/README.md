@@ -22,3 +22,5 @@ Dua pemanggilan selector sintetis memakai tabel accounting disposable dengan sch
 Jalur aman: administrator + HTTPS + nonce + same-origin AJAX + no-store; consent per-turn reset; privacy/no-cost/provider/model/key gates; shared rate/budget/circuit. Uji foreign origin, nonce invalid, subscriber/anonymous, input array/panjang/HTML, data privat, prompt injection, public REST private-flag attempt, source grounding dan clear PASS. Tidak ada transcript di browser storage atau server.
 
 Widget customer PHP/JS/CSS dan halaman admin lain identik dengan baseline RC3. Lisensi DEFERRED, Aksita cutover HOLD. [Release](../../releases/personal-use-rc4.md), [checkpoint](../../checkpoints/native-cycle-110.md). Owner review/physical mobile/actual private Groq acceptance masih pending.
+
+Source/artifact commit: `1e480298f7b93923f02b0c13c25a98dac635a2f8`. [Hosted CI](github-ci.json) did not execute test steps (runner0); hosted CI is not claimed PASS. Local targeted/runtime/Chromium evidence above is independent.

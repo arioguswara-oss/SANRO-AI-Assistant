@@ -1,0 +1,12 @@
+{
+  "cycle": 110,
+  "source_commit": "1e480298f7b93923f02b0c13c25a98dac635a2f8",
+  "run_id": 47382595174,
+  "job_id": 145214372731,
+  "conclusion": "failure",
+  "runner_id": 0,
+  "steps": [],
+  "interpretation": "No hosted test steps executed; runner allocation remained zero. Exact service/account cause is not established. Hosted CI PASS is not claimed.",
+  "local_validation": "291 targeted assertions, 48 syntax/identity checks, 68 runtime/restoration/cleanup checks and 64 Chromium checks PASS",
+  "retry_performed": false
+}
