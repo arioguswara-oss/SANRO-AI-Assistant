@@ -1,0 +1,32 @@
+{
+    "cycle": 92,
+    "phase": "fixtures",
+    "checks": [
+        {
+            "check": "external deny remains active; no outbound exception",
+            "pass": true
+        },
+        {
+            "check": "public inference OFF",
+            "pass": true
+        },
+        {
+            "check": "actual V0.11.2 candidate installed",
+            "pass": true
+        },
+        {
+            "check": "synthetic buyer page created",
+            "pass": true
+        },
+        {
+            "check": "synthetic approved size guide created",
+            "pass": true
+        },
+        {
+            "check": "native Sandra settings and synthetic header WhatsApp configured",
+            "pass": true
+        }
+    ],
+    "passed": 6,
+    "error": null
+}

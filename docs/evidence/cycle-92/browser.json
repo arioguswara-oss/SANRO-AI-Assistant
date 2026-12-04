@@ -1,0 +1,401 @@
+{
+  "cycle": 92,
+  "checks": [
+    {
+      "check": "actual V0.11.3 candidate loaded",
+      "pass": true
+    },
+    {
+      "check": "public inference remains OFF",
+      "pass": true
+    },
+    {
+      "check": "mobile outer panel meets 75% cap safe top and width",
+      "pass": true
+    },
+    {
+      "check": "mobile order fields stack and complete placeholders fit",
+      "pass": true
+    },
+    {
+      "check": "320px viewport keeps placeholders readable without overflow",
+      "pass": true
+    },
+    {
+      "check": "keyboard/inset simulation keeps header primary input and focused order field visible; secondary forms scroll",
+      "pass": true
+    },
+    {
+      "check": "no JavaScript page errors",
+      "pass": true
+    },
+    {
+      "check": "requested targeted after screenshots complete",
+      "pass": true
+    }
+  ],
+  "captures": [
+    {
+      "file": "after-mobile-open.png",
+      "focused": null,
+      "content": {
+        "x": 16,
+        "y": 197,
+        "width": 358,
+        "height": 503.078125,
+        "right": 374,
+        "bottom": 700.078125
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "launcher": {
+        "x": 15,
+        "y": 779,
+        "width": 50,
+        "height": 50,
+        "right": 65,
+        "bottom": 829
+      },
+      "radius": "14px",
+      "color": "rgb(26, 26, 26)",
+      "panel": {
+        "x": 15,
+        "y": 136,
+        "width": 360,
+        "height": 633,
+        "right": 375,
+        "bottom": 769
+      },
+      "whatsapp": {
+        "x": 298.828125,
+        "y": 149,
+        "width": 36,
+        "height": 36,
+        "right": 334.828125,
+        "bottom": 185
+      },
+      "header": {
+        "x": 16,
+        "y": 137,
+        "width": 358,
+        "height": 60,
+        "right": 374,
+        "bottom": 197
+      },
+      "primary_input": {
+        "x": 24,
+        "y": 708.078125,
+        "width": 277.390625,
+        "height": 27,
+        "right": 301.390625,
+        "bottom": 735.078125
+      },
+      "inputs": [
+        {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0,
+          "placeholder": "Nomor pesanan",
+          "text_width": 127.0234375,
+          "usable_width": -4
+        },
+        {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0,
+          "right": 0,
+          "bottom": 0,
+          "placeholder": "Email / WhatsApp pembelian",
+          "text_width": 231.09375,
+          "usable_width": -4
+        }
+      ],
+      "content_scroll": false,
+      "overflow": false
+    },
+    {
+      "file": "after-mobile-order-form.png",
+      "focused": {
+        "x": 24,
+        "y": 572.078125,
+        "width": 342,
+        "height": 36,
+        "right": 366,
+        "bottom": 608.078125
+      },
+      "content": {
+        "x": 16,
+        "y": 197,
+        "width": 358,
+        "height": 503.078125,
+        "right": 374,
+        "bottom": 700.078125
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "launcher": {
+        "x": 15,
+        "y": 779,
+        "width": 50,
+        "height": 50,
+        "right": 65,
+        "bottom": 829
+      },
+      "radius": "14px",
+      "color": "rgb(26, 26, 26)",
+      "panel": {
+        "x": 15,
+        "y": 136,
+        "width": 360,
+        "height": 633,
+        "right": 375,
+        "bottom": 769
+      },
+      "whatsapp": {
+        "x": 298.828125,
+        "y": 149,
+        "width": 36,
+        "height": 36,
+        "right": 334.828125,
+        "bottom": 185
+      },
+      "header": {
+        "x": 16,
+        "y": 137,
+        "width": 358,
+        "height": 60,
+        "right": 374,
+        "bottom": 197
+      },
+      "primary_input": {
+        "x": 24,
+        "y": 708.078125,
+        "width": 277.390625,
+        "height": 27,
+        "right": 301.390625,
+        "bottom": 735.078125
+      },
+      "inputs": [
+        {
+          "x": 24,
+          "y": 572.078125,
+          "width": 342,
+          "height": 36,
+          "right": 366,
+          "bottom": 608.078125,
+          "placeholder": "Nomor pesanan",
+          "text_width": 127.0234375,
+          "usable_width": 330
+        },
+        {
+          "x": 24,
+          "y": 614.078125,
+          "width": 342,
+          "height": 36,
+          "right": 366,
+          "bottom": 650.078125,
+          "placeholder": "Email / WhatsApp pembelian",
+          "text_width": 231.09375,
+          "usable_width": 330
+        }
+      ],
+      "content_scroll": false,
+      "overflow": false
+    },
+    {
+      "file": "after-mobile-narrow.png",
+      "focused": {
+        "x": 24,
+        "y": 384.890625,
+        "width": 272,
+        "height": 36,
+        "right": 296,
+        "bottom": 420.890625
+      },
+      "content": {
+        "x": 16,
+        "y": 146,
+        "width": 288,
+        "height": 350.078125,
+        "right": 304,
+        "bottom": 496.078125
+      },
+      "viewport": {
+        "width": 320,
+        "height": 640
+      },
+      "launcher": {
+        "x": 15,
+        "y": 575,
+        "width": 50,
+        "height": 50,
+        "right": 65,
+        "bottom": 625
+      },
+      "radius": "14px",
+      "color": "rgb(26, 26, 26)",
+      "panel": {
+        "x": 15,
+        "y": 85,
+        "width": 290,
+        "height": 480,
+        "right": 305,
+        "bottom": 565
+      },
+      "whatsapp": {
+        "x": 228.828125,
+        "y": 98,
+        "width": 36,
+        "height": 36,
+        "right": 264.828125,
+        "bottom": 134
+      },
+      "header": {
+        "x": 16,
+        "y": 86,
+        "width": 288,
+        "height": 60,
+        "right": 304,
+        "bottom": 146
+      },
+      "primary_input": {
+        "x": 24,
+        "y": 504.078125,
+        "width": 207.390625,
+        "height": 27,
+        "right": 231.390625,
+        "bottom": 531.078125
+      },
+      "inputs": [
+        {
+          "x": 24,
+          "y": 384.890625,
+          "width": 272,
+          "height": 36,
+          "right": 296,
+          "bottom": 420.890625,
+          "placeholder": "Nomor pesanan",
+          "text_width": 127.0234375,
+          "usable_width": 260
+        },
+        {
+          "x": 24,
+          "y": 426.890625,
+          "width": 272,
+          "height": 36,
+          "right": 296,
+          "bottom": 462.890625,
+          "placeholder": "Email / WhatsApp pembelian",
+          "text_width": 231.09375,
+          "usable_width": 260
+        }
+      ],
+      "content_scroll": true,
+      "overflow": false
+    },
+    {
+      "file": "after-mobile-keyboard-insets.png",
+      "focused": {
+        "x": 24,
+        "y": 155.59375,
+        "width": 342,
+        "height": 36,
+        "right": 366,
+        "bottom": 191.59375
+      },
+      "content": {
+        "x": 16,
+        "y": 93,
+        "width": 358,
+        "height": 99.078125,
+        "right": 374,
+        "bottom": 192.078125
+      },
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "launcher": {
+        "x": 15,
+        "y": 271,
+        "width": 50,
+        "height": 50,
+        "right": 65,
+        "bottom": 321
+      },
+      "radius": "14px",
+      "color": "rgb(26, 26, 26)",
+      "panel": {
+        "x": 15,
+        "y": 32,
+        "width": 360,
+        "height": 229,
+        "right": 375,
+        "bottom": 261
+      },
+      "whatsapp": {
+        "x": 298.828125,
+        "y": 45,
+        "width": 36,
+        "height": 36,
+        "right": 334.828125,
+        "bottom": 81
+      },
+      "header": {
+        "x": 16,
+        "y": 33,
+        "width": 358,
+        "height": 60,
+        "right": 374,
+        "bottom": 93
+      },
+      "primary_input": {
+        "x": 24,
+        "y": 200.078125,
+        "width": 277.390625,
+        "height": 27,
+        "right": 301.390625,
+        "bottom": 227.078125
+      },
+      "inputs": [
+        {
+          "x": 24,
+          "y": 155.59375,
+          "width": 342,
+          "height": 36,
+          "right": 366,
+          "bottom": 191.59375,
+          "placeholder": "Nomor pesanan",
+          "text_width": 127.0234375,
+          "usable_width": 330
+        },
+        {
+          "x": 24,
+          "y": 197.59375,
+          "width": 342,
+          "height": 36,
+          "right": 366,
+          "bottom": 233.59375,
+          "placeholder": "Email / WhatsApp pembelian",
+          "text_width": 231.09375,
+          "usable_width": 330
+        }
+      ],
+      "content_scroll": true,
+      "overflow": false
+    }
+  ],
+  "errors": [],
+  "external_blocked": [],
+  "provider_requests": 0,
+  "keyboard_safe_area": "synthetic visualViewport/CSS inset simulation; not physical-device acceptance",
+  "studio": "synthetic 70px toolbar; Studio source untouched, actual Studio unavailable"
+}

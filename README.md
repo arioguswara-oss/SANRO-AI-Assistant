@@ -2,13 +2,13 @@
 
 Standalone WordPress & WooCommerce customer service plugin. Slug: `sanro-ai-assistant`. Target V1.0.0; initial development V0.1.0-dev. First deployment candidate: KaosCetak.id (staging first).
 
-## Current milestone — Cycle 91
+## Current milestone — Cycle92
 
-**V0.11.2-dev — UAT READY for Owner visual review; 89.15% weighted implementation; release NO-GO.**
+**V0.11.3-dev — Sandra Visual Baseline V1 LOCKED; targeted visual polish PASS, ready for Owner review; implementation89.15%, release NO-GO.**
 
-[Open Sandra Kaoscetak.id actual candidate preview](docs/uat/cycle-91/owner-preview.md) or [offline gallery](docs/uat/cycle-91/preview.html). Fourteen actual desktop/mobile screenshots show closed/open widget, header WhatsApp, native FAQ/size guide/catalog and synthetic verified guest order. Preset uses native settings: left, 50×50 px, radius14, offset15, #1a1a1a. [Benchmark differences](docs/uat/cycle-91/benchmark-differences.md) include missing custom logo/default glyph, text WhatsApp with synthetic target, a two-pixel outer mobile height difference, and unverified physical-device/buyer-theme/Studio compatibility. No widget redesign or visual acceptance is claimed.
+[Before/after preview](docs/uat/cycle-92/owner-preview.md): reliable local launcher vector (no new logo), accessible36×36 header WhatsApp icon, readable stacked mobile order fields, border-box/visible-viewport/safe-inset panel sizing and85px editor-context clearance. Design, dark color, left preset, launcher50×50/radius14/regular offsets15 and existing functions preserved. No approved Sandra image asset is available yet. Keyboard/safe area and Studio toolbar evidence are explicitly synthetic; actual devices/buyer theme/Studio acceptance remains open. Studio source untouched.
 
-Groq Cycle 90 PASS is reused; **zero provider requests** in Cycle 91, public inference OFF. QA package/settings/site title/currency restored, fixtures removed, temporary loopback listeners closed. Immutable package remains `dist/sanro-ai-assistant-0.11.2-dev-qa.zip`. [Cycle 91 checkpoint](docs/checkpoints/native-cycle-91.md), [capture/evidence report](docs/acceptance-cycle-91.md), [feature matrix](docs/feature-matrix-v1.md). Work stops at UAT READY for Owner review.
+[Cycle92 checkpoint](docs/checkpoints/native-cycle-92.md), [targeted acceptance](docs/acceptance-cycle-92.md), [feature matrix](docs/feature-matrix-v1.md), [QA instructions](docs/install-qa.md). Latest standalone package: `dist/sanro-ai-assistant-0.11.3-dev-qa.zip`,39files, SHA-256 `4a1b4667379db4179cf1ac3090dd4c92a012c0e7f77ff8950712bcebe5f319af`. Historical packages/evidence retained. Original QA package/settings restored; public inference OFF and zero provider/Groq requests this cycle.
 
 ## Scope V1
 - Floating responsive chat, minimized icon bottom right, expand/minimize without losing session, no automatic popup by default; configurable page visibility, name, avatar, colors, greeting, tone, language and optional language detection.

@@ -4,7 +4,7 @@
   if(!root||!cfg) return;
   const visualViewport=window.visualViewport;
   if(visualViewport&&typeof visualViewport.addEventListener==='function'&&root.style&&typeof root.style.setProperty==='function'){
-    const syncVisibleViewport=()=>{const height=Number(visualViewport.height),top=Number(visualViewport.offsetTop);if(Number.isFinite(height)&&height>0)root.style.setProperty('--sa-visible-height',`${Math.round(height)}px`);if(Number.isFinite(top)&&top>=0)root.style.setProperty('--sa-visible-top',`${Math.round(top)}px`);};
+    const syncVisibleViewport=()=>{const height=Number(visualViewport.height),top=Number(visualViewport.offsetTop);if(Number.isFinite(height)&&height>0)root.style.setProperty('--sa-visible-height',`${Math.round(height)}px`);if(Number.isFinite(top)&&top>=0)root.style.setProperty('--sa-visible-top',`${Math.round(top)}px`);const focused=document.activeElement;if(focused?.closest?.('.sa-content')&&root.contains(focused)&&typeof focused.scrollIntoView==='function')focused.scrollIntoView({block:'nearest',inline:'nearest'});};
     syncVisibleViewport();visualViewport.addEventListener('resize',syncVisibleViewport);visualViewport.addEventListener('scroll',syncVisibleViewport);
   }
   const browserLanguage=typeof navigator!=='undefined'&&typeof navigator.language==='string'?navigator.language:'';
@@ -71,7 +71,7 @@
     const box=document.createElement('form');box.hidden=true;box.className='sa-form';
     const id=document.createElement('input');id.placeholder=t('Nomor pesanan','Order number');id.setAttribute('aria-label',t('Nomor pesanan akun; pilih dari lima pesanan terbaru atau masukkan nomor','Account order number; choose from the five latest orders or enter a number'));id.inputMode='numeric';id.maxLength=16;id.required=true;id.autocomplete='off';
     const suggestions=document.createElement('datalist');suggestions.id='sa-owned-order-suggestions';id.setAttribute('list',suggestions.id);box.append(id,suggestions);
-    const go=document.createElement('button');go.type='submit';go.textContent=t('Cek','Check');box.append(go);form.before(box);
+    const go=document.createElement('button');go.type='submit';go.textContent=t('Cek','Check');box.append(go);const content=root.querySelector('.sa-content');if(content)content.append(box);else form.before(box);
     let pending=false;
     owned.addEventListener('click',async()=>{if(pending)return;box.hidden=!box.hidden;id.value='';suggestions.replaceChildren();if(box.hidden)return;if(!cfg.ownedList){id.focus();return;}pending=true;go.disabled=true;
       const c=new AbortController(),timer=setTimeout(()=>c.abort(),12000);
@@ -93,10 +93,10 @@
   }
   const orderButton=root.querySelector('.sa-order');
   if(orderButton&&cfg.orderStart&&cfg.orderVerify){
-    const box=document.createElement('form');box.hidden=true;box.className='sa-form';box.style.flexWrap='wrap';
+    const box=document.createElement('form');box.hidden=true;box.className='sa-form sa-order-form';
     const field=(label,mode,max)=>{const x=document.createElement('input');x.setAttribute('aria-label',label);x.placeholder=label;x.inputMode=mode;x.maxLength=max;x.required=true;x.autocomplete='off';box.append(x);return x;};
     const id=field(t('Nomor pesanan','Order number'),'numeric',16), identifier=field(t('Email / WhatsApp pembelian','Purchase email / WhatsApp'),'text',254), otp=field(t('Kode OTP email','Email OTP code'),'numeric',6);otp.hidden=true;otp.disabled=true;otp.autocomplete='one-time-code';
-    const go=document.createElement('button');go.type='submit';go.textContent=t('Kirim kode','Send code');const changeOrder=document.createElement('button');changeOrder.type='button';changeOrder.hidden=true;changeOrder.textContent=t('Gunakan pesanan lain','Use another order');box.append(go,changeOrder);form.before(box);
+    const go=document.createElement('button');go.type='submit';go.textContent=t('Kirim kode','Send code');const changeOrder=document.createElement('button');changeOrder.type='button';changeOrder.hidden=true;changeOrder.textContent=t('Gunakan pesanan lain','Use another order');box.append(go,changeOrder);const content=root.querySelector('.sa-content');if(content)content.append(box);else form.before(box);
     let challenge='',pending=false;
     const reset=()=>{challenge='';id.value='';identifier.value='';otp.value='';id.hidden=identifier.hidden=false;id.disabled=identifier.disabled=false;otp.hidden=otp.disabled=true;go.textContent=t('Kirim kode','Send code');changeOrder.hidden=true;};
     orderButton.addEventListener('click',()=>{if(pending)return;box.hidden=!box.hidden;reset();if(!box.hidden)id.focus();});

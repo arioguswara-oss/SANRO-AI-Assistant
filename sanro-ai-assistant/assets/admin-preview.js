@@ -33,7 +33,7 @@
     const avatar=field('avatar')?.value?.trim()??'';
     const saved=avatar!==''&&avatar===widget.dataset.avatarId?widget.dataset.avatar:'';
     launch.replaceChildren();
-    if(saved){const img=document.createElement('img');img.src=saved;img.alt='';launch.append(img);}else launch.textContent='💬';
+    if(saved){const img=document.createElement('img');img.src=saved;img.alt='';launch.append(img);}else {const icon=document.getElementById('sa-preview-launch-icon');if(icon?.content)launch.append(icon.content.cloneNode(true));}
   };
   document.querySelectorAll('[data-preview-viewport]').forEach(button=>button.addEventListener('click',()=>{
     stage.dataset.viewport=button.dataset.previewViewport;

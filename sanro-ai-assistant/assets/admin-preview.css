@@ -17,3 +17,5 @@
 .sa-admin-preview-form{display:flex;justify-content:space-between;gap:8px;padding:8px;border-top:1px solid #eee;color:#666}
 .sa-admin-preview-form b{padding:4px 10px;border-radius:8px;background:var(--sa-preview-color);color:var(--sa-preview-foreground,#fff);font-weight:400}
 @media(max-width:767px){.sa-admin-preview-stage{width:100%;height:520px}.sa-admin-preview-stage[data-viewport=mobile]{height:min(667px,75vh)}.sa-admin-preview-widget{bottom:var(--sa-preview-mobile,var(--sa-preview-offset))}.sa-admin-preview-widget.sa-left{left:var(--sa-preview-mobile-side,var(--sa-preview-offset))}.sa-admin-preview-widget.sa-right{right:var(--sa-preview-mobile-side,var(--sa-preview-offset))}.sa-admin-preview-panel{width:min(360px,calc(100vw - 48px));height:min(75%,460px)}}
+
+.sa-admin-preview-launch .sa-icon,.sa-preview-whatsapp .sa-icon{width:24px;height:24px;vertical-align:middle}.sa-admin-preview-panel header .sa-preview-whatsapp{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;flex:0 0 36px;width:36px;height:36px;padding:6px}

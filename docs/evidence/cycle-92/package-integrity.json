@@ -1,0 +1,10 @@
+{
+  "version": "0.11.3-dev",
+  "path": "dist/sanro-ai-assistant-0.11.3-dev-qa.zip",
+  "sha256": "4a1b4667379db4179cf1ac3090dd4c92a012c0e7f77ff8950712bcebe5f319af",
+  "files": 39,
+  "archive_integrity": "PASS",
+  "all_source_bytes_match": "PASS",
+  "historical_zip_unchanged": true,
+  "final_focus_revision_source_bytes_match": true
+}

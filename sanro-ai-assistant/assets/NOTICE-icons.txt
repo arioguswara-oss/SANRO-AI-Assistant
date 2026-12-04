@@ -1,0 +1,3 @@
+Chat (admin-comments) and WhatsApp SVG paths: WordPress Dashicons, GPL-2.0-or-later.
+Source: WordPress wp-includes/fonts/dashicons.svg, locally available QA WordPress 7.1.5.
+These are standard UI icons, not a new Sandra logo. No icon font or remote resource is loaded.

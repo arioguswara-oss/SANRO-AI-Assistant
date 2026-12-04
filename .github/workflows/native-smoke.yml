@@ -21,6 +21,7 @@ jobs:
       - run: node --check sanro-ai-assistant/assets/widget.js && node --check sanro-ai-assistant/assets/admin-preview.js && node --check tests/admin-preview-smoke.cjs && node --check tests/widget-faq-smoke.cjs
       - run: node tests/admin-preview-smoke.cjs
       - run: node tests/widget-faq-smoke.cjs
+      - run: php tests/widget-visibility-smoke.php
       - run: php tests/smoke.php
 
       - run: php tests/catalog-smoke.php

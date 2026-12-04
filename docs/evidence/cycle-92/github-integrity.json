@@ -1,0 +1,327 @@
+{
+  "cycle": 92,
+  "branch": "develop",
+  "baseline_commit": "bed3090fffcbddd37d6e39110fc554d5e3dda6d1",
+  "baseline_tree": "b4cd4e0d828f6d57c65e4271c17e854e752adaba",
+  "non_force_update": true,
+  "version": "0.11.3-dev",
+  "locked_visual_baseline": "Sandra V1",
+  "status": "Targeted visual polish PASS; Owner review ready",
+  "local_programs_passed": 7,
+  "browser_checks": {
+    "initial": 16,
+    "studio_fixture": 8,
+    "final_keyboard_focus": 8
+  },
+  "actual_after_pngs": 10,
+  "immutable_before_references": 5,
+  "source_scope": "authorized five polish tasks only; no Studio source changes",
+  "provider_requests": 0,
+  "public_inference": false,
+  "restoration": "PASS",
+  "artifact_sha256": "4a1b4667379db4179cf1ac3090dd4c92a012c0e7f77ff8950712bcebe5f319af",
+  "baseline_modified_file_blobs_verified": true,
+  "files": [
+    {
+      "path": ".github/workflows/native-smoke.yml",
+      "git_blob_sha": "76809b8f6a20da6d87d08ba04cd2049f04583be0",
+      "sha256": "56b0cfd51cd9175ec8e7878cbf886a95cb40556e5356252b9c1d0a87ba6ef231",
+      "bytes": 2268
+    },
+    {
+      "path": "CHANGELOG.md",
+      "git_blob_sha": "b8e2c8f12d50e057731d22ddd77793251399577e",
+      "sha256": "14c3ed1d4329a79022dac3fa1dc05585b33709236bb80f1459db82a4fcd499c1",
+      "bytes": 16856
+    },
+    {
+      "path": "README.md",
+      "git_blob_sha": "ef214c81a5eec71e15f0b332ed8c9070845b698c",
+      "sha256": "c9831fa0e696ff1b29de0da6f01df9bb5a534a6796aeb6cf7801622eaea21586",
+      "bytes": 35344
+    },
+    {
+      "path": "dist/SHA256SUMS",
+      "git_blob_sha": "5a6c1bb2a0e082fdfbdde337cb71148531310210",
+      "sha256": "2caa0b8c967b237e457cb067953df6ff9adfdccff9fa887360a47fdb0227990d",
+      "bytes": 7335
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.11.3-dev-qa.zip",
+      "git_blob_sha": "880c2916aee77ff2cedc4e0a29fd974c6a7ba82d",
+      "sha256": "4a1b4667379db4179cf1ac3090dd4c92a012c0e7f77ff8950712bcebe5f319af",
+      "bytes": 73530
+    },
+    {
+      "path": "docs/acceptance-cycle-92.md",
+      "git_blob_sha": "45df45f7df69051516c923e1e3f7bc5e84599015",
+      "sha256": "e0d7e579ee480ec1615a60badf01822f893883dc7c4c6ea90fa1d24d2aebf2fb",
+      "bytes": 6958
+    },
+    {
+      "path": "docs/benchmarks/aksita-widget-v1.md",
+      "git_blob_sha": "9f0105d22805ed20040bccc13c3c0efa634f0b8c",
+      "sha256": "b6b012b63278f98671179bb0d343934338a261546d96841defd7f41a8de098c2",
+      "bytes": 14222
+    },
+    {
+      "path": "docs/checkpoints/native-cycle-92.md",
+      "git_blob_sha": "14cf20ae3afecc283bce37ee993e4829bf948ef6",
+      "sha256": "c72128ab3dc6a0299e5432ab7913df46a789bec14226b1545ade4a4882b0cb1f",
+      "bytes": 2521
+    },
+    {
+      "path": "docs/evidence/cycle-92/after-desktop-closed.png",
+      "git_blob_sha": "a898b95db61ac49d54bd0ece48ffa612cdd12330",
+      "sha256": "443764232153a856fa8426db767193ec1bf1ecde56bdd3794380e6b2e98db21a",
+      "bytes": 73252
+    },
+    {
+      "path": "docs/evidence/cycle-92/after-desktop-open.png",
+      "git_blob_sha": "779048a1c11ee67c162e10b4d43a224261389aa6",
+      "sha256": "75b79f281a741a30175f47cc79963967c49f6a0b529ba3de001f4ce1af7f83e9",
+      "bytes": 96976
+    },
+    {
+      "path": "docs/evidence/cycle-92/after-landscape.png",
+      "git_blob_sha": "fb58e890c964edf6cd308dd5f32554438853e8d5",
+      "sha256": "7a253aeab58ed5da87d9dc4ac43be5b5137ca4b7ccca2922e8c7e95120187098",
+      "bytes": 45462
+    },
+    {
+      "path": "docs/evidence/cycle-92/after-mobile-closed.png",
+      "git_blob_sha": "8209b6f310e22d332b716e289e3da84acc463c69",
+      "sha256": "9e211e9ed870be7080bfec0dc1c90f74bfb4aa7a62a15b0d3f1244d3e0bbae9f",
+      "bytes": 44004
+    },
+    {
+      "path": "docs/evidence/cycle-92/after-mobile-editor-closed.png",
+      "git_blob_sha": "3c69c8d5bca71853af51303b4c6df9b038779fe6",
+      "sha256": "6f33b6d389cabe50ac45a9849013a2f44f7f35de6b17a96c9349997a0cafc8d2",
+      "bytes": 45923
+    },
+    {
+      "path": "docs/evidence/cycle-92/after-mobile-editor-open.png",
+      "git_blob_sha": "3692d80e60ea6d538dd54d4d8cfe58162b666371",
+      "sha256": "6b87feb13f9c780d2821cb5109f0c9f2991085c3744e1695e83a4b3ed6a5c21d",
+      "bytes": 39097
+    },
+    {
+      "path": "docs/evidence/cycle-92/after-mobile-keyboard-insets.png",
+      "git_blob_sha": "77596c6991ae81c8f905518d506800ce96c31e5e",
+      "sha256": "62cc6224f86c3f387f0074704a213806fcb706ea0b0bb9b1622a0e40f1c231ac",
+      "bytes": 34432
+    },
+    {
+      "path": "docs/evidence/cycle-92/after-mobile-narrow.png",
+      "git_blob_sha": "f826d9b25f51eb30de4535f2b80d68e5ab6de400",
+      "sha256": "4a17c4febcc69b6a6d4fa5f766e7a8939f8028820a99c2db94a7b3e550345fd4",
+      "bytes": 42699
+    },
+    {
+      "path": "docs/evidence/cycle-92/after-mobile-open.png",
+      "git_blob_sha": "1ad9b1f8344dc22c35f56af1585f729cbd61bd7b",
+      "sha256": "5bb958ac7619c8fa0fb79fdf35011c7753a9eb1ca2bd1d26e694a0d0f49e59cd",
+      "bytes": 34847
+    },
+    {
+      "path": "docs/evidence/cycle-92/after-mobile-order-form.png",
+      "git_blob_sha": "78738f17ebf033b2d8b860326925b40afac46073",
+      "sha256": "b6390ab7c96970a056753ab0951beb9a8dd7dd05d140fb70591739c9b1c9dc87",
+      "bytes": 41777
+    },
+    {
+      "path": "docs/evidence/cycle-92/browser-initial.json",
+      "git_blob_sha": "f860db6ac989f0da983c7234b151e1fc370e5c5a",
+      "sha256": "54090ca5bcf9aa4eda43f8193be3c177e44ec3b3c2afa9aca7294402cdc6c687",
+      "bytes": 16321
+    },
+    {
+      "path": "docs/evidence/cycle-92/browser-studio.json",
+      "git_blob_sha": "27b3df2e4cf450e97ee710deb75061a5e5369afa",
+      "sha256": "a7ad7ed0559c8b2514fae6b29488ee8315e7d6aab6e350e79f79d66c7de857b9",
+      "bytes": 5302
+    },
+    {
+      "path": "docs/evidence/cycle-92/browser.json",
+      "git_blob_sha": "0bd5b3d84bab882688839a711fd8265d46e79d9a",
+      "sha256": "8801eb840156a82240fd665eadcc9464f83edaf6a886cf20a0752dbce665700a",
+      "bytes": 8806
+    },
+    {
+      "path": "docs/evidence/cycle-92/capture-manifest.json",
+      "git_blob_sha": "1e2e27c7085011d82dec7150fb304f870c5f610b",
+      "sha256": "f8574b66af147901482184e4f09d56ad4ec5b56f1062f85f4b7aed78739900dc",
+      "bytes": 5328
+    },
+    {
+      "path": "docs/evidence/cycle-92/orchestrator.json",
+      "git_blob_sha": "a18dd367702930e1225a32f5698414de4b7be5fc",
+      "sha256": "49b31bb2ad1466e6acd0a192cd181389076e81b943df9026496f7afaeeb72fa6",
+      "bytes": 920
+    },
+    {
+      "path": "docs/evidence/cycle-92/package-integrity.json",
+      "git_blob_sha": "e8e902e00a348256060f36f6b12bdafcd63a4062",
+      "sha256": "ab1b92739ebadc326db74102c25195ddbf72d175c6f670860ffed7841b767e4b",
+      "bytes": 334
+    },
+    {
+      "path": "docs/evidence/cycle-92/preset.json",
+      "git_blob_sha": "0899f79ac8f8b974acc44cfcf526f1ddb7ba1dc0",
+      "sha256": "95e6bf34446e677fd479a7caf18bfd468e550b6dc2afdf3f50c7f44ae4e15eda",
+      "bytes": 407
+    },
+    {
+      "path": "docs/evidence/cycle-92/report-baseline.json",
+      "git_blob_sha": "38fc8464561cbb0c45a50521285b5659846e4810",
+      "sha256": "d0d628206049cb9a2d1143b6353af8491916d3faf3b2383541fc36f06782d6b1",
+      "bytes": 409
+    },
+    {
+      "path": "docs/evidence/cycle-92/report-cleanup.json",
+      "git_blob_sha": "2431a9317582baef66a50cd11783420cbbd045e4",
+      "sha256": "d90e2d6bf539239d13c2ffe32c11304e1e6f1f1917aa41e8231e86b31ee67685",
+      "bytes": 551
+    },
+    {
+      "path": "docs/evidence/cycle-92/report-fixtures.json",
+      "git_blob_sha": "482870caae6af821a127a1f92d030d8303cc0c94",
+      "sha256": "de6d970413d7e9de844a9337c77565ff029b103ca7b91b1c91c08c94ba364d89",
+      "bytes": 762
+    },
+    {
+      "path": "docs/evidence/cycle-92/report-restored.json",
+      "git_blob_sha": "e153c86fb49f30b0c53e8bc7b35573b482d78d8b",
+      "sha256": "bac1d96319e8d409d8bf78120f2ed29d1610be382bf44cd264dae605b118f128",
+      "bytes": 864
+    },
+    {
+      "path": "docs/evidence/cycle-92/transport.json",
+      "git_blob_sha": "ad2b6aa3b657a622f228f6847665e7f4547402bf",
+      "sha256": "cff3745b5ed91bda89b85a1476c8e3b98a1ea72119ac941f654f2457b822d4be",
+      "bytes": 314
+    },
+    {
+      "path": "docs/evidence/cycle-92/validation.json",
+      "git_blob_sha": "a027892ef1cbdb1a0231488a0ce93292e2c7771a",
+      "sha256": "f87ac9cb418aed5c1bfd0939fa27bf7b120847d85561b053286ecbf7170c59d4",
+      "bytes": 1836
+    },
+    {
+      "path": "docs/feature-matrix-v1.md",
+      "git_blob_sha": "026b1987b3de23c1d343eac2628fc183defbe765",
+      "sha256": "093fcc20bc8a072c0228238722fd8031ebbfcfa9b47c7b95c0601ff26921349f",
+      "bytes": 17582
+    },
+    {
+      "path": "docs/install-qa.md",
+      "git_blob_sha": "cc113f5dcb39fe22ee9beaf36310c9860cd7ff8a",
+      "sha256": "2bff26787547ff3f88b234e66ef10ad69233c94d96af0c97351bcb2e83eebecf",
+      "bytes": 17338
+    },
+    {
+      "path": "docs/uat/cycle-92/owner-preview.md",
+      "git_blob_sha": "da0d029d588cdbb52c6eb18b79fa84c264084820",
+      "sha256": "8d7d757d5342bc9e23df2c9abb86dd0b2cf6485b195a1e711c59211736cf5080",
+      "bytes": 4356
+    },
+    {
+      "path": "docs/uat/cycle-92/preview.html",
+      "git_blob_sha": "22066ae369552b2ad546b9173084b7484ac275ae",
+      "sha256": "392c522a443a9d67a50f707838f5e97c8446c3f808bfc30e27a9be9967447d47",
+      "bytes": 5385
+    },
+    {
+      "path": "sanro-ai-assistant/assets/NOTICE-icons.txt",
+      "git_blob_sha": "a806171cd6f482e76da9d9fef996cf9198fa1aa8",
+      "sha256": "7eac796b310bf02c5b19158fbb5d7b2938d0f597ad1ec116430238a798fe73fc",
+      "bytes": 269
+    },
+    {
+      "path": "sanro-ai-assistant/assets/admin-preview.css",
+      "git_blob_sha": "06ad559f9e0e1101f1acfc72066d4cb8a13ba32b",
+      "sha256": "cabf0e9d552c4568dd9804e3f9951002b258c18319cd8d2564432843e9779934",
+      "bytes": 3522
+    },
+    {
+      "path": "sanro-ai-assistant/assets/admin-preview.js",
+      "git_blob_sha": "0066ef53c749dd635cc733b65cae1cb1c82a695d",
+      "sha256": "d599ccd05dc43c2f6f52a6558bb84125ae073d1fb805f3e4741c6c0f40b03292",
+      "bytes": 3782
+    },
+    {
+      "path": "sanro-ai-assistant/assets/widget.css",
+      "git_blob_sha": "1238adbbfb3f4a1aa53b42b21846b46ac0cb2dd6",
+      "sha256": "e5e13f0e44d28d55aa86c82791550cb58575bf38c0ce96940088ce98c72f50c2",
+      "bytes": 5320
+    },
+    {
+      "path": "sanro-ai-assistant/assets/widget.js",
+      "git_blob_sha": "769aaa7eb5fc96be56f89e52209f1cb7e31b8fd4",
+      "sha256": "8f03931dcd5119618ab99abaff78c230840b300815c184a3930381cb1a5792f7",
+      "bytes": 23934
+    },
+    {
+      "path": "sanro-ai-assistant/includes/icons.php",
+      "git_blob_sha": "0c8ab9e1f4ea1389942c06ea3293ff21ad22627e",
+      "sha256": "9bc489b7d5d9ec47565d4db660e9d9ed72b4664bb4b8521d074e50e31aed0ec8",
+      "bytes": 1051
+    },
+    {
+      "path": "sanro-ai-assistant/includes/settings.php",
+      "git_blob_sha": "1b5c8b4dfa95912164f277e09dcdfbd9bf64007e",
+      "sha256": "1bf6a7859e9e260b4f593b26a645ee7c11edf8dad426d346dc54761cee347cb1",
+      "bytes": 20913
+    },
+    {
+      "path": "sanro-ai-assistant/includes/widget.php",
+      "git_blob_sha": "9c1f5d5a07093a74a248d16d0c50a546a9d837c3",
+      "sha256": "474c736951a372f80cc8033f4a3c1619201d8cf37e23dd15c59649eb31d46e29",
+      "bytes": 7074
+    },
+    {
+      "path": "sanro-ai-assistant/sanro-ai-assistant.php",
+      "git_blob_sha": "1a2e386f17aa81a2ff5f5ed8a0eb4e43bd19ecaa",
+      "sha256": "5f5c8fc1f10dbaa37b92e3e13e405eee871c808b779a5f7591581a96a6f30385",
+      "bytes": 3686
+    },
+    {
+      "path": "scripts/qa-cycle-92-browser.cjs",
+      "git_blob_sha": "530d700c96243bd8dfdae4318572ffc6f9d8015d",
+      "sha256": "2ffc148dcb14352a6f196e10e90da2c614a0ee7ad2a45b608471970e5be22cba",
+      "bytes": 8900
+    },
+    {
+      "path": "scripts/qa-cycle-92-guard.php",
+      "git_blob_sha": "7ee91c1b2a8e4413bde4b7831ed8c37336aef91a",
+      "sha256": "48c89e3edccb927790fc62c8e2e1cdd30852f09b611bd357f3d0ae2deb198a8e",
+      "bytes": 1337
+    },
+    {
+      "path": "scripts/qa-cycle-92-router.php",
+      "git_blob_sha": "30936c0d21c86fa6a5db60ecda44b79687635957",
+      "sha256": "c064daecf5091623379c76d20734f440daac2db264aa8eb21251a4ee5a708365",
+      "bytes": 1095
+    },
+    {
+      "path": "scripts/qa-cycle-92-runtime.php",
+      "git_blob_sha": "9da08919eecb9f7c8f302e8d39f660f149c365f9",
+      "sha256": "fe0f765e3e7946745b9ef0279432edb26ee732a3b1a114827a397a906c568b10",
+      "bytes": 6929
+    },
+    {
+      "path": "scripts/qa-cycle-92.py",
+      "git_blob_sha": "863f3f5ff3747688b9613f0dd3fbeed0fa57d92e",
+      "sha256": "e9280d1e12679bc2b60023bdf5411c4e1709e691a360147dc3e54a6a08cbdc00",
+      "bytes": 9125
+    },
+    {
+      "path": "tests/widget-visibility-smoke.php",
+      "git_blob_sha": "b1b75d2b1ca474091733e7ac7028fdca079ee146",
+      "sha256": "c967582678800b3476642ea8faafc493ae67c3444a70a4e26c955ee55bf15a0b",
+      "bytes": 1757
+    }
+  ],
+  "note": "Every listed blob SHA verified on creation; manifest excludes itself and resulting commit to avoid self-reference. Final tree verified before non-force develop update."
+}

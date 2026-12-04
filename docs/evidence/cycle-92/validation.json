@@ -1,0 +1,57 @@
+{
+  "cycle": 92,
+  "candidate": "0.11.3-dev",
+  "locked_visual_baseline": "Sandra V1",
+  "targeted_local_programs": [
+    {
+      "command": "node tests/widget-faq-smoke.cjs",
+      "status": "PASS"
+    },
+    {
+      "command": "node tests/admin-preview-smoke.cjs",
+      "status": "PASS"
+    },
+    {
+      "command": "php tests/experience-smoke.php",
+      "status": "PASS"
+    },
+    {
+      "command": "php tests/admin-settings-sections-smoke.php",
+      "status": "PASS"
+    },
+    {
+      "command": "php tests/settings-kb-picker-smoke.php",
+      "status": "PASS"
+    },
+    {
+      "command": "php tests/settings-kb-search-smoke.php",
+      "status": "PASS"
+    },
+    {
+      "command": "php tests/widget-visibility-smoke.php",
+      "status": "PASS"
+    }
+  ],
+  "new_harness_and_changed_source_syntax": "PASS",
+  "browser_initial_checks_passed": 16,
+  "affected_studio_fixture_checks_passed": 8,
+  "actual_after_screenshots": 10,
+  "immutable_before_references": 5,
+  "fixture_correction": "70px content-box plus padding corrected to exact70px border-box; only3 affected captures repeated",
+  "locked_launcher_metrics_verified": "50x50 radius14 dark regular15",
+  "gallery_links_png_hashes": "PASS",
+  "package_source_integrity": "PASS (package-integrity.json)",
+  "credential_pattern_scan": "PASS",
+  "restoration": "PASS",
+  "groq_tests_repeated": false,
+  "provider_requests": 0,
+  "public_inference": false,
+  "physical_keyboard_tested": false,
+  "actual_studio_available": false,
+  "studio_source_changed": false,
+  "owner_polish_review": "PENDING",
+  "release": "NO-GO",
+  "final_focused_field_keyboard_checks_passed": 8,
+  "widget_flow_rechecked_after_focus_change": "PASS",
+  "after_revision_provenance": "6 unchanged-scene captures reused +4 recaptured mobile focus scenes; per-revision ZIP checksum in manifest"
+}

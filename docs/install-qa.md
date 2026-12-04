@@ -4,7 +4,7 @@ This procedure is for an isolated test WordPress site with synthetic content. It
 
 ## Package and environment
 
-- Use `dist/sanro-ai-assistant-0.11.2-dev-qa.zip` and verify its SHA-256 against the Cycle 88 checkpoint before upload. Historical packages remain immutable.
+- Use `dist/sanro-ai-assistant-0.11.3-dev-qa.zip` and verify its SHA-256 against the Cycle92 checkpoint before upload. Historical packages remain immutable.
 - The plugin header requires PHP 8.0 or later. WordPress/WooCommerce minimum supported versions have not yet been established by runtime testing.
 - A working PHP MySQL driver (`mysqli` or `pdo_mysql`) and a disposable MariaDB/MySQL database are required for plugin activation/schema setup. Do not use customer or production data.
 - Scoped runtime acceptance now exists on the reused isolated WP 7.1.5/Woo 11.3.1 installation. See [Cycle 85](acceptance-cycle-85.md) and [Cycle 86](checkpoints/native-cycle-86.md). Do not repeat provisioning or already-valid checks. Release acceptance remains NO-GO.
@@ -100,3 +100,9 @@ Do not rerun `scripts/qa-cycle-89.py`, remove markers, disable the external-requ
 The Cycle 89 blocker above is historical. With new Owner authorization, Cycle 90 defined `WP_ACCESSIBLE_HOSTS` as exactly `api.groq.com` only inside the request's WP-CLI process, after retaining `WP_HTTP_BLOCK_EXTERNAL=true`. A strict MU one-shot guard allowed only POST to the exact HTTPS chat-completions endpoint with the unchanged fixed synthetic payload, verified admin/privacy/no-cost gates and TLS/budget limits. No wp-config/wrapper edits or wildcard allowance. Local policy/cURL/TLS/circuit/budget checks preceded the reservation; no quota/cURL HTTP probe.
 
 One adapter request PASS: HTTP 200 / strict source 2 / stop / 187 tokens. The process exception expired; original package and outbound deny restored. Budget 3/day, 3/month is retained against existing 3/day, 30/month ceilings. Do not rerun `scripts/qa-cycle-90.py`, remove consumed markers, reset budget/circuit or enable public inference. No new provider request is authorized by this success. Reuse prior regression/package evidence; version and ZIP unchanged. [Acceptance](acceptance-cycle-90.md), [prepared buyer UAT](uat/cycle-90/buyer-uat.md). Visual UAT uses no provider requests and remains pending execution/sign-off.
+
+## Cycle92 visual polish candidate
+
+Version0.11.3-dev uses local WordPress SVG UI icons, readable mobile guest-order fields and a visible-viewport/inset-aware border-box panel. Owner-approved Sandra Visual Baseline V1 remains locked. A configured approved avatar still takes precedence; no new Sandra logo is bundled. Header WhatsApp has an accessible36px target. Normal preset offsets remain15; exact `sanro_studio_editor=1` context uses minimum85px on mobile, without altering Studio source. Other marker values remain excluded; purchase/account/admin and selected-page rules remain enforced.
+
+Use [before/after review](uat/cycle-92/owner-preview.md). Browser keyboard/inset and70px Studio toolbar are simulations, not physical-device/actual-Studio certification. Latest39-file ZIP SHA-256 `4a1b4667379db4179cf1ac3090dd4c92a012c0e7f77ff8950712bcebe5f319af`. QA was restored after capture; public inference stays OFF. Reuse Cycle90 Groq PASS; no provider call or budget/circuit reset is needed for visual checks. New visibility regression is part of existing CI. [Checkpoint](checkpoints/native-cycle-92.md).

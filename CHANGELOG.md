@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.11.3-dev — Cycle 92 locked visual polish
+- Preserve Owner-approved Sandra Visual Baseline V1: colors, position, launcher50×50/radius14/offset15 and existing functions.
+- Replace missing-font launcher glyph with local WordPress chat vector, retain configured avatar support, and use an accessible36×36 header WhatsApp icon; no new Sandra logo.
+- Stack mobile order fields; constrain outer panel sizing to visible viewport/safe insets and keep header/input reachable while secondary content scrolls; reveal the focused order field after viewport changes.
+- Apply85px mobile clearance only on documented editor=1 context, preserve purchase/admin/page restrictions, leave Studio source untouched.
+- Targeted local/browser checks, before/after screenshots and immutable ZIP; no Groq retest, public inference OFF, actual Studio/physical-device compatibility still requires acceptance.
+
 ## 0.11.2-dev — Cycle 88 Groq WordPress integration
 - Consolidate Cycle 87's gated Writer Free First candidates; add official WordPress safe HTTP as the default transport only for verified Groq admin QA.
 - Set Groq reasoning_effort low and include_reasoning false; retain fixed model, synthetic titles/vocabulary, strict parser, 128 completion-token ceiling, two-step plan, existing budgets and five-minute circuits.

@@ -1,0 +1,139 @@
+{
+  "cycle": 92,
+  "locked_visual_baseline": "Sandra V1, Owner approval Cycle92",
+  "before_reused_unchanged": true,
+  "screenshots": [
+    {
+      "kind": "before",
+      "path": "docs/evidence/cycle-91/desktop-closed.png",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "0a1e59653cfac735db32200dfdb3f83f601c1173a53c9cdc41c033f717c81391",
+      "version": "0.11.2-dev"
+    },
+    {
+      "kind": "before",
+      "path": "docs/evidence/cycle-91/desktop-open.png",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "dfa1c261a9efed4ac3f8ce9989e3c80f50846a7bc2a0adab6118a4fa4ad8cdbe",
+      "version": "0.11.2-dev"
+    },
+    {
+      "kind": "before",
+      "path": "docs/evidence/cycle-91/mobile-closed.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "45833d325838cb07e65af1d4486b4c7bda2c6a0266657e1c2eff81fea5651ee1",
+      "version": "0.11.2-dev"
+    },
+    {
+      "kind": "before",
+      "path": "docs/evidence/cycle-91/mobile-open.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "c181bef795fd8d18fb2e8e9053013489dce54f003b16b8057d15ef6dcbd6969e",
+      "version": "0.11.2-dev"
+    },
+    {
+      "kind": "before",
+      "path": "docs/evidence/cycle-91/mobile-order-form.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "c71d12c6ff56697a3e7e650f825b91631ac0c75071738ef0a45ec1252740b605",
+      "version": "0.11.2-dev"
+    },
+    {
+      "kind": "after",
+      "path": "docs/evidence/cycle-92/after-desktop-closed.png",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "443764232153a856fa8426db767193ec1bf1ecde56bdd3794380e6b2e98db21a",
+      "version": "0.11.3-dev",
+      "candidate_zip_revision_sha256": "147abebbc64bd346b1153151a3e4c66bab3dac5c6a7e639b12fc15ac5dca82ec"
+    },
+    {
+      "kind": "after",
+      "path": "docs/evidence/cycle-92/after-desktop-open.png",
+      "width": 1440,
+      "height": 1000,
+      "sha256": "75b79f281a741a30175f47cc79963967c49f6a0b529ba3de001f4ce1af7f83e9",
+      "version": "0.11.3-dev",
+      "candidate_zip_revision_sha256": "147abebbc64bd346b1153151a3e4c66bab3dac5c6a7e639b12fc15ac5dca82ec"
+    },
+    {
+      "kind": "after",
+      "path": "docs/evidence/cycle-92/after-landscape.png",
+      "width": 844,
+      "height": 390,
+      "sha256": "7a253aeab58ed5da87d9dc4ac43be5b5137ca4b7ccca2922e8c7e95120187098",
+      "version": "0.11.3-dev",
+      "candidate_zip_revision_sha256": "147abebbc64bd346b1153151a3e4c66bab3dac5c6a7e639b12fc15ac5dca82ec"
+    },
+    {
+      "kind": "after",
+      "path": "docs/evidence/cycle-92/after-mobile-closed.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "9e211e9ed870be7080bfec0dc1c90f74bfb4aa7a62a15b0d3f1244d3e0bbae9f",
+      "version": "0.11.3-dev",
+      "candidate_zip_revision_sha256": "147abebbc64bd346b1153151a3e4c66bab3dac5c6a7e639b12fc15ac5dca82ec"
+    },
+    {
+      "kind": "after",
+      "path": "docs/evidence/cycle-92/after-mobile-editor-closed.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "6f33b6d389cabe50ac45a9849013a2f44f7f35de6b17a96c9349997a0cafc8d2",
+      "version": "0.11.3-dev",
+      "candidate_zip_revision_sha256": "147abebbc64bd346b1153151a3e4c66bab3dac5c6a7e639b12fc15ac5dca82ec"
+    },
+    {
+      "kind": "after",
+      "path": "docs/evidence/cycle-92/after-mobile-editor-open.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "6b87feb13f9c780d2821cb5109f0c9f2991085c3744e1695e83a4b3ed6a5c21d",
+      "version": "0.11.3-dev",
+      "candidate_zip_revision_sha256": "147abebbc64bd346b1153151a3e4c66bab3dac5c6a7e639b12fc15ac5dca82ec"
+    },
+    {
+      "kind": "after",
+      "path": "docs/evidence/cycle-92/after-mobile-keyboard-insets.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "62cc6224f86c3f387f0074704a213806fcb706ea0b0bb9b1622a0e40f1c231ac",
+      "version": "0.11.3-dev",
+      "candidate_zip_revision_sha256": "4a1b4667379db4179cf1ac3090dd4c92a012c0e7f77ff8950712bcebe5f319af"
+    },
+    {
+      "kind": "after",
+      "path": "docs/evidence/cycle-92/after-mobile-narrow.png",
+      "width": 320,
+      "height": 640,
+      "sha256": "4a17c4febcc69b6a6d4fa5f766e7a8939f8028820a99c2db94a7b3e550345fd4",
+      "version": "0.11.3-dev",
+      "candidate_zip_revision_sha256": "4a1b4667379db4179cf1ac3090dd4c92a012c0e7f77ff8950712bcebe5f319af"
+    },
+    {
+      "kind": "after",
+      "path": "docs/evidence/cycle-92/after-mobile-open.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "5bb958ac7619c8fa0fb79fdf35011c7753a9eb1ca2bd1d26e694a0d0f49e59cd",
+      "version": "0.11.3-dev",
+      "candidate_zip_revision_sha256": "4a1b4667379db4179cf1ac3090dd4c92a012c0e7f77ff8950712bcebe5f319af"
+    },
+    {
+      "kind": "after",
+      "path": "docs/evidence/cycle-92/after-mobile-order-form.png",
+      "width": 390,
+      "height": 844,
+      "sha256": "b6390ab7c96970a056753ab0951beb9a8dd7dd05d140fb70591739c9b1c9dc87",
+      "version": "0.11.3-dev",
+      "candidate_zip_revision_sha256": "4a1b4667379db4179cf1ac3090dd4c92a012c0e7f77ff8950712bcebe5f319af"
+    }
+  ],
+  "image_transformations": false,
+  "reuse_note": "Six unchanged scenes reused from initial V0.11.3 source revision; four affected mobile scenes recaptured after final viewport focus correction. Both revisions precede publication; final package/source integrity independently verified."
+}

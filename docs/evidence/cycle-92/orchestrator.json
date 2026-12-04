@@ -1,0 +1,39 @@
+{
+  "cycle": 92,
+  "checks": [
+    {
+      "check": "temporary outbound/mail guard path unused",
+      "pass": true
+    },
+    {
+      "check": "installed V0.11.3 candidate bytes equal source",
+      "pass": true
+    },
+    {
+      "check": "loopback HTTPS handshake verifies local certificate and WordPress returns 200",
+      "pass": true
+    },
+    {
+      "check": "original QA package restored byte for byte",
+      "pass": true
+    },
+    {
+      "check": "wp-config and wrapper unchanged byte for byte",
+      "pass": true
+    }
+  ],
+  "error": null,
+  "restoration_error": null,
+  "events": {
+    "http_blocked": 1,
+    "mail_blocked": 1
+  },
+  "external_wp_http_allowed": 0,
+  "real_mail_sent": 0,
+  "provider_requests": 0,
+  "public_inference": false,
+  "public_listeners_created": false,
+  "temporary_guard_removed": true,
+  "private_recovery_directory": "/tmp/sanro-qa92-jvcox4kv",
+  "status": "UAT READY"
+}
