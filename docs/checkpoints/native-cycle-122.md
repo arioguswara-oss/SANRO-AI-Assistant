@@ -24,8 +24,9 @@ Owner verified WordPress Post 781 is published, public and imported/approved in 
 
 - Reused RC11 Owner evidence where unaffected: two sizing/context cases (RC10 UAT PASS) and historical RC11 Local CI only as baseline evidence. No repeated actual provider test.
 - Targeted tests: `sales-agent-smoke.php`, `agent-intelligence-smoke.php`, `admin-assets-smoke.php`; include actual bounded Post 781 excerpt and synthetic negative source.
-- Full native-smoke / Hermes Local CI, exact result and duration: to be populated after candidate commit.
-- ZIP integrity, SHA-256 and candidate code commit: to be populated after build/push.
+- Hermes Local CI existing job validated candidate code commit `51f6792312c651232e4c3f0d74959b8792ddf2e2`: **51/51 steps PASS**, 0 failed, exit 0, 11,301 ms, workflow SHA-256 `c5f01e73fc3450760bb2ec8b000f4a7fc51b9de6e91b91c321739e952fcd27ee`, actual AI requests 0. Receipt and full log: [Cycle 122 evidence](../evidence/cycle-122/README.md).
+- Targeted sales-agent, intelligence and admin asset tests pass; PHP syntax passed for 104 source/test files; widget/admin JS syntax passed. ZIP `dist/sanro-ai-assistant-0.11.22-dev-personal-use-rc12.zip`: SHA-256 `bbbac7f170695c7cacd8e3604f797a5a76c480acbb2d13c1cb7607226b1d92dd`; archive test passes, 56 plugin files.
+- Candidate code commit: `51f6792312c651232e4c3f0d74959b8792ddf2e2`. Final evidence/checkpoint commit: recorded on `develop` after this CI pass.
 - Actual inference: not run. Actual model-answer quality: not claimed PASS. Public privacy/outbound configuration was not changed; no budget/circuit reset, LIVE deployment or production merge.
 
 ## Rollback

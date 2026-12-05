@@ -17,9 +17,10 @@ Retrieval now judges content section/body rather than allowing a document title 
 
 - Targeted synthetic WordPress and provider tests: PASS; includes the bounded actual public-source excerpt provided by Owner for Post 781 and a negative transactional complaint source.
 - Existing release regression and Hermes Local CI: record exact receipt and result in [Cycle 122 checkpoint](../checkpoints/native-cycle-122.md).
+- Hermes Local CI tested candidate commit `51f6792312c651232e4c3f0d74959b8792ddf2e2`: 51/51 steps PASS, exit 0, 11,301 ms, actual AI requests 0. Evidence and full log: [Cycle 122 evidence](../evidence/cycle-122/README.md).
 - Actual inference and live answer quality: NOT TESTED. The historical LIVE response body was not retained, so its specific rejection cause cannot be reconstructed. RC12 diagnoses future attempts by category; it does not claim that the historical provider answer was right or wrong.
 - No real API request, budget/circuit reset, LIVE configuration change, merge or deployment.
 
 ## Package
 
-ZIP and SHA-256 are listed in the Cycle 122 checkpoint and `dist/SHA256SUMS`.
+ZIP: `dist/sanro-ai-assistant-0.11.22-dev-personal-use-rc12.zip`. SHA-256: `bbbac7f170695c7cacd8e3604f797a5a76c480acbb2d13c1cb7607226b1d92dd`.

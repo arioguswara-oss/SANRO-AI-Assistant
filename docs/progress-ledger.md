@@ -1,9 +1,10 @@
-# Cycle 122 — V0.11.22-dev RC12 (in progress)
+# Cycle 122 — V0.11.22-dev RC12 READY
 
 - Root cause code evidence: title/facet contamination could select irrelevant complaint passages, and a rejected model completion could fall through to arbitrary snippets. Historic provider text was not logged; exact historic rejection class remains unknowable.
 - Owner supplied public Post 781 excerpt verified from kaoscetak.id via WordPress Connector. Tests cover its actual bounded content plus a negative complaint fixture; synthetic only.
 - RC12 changes context-aware retrieval, category-specific response validation, relevant fallback, privacy-safe diagnostics, WordPress Media Library logo selection, and opt-in automatic KB discovery for published Pages/Posts/visible Products. Category approvals and outbound sharing remain explicit; automatic discovery has no overall 30-source cap, no recurring crawler and no AI indexing.
-- Package SHA256 `bbbac7f170695c7cacd8e3604f797a5a76c480acbb2d13c1cb7607226b1d92dd` (RC12 ZIP). Hermes Local CI, commit and evidence receipt pending finalization.
+- Hermes Local CI: 51/51 PASS, exit 0, 11,301 ms on candidate code commit `51f6792312c651232e4c3f0d74959b8792ddf2e2`; actual AI requests 0. Evidence receipt and log: `docs/evidence/cycle-122/`.
+- Package SHA256 `bbbac7f170695c7cacd8e3604f797a5a76c480acbb2d13c1cb7607226b1d92dd` (RC12 ZIP). Final evidence/checkpoint commit follows the tested code commit on `develop`.
 
 # Cycle121 RC11 evidence
 
