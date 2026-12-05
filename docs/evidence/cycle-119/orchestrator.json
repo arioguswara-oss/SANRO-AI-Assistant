@@ -1,0 +1,55 @@
+{
+  "cycle": 119,
+  "checks": [
+    {
+      "check": "temporary outbound/mail guard path unused",
+      "pass": true
+    },
+    {
+      "check": "loopback HTTPS handshake verifies local certificate and WordPress returns 200",
+      "pass": true
+    },
+    {
+      "check": "installed RC9 candidate equals packaged source",
+      "pass": true
+    },
+    {
+      "check": "independent quota worker completed",
+      "pass": true
+    },
+    {
+      "check": "independent quota worker completed",
+      "pass": true
+    },
+    {
+      "check": "independent quota worker completed",
+      "pass": true
+    },
+    {
+      "check": "independent quota worker completed",
+      "pass": true
+    },
+    {
+      "check": "original QA package restored byte for byte",
+      "pass": true
+    },
+    {
+      "check": "wp-config and wrapper unchanged byte for byte",
+      "pass": true
+    }
+  ],
+  "error": null,
+  "restoration_error": null,
+  "events": {
+    "http_blocked": 4,
+    "synthetic_generation": 8
+  },
+  "external_wp_http_allowed": 0,
+  "real_mail_sent": 0,
+  "provider_requests": 0,
+  "public_inference": false,
+  "public_listeners_created": false,
+  "temporary_guard_removed": true,
+  "private_recovery_directory": "/tmp/sanro-qa119-jrb_017o",
+  "status": "RC9 REVIEW READY"
+}

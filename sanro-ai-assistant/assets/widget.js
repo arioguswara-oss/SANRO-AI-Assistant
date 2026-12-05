@@ -24,7 +24,7 @@
     if(Number.isFinite(value.height)&&value.height>=30&&value.height<=250)out.height=value.height;
     if(Number.isFinite(value.weight)&&value.weight>=2&&value.weight<=300)out.weight=value.weight;
     if(typeof value.catalog==='string'&&value.catalog.length<=80&&!/[@<>]/.test(value.catalog))out.catalog=value.catalog;
-    if(['ordering','materials','sizing','production','design','policy','catalog'].includes(value.topic))out.topic=value.topic;
+    if(['ordering','materials','sizing','production','design','policy','catalog','payment','care'].includes(value.topic))out.topic=value.topic;
     return out;};
   const buyerText=q=>/[@]|\b(?:otp|email|alamat|telepon|password|sandi|token|secret|rahasia|rekening|pesanan|order|resi)\b/i.test(q)||(q.match(/[0-9]/g)||[]).length>9||/\d{5,}/.test(q)?t('Pesan pribadi disembunyikan. Gunakan formulir verifikasi untuk data pesanan.','Private message hidden. Use the verification form for order details.'):q;
   const consent=root.querySelector('.sa-review-consent');

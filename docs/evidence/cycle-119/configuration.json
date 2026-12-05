@@ -1,0 +1,299 @@
+{
+    "checks": [
+        {
+            "check": "explicit verified preset produces operational limits without persistent writes",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting enabled",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting name",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting greeting",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting side",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting size",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting radius",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting offset",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting mobile_offset",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting mobile_side_offset",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting color",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting avatar",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting phone",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting wa_message",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting faq",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting kb_pages",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting size_source",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting size_rules",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting size_hash",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting model",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting fallback_model",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting provider_test",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting ai_private_enabled",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting ai_customer_consent_required",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting ai_provider",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting ai_fallback",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting groq_model",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting groq_privacy_verified",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting groq_no_cost_verified",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting openrouter_privacy_verified",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting openrouter_no_cost_verified",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting guest_verification",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting order_lookup",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting metrics_enabled",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting gemini_model",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting openai_model",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting ai_public_qa",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting shipment_verified",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting shipment_awb",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting shipment_carrier",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting shipment_url_key",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting shipment_url_host",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting conversation_qa",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting qa_provider_order",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting ai_generate",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting ai_excerpt_review",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting ai_instruction_review",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting ai_instructions",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting ai_role",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting ai_style",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting ai_temperature",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting ai_max_chars",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting ai_session_context",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting ai_unknown",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting ai_clarify",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting visibility",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting visible_pages",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting language",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting tone",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting refusal",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting quick_actions",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting show_faq_buttons",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting review_days",
+            "pass": true
+        },
+        {
+            "check": "quota merge preserves unrelated setting legacy_unknown",
+            "pass": true
+        },
+        {
+            "check": "specific account-column diagnosis ai_account_rpm",
+            "pass": true
+        },
+        {
+            "check": "specific account-column diagnosis ai_account_rpm",
+            "pass": true
+        },
+        {
+            "check": "specific account-column diagnosis ai_account_rpm",
+            "pass": true
+        },
+        {
+            "check": "specific account-column diagnosis ai_account_rpd",
+            "pass": true
+        },
+        {
+            "check": "specific account-column diagnosis ai_account_tpm",
+            "pass": true
+        },
+        {
+            "check": "specific account-column diagnosis ai_account_tpd",
+            "pass": true
+        },
+        {
+            "check": "malformed local daily cap receives field-specific error",
+            "pass": true
+        },
+        {
+            "check": "saving numbers alone cannot authorize an operational quota increase",
+            "pass": true
+        },
+        {
+            "check": "pure configuration acceptance preserves real settings byte for byte",
+            "pass": true
+        }
+    ],
+    "actual_provider_requests": 0,
+    "settings_written": false,
+    "counter_reset": false
+}

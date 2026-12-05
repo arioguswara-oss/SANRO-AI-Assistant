@@ -1,0 +1,52 @@
+{
+    "cycle": 119,
+    "phase": "candidate",
+    "checks": [
+        {
+            "check": "external deny unchanged; no provider host allowed",
+            "pass": true
+        },
+        {
+            "check": "fixture circuit SQL namespace uses isolated process caches; persistent external cache absent",
+            "pass": true
+        },
+        {
+            "check": "exact RC9 candidate loaded",
+            "pass": true
+        },
+        {
+            "check": "RC8 upgrade retains raw settings and encrypted vault",
+            "pass": true
+        },
+        {
+            "check": "upgrade never grants new inference, generation or operational quota",
+            "pass": true
+        },
+        {
+            "check": "create disposable schema-identical accounting namespace",
+            "pass": true
+        },
+        {
+            "check": "single-piece FAQ carries validated non-sensitive topic",
+            "pass": true
+        },
+        {
+            "check": "real follow-up retrieves official ordering method from body, not page title",
+            "pass": true
+        },
+        {
+            "check": "generic method follow-up retains design context in actual WP",
+            "pass": true
+        },
+        {
+            "check": "generic method with no session topic requires clarification",
+            "pass": false
+        }
+    ],
+    "error": "Targeted QA failed: RuntimeException",
+    "actual_provider_requests": 0,
+    "usage": {
+        "day": 0,
+        "month": 0
+    }
+}

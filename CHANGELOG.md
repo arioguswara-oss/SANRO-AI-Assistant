@@ -1,5 +1,12 @@
 # Changelog
 
+## Personal Use RC9 — Cycle119 / source0.11.19-dev
+- Route consultation, interpretation and compound business questions to authorized grounded Groq without a multi-topic/title-keyword prerequisite; retain deterministic FAQ/WooCommerce/sizing and ownership gates.
+- Add intent-diverse body retrieval, inherited headings, focused evidence, general payment-policy support and native size language/follow-ups.
+- Send explicitly reviewed administrator behavior separately below immutable security; validate exact evidence and bounded paraphrases, with no raw customer query/history/measurements outbound.
+- Add private source/routing/token diagnostics, specific quota validation, explicit verified-preset explanation and payload-bounded atomic token reservations; never reset usage/circuit or automatically raise quotas.
+- Package RC9 for Owner actual-model UAT. Development acceptance is synthetic only; RC8 Owner LIVE quality failed5/5. No provider request, deployment or commercial license work.
+
 ## Personal Use RC8 — Cycle118 / source0.11.18-dev
 - Add local approved-content RAG with paragraph/table facts, public article/product-description eligibility, content fingerprints and immediate current-source validation.
 - Add separately gated Groq grounded composition from reviewed public spans and server intent only; preserve native facts/ownership and fail closed on unsupported claims.

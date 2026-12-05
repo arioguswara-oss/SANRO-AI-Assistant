@@ -40,23 +40,24 @@ final class SANRO_AI_Quota {
 		$lock = 'sanro-quota:' . substr( hash( 'sha256', $table ), 0, 40 );
 		return (string) $wpdb->get_var( $wpdb->prepare( 'SELECT GET_LOCK(%s,2)', $lock ) ) === '1' ? $lock : null;
 	}
-	public static function reserve( array $s ): bool {
+	public static function reserve( array $s, int $envelope=self::ENVELOPE ): bool {
 		global $wpdb;
 		self::$pending = null;
+		if($envelope<1||$envelope>self::ENVELOPE){return false;}
 		$lock = self::lock(); if ( $lock === null ) { return false; }
 		$table = SANRO_AI_Actions::table(); $rows = array();
 		try {
 			if ( $wpdb->query( 'START TRANSACTION' ) === false ) { return false; }
 			foreach ( self::policy( $s ) as $period=>$cap ) {
-				[$key,$expires] = self::bucket( $period ); $amount = str_starts_with( $period, 'token-' ) ? self::ENVELOPE : 1;
+				[$key,$expires] = self::bucket( $period ); $amount = str_starts_with( $period, 'token-' ) ? $envelope : 1;
 				if ( $wpdb->query( $wpdb->prepare( "INSERT IGNORE INTO $table (digest,expires,attempts) VALUES (%s,%d,0)", $key, $expires ) ) === false
 					|| $wpdb->query( $wpdb->prepare( "UPDATE $table SET attempts=attempts+%d WHERE digest=%s AND attempts<=%d", $amount, $key, $cap - $amount ) ) !== 1 ) { $wpdb->query( 'ROLLBACK' ); return false; }
 				$rows[ $period ] = $key;
 				if ( str_starts_with( $period, 'token-' ) ) { $rows[ str_replace('token-','actual-',$period) ] = self::bucket( str_replace('token-','actual-',$period) ); }
 			}
 			$id = hash_hmac( 'sha256', random_bytes( 32 ), wp_salt( 'auth' ) );
-			if ( $wpdb->query( $wpdb->prepare( "INSERT INTO $table (digest,expires,attempts) VALUES (%s,%d,%d)", $id, time()+172800, self::ENVELOPE ) ) !== 1 || $wpdb->query( 'COMMIT' ) === false ) { $wpdb->query( 'ROLLBACK' ); return false; }
-			self::$pending = ( $s['ai_provider'] ?? '' ) === 'groq' ? array( 'id'=>$id, 'rows'=>$rows ) : null; return true;
+			if ( $wpdb->query( $wpdb->prepare( "INSERT INTO $table (digest,expires,attempts) VALUES (%s,%d,%d)", $id, time()+172800, $envelope ) ) !== 1 || $wpdb->query( 'COMMIT' ) === false ) { $wpdb->query( 'ROLLBACK' ); return false; }
+			self::$pending = ( $s['ai_provider'] ?? '' ) === 'groq' ? array( 'id'=>$id, 'rows'=>$rows, 'envelope'=>$envelope ) : null; return true;
 		} finally { $wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) ); }
 	}
 	public static function pause( $response ): int {
@@ -74,7 +75,9 @@ final class SANRO_AI_Quota {
 		$body = json_decode( $args['body'] ?? '', true );
 		if ( ! is_array( $body ) || strlen( $args['body'] ) + (int) ( $body['max_completion_tokens'] ?? 99999 ) + 512 > self::ENVELOPE ) { return new WP_Error( 'sanro_envelope', 'Konteks terlalu panjang.' ); }
 		if ( get_transient( SANRO_AI_Usage::circuit( 'groq:' . SANRO_AI_Groq_Knowledge::MODEL ) ) ) { return new WP_Error( 'sanro_circuit', 'Provider dijeda.' ); }
-		if ( self::$pending === null && ! self::reserve( $s ) ) { return new WP_Error( 'sanro_budget', 'Batas penggunaan tercapai.' ); }
+		// UTF-8 bytes conservatively bound input tokens; include completion/reasoning and framing margin.
+		$required=strlen($args['body'])+(int)$body['max_completion_tokens']+512;
+		if ( self::$pending === null && ! self::reserve( $s, $required ) ) { return new WP_Error( 'sanro_budget', 'Batas penggunaan tercapai.' ); }
 		$receipt = self::$pending; self::$pending = null;
 		$response = call_user_func( $send, $url, $args );
 		if ( ! is_wp_error( $response ) ) {
@@ -89,13 +92,14 @@ final class SANRO_AI_Quota {
 	}
 	private static function reconcile( array $receipt, $usage ): void {
 		if ( ! is_array( $usage ) || ! is_int( $usage['prompt_tokens'] ?? null ) || ! is_int( $usage['completion_tokens'] ?? null ) || ! is_int( $usage['total_tokens'] ?? null )
-			|| $usage['prompt_tokens'] < 1 || $usage['completion_tokens'] < 0 || $usage['total_tokens'] !== $usage['prompt_tokens'] + $usage['completion_tokens'] || $usage['total_tokens'] > self::ENVELOPE ) { return; }
+			|| $usage['prompt_tokens'] < 1 || $usage['completion_tokens'] < 0 || $usage['total_tokens'] !== $usage['prompt_tokens'] + $usage['completion_tokens'] || $usage['total_tokens'] > ($receipt['envelope']??self::ENVELOPE) ) { return; }
+		$envelope=$receipt['envelope']??self::ENVELOPE;
 		global $wpdb; $lock = self::lock(); if ( $lock === null ) { return; } $table = SANRO_AI_Actions::table();
 		try {
 			$wpdb->query( 'START TRANSACTION' );
-			if ( $wpdb->query( $wpdb->prepare( "UPDATE $table SET attempts=0 WHERE digest=%s AND attempts=%d", $receipt['id'], self::ENVELOPE ) ) !== 1 ) { $wpdb->query( 'ROLLBACK' ); return; }
+			if ( $wpdb->query( $wpdb->prepare( "UPDATE $table SET attempts=0 WHERE digest=%s AND attempts=%d", $receipt['id'], $envelope ) ) !== 1 ) { $wpdb->query( 'ROLLBACK' ); return; }
 			foreach ( array( 'token-minute', 'token-day' ) as $period ) {
-				if ( $wpdb->query( $wpdb->prepare( "UPDATE $table SET attempts=attempts-%d WHERE digest=%s AND attempts>=%d", self::ENVELOPE-$usage['total_tokens'], $receipt['rows'][ $period ], self::ENVELOPE-$usage['total_tokens'] ) ) === false ) { $wpdb->query( 'ROLLBACK' ); return; }
+				if ( $wpdb->query( $wpdb->prepare( "UPDATE $table SET attempts=attempts-%d WHERE digest=%s AND attempts>=%d", $envelope-$usage['total_tokens'], $receipt['rows'][ $period ], $envelope-$usage['total_tokens'] ) ) === false ) { $wpdb->query( 'ROLLBACK' ); return; }
 			}
 			foreach ( array( 'actual-minute', 'actual-day' ) as $period ) { [$key,$expires] = $receipt['rows'][$period]; if ( $wpdb->query( $wpdb->prepare( "INSERT INTO $table (digest,expires,attempts) VALUES (%s,%d,%d) ON DUPLICATE KEY UPDATE attempts=attempts+%d", $key,$expires,$usage['total_tokens'],$usage['total_tokens'] ) ) === false ) { $wpdb->query( 'ROLLBACK' ); return; } }
 			$wpdb->query( 'COMMIT' );

@@ -1,3 +1,5 @@
+> Historical RC8 contract below. For current RC9 behavior, use [RC9 release/configuration](releases/personal-use-rc9.md) and [Cycle119 checkpoint](checkpoints/native-cycle-119.md). RC9 separately reviewed business instructions, public-vocabulary focus, bounded paraphrases, general payment policies and dynamic token reservations supersede the corresponding RC8 limitations below.
+
 # Agent Intelligence V1 — konfigurasi RC8
 
 Semua langkah dilakukan melalui dashboard SANRO AI. Siklus development ini tidak mengubah LIVE dan tidak mengirim request Groq aktual. Widget Sandra tetap memakai Visual Baseline V1.

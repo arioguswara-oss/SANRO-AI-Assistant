@@ -1,0 +1,17 @@
+# Development and acceptance ledger
+
+## Cycle119 — Personal Use RC9
+
+Baseline: RC8 `4d1ad7d4f5eafa9e38f881299b4fa62d90cdf906`; target V0.11.19-dev. Historical percentage estimates are not increased by synthetic model fixtures.
+
+| Workstream | Implemented | Evidence / remaining acceptance |
+| --- | --- | --- |
+| Native-first intelligent routing | Consultation and compound intents; general payment vs private transaction; native fallback | Targeted synthetic and existing WordPress runtime; actual model UAT pending |
+| Native knowledge retrieval | Approved body chunks, headings, weighted relevance, intent coverage, minimal multisource facts, no topic-keyword prerequisite | Public-source revision/approval checks; LIVE policy coverage not inspected |
+| Contextual sales/size service | Natural size language, local fit context, compound size/order and WC/material answers | Reviewed calculator fixtures and buyer browser; no new sizing formula |
+| Agent instructions | Full separately reviewed behavior message below immutable security policy; bounded grounded paraphrase | Synthetic payload/security validation; actual language quality pending |
+| Private diagnostics/quota | Source/reason/actual tokens; specific save errors; explicit verified profile; bounded atomic request/token reservation | Real-SQL guards/concurrency and scoped merge/rollback; no actual quota increase/reset |
+
+Release readiness requires final local tests/runtime/browser/package checks. Hosted CI and actual Groq quality must be reported separately. See [checkpoint](checkpoints/native-cycle-119.md) and [evidence](evidence/cycle-119/README.md).
+
+Final local acceptance: **RC9 READY for Owner UAT**, seven targeted programs,56 syntax, 149 runtime phase checks,45 browser,73 configuration,32 SQL and22 exact-ZIP checks PASS. No actual model quality claim. ZIP SHA256 `ba6d51f60ae2c959845e68feb4cf43f120c580f46fe3a277b155bc1bb8ebb42e`.

@@ -1,0 +1,20 @@
+{
+    "cycle": 119,
+    "phase": "baseline",
+    "checks": [
+        {
+            "check": "external deny unchanged; no provider host allowed",
+            "pass": true
+        },
+        {
+            "check": "fixture circuit SQL namespace uses isolated process caches; persistent external cache absent",
+            "pass": true
+        }
+    ],
+    "error": null,
+    "actual_provider_requests": 0,
+    "usage": {
+        "day": 0,
+        "month": 3
+    }
+}

@@ -181,3 +181,7 @@ Historical commercial completeness estimate is unchanged; license remains DEFERR
 | Preservation | Settings, 14 KB/7 FAQ/4 actions, vault ciphertext, real counters/circuits, locked widget and other admin pages retained | QA upgrade/package rollback/restoration verified; no LIVE mutation |
 
 RC4 is ready for functional Owner review. General admin UI polish and commercial licensing remain deferred. No generative/free-form AI capability or actual new provider test is claimed.
+
+## Cycle119 — RC9 sales-agent remediation
+
+[RC9 ledger](progress-ledger.md) supersedes previous readiness statements for conversation quality: Owner reports RC8 LIVE FAILED5/5. Native routing/retrieval/context/training and private diagnostics/quota remediation are implemented; synthetic runtime/browser acceptance and actual model acceptance are separate. No new completion percentage or LIVE quality PASS is inferred.

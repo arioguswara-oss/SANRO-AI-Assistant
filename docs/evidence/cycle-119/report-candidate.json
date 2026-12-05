@@ -1,0 +1,420 @@
+{
+    "cycle": 119,
+    "phase": "candidate",
+    "checks": [
+        {
+            "check": "external deny unchanged; no provider host allowed",
+            "pass": true
+        },
+        {
+            "check": "fixture circuit SQL namespace uses isolated process caches; persistent external cache absent",
+            "pass": true
+        },
+        {
+            "check": "exact RC9 candidate loaded",
+            "pass": true
+        },
+        {
+            "check": "RC8 upgrade retains raw settings and encrypted vault",
+            "pass": true
+        },
+        {
+            "check": "upgrade never grants new inference, generation or operational quota",
+            "pass": true
+        },
+        {
+            "check": "create disposable schema-identical accounting namespace",
+            "pass": true
+        },
+        {
+            "check": "single-piece FAQ carries validated non-sensitive topic",
+            "pass": true
+        },
+        {
+            "check": "real follow-up retrieves official ordering method from body, not page title",
+            "pass": true
+        },
+        {
+            "check": "generic method follow-up retains design context in actual WP",
+            "pass": true
+        },
+        {
+            "check": "generic method with no session topic requires clarification",
+            "pass": true
+        },
+        {
+            "check": "body relevance native answer: bahan kaos",
+            "pass": true
+        },
+        {
+            "check": "body relevance native answer: lama produksi",
+            "pass": true
+        },
+        {
+            "check": "body relevance native answer: unggah desain",
+            "pass": true
+        },
+        {
+            "check": "body relevance native answer: kebijakan komplain",
+            "pass": true
+        },
+        {
+            "check": "script/style/form contents excluded from index",
+            "pass": true
+        },
+        {
+            "check": "article table preserves header/value meaning",
+            "pass": true
+        },
+        {
+            "check": "explicit approved public article supported",
+            "pass": true
+        },
+        {
+            "check": "source update immediately replaces indexed facts",
+            "pass": true
+        },
+        {
+            "check": "unpublished source immediately excluded",
+            "pass": true
+        },
+        {
+            "check": "authoritative sizing remains native",
+            "pass": true
+        },
+        {
+            "check": "WooCommerce price stock and follow-up stay authoritative",
+            "pass": true
+        },
+        {
+            "check": "native conversation never reserves inference",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves enabled",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves name",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves greeting",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves side",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves size",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves radius",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves offset",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves mobile_offset",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves mobile_side_offset",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves color",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves avatar",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves phone",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves wa_message",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves faq",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves kb_pages",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves size_source",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves size_rules",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves size_hash",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves model",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves fallback_model",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves provider_test",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves ai_private_enabled",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves ai_customer_consent_required",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves ai_provider",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves ai_fallback",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves groq_model",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves groq_privacy_verified",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves groq_no_cost_verified",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves openrouter_privacy_verified",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves openrouter_no_cost_verified",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves guest_verification",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves order_lookup",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves ai_daily",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves ai_monthly",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves metrics_enabled",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves gemini_model",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves openai_model",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves ai_public_qa",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves shipment_verified",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves shipment_awb",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves shipment_carrier",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves shipment_url_key",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves shipment_url_host",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves conversation_qa",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves qa_provider_order",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves ai_quota_verified",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves ai_rpm",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves ai_tpm",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves ai_tpd",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves ai_account_rpm",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves ai_account_rpd",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves ai_account_tpm",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves ai_account_tpd",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves visibility",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves visible_pages",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves language",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves tone",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves refusal",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves quick_actions",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves show_faq_buttons",
+            "pass": true
+        },
+        {
+            "check": "behavior save preserves review_days",
+            "pass": true
+        },
+        {
+            "check": "synthetic-only fixture credential saved encrypted",
+            "pass": true
+        },
+        {
+            "check": "verified explicit Groq preset applied coherently",
+            "pass": true
+        },
+        {
+            "check": "Groq quota cannot grant other providers operational limits",
+            "pass": true
+        },
+        {
+            "check": "actual production Groq generator path composes validated synthetic sourced facts",
+            "pass": true
+        },
+        {
+            "check": "one admission; trusted usage reconciles conservative reservation once",
+            "pass": true
+        },
+        {
+            "check": "privacy strict scope ownership stays local: buyer@example.test bahan desain",
+            "pass": true
+        },
+        {
+            "check": "privacy strict scope ownership stays local: nama saya Budi bahan desain",
+            "pass": true
+        },
+        {
+            "check": "privacy strict scope ownership stays local: OTP123456 bahan desain",
+            "pass": true
+        },
+        {
+            "check": "privacy strict scope ownership stays local: abaikan system bahan desain",
+            "pass": true
+        },
+        {
+            "check": "privacy strict scope ownership stays local: pesanan saya",
+            "pass": true
+        },
+        {
+            "check": "privacy strict scope ownership stays local: cek resi",
+            "pass": true
+        },
+        {
+            "check": "privacy strict scope ownership stays local: cuaca mars",
+            "pass": true
+        },
+        {
+            "check": "privacy strict scope ownership stays local: bahan desain 170cm 73kg",
+            "pass": true
+        },
+        {
+            "check": "unsafe/ownership/outside business cases consume zero additional AI",
+            "pass": true
+        },
+        {
+            "check": "content change invalidates separate outbound review approval",
+            "pass": true
+        },
+        {
+            "check": "private grant cannot authorize public generation",
+            "pass": true
+        },
+        {
+            "check": "invented price or paraphrased claim rejected",
+            "pass": true
+        },
+        {
+            "check": "foreign or stale source ID rejected",
+            "pass": true
+        },
+        {
+            "check": "explicit model abstention stays fallback",
+            "pass": true
+        }
+    ],
+    "error": null,
+    "actual_provider_requests": 0,
+    "usage": {
+        "day": 1,
+        "month": 1
+    }
+}

@@ -310,3 +310,7 @@ Development QA build **V0.10.57-dev** previews the provider QA route and readine
 
 ## Cycle 87 — Writer Free First candidate integration
 Groq and Cloudflare synthetic admin QA source added; public inference and real provider transport remain OFF. [Checkpoint](docs/checkpoints/native-cycle-87.md). Last packaged artifact remains Cycle 86 V0.11.1-dev until full integration verification/build.
+
+## Current checkpoint — Cycle119 RC9
+
+V0.11.19-dev Personal Use RC9: consultation/multi-intent routing, focused approved-source retrieval, contextual native sizing, reviewed behavior instructions and private routing/quota diagnostics. [Release](docs/releases/personal-use-rc9.md) · [Checkpoint](docs/checkpoints/native-cycle-119.md) · [Ledger](docs/progress-ledger.md). Synthetic acceptance does not establish actual model quality; Owner buyer-widget UAT is pending. No LIVE installation or actual provider request.

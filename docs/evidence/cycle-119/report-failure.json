@@ -1,0 +1,44 @@
+{
+    "cycle": 119,
+    "phase": "failure",
+    "checks": [
+        {
+            "check": "external deny unchanged; no provider host allowed",
+            "pass": true
+        },
+        {
+            "check": "fixture circuit SQL namespace uses isolated process caches; persistent external cache absent",
+            "pass": true
+        },
+        {
+            "check": "HTTP429 keeps independent native sourced answers available",
+            "pass": true
+        },
+        {
+            "check": "429 retains request and unknown token reservation",
+            "pass": true
+        },
+        {
+            "check": "429 retry-after pauses shared circuit without shortening it",
+            "pass": true
+        },
+        {
+            "check": "circuit blocks automatic retry and further admission",
+            "pass": true
+        },
+        {
+            "check": "FAQ remains available during provider pause",
+            "pass": true
+        },
+        {
+            "check": "WhatsApp fallback remains available",
+            "pass": true
+        }
+    ],
+    "error": null,
+    "actual_provider_requests": 0,
+    "usage": {
+        "day": 3,
+        "month": 3
+    }
+}

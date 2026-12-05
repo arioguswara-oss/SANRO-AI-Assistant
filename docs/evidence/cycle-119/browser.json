@@ -1,0 +1,230 @@
+{
+  "cycle": 119,
+  "completed": true,
+  "checks": [
+    {
+      "check": "reviewed administrator behavior saves through nonce-protected form",
+      "pass": true
+    },
+    {
+      "check": "public REST excludes routing diagnostics",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer and Sandra bubble",
+      "pass": true
+    },
+    {
+      "check": "Owner scenario 1 comparison and washing durability covered",
+      "pass": true
+    },
+    {
+      "check": "public REST excludes routing diagnostics",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer and Sandra bubble",
+      "pass": true
+    },
+    {
+      "check": "Owner scenario 2 native official sizing 1280",
+      "pass": true
+    },
+    {
+      "check": "public REST excludes routing diagnostics",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer and Sandra bubble",
+      "pass": true
+    },
+    {
+      "check": "Owner scenario 3 session follow-up 1280",
+      "pass": true
+    },
+    {
+      "check": "public REST excludes routing diagnostics",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer and Sandra bubble",
+      "pass": true
+    },
+    {
+      "check": "Owner scenario 4 design assistance and single item covered",
+      "pass": true
+    },
+    {
+      "check": "public REST excludes routing diagnostics",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer and Sandra bubble",
+      "pass": true
+    },
+    {
+      "check": "Owner scenario 5 ordering and public payment without ownership detour",
+      "pass": true
+    },
+    {
+      "check": "no document overflow 1280",
+      "pass": true
+    },
+    {
+      "check": "no panel overflow 1280",
+      "pass": true
+    },
+    {
+      "check": "send control usable 1280",
+      "pass": true
+    },
+    {
+      "check": "no operational buyer checkbox 1280",
+      "pass": true
+    },
+    {
+      "check": "public REST excludes routing diagnostics",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer and Sandra bubble",
+      "pass": true
+    },
+    {
+      "check": "multi-intent paraphrase 320",
+      "pass": true
+    },
+    {
+      "check": "no document overflow 320",
+      "pass": true
+    },
+    {
+      "check": "no panel overflow 320",
+      "pass": true
+    },
+    {
+      "check": "send control usable 320",
+      "pass": true
+    },
+    {
+      "check": "no operational buyer checkbox 320",
+      "pass": true
+    },
+    {
+      "check": "public REST excludes routing diagnostics",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer and Sandra bubble",
+      "pass": true
+    },
+    {
+      "check": "multi-intent paraphrase 360",
+      "pass": true
+    },
+    {
+      "check": "no document overflow 360",
+      "pass": true
+    },
+    {
+      "check": "no panel overflow 360",
+      "pass": true
+    },
+    {
+      "check": "send control usable 360",
+      "pass": true
+    },
+    {
+      "check": "no operational buyer checkbox 360",
+      "pass": true
+    },
+    {
+      "check": "public REST excludes routing diagnostics",
+      "pass": true
+    },
+    {
+      "check": "exactly one buyer and Sandra bubble",
+      "pass": true
+    },
+    {
+      "check": "multi-intent paraphrase 390",
+      "pass": true
+    },
+    {
+      "check": "no document overflow 390",
+      "pass": true
+    },
+    {
+      "check": "no panel overflow 390",
+      "pass": true
+    },
+    {
+      "check": "send control usable 390",
+      "pass": true
+    },
+    {
+      "check": "no operational buyer checkbox 390",
+      "pass": true
+    },
+    {
+      "check": "private diagnostics visible without credential",
+      "pass": true
+    },
+    {
+      "check": "quota admin no overflow at 390",
+      "pass": true
+    },
+    {
+      "check": "quota change without nonce denied",
+      "pass": true
+    },
+    {
+      "check": "no browser JavaScript errors",
+      "pass": true
+    }
+  ],
+  "captures": [
+    "buyer-sales-1280.png",
+    "buyer-sales-320.png",
+    "buyer-sales-360.png",
+    "buyer-sales-390.png",
+    "admin-routing-quota-390.png"
+  ],
+  "errors": [],
+  "answers": [
+    {
+      "query": "Kak, apa kelebihan sablon DTF dibanding sablon biasa? Kalau dicuci berkali-kali apakah mudah rusak?",
+      "answer": "Tentu, Kak. Sablon DTF mendukung desain penuh warna, sedangkan sablon biasa mempunyai karakter hasil cetak yang berbeda.\n\nUntuk menjaga ketahanan sablon DTF, cuci kaos dengan lembut dan hindari panas langsung pada sablon; ketahanan bergantung pada perawatan."
+    },
+    {
+      "query": "Tinggi badan saya 170 cm dan berat badan 73 kg. Kira-kira cocok pakai kaos ukuran apa?",
+      "answer": "Estimasi kaos reguler dewasa: XL, lebar pakaian rata 54 cm dan panjang 74 cm. Dengan asumsi fit standar. Ini estimasi dari kalkulator sumber resmi, bukan jaminan pas atau ketersediaan stok. Lebar bukan lingkar dada tubuh; bandingkan dengan kaos yang nyaman. Tidak berlaku untuk hoodie, sweater atau anak."
+    },
+    {
+      "query": "Kalau saya lebih suka yang agak longgar bagaimana?",
+      "answer": "Estimasi kaos reguler dewasa: XL, lebar pakaian rata 54 cm dan panjang 74 cm. Pilihan fit longgar. Ini estimasi dari kalkulator sumber resmi, bukan jaminan pas atau ketersediaan stok. Lebar bukan lingkar dada tubuh; bandingkan dengan kaos yang nyaman. Tidak berlaku untuk hoodie, sweater atau anak."
+    },
+    {
+      "query": "Saya mau bikin kaos komunitas mancing, tapi belum punya desain. Bisa dibantu? Saya cuma mau pesan satu dulu.",
+      "answer": "Tentu, Kak. Tim dapat membantu menyiapkan desain kaos komunitas sesuai kebutuhan.\n\nBisa, Kak. Kaos dapat dipesan satuan."
+    },
+    {
+      "query": "Kalau sudah selesai desain, bagaimana cara pesan dan bayarnya? Bisa pakai QRIS?",
+      "answer": "Tentu, Kak. Pembayaran QRIS tersedia pada pilihan pembayaran checkout.\n\nPilih produk, unggah desain, masukkan ke keranjang lalu selesaikan checkout."
+    },
+    {
+      "query": "Belum ada gambar untuk kaos komunitas; minta bantuan desain dan pesan satuan dulu boleh?",
+      "answer": "Tentu, Kak. Tim dapat membantu menyiapkan desain kaos komunitas sesuai kebutuhan.\n\nBisa, Kak. Kaos dapat dipesan satuan."
+    },
+    {
+      "query": "Desainnya sudah siap. Gimana langkah memesan serta metode pembayaran QRIS?",
+      "answer": "Tentu, Kak. Pilih produk, unggah desain, masukkan ke keranjang lalu selesaikan checkout.\n\nPembayaran QRIS tersedia pada pilihan pembayaran checkout."
+    },
+    {
+      "query": "Desainnya sudah siap. Gimana langkah memesan serta metode pembayaran QRIS?",
+      "answer": "Tentu, Kak. Pilih produk, unggah desain, masukkan ke keranjang lalu selesaikan checkout.\n\nPembayaran QRIS tersedia pada pilihan pembayaran checkout."
+    }
+  ],
+  "transport": "synthetic only; not actual model quality",
+  "actual_provider_requests": 0
+}

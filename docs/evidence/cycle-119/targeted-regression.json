@@ -1,0 +1,384 @@
+{
+  "cycle": 119,
+  "tests": [
+    {
+      "test": "private-chat-smoke.php",
+      "passed": true,
+      "assertions": 48,
+      "error": ""
+    },
+    {
+      "test": "agent-intelligence-smoke.php",
+      "passed": true,
+      "assertions": 85,
+      "error": ""
+    },
+    {
+      "test": "sales-agent-smoke.php",
+      "passed": true,
+      "assertions": 135,
+      "error": ""
+    },
+    {
+      "test": "sizing-smoke.php",
+      "passed": true,
+      "assertions": 42,
+      "error": ""
+    },
+    {
+      "test": "quota-policy-smoke.php",
+      "passed": true,
+      "assertions": 16,
+      "error": ""
+    },
+    {
+      "test": "customer-intelligence-smoke.php",
+      "passed": true,
+      "assertions": 61,
+      "error": ""
+    },
+    {
+      "test": "widget-faq-smoke.cjs",
+      "passed": true,
+      "assertions": 1,
+      "error": ""
+    }
+  ],
+  "syntax": [
+    {
+      "file": "sanro-ai-assistant/sanro-ai-assistant.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/chat.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/quota.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/tracking-cache.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/grounding.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/rag.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/usage.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/private-chat.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/actions.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/knowledge-url.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/schema.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/widget.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/knowledge.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/provider-plan.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/feature-qa.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/review.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/credential-vault.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/woocommerce.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/groq-knowledge.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/sizing.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/input.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/gemini.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/tracking-engine.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/experience.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/metrics.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/conversation.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/providers.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/customer-session.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/dashboard.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/writer-providers.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/intelligence.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/admin-ui.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/response.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/license.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/tracking-link.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/settings.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/standalone.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/icons.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/retrieval.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/catalog.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/agenwebsite-tracking.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/includes/router.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "scripts/qa-cycle-119-guard.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "scripts/qa-cycle-119-runtime.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "scripts/qa-cycle-119-quota.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "scripts/qa-cycle-119-final.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "scripts/qa-cycle-119-configuration.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "scripts/qa-cycle-119-router.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "tests/sales-agent-smoke.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/assets/admin-preview.js",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/assets/admin-kb-picker.js",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/assets/widget.js",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/assets/admin-ui.js",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "sanro-ai-assistant/assets/private-chat.js",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "file": "scripts/qa-cycle-119-sales-browser.cjs",
+      "pass": true,
+      "error": ""
+    }
+  ],
+  "unchanged_contracts": [
+    {
+      "file": "assets/widget.css",
+      "unchanged": true,
+      "sha256": "9fd6d101aed0d8b64f5a0747286641e9be59463d1b3da20bf5e85b4e2d6686a1"
+    },
+    {
+      "file": "includes/widget.php",
+      "unchanged": true,
+      "sha256": "90d8acd5688f69ef99959b3630c68c2508426284ce163959ae023575e94f31a8"
+    },
+    {
+      "file": "includes/customer.php",
+      "unchanged": true,
+      "sha256": "700717d3866c71e3d66c0e623196a36ea8c9cb81147c37f75db44ff56cc4a489"
+    },
+    {
+      "file": "includes/customer-session.php",
+      "unchanged": true,
+      "sha256": "1f8e250a082ce1c065f009cd4eb291fe8c974bb0cf2d0acdcd702fe39cce2c9c"
+    },
+    {
+      "file": "includes/credential-vault.php",
+      "unchanged": true,
+      "sha256": "28ed8c3dabd27d15a2e4ae0104b3543ba6f9e255a08eba94be70fd31468f0ef7"
+    },
+    {
+      "file": "includes/woocommerce.php",
+      "unchanged": true,
+      "sha256": "0b264e01b8ea227534706451605e5c1a32f617c5c5c4636cc2450ff3f4080615"
+    },
+    {
+      "file": "includes/tracking-engine.php",
+      "unchanged": true,
+      "sha256": "b09d036b8dfffce0455dd7359f85bbb87597507235e411d49b4e2d154fb62a19"
+    },
+    {
+      "file": "includes/tracking-cache.php",
+      "unchanged": true,
+      "sha256": "77e3388103cca317be7fe15ceffbcaf4ede181fa2fb943efe3b120f2f8a8b47b"
+    },
+    {
+      "file": "includes/tracking-link.php",
+      "unchanged": true,
+      "sha256": "47657b09b18abd795a9c7bbb3b0881b7ca624a37b568f924f4d944ed506708e6"
+    },
+    {
+      "file": "includes/standalone.php",
+      "unchanged": true,
+      "sha256": "5bb9047e3d966b276f9852080be86ca81390f60b993d4c266ee20f67aa0943cd"
+    }
+  ],
+  "actual_provider_requests": 0,
+  "unaffected_acceptance": "Reused valid RC8 ownership/OTP/vault/HPOS/tracking/locked visual evidence; no WPCS audit",
+  "pass_markers_include_repeated_shared_fixtures": true
+}

@@ -1,0 +1,15 @@
+{
+  "cycle": 119,
+  "version": "0.11.19-dev",
+  "package": "Personal Use RC9",
+  "baseline": "4d1ad7d4f5eafa9e38f881299b4fa62d90cdf906",
+  "zip": "dist/sanro-ai-assistant-0.11.19-dev-personal-use-rc9.zip",
+  "sha256": "ba6d51f60ae2c959845e68feb4cf43f120c580f46fe3a277b155bc1bb8ebb42e",
+  "plugin_files": 54,
+  "source_bytes_match_zip": true,
+  "qa_and_rc_identical": true,
+  "deterministic_rebuild": true,
+  "actual_model_quality": "NOT TESTED; Owner LIVE UAT pending",
+  "actual_provider_requests": 0,
+  "live_deployment": false
+}
