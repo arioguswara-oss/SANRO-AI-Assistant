@@ -1,0 +1,19 @@
+{
+  "commit": "34ce0594dbc301753430bb58085f46fb6f34c93d",
+  "run_id": 47475389745,
+  "run_url": "https://github.com/arioguswara-oss/SANRO-AI-Assistant/actions/runs/47475389745",
+  "conclusion": "failure",
+  "jobs": [
+    {
+      "id": 145533497250,
+      "status": "completed",
+      "conclusion": "failure",
+      "runner_id": 0,
+      "steps": []
+    }
+  ],
+  "tests_executed": false,
+  "exact_infrastructure_cause": "unverified; check-run detail endpoint unsupported by connected fetch tool",
+  "retry_triggered": false,
+  "local_acceptance": "PASS; separate from hosted CI"
+}
