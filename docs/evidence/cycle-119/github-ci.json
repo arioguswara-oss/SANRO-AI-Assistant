@@ -1,0 +1,25 @@
+{
+  "cycle": 119,
+  "implementation_commit": "fc81b687afa80a27d3dcee4d68579918337e7fbe",
+  "run": {
+    "id": 47517884952,
+    "name": "Native development smoke",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_number": 100,
+    "jobs_url": "https://api.github.com/repos/arioguswara-oss/SANRO-AI-Assistant/actions/runs/47517884952/jobs",
+    "logs_url": "https://api.github.com/repos/arioguswara-oss/SANRO-AI-Assistant/actions/runs/47517884952/logs",
+    "workflow_id": 439141239
+  },
+  "jobs": [
+    {
+      "id": 145667397728,
+      "status": "completed",
+      "conclusion": "failure",
+      "runner_id": 0,
+      "steps": [],
+      "html_url": "https://github.com/arioguswara-oss/SANRO-AI-Assistant/actions/runs/47517884952/job/145667397728"
+    }
+  ],
+  "assessment": "Hosted job failed before execution: runner_id 0 and no steps. Service/account cause unverified. No retry or billing/security changes. Local acceptance PASS; hosted CI PASS not claimed."
+}

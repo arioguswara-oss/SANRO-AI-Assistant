@@ -15,3 +15,5 @@ Baseline: RC8 `4d1ad7d4f5eafa9e38f881299b4fa62d90cdf906`; target V0.11.19-dev. H
 Release readiness requires final local tests/runtime/browser/package checks. Hosted CI and actual Groq quality must be reported separately. See [checkpoint](checkpoints/native-cycle-119.md) and [evidence](evidence/cycle-119/README.md).
 
 Final local acceptance: **RC9 READY for Owner UAT**, seven targeted programs,56 syntax, 149 runtime phase checks,45 browser,73 configuration,32 SQL and22 exact-ZIP checks PASS. No actual model quality claim. ZIP SHA256 `ba6d51f60ae2c959845e68feb4cf43f120c580f46fe3a277b155bc1bb8ebb42e`.
+
+Implementation commit `fc81b687afa80a27d3dcee4d68579918337e7fbe`, develop,62 paths verified. Hosted run47517884952 failed before runner/test execution; local checks PASS, actual-model UAT pending. [Publication](evidence/cycle-119/publication.json) · [CI](evidence/cycle-119/github-ci.json).
