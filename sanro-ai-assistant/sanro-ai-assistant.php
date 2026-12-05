@@ -2,13 +2,13 @@
 /**
  * Plugin Name: SANRO AI Assistant
  * Description: Native storefront assistant, deterministic actions and WhatsApp.
- * Version: 0.11.20-dev
+ * Version: 0.11.21-dev
  * Requires PHP: 8.0
  * Author: SANRO
  */
 defined( 'ABSPATH' ) || exit;
 define( 'SANRO_AI_FILE', __FILE__ );
-define( 'SANRO_AI_VERSION', '0.11.20-dev' );
+define( 'SANRO_AI_VERSION', '0.11.21-dev' );
 require_once __DIR__ . '/includes/settings.php';
 require_once __DIR__ . '/includes/sizing.php';
 require_once __DIR__ . '/includes/credential-vault.php';
@@ -75,6 +75,7 @@ add_action( 'admin_init', array( SANRO_AI_Settings::class, 'register' ) );
 add_action( 'wp_ajax_sanro_ai_search_kb_pages', array( SANRO_AI_Settings::class, 'search_kb_pages' ) );
 add_action( 'admin_post_sanro_ai_credential', array( SANRO_AI_Standalone::class, 'credential' ) );
 add_action( 'admin_post_sanro_ai_connection_test', array( SANRO_AI_Standalone::class, 'connection_test' ) );
+add_action( 'admin_post_sanro_ai_synthetic_configuration_test', array( SANRO_AI_Standalone::class, 'synthetic_configuration_test' ) );
 add_action( 'wp_ajax_sanro_ai_private_pilot', array( SANRO_AI_Standalone::class, 'pilot' ) );
 add_action( 'update_option_' . SANRO_AI_Settings::OPTION, array( SANRO_AI_Conversation::class, 'settings_updated' ), 10, 2 );
 add_action( 'admin_post_sanro_ai_test', array( SANRO_AI_Providers::class, 'test' ) );

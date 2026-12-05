@@ -1,0 +1,25 @@
+{
+  "cycle": 121,
+  "candidate": "V0.11.21-dev RC11",
+  "acceptance_type": "synthetic-only",
+  "owner_uat_categories": {
+    "dtf_comparison_and_wash_durability": "PASS synthetic retrieval, coverage and bounded payload",
+    "design_help_and_single_item": "PASS synthetic retrieval, coverage and bounded payload",
+    "order_steps_and_qris": "PASS synthetic retrieval, coverage and bounded payload",
+    "official_sizing": "PASS native calculator; no provider request",
+    "loose_fit_followup": "PASS native session context; no provider request"
+  },
+  "paraphrase_variants": "PASS",
+  "privacy_adversarial_fixtures": "PASS; identifiers, measurements, OTP, order/payment details fail closed",
+  "raw_customer_sentence_sent": false,
+  "session_history_sent": false,
+  "provider_requests_actual": 0,
+  "outbound_contract_default": "OFF",
+  "context_bounds": {
+    "max_facts": 6,
+    "max_source_bytes": 2400,
+    "max_request_envelope_bytes": 5500,
+    "increased": false
+  },
+  "actual_model_answer_quality": "NOT TESTED; owner UAT required"
+}

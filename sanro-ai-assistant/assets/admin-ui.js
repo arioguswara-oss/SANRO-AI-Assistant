@@ -42,6 +42,17 @@
     wrap.append(rows,add);raw.before(wrap);
     source.form.addEventListener('submit',()=>{if(changed)sync();});
   }
+  const quotaRecommendation=document.querySelector('[data-sanro-quota-recommendation]');
+  if(quotaRecommendation){
+    quotaRecommendation.addEventListener('click',()=>{
+      const values={ai_rpm:20,ai_daily:800,ai_monthly:24000,ai_tpm:6000,ai_tpd:160000};
+      for(const [key,value] of Object.entries(values)){
+        const field=document.querySelector(`[name="settings[${key}]"]`);
+        if(field){field.value=String(value);field.dispatchEvent(new Event('input',{bubbles:true}));}
+      }
+      quotaRecommendation.textContent='Rekomendasi terisi — tinjau lalu simpan';
+    });
+  }
   const select=document.getElementById('sa-setting-kb-pages');
   if (select) {
     const list=document.createElement('div');list.className='sa-kb-choices';select.after(list);select.hidden=true;

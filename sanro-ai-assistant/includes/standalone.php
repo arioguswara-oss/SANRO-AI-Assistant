@@ -32,11 +32,31 @@ final class SANRO_AI_Standalone {
 		update_option( SANRO_AI_Admin_UI::TEST_OPTION, $records, false );
 		wp_safe_redirect( admin_url( 'admin.php?page=sanro-ai-providers#provider-' . $provider ) ); exit;
 	}
+	/** Local configuration simulation: this deliberately does not call HTTP, reserve quota or touch circuits. */
+	public static function synthetic_configuration_status(string $provider,array $s): string {
+		if(!in_array($provider,array('groq','openrouter'),true)){return 'provider';}
+		if(empty($s['provider_test'])){return 'disabled';}
+		if(!SANRO_AI_Input::credential(SANRO_AI_Credential_Vault::get($provider))){return 'credential';}
+		if(empty($s[$provider.'_privacy_verified'])){return 'privacy';}
+		if(empty($s[$provider.'_no_cost_verified'])){return 'cost';}
+		$model=$provider==='groq'?($s['groq_model']??''):($s['model']??'');
+		if($provider==='groq'?!SANRO_AI_Groq_Models::valid($model):!SANRO_AI_Usage::free_model($model)){return 'model';}
+		if($provider==='groq'&&!SANRO_AI_Groq_Models::allowed($s)){return 'profile';}
+		return 'synthetic_pass';
+	}
+	public static function synthetic_configuration_test(): void {
+		if(!current_user_can('manage_options')||!is_ssl()){wp_die('Akses ini memerlukan administrator dan HTTPS.','',array('response'=>403));}
+		$provider=isset($_POST['provider'])&&is_string($_POST['provider'])?sanitize_key(wp_unslash($_POST['provider'])):'';
+		if(!in_array($provider,array('groq','openrouter'),true)){wp_die('Provider simulasi tidak didukung.','',array('response'=>400));}
+		check_admin_referer('sanro_ai_synthetic_configuration_'.$provider);
+		$s=SANRO_AI_Settings::get();$result=self::synthetic_configuration_status($provider,$s);$model=$provider==='groq'?SANRO_AI_Groq_Models::selected($s):($s['model']??'');
+		$records=(array)get_option('sanro_ai_synthetic_config_v1',array());$records[$provider]=array('result'=>$result,'time'=>time(),'model'=>$model,'fingerprint'=>SANRO_AI_Admin_UI::fingerprint($provider,$s));update_option('sanro_ai_synthetic_config_v1',$records,false);
+		wp_safe_redirect(admin_url('admin.php?page=sanro-ai-providers#provider-'.$provider));exit;
+	}
 	public static function test_provider( string $provider, array $s ): string {
 		if ( ! current_user_can( 'manage_options' ) || ! is_ssl() ) { return 'provider'; }
 		if ( ! in_array( $provider, array( 'groq', 'openrouter' ), true ) ) { return 'provider'; }
 		if ( empty( $s['provider_test'] ) ) { return 'disabled'; }
-		if ( ! empty( $s['ai_public_qa'] ) ) { return 'public'; }
 		$key = SANRO_AI_Credential_Vault::get( $provider );
 		if ( ! SANRO_AI_Input::credential( $key ) ) { return 'credential'; }
 		if ( empty( $s[ $provider . '_privacy_verified' ] ) ) { return 'privacy'; }

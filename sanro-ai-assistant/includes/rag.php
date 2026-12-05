@@ -61,6 +61,16 @@ final class SANRO_AI_RAG {
 		$words=preg_split('/[^\p{L}]+/u',strtolower($text),-1,PREG_SPLIT_NO_EMPTY);
 		$words=array_merge($words,array_map(static fn($v)=>preg_replace('/nya\z/u','',$v),$words));
 		$out=array();foreach(self::concepts() as $id=>$terms){if(array_intersect($words,$terms)){$out[]=$id;}}
+		// Intent paraphrases widen retrieval without tying routing to a particular customer question.
+		$phrases=array(
+			'print_comparison'=>'/\b(?:sablon biasa|jenis sablon|keunggulan|kelebihan|lebih bagus|lebih baik|perbandingan|dibandingkan|berbeda)\b/iu',
+			'care_durability'=>'/\b(?:tahan lama|tahan cuci|sering dicuci|cuci berulang|mudah rusak|mudah luntur|mudah retak|mengelupas|ketahanan)\b/iu',
+			'design_assistance'=>'/\b(?:belum (?:punya|ada) desain|tanpa desain|dibantu (?:buat|bikin|desain)|bantu(?:kan)? desain)\b/iu',
+			'single_item'=>'/\b(?:satu dulu|hanya satu|cuma satu|pesan satu|satuan|eceran)\b/iu',
+			'order_steps'=>'/\b(?:cara (?:order|pesan|memesan)|setelah desain|langkah pembelian|proses pemesanan)\b/iu',
+			'payment_methods'=>'/\b(?:cara bayar|metode pembayaran|pembayaran digital|bayar pakai|bisa (?:qris|transfer))\b/iu',
+		);
+		foreach($phrases as $id=>$pattern){if(preg_match($pattern,$text)){$out[]=$id;}}
 		if(!preg_match('/\b(?:desain|design|gambar|logo|motif|ilustrasi|komunitas)\b/iu',$text)){$out=array_values(array_diff($out,array('design_assistance')));}
 		if(preg_match('/\bcara\s+(?:pesan|memesan)\b/iu',$text)){$out[]='order_steps';}
 		if(in_array('order_steps',$out,true)&&!preg_match('/\b(?:pilih|unggah|upload|masukkan|klik|isi|langkah|memesan|pemesanan|order|keranjang|caranya)\b|\bcara\s+(?:pesan|memesan)\b/iu',$text)){$out=array_values(array_diff($out,array('order_steps')));}
@@ -75,7 +85,9 @@ final class SANRO_AI_RAG {
 		return array_slice(array_values($selected?:array_slice($rows,0,1)),0,6);
 	}
 	public static function consult(string $q,array $context=array()): bool {
-		return count(self::facets($q))>1 || preg_match('/\b(?:bagaimana|gimana|jelaskan|jelasin|bantu|dibantu|saran|sarankan|rekomendasi|kelebihan|beda|dibanding|kenapa|mengapa|cocok|caranya)\b/iu',$q)===1 || (!empty($context['topic']) && preg_match('/\A(?:kalau|terus|lalu|dan)\b/iu',$q)===1);
+		// Native FAQ/product/size routes run first. Any substantive question with retrieved
+		// public evidence is eligible for synthesis; a keyword list is not an AI gate.
+		return count(self::facets($q))>1 || preg_match('/[?؟]/u',$q)===1 || (strlen(trim($q))>=28 && preg_match('/\b(?:apa|apakah|bagaimana|gimana|kenapa|mengapa|boleh|bisa|kalau|terus|lalu|yang|dan|serta|ingin|mau|tolong)\b/iu',$q)===1) || (!empty($context['topic']) && preg_match('/\A(?:kalau|terus|lalu|dan|yang)\b/iu',$q)===1);
 	}
 	public static function index(): array {
 		$rows = array(); $ids = SANRO_AI_Knowledge::public_page_ids();
@@ -115,7 +127,9 @@ final class SANRO_AI_RAG {
 			$affinity=count(array_intersect($topics,$row['topics']));$lexical=0;
 			foreach(array_intersect($tokens,array_unique(array_merge($content,$title))) as $word){$lexical+=1+log(1+count($index)/($df[$word]??1));}
 			if(!$lexical&&!$coverage&&!$affinity){continue;}
-			$row['score']=$lexical+8*$coverage+3*$affinity;$out[]=$row;
+			$text=trim((string)$row['text']);$content_words=SANRO_AI_Retrieval::tokens($text);
+			$informative=(count($content_words)>=8?1.5:0)+(preg_match('/\b(?:karena|sehingga|hindari|gunakan|mendukung|tersedia|dapat|pilih|cuci|checkout|pembayaran)\b/iu',$text)?1.5:0)-(preg_match('/\b(?:selamat datang|tentang halaman ini|artikel ini|di halaman ini|kami adalah)\b/iu',$text)?3:0);
+			$row['score']=$lexical+10*$coverage+3*$affinity+$informative;$out[]=$row;
 		}
 		usort($out,static fn($a,$b)=>$b['score']<=>$a['score'] ?: strcmp($a['id'],$b['id']));
 		// Cover every requested concept before filling by score; no single-page monopoly.

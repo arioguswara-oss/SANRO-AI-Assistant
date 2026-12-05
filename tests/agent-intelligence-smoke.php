@@ -5,7 +5,7 @@ require __DIR__.'/../sanro-ai-assistant/includes/rag.php';
 require __DIR__.'/../sanro-ai-assistant/includes/intelligence.php';
 function sanitize_textarea_field($v){return trim(strip_tags($v));}
 function delete_transient($k){unset($GLOBALS['circuits'][$k]);}
-$settings=array_replace($settings,SANRO_AI_Intelligence::defaults(),['enabled'=>true,'ai_public_qa'=>true,'ai_private_enabled'=>false,'ai_daily'=>3,'ai_monthly'=>30,'kb_pages'=>'10,11','ai_session_context'=>true]);
+$settings=array_replace($settings,SANRO_AI_Intelligence::defaults(),['enabled'=>true,'ai_public_qa'=>true,'ai_query_sharing_approved'=>true,'ai_private_enabled'=>false,'ai_daily'=>3,'ai_monthly'=>30,'kb_pages'=>'10,11','ai_session_context'=>true]);
 $posts=[(object)['ID'=>10,'post_type'=>'page','post_status'=>'publish','post_password'=>'','post_title'=>'Informasi Resmi','post_content'=>'<p>Kaos dapat dipesan satuan melalui toko.</p><p>Pilih produk, unggah desain, masukkan ke keranjang lalu checkout.</p><p>Bahan kaos menggunakan katun combed yang lembut.</p><p>Desain dapat diunggah saat memilih produk.</p><p>Produksi dimulai setelah konfirmasi desain.</p><script>SECRET-OTP123456</script><form>buyer@example.test</form>'],(object)['ID'=>11,'post_type'=>'post','post_status'=>'publish','post_password'=>'','post_title'=>'Perawatan','post_content'=>'<table><tr><th>Bahan</th><th>Perawatan</th></tr><tr><td>Katun</td><td>Cuci lembut</td></tr></table>']];
 reset_private();$r=SANRO_AI_Knowledge::answer('Bisa pesan kaos satuan?');check($r['context']['topic']==='ordering'&&$r['source']==='https://shop.example/page/10','native body RAG produces non-sensitive ordering context');
 $r=SANRO_AI_Knowledge::answer('Bagaimana caranya, Kak?',false,$r['context']);check(str_contains($r['answer'],'checkout'),'official body content resolves natural ordering follow-up');
@@ -24,9 +24,9 @@ $settings['ai_generate']=true;$settings['ai_excerpt_review']=SANRO_AI_Intelligen
 $rows=SANRO_AI_RAG::retrieve('bahan dan desain',['materials','design']);$facts=[];$parts=[];
 foreach(['materials','design'] as $topic){foreach($rows as $row){if(in_array($topic,$row['topics'],true)&&SANRO_AI_Intelligence::shareable($row)){$facts[$row['id']]=$row;$parts[]=['id'=>$row['id'],'text'=>$row['text']];break;}}}
 reset_private();$public_primary_response=completion(json_encode(['parts'=>$parts,'closing'=>'clarify']));
-$r=SANRO_AI_Knowledge::answer('bagaimana bahan dan desainnya');check(str_contains($r['answer'],'katun')&&stripos($r['answer'],'desain')!==false&&count($groq_public_calls)===1,'Groq composes official facts through real shared chat path with synthetic completion');
+$r=SANRO_AI_Knowledge::answer('bagaimana bahan dan desainnya');check(stripos($r['answer'],'katun')!==false&&stripos($r['answer'],'desain')!==false&&count($groq_public_calls)===1,'Groq composes official facts through real shared chat path with synthetic completion');
 $sent=$groq_public_calls[0][1][0]['body'];$request=json_decode($sent,true);$payload=json_decode($request['messages'][1]['content'],true);
-check(array_keys($payload)===['intent','tasks','focus_terms','style','role','facts']&&!str_contains($sent,'PRIVATE-INSTRUCTION')&&!str_contains($sent,'bagaimana bahan'),'provider receives server-owned intent and reviewed public facts only, no raw buyer/admin text');
+check(array_keys($payload)===['question','intent','tasks','focus_terms','style','role','facts']&&!str_contains($sent,'PRIVATE-INSTRUCTION')&&!str_contains($sent,'bagaimana bahan')&&str_contains($payload['question'],'business_terms'),'provider receives server-owned intent and reviewed public facts only, no raw buyer/admin text');
 check($request['temperature']===0.2&&$request['max_completion_tokens']===768&&!isset($request['tools']),'bounded generation contract separates char cap from token cap');
 $id=array_key_first($facts);$valid=['parts'=>[['id'=>$id,'text'=>$facts[$id]['text']]],'closing'=>'none'];
 check(SANRO_AI_Intelligence::validate($valid,$facts,$settings)!==null,'exact factual span validates');

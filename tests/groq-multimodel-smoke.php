@@ -1,7 +1,7 @@
 <?php
 // Production generator/selector contracts; all WordPress and HTTP responses are synthetic.
 require __DIR__.'/sales-agent-smoke.php';
-$settings['ai_public_qa']=true;$settings['groq_privacy_verified']=true;$settings['groq_no_cost_verified']=true;$settings['ai_quota_verified']=true;
+$settings['ai_public_qa']=true;$settings['ai_query_sharing_approved']=true;$settings['groq_privacy_verified']=true;$settings['groq_no_cost_verified']=true;$settings['ai_quota_verified']=true;
 $settings=array_replace($settings,['ai_account_rpm'=>30,'ai_account_rpd'=>1000,'ai_account_tpm'=>8000,'ai_account_tpd'=>200000]);
 $settings['ai_excerpt_review']=SANRO_AI_Intelligence::review();
 foreach(array_keys(SANRO_AI_Groq_Models::MODELS) as $model){

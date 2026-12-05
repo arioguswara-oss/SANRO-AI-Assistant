@@ -1,0 +1,9 @@
+{
+  "scope": "offline static and synthetic only",
+  "passed": 175,
+  "failed": 0,
+  "assertions_passed": 1639,
+  "actual_provider_requests": 0,
+  "full_report_sha256": "1966e83b58d35d65ec63f8c0e312b1a48960c8ff2999f29d9169e5156f596b78",
+  "report_location": "local cycle working artifact docs/evidence/latest-static.json"
+}

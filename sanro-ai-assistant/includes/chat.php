@@ -27,6 +27,7 @@ final class SANRO_AI_Chat {
 			'data_consent'=>'Persetujuan pemrosesan data pelanggan yang diwajibkan situs belum terverifikasi. Layanan native tetap tersedia.',
 			'native'=>'Jawaban native dari sumber toko; tanpa request AI.',
 			'ai'=>'Groq menyusun jawaban dari cuplikan sumber resmi yang ditinjau; tanpa pertanyaan atau riwayat mentah.',
+			'outbound_contract'=>'Pengiriman ringkasan pertanyaan AI belum disetujui administrator; Sandra tetap memakai sumber toko lokal.',
 			'scope'=>'Informasi itu belum dapat saya jawab dari sumber resmi toko. Silakan hubungi WhatsApp CS.',
 			'ownership'=>'Informasi pesanan memerlukan akun pembelian atau jalur verifikasi pelanggan untuk pesanan, pembayaran, OTP dan resi.',
 			'rate'=>'Batas frekuensi AI tercapai. Tunggu sebelum mencoba pertanyaan lain.',
@@ -125,7 +126,7 @@ final class SANRO_AI_Chat {
 			$rows=SANRO_AI_RAG::retrieve($natural,$topics);
 			if($rows && ($topics || SANRO_AI_RAG::consult($q,$context))){
 				$consult=SANRO_AI_RAG::consult($q,$context);
-				if($consult && ($generated=SANRO_AI_Intelligence::answer($rows,$topics,$private,SANRO_AI_RAG::facets($natural),SANRO_AI_Retrieval::tokens($natural)))!==null){return self::result($generated['answer'],'ai',$generated['source'])+array('context'=>$hint);}
+				if($consult && ($generated=SANRO_AI_Intelligence::answer($rows,$topics,$private,SANRO_AI_RAG::facets($natural),SANRO_AI_Retrieval::tokens($natural),$natural))!==null){return self::result($generated['answer'],'ai',$generated['source'])+array('context'=>$hint);}
 				// Native fallback covers each intent, rather than asking which part to answer.
 				$selected=array_column(SANRO_AI_RAG::focused($rows,SANRO_AI_RAG::facets($natural)),null,'id');
 				if(isset($context['topic']) && preg_match('/\A(?:bagaimana|gimana|terus|lalu)\b/iu',$natural) && ($topics[0]??'')==='ordering'){
