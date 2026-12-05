@@ -1,0 +1,15 @@
+{
+  "project": "SANRO_AI_ASSISTANT",
+  "job": "native-smoke",
+  "source_sha": "948821175bafb4017d4d7006b9c159bd48647a09",
+  "branch": "develop",
+  "result": "PASS",
+  "exit_code": 0,
+  "steps_passed": 51,
+  "steps_failed": 0,
+  "duration_ms": 16546,
+  "workflow_sha256": "c5f01e73fc3450760bb2ec8b000f4a7fc51b9de6e91b91c321739e952fcd27ee",
+  "log": "rc10-948821175baf-20261205T193425Z.log",
+  "log_sha256": "66f9a71c517bec0444584902566a53616ee387ff7d175070c5007d80c225321f",
+  "actual_ai_requests": 0
+}

@@ -14,4 +14,4 @@ Actual model inference and answer quality remain unverified. Synthetic tests do 
 
 - ZIP: `dist/sanro-ai-assistant-0.11.23-dev-personal-use-rc13.zip`
 - SHA-256: `bf9d753efd39fd5b57aa5b912775c49af2e80185d96b38ba00cacd4c3fbf0b43`.
-- Candidate commit and Hermes Local CI status: recorded in checkpoint.
+- Candidate commit `948821175bafb4017d4d7006b9c159bd48647a09`; Hermes Local CI 51/51 PASS, exit 0, 16,546 ms, 0 actual AI requests. Evidence: [receipt and log](../evidence/cycle-123/README.md).
