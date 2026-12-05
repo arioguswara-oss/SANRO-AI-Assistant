@@ -1,0 +1,13 @@
+{
+    "reason": "generated",
+    "answer": "Tim dapat membantu menyiapkan desain kaos komunitas sesuai kebutuhan.\n\nBahan kaos menggunakan katun combed yang lembut.",
+    "trace": {
+        "model": "openai/gpt-oss-20b",
+        "status": "received",
+        "http": 200,
+        "actual_tokens": 200
+    },
+    "review_matches": true,
+    "gate": "ready",
+    "fixture_key_matches": true
+}

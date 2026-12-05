@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/selector-quota-fixture.php';
 function wp_unslash($value){return is_string($value)?stripslashes($value):$value;}
 // Network-free fixture: no credentials, no provider request.
 define('ABSPATH',__DIR__);
@@ -38,3 +39,7 @@ $GLOBALS['transients']=[];$GLOBALS['budget']=false;$GLOBALS['calls']=[];check(SA
 $GLOBALS['responses']=[reply('4'),reply('2')];check(SANRO_AI_Writer_Providers::run($s)==='cloudflare_ok'&&count($GLOBALS['calls'])===2,'invalid selection uses bounded fallback');
 $GLOBALS['transients']=[];$GLOBALS['calls']=[];$GLOBALS['responses']=[['code'=>200,'body'=>json_encode(['choices'=>[['message'=>['role'=>'assistant','content'=>'2','tool_calls'=>[]],'finish_reason'=>'stop']]])],reply('2')];check(SANRO_AI_Writer_Providers::run($s)==='cloudflare_ok','tool calls rejected by shared parser');
 check(!SANRO_AI_Writer_Providers::selected(['provider_test'=>true,'qa_provider_order'=>'openrouter']),'legacy route unaffected');
+$GLOBALS['transients']=[];$GLOBALS['calls']=[];$GLOBALS['responses']=[reply('2')];
+$multi=array_replace($s,['groq_model'=>'openai/gpt-oss-120b','groq_profile_model'=>'openai/gpt-oss-120b','ai_quota_verified'=>true,'groq_privacy_verified'=>true,'groq_no_cost_verified'=>true,'ai_account_rpm'=>30,'ai_account_rpd'=>1000,'ai_account_tpm'=>8000,'ai_account_tpd'=>200000]);
+check(SANRO_AI_Writer_Providers::run($multi)==='groq_ok'&&count($GLOBALS['calls'])===1,'legacy Groq admin lane supports explicitly verified 120B without touching another provider');
+check(json_decode($GLOBALS['calls'][0][1]['body'],true)['model']==='openai/gpt-oss-120b','legacy Groq payload follows selected model');

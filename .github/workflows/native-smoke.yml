@@ -66,3 +66,5 @@ jobs:
       - run: php tests/writer-providers-smoke.php
       - run: php tests/groq-wordpress-smoke.php
       - run: php tests/sales-agent-smoke.php
+      - run: php tests/groq-model-policy-smoke.php
+      - run: php tests/groq-multimodel-smoke.php

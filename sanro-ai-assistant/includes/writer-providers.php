@@ -1,15 +1,17 @@
 <?php
 defined( 'ABSPATH' ) || exit;
+require_once __DIR__ . '/groq-models.php';
 /** Fixed synthetic admin QA. Groq uses official WordPress HTTP; Cloudflare stays injected-only. */
 final class SANRO_AI_Writer_Providers {
 	const MODELS = array(
 		'groq'       => 'openai/gpt-oss-20b',
 		'cloudflare' => '@cf/openai/gpt-oss-20b',
 	);
-	private static function config( string $provider ): ?array {
+	private static function config( string $provider, array $s=array() ): ?array {
 		if ( ! isset( self::MODELS[ $provider ] ) ) {
 			return null;
 		}
+		if($provider==='groq'&&(!SANRO_AI_Groq_Models::selected($s)||!SANRO_AI_Groq_Models::allowed($s))){return null;}
 		$prefix = 'SANRO_AI_' . strtoupper( $provider ) . '_';
 		foreach ( array( 'QA', 'PRIVACY_VERIFIED', 'NO_COST_VERIFIED' ) as $flag ) {
 			if ( ! defined( $prefix . $flag ) || constant( $prefix . $flag ) !== true ) {
@@ -37,7 +39,7 @@ final class SANRO_AI_Writer_Providers {
 			'url'       => $url,
 			'key'       => $key,
 			'transport' => $transport,
-			'model'     => self::MODELS[ $provider ],
+			'model'     => $provider==='groq'?SANRO_AI_Groq_Models::selected($s):self::MODELS[$provider],
 		);
 	}
 	public static function selected( array $s ): bool {
@@ -49,8 +51,9 @@ final class SANRO_AI_Writer_Providers {
 		}
 		$out = array();
 		foreach ( self::MODELS as $provider => $model ) {
-			$c     = self::config( $provider );
-			$state = $c === null ? 'verification_missing' : ( get_transient( SANRO_AI_Usage::circuit( $provider . ':' . $model ) ) ? 'circuit_open' : 'ready' );
+			if($provider==='groq'){$model=SANRO_AI_Groq_Models::selected($s);}
+			$c     = self::config( $provider, $s );
+			$state = $c === null ? 'verification_missing' : ( (($provider==='groq'&&SANRO_AI_Groq_Models::blocked())||get_transient( SANRO_AI_Usage::circuit( $provider . ':' . $model ) )) ? 'circuit_open' : 'ready' );
 			$out[] = array(
 				'provider' => $provider,
 				'model'    => $model,
@@ -59,10 +62,10 @@ final class SANRO_AI_Writer_Providers {
 		}
 		return $out;
 	}
-	private static function rank( string $provider ): ?string {
+	private static function rank( string $provider, array $s ): ?string {
 		$terms  = array( 'synthetic', 'size' );
 		$titles = array( 'Synthetic Shipping', 'Synthetic Size Guide' );
-		$c      = self::config( $provider );
+		$c      = self::config( $provider, $s );
 		if ( $c === null || ! SANRO_AI_OpenRouter::valid_selection_input( $terms, $titles ) ) {
 			return null;
 		}
@@ -98,10 +101,7 @@ final class SANRO_AI_Writer_Providers {
 		if ( ! is_string( $json ) ) {
 			return null;
 		}
-		$response = call_user_func(
-			$c['transport'],
-			$c['url'],
-			array(
+		$args=array(
 				'timeout'             => 8,
 				'redirection'         => 0,
 				'sslverify'           => true,
@@ -111,8 +111,8 @@ final class SANRO_AI_Writer_Providers {
 					'Content-Type'  => 'application/json',
 				),
 				'body'                => $json,
-			)
-		);
+			);
+		$response=$provider==='groq'?SANRO_AI_Quota::post(array_replace($s,array('ai_provider'=>'groq')),$c['url'],$args,$c['transport']):call_user_func($c['transport'],$c['url'],$args);
 		if ( is_wp_error( $response ) || wp_remote_retrieve_response_code( $response ) !== 200 ) {
 			return null;
 		}
@@ -125,11 +125,12 @@ final class SANRO_AI_Writer_Providers {
 		}
 		$attempted = false;
 		foreach ( self::MODELS as $provider => $model ) {
-			if ( self::config( $provider ) === null ) {
+			if($provider==='groq'){$model=SANRO_AI_Groq_Models::selected($s);}
+			if ( self::config( $provider, $s ) === null ) {
 				continue;
 			}
 			$circuit = SANRO_AI_Usage::circuit( $provider . ':' . $model );
-			if ( get_transient( $circuit ) ) {
+			if ( ($provider==='groq'&&SANRO_AI_Groq_Models::blocked()) || get_transient( $circuit ) ) {
 				continue;
 			}
 			if ( ! SANRO_AI_Usage::reserve( array_replace( $s, array( 'ai_provider'=>$provider ) ) ) ) {
@@ -137,11 +138,11 @@ final class SANRO_AI_Writer_Providers {
 			}
 			$attempted = true;
 			try {
-				$result = self::rank( $provider );
+				$result = self::rank( $provider, $s );
 			} catch ( Throwable $error ) {
 				$result = null; }
 			if ( $result === '2' ) {
-				delete_transient( $circuit );
+				if($provider!=='groq'){delete_transient( $circuit );}
 				return $provider . '_ok'; }
 			set_transient( $circuit, 1, 300 );
 			if ( $result === '0' ) {

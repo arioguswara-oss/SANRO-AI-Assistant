@@ -185,3 +185,7 @@ RC4 is ready for functional Owner review. General admin UI polish and commercial
 ## Cycle119 — RC9 sales-agent remediation
 
 [RC9 ledger](progress-ledger.md) supersedes previous readiness statements for conversation quality: Owner reports RC8 LIVE FAILED5/5. Native routing/retrieval/context/training and private diagnostics/quota remediation are implemented; synthetic runtime/browser acceptance and actual model acceptance are separate. No new completion percentage or LIVE quality PASS is inferred.
+
+## Cycle120 — Groq multi-model
+
+20B and120B are explicitly selectable; existing20B remains on upgrade. Relevant model approval is required after a switch, with shared usage/circuit and existing provider key. RC9 intelligent-agent/native/security/visual behavior is retained. Synthetic compatibility and actual model-quality evaluation are separate; no new completion percentage is inferred. [Checkpoint](checkpoints/native-cycle-120.md).

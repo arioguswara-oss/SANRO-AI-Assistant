@@ -1,5 +1,12 @@
 # Changelog
 
+## Personal Use RC10 — Cycle120 / source0.11.20-dev
+- Add explicit Groq20B/120B selector, retaining existing selection and shared encrypted key.
+- Use selected model across generator/source-selector/connection and legacy Groq admin payloads, with documented existing API controls.
+- Bind profile approval and quota validation to the chosen model; preserve all usage identities and limits, share Groq circuit protection, bind receipts to request model.
+- Show active/request/test model and trusted usage/status in private diagnostics; retain raw-query/customer/key exclusions.
+- Prepare synthetic two-model acceptance and actual Owner comparison fixtures. No actual inference, automatic120B switch, paid fallback or LIVE deployment.
+
 ## Personal Use RC9 — Cycle119 / source0.11.19-dev
 - Route consultation, interpretation and compound business questions to authorized grounded Groq without a multi-topic/title-keyword prerequisite; retain deterministic FAQ/WooCommerce/sizing and ownership gates.
 - Add intent-diverse body retrieval, inherited headings, focused evidence, general payment-policy support and native size language/follow-ups.

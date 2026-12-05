@@ -1,5 +1,6 @@
 <?php
 defined( 'ABSPATH' ) || exit;
+require_once __DIR__ . '/groq-models.php';
 /** Shared native-first chat. Operational AI grants are administrator settings, not buyer input. */
 final class SANRO_AI_Chat {
 	public static function provider_reason( array $s, bool $check_usage = true, bool $private = true ): string {
@@ -11,8 +12,9 @@ final class SANRO_AI_Chat {
 		if ( empty( $s[ $p . '_privacy_verified' ] ) ) { return 'privacy'; }
 		if ( empty( $s[ $p . '_no_cost_verified' ] ) ) { return 'cost'; }
 		$model = $p === 'groq' ? ( $s['groq_model'] ?? '' ) : ( $s['model'] ?? '' );
-		if ( $p === 'groq' ? $model !== SANRO_AI_Groq_Knowledge::MODEL : ! SANRO_AI_Usage::free_model( $model ) ) { return 'model'; }
-		if ( get_transient( SANRO_AI_Usage::circuit( $p . ':' . $model ) ) ) { return 'circuit'; }
+		if ( $p === 'groq' ? !SANRO_AI_Groq_Models::valid($model) : ! SANRO_AI_Usage::free_model( $model ) ) { return 'model'; }
+		if($p==='groq'&&!SANRO_AI_Groq_Models::allowed($s)){return 'profile';}
+		if ( ($p==='groq'&&SANRO_AI_Groq_Models::blocked()) || get_transient( SANRO_AI_Usage::circuit( $p . ':' . $model ) ) ) { return 'circuit'; }
 		$policy = SANRO_AI_Quota::policy( $s );
 		if ( ! is_int( $s['ai_daily'] ?? null ) || $s['ai_daily'] < 1 || ! is_int( $s['ai_monthly'] ?? null ) || $s['ai_monthly'] < 1 ) { return 'budget'; }
 		if ( $check_usage && ( SANRO_AI_Usage::count( 'day' ) >= $policy['day'] || SANRO_AI_Usage::count( 'month' ) >= $policy['month'] ) ) { return 'budget'; }
@@ -70,6 +72,7 @@ final class SANRO_AI_Chat {
 	}
 	private static function conversation( string $query, bool $products, bool $private, array $context = array() ): array {
 		$q = SANRO_AI_Input::text( $query );
+		if(property_exists('SANRO_AI_Quota','last_request')){SANRO_AI_Quota::$last_request=null;}
 		if(class_exists('SANRO_AI_Intelligence')){SANRO_AI_Intelligence::$reason='not_needed';SANRO_AI_Intelligence::$source='Native';SANRO_AI_Intelligence::$actualTokens=null;}
 		if ( $q === null || $q === '' ) { return self::result( 'Silakan tulis pertanyaan singkat tentang toko.', 'scope' ); }
 		if ( $hello = self::greeting( $q ) ) { return self::result( $hello, 'native' ); }
@@ -157,7 +160,7 @@ final class SANRO_AI_Chat {
 			static function( $id ) use ( &$state ) { $state = 'failed'; if ( ! get_transient( SANRO_AI_Usage::circuit( $id ) ) ) { set_transient( SANRO_AI_Usage::circuit( $id ), 1, 300 ); } }
 		);
 		$ranker = static function( $terms, $titles ) use ( $router, $private, $s ) {
-			if ( ! self::can_select( $private, $s ) || SANRO_AI_Groq_Knowledge::request_body( $terms, $titles ) === null ) { return null; }
+			if ( ! self::can_select( $private, $s ) || SANRO_AI_Groq_Knowledge::request_body( $terms, $titles, $s['groq_model'] ) === null ) { return null; }
 			return $router->select( $terms, $titles, array( 'enabled'=>true, 'privacy'=>true, 'no_cost'=>true, 'consent'=>true ) );
 		};
 		$r = SANRO_AI_Response::answer( $q, array(), $sources, $ranker );

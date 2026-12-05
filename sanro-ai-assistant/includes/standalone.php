@@ -1,5 +1,6 @@
 <?php
 defined( 'ABSPATH' ) || exit;
+require_once __DIR__ . '/groq-models.php';
 /** Standalone dashboard controls and administrator-only private pilot. */
 final class SANRO_AI_Standalone {
 	public static function credential(): void {
@@ -27,7 +28,7 @@ final class SANRO_AI_Standalone {
 		$s = SANRO_AI_Settings::get();
 		$result = self::test_provider( $provider, $s );
 		$records = (array) get_option( SANRO_AI_Admin_UI::TEST_OPTION, array() );
-		$records[ $provider ] = array( 'result'=>$result, 'time'=>time(), 'fingerprint'=>SANRO_AI_Admin_UI::fingerprint( $provider, $s ) );
+		$records[ $provider ] = array( 'result'=>$result, 'time'=>time(), 'model'=>$provider==='groq'?SANRO_AI_Groq_Models::selected($s):($s['model']??''), 'fingerprint'=>SANRO_AI_Admin_UI::fingerprint( $provider, $s ) );
 		update_option( SANRO_AI_Admin_UI::TEST_OPTION, $records, false );
 		wp_safe_redirect( admin_url( 'admin.php?page=sanro-ai-providers#provider-' . $provider ) ); exit;
 	}
@@ -41,8 +42,9 @@ final class SANRO_AI_Standalone {
 		if ( empty( $s[ $provider . '_privacy_verified' ] ) ) { return 'privacy'; }
 		if ( empty( $s[ $provider . '_no_cost_verified' ] ) ) { return 'cost'; }
 		$model = $provider === 'groq' ? (string) $s['groq_model'] : (string) $s['model'];
-		if ( $provider === 'groq' ? $model !== SANRO_AI_Groq_Knowledge::MODEL : ! SANRO_AI_Usage::free_model( $model ) ) { return 'model'; }
-		if ( get_transient( SANRO_AI_Usage::circuit( $provider . ':' . $model ) ) ) { return 'circuit'; }
+		if ( $provider === 'groq' ? !SANRO_AI_Groq_Models::valid($model) : ! SANRO_AI_Usage::free_model( $model ) ) { return 'model'; }
+		if($provider==='groq'&&!SANRO_AI_Groq_Models::allowed($s)){return 'profile';}
+		if ( ($provider==='groq'&&SANRO_AI_Groq_Models::blocked()) || get_transient( SANRO_AI_Usage::circuit( $provider . ':' . $model ) ) ) { return 'circuit'; }
 		$url = $provider === 'groq' ? SANRO_AI_Groq_Knowledge::ENDPOINT : 'https://openrouter.ai/api/v1/chat/completions';
 		if ( class_exists( 'WP_Http' ) && ( new WP_Http() )->block_request( $url ) ) { return 'outbound'; }
 		if ( ! SANRO_AI_Actions::rate( 'private-provider-test', (string) get_current_user_id(), 1, 60 ) ) { return 'rate'; }

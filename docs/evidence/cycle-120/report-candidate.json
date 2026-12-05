@@ -1,0 +1,380 @@
+{
+    "cycle": 120,
+    "phase": "candidate",
+    "checks": [
+        {
+            "check": "external deny unchanged; no provider host allowed",
+            "pass": true
+        },
+        {
+            "check": "isolated circuit SQL namespace uses nonpersistent caches",
+            "pass": true
+        },
+        {
+            "check": "exact RC10 candidate loaded",
+            "pass": true
+        },
+        {
+            "check": "upgrade preserves raw settings and encrypted vault",
+            "pass": true
+        },
+        {
+            "check": "upgrade keeps model and legacy daily cap",
+            "pass": true
+        },
+        {
+            "check": "create disposable schema-identical accounting namespace",
+            "pass": true
+        },
+        {
+            "check": "selector supports exact chosen model openai/gpt-oss-20b",
+            "pass": true
+        },
+        {
+            "check": "selector supports exact chosen model openai/gpt-oss-120b",
+            "pass": true
+        },
+        {
+            "check": "20B generator path uses selected model with synthetic source grounding",
+            "pass": true
+        },
+        {
+            "check": "20B connection adapter actual WP synthetic transport succeeds",
+            "pass": true
+        },
+        {
+            "check": "generator and connection test share accounting and actual tokens",
+            "pass": true
+        },
+        {
+            "check": "20B test status bound to model and existing key fingerprint",
+            "pass": true
+        },
+        {
+            "check": "model save invalidates profile without changing other settings",
+            "pass": true
+        },
+        {
+            "check": "model save preserves enabled",
+            "pass": true
+        },
+        {
+            "check": "model save preserves name",
+            "pass": true
+        },
+        {
+            "check": "model save preserves greeting",
+            "pass": true
+        },
+        {
+            "check": "model save preserves side",
+            "pass": true
+        },
+        {
+            "check": "model save preserves size",
+            "pass": true
+        },
+        {
+            "check": "model save preserves radius",
+            "pass": true
+        },
+        {
+            "check": "model save preserves offset",
+            "pass": true
+        },
+        {
+            "check": "model save preserves mobile_offset",
+            "pass": true
+        },
+        {
+            "check": "model save preserves mobile_side_offset",
+            "pass": true
+        },
+        {
+            "check": "model save preserves color",
+            "pass": true
+        },
+        {
+            "check": "model save preserves avatar",
+            "pass": true
+        },
+        {
+            "check": "model save preserves phone",
+            "pass": true
+        },
+        {
+            "check": "model save preserves wa_message",
+            "pass": true
+        },
+        {
+            "check": "model save preserves faq",
+            "pass": true
+        },
+        {
+            "check": "model save preserves kb_pages",
+            "pass": true
+        },
+        {
+            "check": "model save preserves size_source",
+            "pass": true
+        },
+        {
+            "check": "model save preserves size_rules",
+            "pass": true
+        },
+        {
+            "check": "model save preserves size_hash",
+            "pass": true
+        },
+        {
+            "check": "model save preserves model",
+            "pass": true
+        },
+        {
+            "check": "model save preserves fallback_model",
+            "pass": true
+        },
+        {
+            "check": "model save preserves provider_test",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_private_enabled",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_customer_consent_required",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_provider",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_fallback",
+            "pass": true
+        },
+        {
+            "check": "model save preserves openrouter_privacy_verified",
+            "pass": true
+        },
+        {
+            "check": "model save preserves openrouter_no_cost_verified",
+            "pass": true
+        },
+        {
+            "check": "model save preserves guest_verification",
+            "pass": true
+        },
+        {
+            "check": "model save preserves order_lookup",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_daily",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_monthly",
+            "pass": true
+        },
+        {
+            "check": "model save preserves metrics_enabled",
+            "pass": true
+        },
+        {
+            "check": "model save preserves gemini_model",
+            "pass": true
+        },
+        {
+            "check": "model save preserves openai_model",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_public_qa",
+            "pass": true
+        },
+        {
+            "check": "model save preserves shipment_verified",
+            "pass": true
+        },
+        {
+            "check": "model save preserves shipment_awb",
+            "pass": true
+        },
+        {
+            "check": "model save preserves shipment_carrier",
+            "pass": true
+        },
+        {
+            "check": "model save preserves shipment_url_key",
+            "pass": true
+        },
+        {
+            "check": "model save preserves shipment_url_host",
+            "pass": true
+        },
+        {
+            "check": "model save preserves conversation_qa",
+            "pass": true
+        },
+        {
+            "check": "model save preserves qa_provider_order",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_rpm",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_tpm",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_tpd",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_account_rpm",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_account_rpd",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_account_tpm",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_account_tpd",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_generate",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_excerpt_review",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_instruction_review",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_instructions",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_role",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_style",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_temperature",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_max_chars",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_session_context",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_unknown",
+            "pass": true
+        },
+        {
+            "check": "model save preserves ai_clarify",
+            "pass": true
+        },
+        {
+            "check": "model save preserves visibility",
+            "pass": true
+        },
+        {
+            "check": "model save preserves visible_pages",
+            "pass": true
+        },
+        {
+            "check": "model save preserves language",
+            "pass": true
+        },
+        {
+            "check": "model save preserves tone",
+            "pass": true
+        },
+        {
+            "check": "model save preserves refusal",
+            "pass": true
+        },
+        {
+            "check": "model save preserves quick_actions",
+            "pass": true
+        },
+        {
+            "check": "model save preserves show_faq_buttons",
+            "pass": true
+        },
+        {
+            "check": "model save preserves review_days",
+            "pass": true
+        },
+        {
+            "check": "model save preserves legacy_fixture",
+            "pass": true
+        },
+        {
+            "check": "20B connection success cannot certify 120B",
+            "pass": true
+        },
+        {
+            "check": "120B denied before request while relevant profile unverified",
+            "pass": true
+        },
+        {
+            "check": "stale quota form receives specific current-model error",
+            "pass": true
+        },
+        {
+            "check": "explicit verified 120B profile keeps limits unchanged",
+            "pass": true
+        },
+        {
+            "check": "HTTP boundary rejects settings/payload model mismatch before reservation",
+            "pass": true
+        },
+        {
+            "check": "120B generator uses existing key and selected model",
+            "pass": true
+        },
+        {
+            "check": "both models share original bucket identities and once-only usage reconciliation",
+            "pass": true
+        },
+        {
+            "check": "switching to verified 20B does not reopen exhausted shared daily quota",
+            "pass": true
+        },
+        {
+            "check": "specific unsupported-model rejection",
+            "pass": true
+        },
+        {
+            "check": "specific unsupported-model rejection",
+            "pass": true
+        }
+    ],
+    "error": null,
+    "actual_provider_requests": 0,
+    "usage": {
+        "day": 3,
+        "month": 3
+    }
+}

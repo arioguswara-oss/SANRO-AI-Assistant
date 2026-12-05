@@ -1,6 +1,8 @@
 <?php
 require_once __DIR__.'/selector-quota-fixture.php';
 define( 'ABSPATH', __DIR__ );
+class SANRO_AI_Usage {static function circuit($id){return $id;}}
+function get_transient($key){return false;}
 function current_user_can( $cap ) { return $cap === 'manage_options'; }
 function is_ssl() { return true; }
 function wp_json_encode( $value ) { return json_encode( $value ); }

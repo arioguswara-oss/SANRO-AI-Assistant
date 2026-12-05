@@ -1,0 +1,36 @@
+{
+    "cycle": 120,
+    "phase": "rollback",
+    "checks": [
+        {
+            "check": "external deny unchanged; no provider host allowed",
+            "pass": true
+        },
+        {
+            "check": "isolated circuit SQL namespace uses nonpersistent caches",
+            "pass": true
+        },
+        {
+            "check": "RC9 package rollback loaded",
+            "pass": true
+        },
+        {
+            "check": "rollback retains settings and same encrypted key",
+            "pass": true
+        },
+        {
+            "check": "rollback retains consumed shared counters",
+            "pass": true
+        },
+        {
+            "check": "RC9 safely rejects retained unsupported 120B configuration after rollback",
+            "pass": true
+        }
+    ],
+    "error": null,
+    "actual_provider_requests": 0,
+    "usage": {
+        "day": 3,
+        "month": 3
+    }
+}

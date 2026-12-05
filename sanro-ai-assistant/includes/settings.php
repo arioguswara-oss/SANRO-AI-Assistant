@@ -1,12 +1,17 @@
 <?php
 defined( 'ABSPATH' ) || exit;
+require_once __DIR__ . '/groq-models.php';
 require_once __DIR__ . '/icons.php';
 require_once __DIR__ . '/quota.php';
 require_once __DIR__ . '/intelligence.php';
 final class SANRO_AI_Settings {
 	const OPTION = 'sanro_ai_settings_v1';
 	private static $section_update = false;
-	public static function sanitize_option( $input ): array { return self::$section_update ? $input : self::clean( $input ); }
+	public static function sanitize_option( $input ): array {
+		if(self::$section_update){return $input;}$clean=self::clean($input);$old=(array)get_option(self::OPTION,array());
+		if(SANRO_AI_Groq_Models::selected($old)!==SANRO_AI_Groq_Models::selected($clean)){$clean['ai_quota_verified']=false;$clean['groq_profile_model']='pending';}
+		return $clean;
+	}
 	public static function persist_section( array $merged ): void {
 		self::$section_update = true;
 		try { update_option( self::OPTION, $merged ); } finally { self::$section_update = false; }
@@ -121,6 +126,7 @@ final class SANRO_AI_Settings {
 		$s['size_source'] = is_scalar( $v['size_source'] ?? 0 ) ? absint( $v['size_source'] ?? 0 ) : 0;
 		$s['size_rules'] = is_string( $v['size_rules'] ?? null ) && strlen( $v['size_rules'] ) <= 16000 ? $v['size_rules'] : '';
 		$s['size_hash'] = is_string( $v['size_hash'] ?? null ) && preg_match( '/\A[a-f0-9]{64}\z/D', $v['size_hash'] ) ? $v['size_hash'] : '';
+		$bound=$v['groq_profile_model']??'';$s['groq_profile_model']=is_string($bound)&&(SANRO_AI_Groq_Models::valid($bound)||in_array($bound,array('','pending'),true))?$bound:'pending';
 		$s['ai_daily']          = max( 1, min( 1000000, (int) ( $v['ai_daily'] ?? 3 ) ) );
 		$s['ai_monthly']        = max( 1, min( 1000000, (int) ( $v['ai_monthly'] ?? 30 ) ) );
 		$s['fallback_model']    = SANRO_AI_Usage::free_model( $v['fallback_model'] ?? null ) ? trim( $v['fallback_model'] ) : '';
@@ -132,14 +138,14 @@ final class SANRO_AI_Settings {
 		$s['ai_provider']       = in_array( $v['ai_provider'] ?? '', array( 'groq', 'openrouter' ), true ) ? $v['ai_provider'] : 'groq';
 		$s['ai_fallback']       = in_array( $v['ai_fallback'] ?? 'none', array( 'none', 'openrouter-free' ), true ) ? $v['ai_fallback'] ?? 'none' : 'none';
 		$gmq                    = is_string( $v['groq_model'] ?? null ) ? trim( $v['groq_model'] ) : '';
-		$s['groq_model']        = $gmq === 'openai/gpt-oss-20b' ? $gmq : self::defaults()['groq_model'];
+		$s['groq_model']        = SANRO_AI_Groq_Models::valid($gmq) ? $gmq : (array_key_exists('groq_model',$v)?'':self::defaults()['groq_model']);
 		$s['shipment_awb']      = SANRO_AI_Feature_QA::meta_key( $v['shipment_awb'] ?? null, 'awb' );
 		$s['shipment_carrier']  = SANRO_AI_Feature_QA::meta_key( $v['shipment_carrier'] ?? null, 'carrier' );
 		$s['shipment_url_key']  = SANRO_AI_Feature_QA::meta_key( $v['shipment_url_key'] ?? null, 'url' );
 		$s['shipment_url_host'] = SANRO_AI_Tracking_Link::host( $v['shipment_url_host'] ?? null );
 		$order                  = $v['qa_provider_order'] ?? '';
 		$s['qa_provider_order'] = in_array( $order, array( 'openrouter_gemini', 'openrouter_openai', 'writer_free' ), true ) ? $order : 'openrouter';
-		foreach ( SANRO_AI_Quota::defaults() as $key=>$default ) { $s[$key] = is_bool($default) ? !empty($v[$key]) : max(0,min(10000000,(int)($v[$key]??$default))); }
+		foreach ( SANRO_AI_Quota::defaults() as $key=>$default ) { if($key==='groq_profile_model'){continue;} $s[$key] = is_bool($default) ? !empty($v[$key]) : max(0,min(10000000,(int)($v[$key]??$default))); }
 		return array_replace( $s, SANRO_AI_Experience::clean( $v ), SANRO_AI_Intelligence::clean( $v ) );
 	}
 	public static function register(): void {
@@ -290,7 +296,7 @@ final class SANRO_AI_Settings {
 		echo '<h2>AI Router — pelanggan tetap terkunci</h2>';
 		echo '<p><label>Provider utama <select name="' . esc_attr( $o ) . '[ai_provider]"><option value="groq" ' . selected( $s['ai_provider'], 'groq', false ) . '>Groq — Free First</option><option value="openrouter" ' . selected( $s['ai_provider'], 'openrouter', false ) . '>OpenRouter (:free only)</option></select></label></p>';
 		echo '<p><label>Provider fallback <select name="' . esc_attr( $o ) . '[ai_fallback]"><option value="none" ' . selected( $s['ai_fallback'], 'none', false ) . '>OFF — tanpa fallback (default)</option><option value="openrouter-free" ' . selected( $s['ai_fallback'], 'openrouter-free', false ) . '>OpenRouter :free (perlu privacy dan no-cost terverifikasi)</option></select></label></p>';
-		self::render_fields( $o, $s, array( 'groq_model' => 'Model Groq (terkunci ke model terverifikasi)' ) );
+		self::render_fields( $o, $s, array( 'groq_model' => 'Model Groq (20B atau 120B terverifikasi)' ) );
 		self::render_toggle( $o, $s, 'groq_privacy_verified', 'Saya sudah memeriksa dan menyetujui kebijakan privasi Groq untuk data yang diizinkan' );
 		self::render_toggle( $o, $s, 'groq_no_cost_verified', 'Saya telah memverifikasi biaya Rp0 untuk konfigurasi akun/provider ini' );
 		self::render_toggle( $o, $s, 'openrouter_privacy_verified', 'Privasi OpenRouter telah diverifikasi oleh admin' );
@@ -310,7 +316,7 @@ final class SANRO_AI_Settings {
 				'ai_monthly'     => 'Batas reservasi AI per bulan (UTC)',
 			)
 		);
-		echo '<p class="description">Jika Groq utama, OpenRouter :free hanya dicoba setelah kegagalan transport Groq, dengan consent per pertanyaan dan gate OpenRouter terpisah. Jika OpenRouter utama, model :free cadangan dipakai setelah model utama gagal. Abstain eksplisit tidak diteruskan ke fallback. Tidak ada paid fallback. Groq hanya menerima model openai/gpt-oss-20b.</p>';
+		echo '<p class="description">Jika Groq utama, OpenRouter :free hanya dicoba setelah kegagalan transport Groq, dengan consent per pertanyaan dan gate OpenRouter terpisah. Jika OpenRouter utama, model :free cadangan dipakai setelah model utama gagal. Abstain eksplisit tidak diteruskan ke fallback. Tidak ada paid fallback. Groq menerima model GPT-OSS 20B atau 120B sesuai profil yang diverifikasi.</p>';
 		echo '<p class="description">Public AI consent path: <strong>' . ( SANRO_AI_Feature_QA::public_ai_ready( $s ) ? 'siap; tetap memerlukan persetujuan per pesan' : 'OFF / verifikasi belum lengkap' ) . '</strong>. Pemeriksaan ini tidak mengirim request.</p>';
 		echo '<p><label>Urutan provider tes sintetis <select id="sa-setting-qa-provider-order" name="' . esc_attr( $o . '[qa_provider_order]' ) . '"><option value="openrouter" ' . selected( $s['qa_provider_order'], 'openrouter', false ) . '>OpenRouter saja</option><option value="openrouter_gemini" ' . selected( $s['qa_provider_order'], 'openrouter_gemini', false ) . '>OpenRouter lalu Gemini (QA berizin)</option><option value="openrouter_openai" ' . selected( $s['qa_provider_order'], 'openrouter_openai', false ) . '>OpenRouter lalu OpenAI-compatible (injected transport QA)</option><option value="writer_free" ' . selected( $s['qa_provider_order'], 'writer_free', false ) . '>Groq lalu Cloudflare (Writer Free First, synthetic QA)</option></select></label></p><p class="description">OpenAI-compatible QA default OFF; hanya masuk rencana dengan SANRO_AI_OPENAI_QA=true, SANRO_AI_OPENAI_NO_COST_VERIFIED=true, SANRO_AI_OPENAI_PRIVACY_VERIFIED=true, SANRO_AI_OPENAI_KEY, callable SANRO_AI_OPENAI_TRANSPORT, provider test aktif, izin admin, dan model valid. Tidak mengaktifkan inference pelanggan.</p><p>Status gate OpenAI-compatible: <strong>' . ( SANRO_AI_Provider_Plan::openai_ready( $s ) ? 'siap untuk tes sintetis admin' : 'OFF / konfigurasi belum memenuhi gate' ) . '</strong>. Pemeriksaan ini tidak mengirim request.</p>';
 		echo '<h2>Privasi dan pelaporan</h2>';

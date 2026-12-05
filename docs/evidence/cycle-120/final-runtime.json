@@ -1,0 +1,100 @@
+{
+  "checks": [
+    {
+      "check": "owned final outbound/mail guard path unused",
+      "pass": true
+    },
+    {
+      "check": "exact final RC10 ZIP equals installed source",
+      "pass": true
+    },
+    {
+      "check": "exact final RC10 loads all new components on existing WP/WC",
+      "pass": true
+    },
+    {
+      "check": "candidate read-only load preserves schema",
+      "pass": true
+    },
+    {
+      "check": "candidate read-only load preserves settings_sha256",
+      "pass": true
+    },
+    {
+      "check": "candidate read-only load preserves vault_sha256",
+      "pass": true
+    },
+    {
+      "check": "candidate read-only load preserves circuits_sha256",
+      "pass": true
+    },
+    {
+      "check": "candidate read-only load preserves day",
+      "pass": true
+    },
+    {
+      "check": "candidate read-only load preserves month",
+      "pass": true
+    },
+    {
+      "check": "candidate read-only load preserves cron",
+      "pass": true
+    },
+    {
+      "check": "candidate read-only load preserves hpos",
+      "pass": true
+    },
+    {
+      "check": "candidate read-only load preserves theme",
+      "pass": true
+    },
+    {
+      "check": "candidate read-only load preserves fixture_tables",
+      "pass": true
+    },
+    {
+      "check": "candidate read-only load preserves fixture_users",
+      "pass": true
+    },
+    {
+      "check": "candidate read-only load preserves fixture_circuits",
+      "pass": true
+    },
+    {
+      "check": "independent cleanup: no temporary accounting/user/circuit remains",
+      "pass": true
+    },
+    {
+      "check": "original QA plugin restored byte-for-byte",
+      "pass": true
+    },
+    {
+      "check": "original runtime snapshot exactly retained",
+      "pass": true
+    },
+    {
+      "check": "temporary final guard removed",
+      "pass": true
+    }
+  ],
+  "candidate": {
+    "version": "0.11.20-dev",
+    "schema": true,
+    "settings_sha256": "d7558fd9aaedfc894dc306ac51a78789346aa9bc93e6a7d3505decf02cedd0d7",
+    "vault_sha256": "a979fcbd5568d3466a30610c1de1f2874fd2796aa4a57035394e3dd9ad4b82b1",
+    "circuits_sha256": "35786c7117b4e38d0f169239752ce71158266ae2f6e4aa230fbbb87bd699c0e3",
+    "day": 0,
+    "month": 3,
+    "cron": 1796328654,
+    "hpos": "yes",
+    "theme": "twentytwentyfive",
+    "new_classes": true,
+    "fixture_tables": 0,
+    "fixture_users": 0,
+    "fixture_circuits": 0
+  },
+  "zip_sha256": "e8fc11977936487f7e78d68efba2ae6241f11d4bb7c175c7c0ef0296e4866bb2",
+  "actual_provider_requests": 0,
+  "mail_sent": 0,
+  "counter_reset": false
+}

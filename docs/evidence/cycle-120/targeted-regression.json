@@ -1,0 +1,433 @@
+{
+  "cycle": 120,
+  "tests": [
+    {
+      "program": "groq-model-policy",
+      "passed": true,
+      "pass_markers": 30,
+      "error": ""
+    },
+    {
+      "program": "groq-multimodel",
+      "passed": true,
+      "pass_markers": 164,
+      "error": ""
+    },
+    {
+      "program": "groq-knowledge",
+      "passed": true,
+      "pass_markers": 83,
+      "error": ""
+    },
+    {
+      "program": "groq-admin-test",
+      "passed": true,
+      "pass_markers": 5,
+      "error": ""
+    },
+    {
+      "program": "groq-public",
+      "passed": true,
+      "pass_markers": 66,
+      "error": ""
+    },
+    {
+      "program": "groq-wordpress",
+      "passed": true,
+      "pass_markers": 39,
+      "error": ""
+    },
+    {
+      "program": "private-chat",
+      "passed": true,
+      "pass_markers": 48,
+      "error": ""
+    },
+    {
+      "program": "agent-intelligence",
+      "passed": true,
+      "pass_markers": 85,
+      "error": ""
+    },
+    {
+      "program": "sales-agent",
+      "passed": true,
+      "pass_markers": 135,
+      "error": ""
+    },
+    {
+      "program": "quota-policy",
+      "passed": true,
+      "pass_markers": 16,
+      "error": ""
+    },
+    {
+      "program": "writer-providers",
+      "passed": true,
+      "pass_markers": 18,
+      "error": ""
+    },
+    {
+      "program": "admin-provider-binding",
+      "passed": true,
+      "pass_markers": 17,
+      "error": ""
+    }
+  ],
+  "syntax": [
+    {
+      "path": "sanro-ai-assistant/sanro-ai-assistant.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/chat.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/quota.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/tracking-cache.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/customer.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/grounding.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/rag.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/usage.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/private-chat.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/actions.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/knowledge-url.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/schema.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/groq-models.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/widget.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/knowledge.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/provider-plan.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/feature-qa.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/review.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/credential-vault.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/woocommerce.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/groq-knowledge.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/sizing.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/input.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/gemini.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/tracking-engine.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/experience.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/metrics.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/conversation.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/providers.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/customer-session.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/dashboard.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/writer-providers.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/intelligence.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/admin-ui.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/response.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/license.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/tracking-link.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/settings.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/standalone.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/icons.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/retrieval.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/catalog.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/agenwebsite-tracking.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "sanro-ai-assistant/includes/router.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "scripts/qa-cycle-120-guard.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "scripts/qa-cycle-120-router.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "scripts/qa-cycle-120-final.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "scripts/qa-cycle-120-runtime.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "tests/groq-model-policy-smoke.php",
+      "pass": true,
+      "error": ""
+    },
+    {
+      "path": "scripts/qa-cycle-120-browser.cjs",
+      "pass": true,
+      "error": ""
+    }
+  ],
+  "unchanged_contracts": [
+    {
+      "path": "includes/rag.php",
+      "unchanged": true,
+      "sha256": "22810d62baa0a1f17da5944a41b11dcf9d174ab46ee3951bacca01bf5f64ba5e"
+    },
+    {
+      "path": "includes/sizing.php",
+      "unchanged": true,
+      "sha256": "ded8726bc629617e8a44ba45831b985f560061081c6c12991079ba93b2635704"
+    },
+    {
+      "path": "includes/customer.php",
+      "unchanged": true,
+      "sha256": "700717d3866c71e3d66c0e623196a36ea8c9cb81147c37f75db44ff56cc4a489"
+    },
+    {
+      "path": "includes/customer-session.php",
+      "unchanged": true,
+      "sha256": "1f8e250a082ce1c065f009cd4eb291fe8c974bb0cf2d0acdcd702fe39cce2c9c"
+    },
+    {
+      "path": "includes/credential-vault.php",
+      "unchanged": true,
+      "sha256": "28ed8c3dabd27d15a2e4ae0104b3543ba6f9e255a08eba94be70fd31468f0ef7"
+    },
+    {
+      "path": "includes/woocommerce.php",
+      "unchanged": true,
+      "sha256": "0b264e01b8ea227534706451605e5c1a32f617c5c5c4636cc2450ff3f4080615"
+    },
+    {
+      "path": "includes/tracking-engine.php",
+      "unchanged": true,
+      "sha256": "b09d036b8dfffce0455dd7359f85bbb87597507235e411d49b4e2d154fb62a19"
+    },
+    {
+      "path": "includes/tracking-cache.php",
+      "unchanged": true,
+      "sha256": "77e3388103cca317be7fe15ceffbcaf4ede181fa2fb943efe3b120f2f8a8b47b"
+    },
+    {
+      "path": "includes/tracking-link.php",
+      "unchanged": true,
+      "sha256": "47657b09b18abd795a9c7bbb3b0881b7ca624a37b568f924f4d944ed506708e6"
+    },
+    {
+      "path": "assets/widget.js",
+      "unchanged": true,
+      "sha256": "8bcf8a5fed72b9ada15551891f189644df9bb1f2e0761ec642c0d5b7e99e967a"
+    },
+    {
+      "path": "assets/widget.css",
+      "unchanged": true,
+      "sha256": "9fd6d101aed0d8b64f5a0747286641e9be59463d1b3da20bf5e85b4e2d6686a1"
+    },
+    {
+      "path": "includes/widget.php",
+      "unchanged": true,
+      "sha256": "90d8acd5688f69ef99959b3630c68c2508426284ce163959ae023575e94f31a8"
+    },
+    {
+      "path": "assets/private-chat.js",
+      "unchanged": true,
+      "sha256": "245697c3fd56ff5806ee21d4adb8730883273bcb68a7a15b07102f5269e53d2d"
+    },
+    {
+      "path": "assets/admin-ui.js",
+      "unchanged": true,
+      "sha256": "c17031673910c5b1cb34d3643a0ecfb48f2f429513ece42697b786d9c30c2738"
+    },
+    {
+      "path": "assets/admin-ui.css",
+      "unchanged": true,
+      "sha256": "2ccac7a27be833517b7619495410d42b44c558855a16a7cbce6cca4844d0af1c"
+    },
+    {
+      "path": "includes/providers.php",
+      "unchanged": true,
+      "sha256": "5282758d0e14390969902049045f67ea378c95dcd947050b3720db403e9583fe"
+    }
+  ],
+  "actual_provider_requests": 0,
+  "pass_markers_include_repeated_shared_fixtures": true,
+  "settings_dependency_checks": [
+    {
+      "program": "smoke",
+      "passed": true,
+      "pass_markers": 23,
+      "error": ""
+    },
+    {
+      "program": "usage-smoke",
+      "passed": true,
+      "pass_markers": 8,
+      "error": ""
+    },
+    {
+      "program": "settings-kb-picker-smoke",
+      "passed": true,
+      "pass_markers": 4,
+      "error": ""
+    }
+  ]
+}

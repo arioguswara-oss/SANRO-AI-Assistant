@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/selector-quota-fixture.php';
 function wp_unslash($value){return is_string($value)?stripslashes($value):$value;}
 // No network: the WordPress HTTP helper below is a deterministic fixture.
 define('ABSPATH',__DIR__);

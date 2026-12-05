@@ -1,15 +1,16 @@
 <?php
 defined( 'ABSPATH' ) || exit;
+require_once __DIR__ . '/groq-models.php';
 /** One local accounting policy. Old day/month digests are intentionally retained. */
 final class SANRO_AI_Quota {
 	const ENVELOPE = 5500;
 	private static ?array $pending = null;
+	public static ?array $last_request=null;
 	public static function defaults(): array {
-		return array( 'ai_quota_verified'=>false, 'ai_rpm'=>3, 'ai_tpm'=>6000, 'ai_tpd'=>160000, 'ai_account_rpm'=>0, 'ai_account_rpd'=>0, 'ai_account_tpm'=>0, 'ai_account_tpd'=>0 );
+		return array( 'groq_profile_model'=>'', 'ai_quota_verified'=>false, 'ai_rpm'=>3, 'ai_tpm'=>6000, 'ai_tpd'=>160000, 'ai_account_rpm'=>0, 'ai_account_rpd'=>0, 'ai_account_tpm'=>0, 'ai_account_tpd'=>0 );
 	}
 	public static function policy( array $s ): array {
-		$verified = ( $s['ai_provider'] ?? '' ) === 'groq' && ( $s['ai_quota_verified'] ?? false ) === true
-			&& ! empty( $s['groq_privacy_verified'] ) && ! empty( $s['groq_no_cost_verified'] );
+		$verified = ( $s['ai_provider'] ?? '' ) === 'groq' && SANRO_AI_Groq_Models::verified($s);
 		return array(
 			'minute'=>max( 1, min( $verified ? (int) ( $s['ai_account_rpm'] ?? 0 ) : 3, (int) ( $s['ai_rpm'] ?? 3 ) ) ),
 			'peer-minute'=>max( 1, min( 10, (int) ( $s['ai_rpm'] ?? 3 ) ) ),
@@ -43,7 +44,7 @@ final class SANRO_AI_Quota {
 	public static function reserve( array $s, int $envelope=self::ENVELOPE ): bool {
 		global $wpdb;
 		self::$pending = null;
-		if($envelope<1||$envelope>self::ENVELOPE){return false;}
+		if((($s['ai_provider']??'')==='groq'&&!SANRO_AI_Groq_Models::allowed($s))||$envelope<1||$envelope>self::ENVELOPE){return false;}
 		$lock = self::lock(); if ( $lock === null ) { return false; }
 		$table = SANRO_AI_Actions::table(); $rows = array();
 		try {
@@ -57,7 +58,7 @@ final class SANRO_AI_Quota {
 			}
 			$id = hash_hmac( 'sha256', random_bytes( 32 ), wp_salt( 'auth' ) );
 			if ( $wpdb->query( $wpdb->prepare( "INSERT INTO $table (digest,expires,attempts) VALUES (%s,%d,%d)", $id, time()+172800, $envelope ) ) !== 1 || $wpdb->query( 'COMMIT' ) === false ) { $wpdb->query( 'ROLLBACK' ); return false; }
-			self::$pending = ( $s['ai_provider'] ?? '' ) === 'groq' ? array( 'id'=>$id, 'rows'=>$rows, 'envelope'=>$envelope ) : null; return true;
+			self::$pending = ( $s['ai_provider'] ?? '' ) === 'groq' ? array( 'id'=>$id, 'rows'=>$rows, 'envelope'=>$envelope, 'model'=>SANRO_AI_Groq_Models::selected($s) ) : null; return true;
 		} finally { $wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) ); }
 	}
 	public static function pause( $response ): int {
@@ -72,22 +73,26 @@ final class SANRO_AI_Quota {
 	/** Called once at the Groq HTTP boundary; direct legacy calls cannot escape accounting. */
 	public static function post( array $s, string $url, array $args, callable $send ) {
 		if ( $url !== SANRO_AI_Groq_Knowledge::ENDPOINT || ! is_ssl() || ( $args['sslverify'] ?? null ) !== true || ( $args['redirection'] ?? null ) !== 0 ) { return new WP_Error( 'sanro_transport', 'Transport ditolak.' ); }
+		self::$last_request=null;$model=SANRO_AI_Groq_Models::selected($s);
 		$body = json_decode( $args['body'] ?? '', true );
+		if(!$model||!is_array($body)||($body['model']??'')!==$model||!SANRO_AI_Groq_Models::allowed($s)){return new WP_Error('sanro_model_profile','Model atau profil Groq belum terverifikasi.');}
 		if ( ! is_array( $body ) || strlen( $args['body'] ) + (int) ( $body['max_completion_tokens'] ?? 99999 ) + 512 > self::ENVELOPE ) { return new WP_Error( 'sanro_envelope', 'Konteks terlalu panjang.' ); }
-		if ( get_transient( SANRO_AI_Usage::circuit( 'groq:' . SANRO_AI_Groq_Knowledge::MODEL ) ) ) { return new WP_Error( 'sanro_circuit', 'Provider dijeda.' ); }
+		if ( SANRO_AI_Groq_Models::blocked() ) { return new WP_Error( 'sanro_circuit', 'Provider dijeda.' ); }
 		// UTF-8 bytes conservatively bound input tokens; include completion/reasoning and framing margin.
 		$required=strlen($args['body'])+(int)$body['max_completion_tokens']+512;
 		if ( self::$pending === null && ! self::reserve( $s, $required ) ) { return new WP_Error( 'sanro_budget', 'Batas penggunaan tercapai.' ); }
 		$receipt = self::$pending; self::$pending = null;
+		if(($receipt['model']??'')!==$model){return new WP_Error('sanro_model_receipt','Reservasi tidak sesuai model.');}
+		self::$last_request=array('model'=>$model,'status'=>'attempted','http'=>null,'actual_tokens'=>null);
 		$response = call_user_func( $send, $url, $args );
 		if ( ! is_wp_error( $response ) ) {
-			$code = wp_remote_retrieve_response_code( $response );
+			$code = wp_remote_retrieve_response_code( $response );self::$last_request['http']=(int)$code;self::$last_request['status']=$code===200?'received':'http_error';
 			if ( $code !== 200 ) {
 				$pause = 300;
 				if ( $code === 429 ) { $pause = self::pause( $response ); }
-				set_transient( SANRO_AI_Usage::circuit( 'groq:' . SANRO_AI_Groq_Knowledge::MODEL ), time()+$pause, $pause );
+				set_transient( SANRO_AI_Usage::circuit( 'groq:' . $model ), time()+$pause, $pause );
 			} elseif ( is_array( $data = json_decode( (string) wp_remote_retrieve_body( $response ), true ) ) ) { self::reconcile( $receipt, $data['usage'] ?? null ); }
-		} else { set_transient( SANRO_AI_Usage::circuit( 'groq:' . SANRO_AI_Groq_Knowledge::MODEL ), time()+300, 300 ); }
+		} else { self::$last_request['status']='transport_error';set_transient( SANRO_AI_Usage::circuit( 'groq:' . $model ), time()+300, 300 ); }
 		return $response;
 	}
 	private static function reconcile( array $receipt, $usage ): void {
@@ -102,7 +107,7 @@ final class SANRO_AI_Quota {
 				if ( $wpdb->query( $wpdb->prepare( "UPDATE $table SET attempts=attempts-%d WHERE digest=%s AND attempts>=%d", $envelope-$usage['total_tokens'], $receipt['rows'][ $period ], $envelope-$usage['total_tokens'] ) ) === false ) { $wpdb->query( 'ROLLBACK' ); return; }
 			}
 			foreach ( array( 'actual-minute', 'actual-day' ) as $period ) { [$key,$expires] = $receipt['rows'][$period]; if ( $wpdb->query( $wpdb->prepare( "INSERT INTO $table (digest,expires,attempts) VALUES (%s,%d,%d) ON DUPLICATE KEY UPDATE attempts=attempts+%d", $key,$expires,$usage['total_tokens'],$usage['total_tokens'] ) ) === false ) { $wpdb->query( 'ROLLBACK' ); return; } }
-			$wpdb->query( 'COMMIT' );
+			if($wpdb->query( 'COMMIT' )!==false&&self::$last_request!==null){self::$last_request['actual_tokens']=$usage['total_tokens'];}
 		} finally { $wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) ); }
 	}
 }

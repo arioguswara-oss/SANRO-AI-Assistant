@@ -1,0 +1,28 @@
+{
+    "cycle": 120,
+    "phase": "cleanup",
+    "checks": [
+        {
+            "check": "external deny unchanged; no provider host allowed",
+            "pass": true
+        },
+        {
+            "check": "isolated circuit SQL namespace uses nonpersistent caches",
+            "pass": true
+        },
+        {
+            "check": "disposable accounting namespace removed",
+            "pass": true
+        },
+        {
+            "check": "original real counters and circuits unchanged; never reset/refunded",
+            "pass": true
+        }
+    ],
+    "error": null,
+    "actual_provider_requests": 0,
+    "usage": {
+        "day": 0,
+        "month": 3
+    }
+}

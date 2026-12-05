@@ -1,0 +1,82 @@
+{
+  "cycle": 120,
+  "completed": true,
+  "checks": [
+    {
+      "check": "upgrade UI retains existing 20B selection",
+      "pass": true
+    },
+    {
+      "check": "Groq selector has exactly two approved models",
+      "pass": true
+    },
+    {
+      "check": "20B connection fixture matches its model fingerprint",
+      "pass": true
+    },
+    {
+      "check": "actual nonce-protected form saves 120B",
+      "pass": true
+    },
+    {
+      "check": "20B connection does not claim success for 120B",
+      "pass": true
+    },
+    {
+      "check": "model change requires fresh relevant profile",
+      "pass": true
+    },
+    {
+      "check": "verification form is bound to displayed active model",
+      "pass": true
+    },
+    {
+      "check": "stale 20B quota form rejects verification of current 120B",
+      "pass": true
+    },
+    {
+      "check": "unsupported model receives a field-specific rejection",
+      "pass": true
+    },
+    {
+      "check": "explicit account/profile approval is saved for 120B",
+      "pass": true
+    },
+    {
+      "check": "verification does not automatically apply larger daily preset",
+      "pass": true
+    },
+    {
+      "check": "provider page no horizontal overflow 1280",
+      "pass": true
+    },
+    {
+      "check": "provider page no horizontal overflow 390",
+      "pass": true
+    },
+    {
+      "check": "diagnostics show active and requested model",
+      "pass": true
+    },
+    {
+      "check": "existing API key never returned to admin HTML",
+      "pass": true
+    },
+    {
+      "check": "model change without nonce denied",
+      "pass": true
+    },
+    {
+      "check": "no browser JavaScript errors",
+      "pass": true
+    }
+  ],
+  "captures": [
+    "admin-model-20b-1280.png",
+    "admin-model-120b-pending-390.png",
+    "admin-model-120b-verified-1280.png",
+    "admin-model-120b-verified-390.png"
+  ],
+  "errors": [],
+  "actual_provider_requests": 0
+}

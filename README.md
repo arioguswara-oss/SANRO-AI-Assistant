@@ -314,3 +314,7 @@ Groq and Cloudflare synthetic admin QA source added; public inference and real p
 ## Current checkpoint — Cycle119 RC9
 
 V0.11.19-dev Personal Use RC9: consultation/multi-intent routing, focused approved-source retrieval, contextual native sizing, reviewed behavior instructions and private routing/quota diagnostics. [Release](docs/releases/personal-use-rc9.md) · [Checkpoint](docs/checkpoints/native-cycle-119.md) · [Ledger](docs/progress-ledger.md). Synthetic acceptance does not establish actual model quality; Owner buyer-widget UAT is pending. No LIVE installation or actual provider request.
+
+## Current checkpoint — Cycle120 RC10
+
+V0.11.20-dev adds explicitly selected Groq GPT-OSS120B alongside20B, with model-bound verification and shared usage/circuit protection. Existing selection and RC9 agent/native/widget behavior remain. [Release](docs/releases/personal-use-rc10.md) · [Checkpoint](docs/checkpoints/native-cycle-120.md). Actual model quality is pending Owner evaluation; no actual API call or LIVE deployment.

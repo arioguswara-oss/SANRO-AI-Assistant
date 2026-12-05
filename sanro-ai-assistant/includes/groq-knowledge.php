@@ -1,8 +1,9 @@
 <?php
 defined( 'ABSPATH' ) || exit;
+require_once __DIR__ . '/groq-models.php';
 /** Grounded source selector. Public wiring is separately gated and defaults OFF. */
 final class SANRO_AI_Groq_Knowledge {
-	const MODEL             = 'openai/gpt-oss-20b';
+	const MODEL             = SANRO_AI_Groq_Models::DEFAULT_MODEL; // Backward-compatible default, never a request override.
 	const ENDPOINT          = 'https://api.groq.com/openai/v1/chat/completions';
 	const MAX_REQUEST_BYTES = 1536;
 	private array $settings;
@@ -51,9 +52,9 @@ final class SANRO_AI_Groq_Knowledge {
 		$s = SANRO_AI_Settings::get();
 		if ( ! function_exists( 'current_user_can' ) || ! current_user_can( 'manage_options' ) || ! is_ssl()
 			|| empty( $s['provider_test'] ) || ! empty( $s['ai_public_qa'] ) || empty( $s['groq_privacy_verified'] ) || empty( $s['groq_no_cost_verified'] )
-			|| ( $s['groq_model'] ?? '' ) !== self::MODEL || ! SANRO_AI_Input::credential( $key ) ) { return false; }
+			|| !SANRO_AI_Groq_Models::valid($s['groq_model']??'') || !SANRO_AI_Groq_Models::allowed($s) || SANRO_AI_Groq_Models::blocked() || ! SANRO_AI_Input::credential( $key ) ) { return false; }
 		$send = $transport ?? 'wp_safe_remote_post';
-		$body = self::request_body( array( 'synthetic', 'size' ), array( 'Synthetic Shipping', 'Synthetic Size Guide' ) );
+		$body = self::request_body( array( 'synthetic', 'size' ), array( 'Synthetic Shipping', 'Synthetic Size Guide' ), SANRO_AI_Groq_Models::selected($s) );
 		if ( $body === null || ! is_callable( $send ) ) { return false; }
 		$response = SANRO_AI_Quota::post( array_replace( $s, array( 'ai_provider'=>'groq' ) ), self::ENDPOINT, array( 'timeout' => 8, 'redirection' => 0, 'sslverify' => true, 'limit_response_size' => 65536, 'headers' => array( 'Authorization' => 'Bearer ' . $key, 'Content-Type' => 'application/json' ), 'body' => $body ), $send );
 		if ( is_wp_error( $response ) || wp_remote_retrieve_response_code( $response ) !== 200 ) { return false; }
@@ -83,14 +84,15 @@ final class SANRO_AI_Groq_Knowledge {
 		$mode = $this->public_mode ? ( $s['ai_public_qa'] ?? false ) === true
 			: ( function_exists( 'current_user_can' ) && current_user_can( 'manage_options' ) && empty( $s['ai_public_qa'] ) );
 		return $mode && is_ssl() && ( $s['enabled'] ?? false ) === true && ( $s['provider_test'] ?? false ) === true
-			&& ( $s['groq_model'] ?? '' ) === self::MODEL
+			&& SANRO_AI_Groq_Models::valid($s['groq_model']??'') && SANRO_AI_Groq_Models::allowed($s) && !SANRO_AI_Groq_Models::blocked()
 			&& is_int( $s['ai_daily'] ?? null ) && $s['ai_daily'] >= 1
 			&& is_int( $s['ai_monthly'] ?? null ) && $s['ai_monthly'] >= 1
 			&& SANRO_AI_Input::credential( $this->key )
 			&& is_callable( $this->transport );
 	}
 	/** Bounded public vocabulary only. Never accepts raw questions, excerpts or order data. */
-	public static function request_body( array $terms, array $titles ): ?string {
+	public static function request_body( array $terms, array $titles, ?string $model=null ): ?string {
+		$model=$model??SANRO_AI_Groq_Models::selected(SANRO_AI_Settings::get());if(!SANRO_AI_Groq_Models::valid($model)){return null;}
 		if ( ! SANRO_AI_OpenRouter::valid_selection_input( $terms, $titles ) ) {
 			return null;
 		}
@@ -119,7 +121,7 @@ final class SANRO_AI_Groq_Knowledge {
 		}
 		$body = wp_json_encode(
 			array(
-				'model'                 => self::MODEL,
+				'model'                 => $model,
 				'messages'              => array(
 					array(
 						'role'    => 'system',
@@ -140,7 +142,7 @@ final class SANRO_AI_Groq_Knowledge {
 	}
 	private function select( array $terms, array $titles ): ?string {
 		// Check before Router reserves a slot as well as at the transport boundary.
-		if ( ! $this->ready() || ( $body = self::request_body( $terms, $titles ) ) === null ) {
+		if ( ! $this->ready() || ( $body = self::request_body( $terms, $titles, SANRO_AI_Groq_Models::selected($this->settings) ) ) === null ) {
 			return null;
 		}
 		$response = SANRO_AI_Quota::post(
@@ -193,7 +195,7 @@ final class SANRO_AI_Groq_Knowledge {
 		// One verified free provider only: no paid/other-provider fallback and no retry.
 		$steps = array(
 				array(
-					'id'     => 'groq:' . self::MODEL,
+					'id'     => 'groq:' . SANRO_AI_Groq_Models::selected($this->settings),
 					'select' => function ( $terms, $titles ) {
 						return $this->select( $terms, $titles );},
 				),
@@ -222,7 +224,7 @@ final class SANRO_AI_Groq_Knowledge {
 				if ( ! get_transient( SANRO_AI_Usage::circuit( $id ) ) ) { set_transient( SANRO_AI_Usage::circuit( $id ), 1, 300 ); }}
 		);
 		$ranker = function ( $terms, $titles ) use ( $router ) {
-			if ( ! $this->ready() || self::request_body( $terms, $titles ) === null ) {
+			if ( ! $this->ready() || self::request_body( $terms, $titles, SANRO_AI_Groq_Models::selected($this->settings) ) === null ) {
 				return null;
 			}
 			return $router->select(
