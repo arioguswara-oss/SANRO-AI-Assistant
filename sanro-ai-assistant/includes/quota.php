@@ -88,9 +88,12 @@ final class SANRO_AI_Quota {
 		if ( ! is_wp_error( $response ) ) {
 			$code = wp_remote_retrieve_response_code( $response );self::$last_request['http']=(int)$code;self::$last_request['status']=$code===200?'received':'http_error';
 			if ( $code !== 200 ) {
-				$pause = 300;
-				if ( $code === 429 ) { $pause = self::pause( $response ); }
-				set_transient( SANRO_AI_Usage::circuit( 'groq:' . $model ), time()+$pause, $pause );
+				// Quality/schema rejection is handled above this HTTP boundary. Only throttling
+				// and provider/server outage statuses open the transport circuit.
+				if ( $code === 429 || $code >= 500 ) {
+					$pause = $code === 429 ? self::pause( $response ) : 60;
+					set_transient( SANRO_AI_Usage::circuit( 'groq:' . $model ), time()+$pause, $pause );
+				}
 			} elseif ( is_array( $data = json_decode( (string) wp_remote_retrieve_body( $response ), true ) ) ) { self::reconcile( $receipt, $data['usage'] ?? null ); }
 		} else { self::$last_request['status']='transport_error';set_transient( SANRO_AI_Usage::circuit( 'groq:' . $model ), time()+300, 300 ); }
 		return $response;

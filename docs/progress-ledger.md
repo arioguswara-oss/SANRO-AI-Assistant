@@ -37,3 +37,10 @@ The full `native-smoke.yml` and static report source are retained as compressed/
 Existing isolated Hermes Local CI validated source commit deff1d810cc174d54ac82cb0eb97346c4af5f161: 51/51 PASS, exit 0, 10,514 ms, actual AI requests 0. No workflow rerun on GitHub Actions was requested or performed.
 
 Cycle121 candidate commit deff1d810cc174d54ac82cb0eb97346c4af5f161 passed existing Hermes Local CI: 51/51, exit 0, 10,514ms, zero actual AI requests. Workflow SHA c5f01e73fc3450760bb2ec8b000f4a7fc51b9de6e91b91c321739e952fcd27ee; adapter SHA 6a5a34d9baa26c7c031abd4007a385c4d3bd9275d90549ce1b47649f4a8dd393; raw log SHA e46f58a65f88ab792a49137233cab346f0ca5a657d9431c11bc21b7346256651; receipt SHA ddbda79dd281f440c9d046b4d8a7da3d26795e3544f85481245d8c6c0d4dc77b. See docs/evidence/cycle-121/README.md. Actual model answer quality remains pending Owner UAT.
+
+## Cycle 123 — RC13 (in progress until Hermes CI receipt)
+
+- Architecture: complete WordPress content blocks, local hybrid ranking, structured query-clause frame and claim-to-source responses. No external embeddings or new outbound permissions.
+- Safety: verifier and new source-scope approval default OFF; transport circuit no longer trips on quality rejection; existing quota/credential/ownership/HPOS controls retained.
+- Acceptance: synthetic retrieval/agent tests pending complete Local CI. Actual provider inference/model quality not run and requires explicit Owner authorization.
+- Release: `0.11.23-dev`, RC13 ZIP and SHA-256 to be recorded after deterministic packaging. Candidate code commit and Hermes CI evidence to be added after the existing Local CI job.

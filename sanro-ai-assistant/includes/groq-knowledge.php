@@ -220,8 +220,7 @@ final class SANRO_AI_Groq_Knowledge {
 				return SANRO_AI_Usage::reserve( array_replace( $this->settings, array( 'ai_provider'=>str_starts_with( $id, 'groq:' ) ? 'groq' : 'openrouter' ) ) );
 			},
 			static fn( $id )=> (bool) get_transient( SANRO_AI_Usage::circuit( $id ) ),
-			static function ( $id ) {
-				if ( ! get_transient( SANRO_AI_Usage::circuit( $id ) ) ) { set_transient( SANRO_AI_Usage::circuit( $id ), 1, 300 ); }}
+			static function ( $id ) { /* Quality rejection is not a provider outage. */ }
 		);
 		$ranker = function ( $terms, $titles ) use ( $router ) {
 			if ( ! $this->ready() || self::request_body( $terms, $titles, SANRO_AI_Groq_Models::selected($this->settings) ) === null ) {

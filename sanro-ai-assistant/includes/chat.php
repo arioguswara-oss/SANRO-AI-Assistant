@@ -134,7 +134,7 @@ final class SANRO_AI_Chat {
 				}
 				$selected=array_slice(array_values($selected),0,4);
 				// An AI rejection cannot authorize an arbitrary top-ranked article as a fallback.
-				$selected=array_values(array_filter($selected,static fn($row)=>SANRO_AI_RAG::relevant($natural,$row)));
+				$selected=array_values(array_filter($selected,static fn($row)=>SANRO_AI_RAG::relevant($natural,$row)||(isset($context['topic'])&&strlen(trim($natural))<=24&&array_intersect($topics,$row['topics']??array()))));
 				$covered=array();foreach($selected as $row){$covered=array_merge($covered,SANRO_AI_RAG::facets(($row['section']??'').' '.$row['text']));}
 				$required=SANRO_AI_RAG::facets($natural);
 				if(!$selected||array_diff($required,array_unique($covered))){return self::result(SANRO_AI_RAG::clarification($required).' Jika perlu, saya bisa sambungkan ke WhatsApp CS.','native',null,'Fallback relevansi/coverage rendah');}
@@ -164,7 +164,7 @@ final class SANRO_AI_Chat {
 				if ( ! SANRO_AI_Usage::reserve( $s ) ) { $state = 'budget'; return false; } return true;
 			},
 			static function( $id ) use ( &$state ) { if ( get_transient( SANRO_AI_Usage::circuit( $id ) ) ) { $state = 'circuit'; return true; } return false; },
-			static function( $id ) use ( &$state ) { $state = 'failed'; if ( ! get_transient( SANRO_AI_Usage::circuit( $id ) ) ) { set_transient( SANRO_AI_Usage::circuit( $id ), 1, 300 ); } }
+			static function( $id ) use ( &$state ) { $state = 'failed'; }
 		);
 		$ranker = static function( $terms, $titles ) use ( $router, $private, $s ) {
 			if ( ! self::can_select( $private, $s ) || SANRO_AI_Groq_Knowledge::request_body( $terms, $titles, $s['groq_model'] ) === null ) { return null; }

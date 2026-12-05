@@ -378,3 +378,12 @@
 
 ## 0.9.2-dev — Cycles 14–16
 - Added conservative approved-page excerpt retrieval, privacy-constrained synthetic provider QA, admin preview, KB query bounds, and related local fixtures.
+
+## Personal Use RC13 — Cycle123 / 0.11.23-dev
+
+- Index complete semantic WordPress blocks with heading context, intact lists and table headers; use bounded local BM25, intent/completeness ranking, RRF and per-source diversity. This is not embedding-based retrieval.
+- Preserve query clause ordering and comparison/condition/sequence as a minimized, sanitized frame. Raw buyer query, transcript, PII, OTP and transaction data remain local; the existing outbound approval is unchanged.
+- Generate claim-to-source structured answers supporting multiple evidence references; remove exact-word echo as the acceptance rule. Critical/qualified claims need separate explicitly approved verifier or are withheld.
+- Separate quality rejection from provider circuit; only provider transport, HTTP429 and server failures affect the shared transport circuit. No retry loop.
+- Require fresh, policy-versioned administrator approval for automatic KB categories. Legacy source selection does not silently expand consent.
+- Add isolated, one-fixture actual-provider evaluation harness with explicit opt-in; it was not run. Synthetic acceptance is not model-quality acceptance.

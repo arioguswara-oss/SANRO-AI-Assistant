@@ -1,7 +1,7 @@
 === SANRO AI Assistant ===
 Contributors: sanro
 Requires PHP: 8.0
-Stable tag: 0.11.22-dev
+Stable tag: 0.11.23-dev
 License: GPLv2 or later
 
 Standalone SANRO storefront assistant for WordPress and WooCommerce.
@@ -18,7 +18,7 @@ This is a development QA build, not a production release. Local runtime acceptan
 
 == Changelog ==
 
-= 0.11.22-dev =
+= 0.11.23-dev =
 * Improve context-aware RAG retrieval, grounded fallback and non-sensitive rejection diagnostics.
 * Add administrator-approved automatic published Page/Post/Product discovery with incremental hooks and WordPress/Rank Math sitemap assistance.
 * Keep outbound consent explicit and OFF by default; no AI request is used to index sources.

@@ -1,0 +1,14 @@
+{
+  "scope": "offline/static and synthetic only; no runtime provider request",
+  "static_suite": {"passed":176,"failed":0,"assertions_passed":1661},
+  "native_smoke_steps": {"passed":51,"failed":0},
+  "php_lint_files": 168,
+  "javascript_syntax": "PASS",
+  "admin_preview_smoke": "PASS",
+  "widget_faq_smoke": "PASS",
+  "provider_actual_requests": 0,
+  "actual_model_quality": "NOT RUN; Owner authorization required",
+  "zip": "dist/sanro-ai-assistant-0.11.23-dev-personal-use-rc13.zip",
+  "zip_sha256": "bf9d753efd39fd5b57aa5b912775c49af2e80185d96b38ba00cacd4c3fbf0b43",
+  "zip_integrity": "PASS; 56 plugin files"
+}

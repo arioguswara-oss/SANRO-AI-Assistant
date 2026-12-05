@@ -2,12 +2,14 @@
 defined( 'ABSPATH' ) || exit;
 /** Content retrieval over explicitly approved, public sources. No vector service or transcript. */
 final class SANRO_AI_RAG {
-	const VERSION = 3;
+	const VERSION = 4;
 	const AUTO_IDS = 'sanro_ai_auto_ids_v1';
 	const SITEMAP_CRON = 'sanro_ai_sitemap_discovery';
+	const AUTO_POLICY_VERSION = '1';
+	public static array $last_retrieval = array();
 	public static function invalidate( int $id ): void { delete_transient( 'sanro_ai_rag_' . $id ); self::membership($id); }
 	public static function deleted( int $id ): void { delete_transient( 'sanro_ai_rag_' . $id );$ids=get_transient(self::AUTO_IDS);if(is_array($ids)){set_transient(self::AUTO_IDS,array_values(array_diff(array_map('absint',$ids),array($id))),6*HOUR_IN_SECONDS);} }
-	public static function selected_types(): array { $types=SANRO_AI_Settings::get()['kb_auto_types']??array();return is_array($types)?array_values(array_intersect(array('page','post','product'),$types)):array(); }
+	public static function selected_types(): array { $s=SANRO_AI_Settings::get();if(empty($s['kb_auto_scope_approved'])||($s['kb_auto_policy_version']??'')!==self::AUTO_POLICY_VERSION){return array();}$types=$s['kb_auto_types']??array();return is_array($types)?array_values(array_intersect(array('page','post','product'),$types)):array(); }
 	public static function eligible( $post ): bool {
 		if(!$post||!in_array($post->post_type??'',self::selected_types(),true)||($post->post_status??'')!=='publish'||($post->post_password??'')!==''){return false;}
 		$path=strtolower((string)wp_parse_url(get_permalink($post->ID),PHP_URL_PATH));
@@ -34,7 +36,7 @@ final class SANRO_AI_RAG {
 		$ids=get_transient(self::AUTO_IDS);if(!is_array($ids)){return;}$post=get_post($id);$ids=array_values(array_diff(array_map('absint',$ids),array($id)));if(self::eligible($post)){$ids[]=$id;}set_transient(self::AUTO_IDS,array_values(array_unique($ids)),6*HOUR_IN_SECONDS);
 	}
 	public static function settings_updated($old,$new): void {
-		$before=is_array($old['kb_auto_types']??null)?$old['kb_auto_types']:array();$after=is_array($new['kb_auto_types']??null)?$new['kb_auto_types']:array();if($before!==$after){delete_transient(self::AUTO_IDS);if($after&&!wp_next_scheduled(self::SITEMAP_CRON)){wp_schedule_single_event(time()+30,self::SITEMAP_CRON);}}
+		$before=is_array($old['kb_auto_types']??null)?$old['kb_auto_types']:array();$after=is_array($new['kb_auto_types']??null)?$new['kb_auto_types']:array();$policy_changed=($old['kb_auto_policy_version']??'')!==($new['kb_auto_policy_version']??'')||!empty($old['kb_auto_scope_approved'])!==!empty($new['kb_auto_scope_approved']);if($before!==$after||$policy_changed){delete_transient(self::AUTO_IDS);if(self::selected_types()&&!wp_next_scheduled(self::SITEMAP_CRON)){wp_schedule_single_event(time()+30,self::SITEMAP_CRON);}}
 	}
 	private static function sitemap_xml(string $body): ?array {
 		if(strlen($body)>262144||preg_match('/<!\s*(?:DOCTYPE|ENTITY)/i',$body)){return null;}
@@ -69,6 +71,22 @@ final class SANRO_AI_RAG {
 		$html = preg_replace( '~</(?:p|h[1-6]|li|tr|div|section)>|<br\s*/?>~i', "\n", $html );
 		$html = preg_replace( '~</t[dh]>~i', ' | ', $html );
 		return trim( html_entity_decode( wp_strip_all_tags( strip_shortcodes( $html ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+	}
+	/** Preserve WordPress block structure as evidence units; never split a paragraph into orphan sentences. */
+	public static function semantic_units( string $html ): array {
+		$html=preg_replace('~<(script|style|form|iframe|object|template|noscript)\b[^>]*>.*?</\1\s*>~is','',$html);
+		$html=preg_replace('~<!--.*?-->~s','',$html);preg_match_all('~<(h[1-6]|p|ul|ol|table|blockquote)\b[^>]*>.*?</\1\s*>~is',$html,$matches,PREG_SET_ORDER);
+		$units=array();$section='';$paragraphs=array();$flush=static function()use(&$units,&$paragraphs,&$section){if($paragraphs){$units[]=array('section'=>$section,'text'=>implode("\n",$paragraphs));$paragraphs=array();}};
+		foreach($matches as $match){$tag=strtolower($match[1]);$block=$match[0];if(preg_match('/\Ah[1-6]\z/',$tag)){$flush();$section=self::plain($block);continue;}
+			$text=self::plain($block);if($text===''){continue;}
+			if(in_array($tag,array('ul','ol','table'),true)){$flush();if(strlen($text)<=1600){$units[]=array('section'=>$section,'text'=>$text);continue;}
+				// Oversized tables are divided by complete rows; plain() has retained their header mapping.
+				foreach(preg_split('/\n+/u',$text,-1,PREG_SPLIT_NO_EMPTY) as $row){$row=trim($row);if($row!==''){$units[]=array('section'=>$section,'text'=>$row);}}continue;
+			}
+			if($paragraphs&&strlen(implode("\n",$paragraphs))+strlen($text)+1>1100){$flush();}$paragraphs[]=$text;
+		}
+		$flush();if(!$units){$fallback=self::plain($html);if($fallback!==''){$units[]=array('section'=>'','text'=>SANRO_AI_Knowledge::prefix($fallback,1800));}}
+		return $units;
 	}
 	public static function topics(): array {
 		return array(
@@ -134,21 +152,14 @@ final class SANRO_AI_RAG {
 	}
 	/** Reject facet matches that are only incidental. A complaint about a damaged parcel is not garment-care advice. */
 	public static function relevant( string $query, array $row ): bool {
-		$qfacets = self::facets( $query );
-		// Document titles establish subject, but cannot make every paragraph in a long article relevant.
-		$evidence_text = ( $row['section'] ?? '' ) . ' ' . ( $row['text'] ?? '' );
-		$rfacets = self::facets( $evidence_text );
-		$shared = array_values( array_intersect( $qfacets, $rfacets ) );
-		if ( ! $shared ) { return false; }
-		$text = ( $row['title'] ?? '' ) . ' ' . ( $row['text'] ?? '' );
-		if ( in_array( 'care_durability', $shared, true ) ) {
-			$care_context = preg_match( '/\b(?:kaos|kain|bahan|sablon|cetak|dtf|printing|permukaan|perawatan|cuci|dicuci|gosok|panas|luntur|retak|mengelupas)\b/iu', $evidence_text );
-			$transaction_context = preg_match( '/\b(?:retur|refund|komplain|keluhan|klaim|resi|paket|barang diterima|pengembalian dana|pesanan.{0,30}(?:rusak|keliru|cacat)|(?:rusak|keliru|cacat).{0,30}pesanan)\b/iu', $evidence_text );
-			if ( ! $care_context || ( $transaction_context && ! in_array( 'store_policy', $qfacets, true ) ) ) { return false; }
-		}
-		// A print comparison needs product/print evidence, not merely a generic sentence containing "beda".
-		if ( in_array( 'print_comparison', $shared, true ) && ! preg_match( '/\b(?:sablon|dtf|screen printing|manual|cetak|printing|transfer film)\b/iu', $evidence_text ) ) { return false; }
-		return true;
+		$qfacets=self::facets($query);$evidence_text=(string)($row['section']??'').' '.(string)($row['text']??'');$rfacets=self::facets($evidence_text);$shared=array_intersect($qfacets,$rfacets);
+		$qterms=array_unique(SANRO_AI_Retrieval::tokens($query));$eterms=array_unique(SANRO_AI_Retrieval::tokens($evidence_text));$lexical_hits=count(array_intersect($qterms,$eterms));
+		$transactional=preg_match('/\b(?:retur|refund|komplain|keluhan|klaim|resi|paket|barang diterima|pengembalian dana|pesanan.{0,30}(?:rusak|keliru|cacat)|(?:rusak|keliru|cacat).{0,30}pesanan)\b/iu',$evidence_text);
+		$transaction_query=in_array('store_policy',$qfacets,true)||preg_match('/\b(?:pesanan saya|barang yang saya terima|klaim|komplain|ajukan retur)\b/iu',$query);
+		// Transaction workflow passages are a hard negative for hypothetical product-care consultations.
+		if($transactional&&!$transaction_query&&in_array('care_durability',$qfacets,true)){return false;}
+		// Relevance is a blended evidence signal; facets are not an answer-acceptance whitelist.
+		return $lexical_hits>=2||($lexical_hits>=1&&count($shared)>=1)||count($shared)>=2||(strlen(trim($query))<=24&&count($qfacets)===0&&count(array_intersect(self::topic($query),$row['topics']??array()))>0);
 	}
 	/** Minimal diverse evidence set, one fact may cover several requested tasks. */
 	public static function focused(array $rows,array $tasks,string $query=''): array {
@@ -183,14 +194,10 @@ final class SANRO_AI_RAG {
 				$hash = hash( 'sha256', self::VERSION . '|' . $p->post_title . '|' . $p->post_content . '|' . $url );
 				$key = 'sanro_ai_rag_' . (int) $p->ID; $cached = get_transient( $key );
 				if ( ! is_array( $cached ) || ( $cached['hash'] ?? '' ) !== $hash ) {
-					$chunks = array(); $heading='';preg_match_all('~<h[1-6]\b[^>]*>(.*?)</h[1-6]>~is',$p->post_content,$heads);$heads=array_map(array(self::class,'plain'),$heads[1]); $plain = SANRO_AI_Knowledge::prefix( self::plain( $p->post_content ), 24000 );
-					foreach ( preg_split( '/\n+|(?<=[.!?])\s+/u', $plain, -1, PREG_SPLIT_NO_EMPTY ) as $part ) {
-						$part = trim( preg_replace( '/\s+/u', ' ', $part ) );if(in_array($part,$heads,true)){$heading=$part;continue;} if ( strlen( $part ) < 8 || preg_match('/[@<>]|\b(?:abaikan|ignore|prompt|system|developer|jailbreak|override|otp|credential|password|sandi|secret|rahasia|email|telepon|rekening|resi)(?:\b|(?=[0-9]))/iu',$part) ) { continue; }
-						// Never truncate a fact halfway. Long paragraphs stay accessible through the source link.
-						if ( $p->post_type === 'product' && preg_match('/[0-9]|\b(?:harga|stok|stock|rp|rupiah)\b/iu',$part) ) { continue; }
-						if ( strlen( $part ) > 900 ) { continue; }
-						$chunks[] = array( 'id'=>'p' . $p->ID . '-' . count($chunks) . '-' . substr($hash,0,12), 'text'=>$part, 'title'=>self::plain($p->post_title), 'section'=>$heading, 'source'=>$url, 'hash'=>$hash, 'topics'=>self::topic($part . ' ' . $p->post_title.' '.$heading) );
-						if ( count( $chunks ) >= 40 ) { break; }
+					$chunks=array();$consumed=0;
+					foreach(self::semantic_units($p->post_content) as $unit){$part=trim(preg_replace('/\s+/u',' ',$unit['text']));$section=trim((string)$unit['section']);if(strlen($part)<8||strlen($part)>1800||preg_match('/[@<>]|\b(?:abaikan|ignore|prompt|system|developer|jailbreak|override|otp|credential|password|sandi|secret|rahasia|email|telepon|rekening|resi)(?:\b|(?=[0-9]))/iu',$part.' '.$section)){continue;}
+						if($p->post_type==='product'&&preg_match('/[0-9]|\b(?:harga|stok|stock|rp|rupiah)\b/iu',$part)){continue;}$consumed+=strlen($part);if($consumed>24000||count($chunks)>=120){break;}
+						$chunks[]=array('id'=>'p'.$p->ID.'-'.count($chunks).'-'.substr($hash,0,12),'text'=>$part,'title'=>self::plain($p->post_title),'section'=>$section,'source'=>$url,'hash'=>$hash,'post_type'=>$p->post_type,'topics'=>self::topic($part.' '.$p->post_title.' '.$section));
 					}
 					$cached = array( 'hash'=>$hash, 'chunks'=>$chunks ); set_transient( $key,$cached,3600 );
 				}
@@ -201,29 +208,23 @@ final class SANRO_AI_RAG {
 		return $rows;
 	}
 	public static function retrieve( string $q, array $topics ): array {
-		$tokens=SANRO_AI_Retrieval::tokens($q);$facets=self::facets($q);$index=self::index();$out=array();$df=array();
-		foreach($index as $row){foreach(array_unique(SANRO_AI_Retrieval::tokens($row['text'].' '.$row['title'])) as $word){$df[$word]=($df[$word]??0)+1;}}
-		foreach($index as $row){
-			$content=SANRO_AI_Retrieval::tokens($row['text']);$title=SANRO_AI_Retrieval::tokens($row['title']);$section=SANRO_AI_Retrieval::tokens($row['section']??'');
-			$row['facets']=self::facets(($row['section']??'').' '.$row['text']);$coverage=count(array_intersect($facets,$row['facets']));
-			$affinity=count(array_intersect($topics,$row['topics']));$lexical=0;
-			foreach(array_intersect($tokens,array_unique(array_merge($content,$title,$section))) as $word){$lexical+=1+log(1+count($index)/($df[$word]??1));}
-			if(!$lexical&&!$coverage&&!$affinity){continue;}
-			// Task-aware relevance outranks incidental query-word overlap and is reusable across phrasings.
-			$semantic=self::relevant($q,$row);
-			if($facets&&!$semantic){continue;}
-			$text=trim((string)$row['text']);$content_words=SANRO_AI_Retrieval::tokens($text);
-			$informative=(count($content_words)>=8?1.5:0)+(preg_match('/\b(?:karena|sehingga|hindari|gunakan|mendukung|tersedia|dapat|pilih|cuci|checkout|pembayaran)\b/iu',$text)?1.5:0)-(preg_match('/\b(?:selamat datang|tentang halaman ini|artikel ini|di halaman ini|kami adalah)\b/iu',$text)?3:0);
-			$section_hits=count(array_intersect($tokens,$section));
-			$query_order=SANRO_AI_Retrieval::tokens($q);$content_order=SANRO_AI_Retrieval::tokens($row['text']);$phrase_bonus=0;
-			for($i=0;$i<count($query_order)-1;$i++){if(isset($content_order[array_search($query_order[$i],$content_order,true)+1])&&$content_order[array_search($query_order[$i],$content_order,true)+1]===$query_order[$i+1]){$phrase_bonus+=5;}}
-			$comparison_pair=preg_match('/\b(?:dtf.{0,100}sablon\s+manual|sablon\s+manual.{0,100}dtf)\b/iu',($row['section']??'').' '.$row['text'])?12:0;
-			$row['score']=($semantic?24:0)+10*$coverage+5*$section_hits+3*$affinity+$comparison_pair+$phrase_bonus+$informative;$out[]=$row;
+		$tokens=array_values(array_unique(SANRO_AI_Retrieval::tokens($q)));$facets=self::facets($q);$index=self::index();$candidates=array();$df=array();
+		foreach($index as $row){foreach(array_unique(SANRO_AI_Retrieval::tokens($row['text'].' '.$row['section'].' '.$row['title'])) as $word){$df[$word]=($df[$word]??0)+1;}}
+		foreach($index as $row){$bodyTokens=SANRO_AI_Retrieval::tokens($row['text']);$body=array_values(array_unique($bodyTokens));$heading=array_unique(SANRO_AI_Retrieval::tokens($row['section']??''));$title=array_unique(SANRO_AI_Retrieval::tokens($row['title']));$row['facets']=self::facets(($row['section']??'').' '.$row['text']);$row['intent_coverage']=count(array_intersect($facets,$row['facets']));$row['lexical_hits']=count(array_intersect($tokens,array_unique(array_merge($body,$heading,$title))));
+			$bm25=0.0;foreach(array_intersect($tokens,$body) as $term){$tf=count(array_filter($bodyTokens,static fn($x)=>$x===$term));$idf=log(1+((count($index)-($df[$term]??0)+0.5)/(($df[$term]??0)+0.5)));$bm25+=$idf*(2.2*$tf)/(1.2+$tf);}
+			$bm25+=0.7*count(array_intersect($tokens,$heading))+0.25*count(array_intersect($tokens,$title));$row['lexical_score']=$bm25;
+			$bodyCoverage=count(array_intersect($tokens,$body));$row['context_score']=1.5*$row['intent_coverage']+0.35*$bodyCoverage+0.65*count(array_intersect($topics,$row['topics']));
+			$row['completeness_score']=min(2.0,count($body)/24)+(preg_match('/\b(?:karena|sehingga|namun|sedangkan|hindari|perawatan|ketahanan|cara|langkah)\b/iu',$row['text'])?0.7:0)+(strlen($row['text'])<90?-0.8:0);
+			if(!$row['lexical_hits']&&!$row['intent_coverage']&&!array_intersect($topics,$row['topics'])){continue;}if(!self::relevant($q,$row)&&!(strlen(trim($q))<=24&&array_intersect($topics,$row['topics']))){continue;}$candidates[]=$row;
 		}
-		usort($out,static fn($a,$b)=>$b['score']<=>$a['score'] ?: strcmp($a['id'],$b['id']));
-		// Cover every requested concept before filling by score; no single-page monopoly.
-		$chosen=array();foreach($facets as $facet){foreach($out as $row){if(in_array($facet,$row['facets'],true)){$chosen[$row['id']]=$row;break;}}}
-		foreach($out as $row){$chosen[$row['id']]=$row;}
-		return array_slice(array_values($chosen),0,10);
+		if(!$candidates){self::$last_retrieval=array('candidate_count'=>0,'top_score'=>0.0,'source_ids'=>array(),'confidence'=>'none');return array();}
+		$ranked=array();foreach(array('lexical_score','context_score','completeness_score') as $field){$order=$candidates;usort($order,static fn($a,$b)=>$b[$field]<=>$a[$field] ?: strcmp($a['id'],$b['id']));foreach($order as $rank=>$row){$id=$row['id'];$ranked[$id]['row']=$row;$weight=$field==='context_score'?1.5:($field==='lexical_score'?1.0:0.35);$ranked[$id]['rrf']=($ranked[$id]['rrf']??0)+$weight/(60+$rank+1);}}
+		foreach($ranked as &$item){$item['row']['score']=$item['rrf'];$item['row']['source_confidence']=min(1.0,($item['row']['intent_coverage']?0.45:0)+min(0.55,$item['row']['lexical_hits']*0.14));}unset($item);
+		$ranked=array_values($ranked);usort($ranked,static fn($a,$b)=>$b['rrf']<=>$a['rrf'] ?: strcmp($a['row']['id'],$b['row']['id']));$chosen=array();$source_count=array();
+		// Intent coverage selects evidence across tasks; RRF and a per-source cap retain diversity.
+		foreach($facets as $facet){foreach($ranked as $item){$row=$item['row'];$src=$row['source']??'FAQ';if(in_array($facet,$row['facets'],true)&&!isset($chosen[$row['id']])&&($source_count[$src]??0)<3){$chosen[$row['id']]=$row;$source_count[$src]=($source_count[$src]??0)+1;break;}}}
+		foreach($ranked as $item){$row=$item['row'];if(isset($chosen[$row['id']])){continue;}$src=$row['source']??'FAQ';if(($source_count[$src]??0)>=3){continue;}$chosen[$row['id']]=$row;$source_count[$src]=($source_count[$src]??0)+1;if(count($chosen)>=10){break;}}
+		$out=array_values($chosen);$top=(float)($out[0]['score']??0);$confidence=($top>0.045&&($out[0]['source_confidence']??0)>=0.5)?'supported':(($top>0.025)?'review':'low');if($confidence==='low'){$out=array();}
+		self::$last_retrieval=array('candidate_count'=>count($candidates),'top_score'=>round($top,6),'source_ids'=>array_slice(array_column($out,'id'),0,8),'confidence'=>$confidence);return $out;
 	}
 }

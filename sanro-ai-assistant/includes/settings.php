@@ -34,6 +34,8 @@ final class SANRO_AI_Settings {
 			'faq'                => '',
 			'kb_pages'           => '',
 			'kb_auto_types'      => array(),
+			'kb_auto_scope_approved' => false,
+			'kb_auto_policy_version' => '',
 			'size_source'        => 0,
 			'size_rules'         => '',
 			'size_hash'          => '',
@@ -98,7 +100,7 @@ final class SANRO_AI_Settings {
 		$v = is_array( $input ) ? $input : array();
 		$d = self::defaults();
 		$s = $d;
-		foreach ( array( 'enabled', 'ai_private_enabled', 'ai_customer_consent_required', 'provider_test', 'metrics_enabled', 'ai_public_qa', 'shipment_verified', 'conversation_qa', 'groq_privacy_verified', 'groq_no_cost_verified', 'openrouter_privacy_verified', 'openrouter_no_cost_verified', 'guest_verification', 'order_lookup' ) as $k ) {
+		foreach ( array( 'enabled', 'ai_private_enabled', 'ai_customer_consent_required', 'provider_test', 'metrics_enabled', 'ai_public_qa', 'shipment_verified', 'conversation_qa', 'groq_privacy_verified', 'groq_no_cost_verified', 'openrouter_privacy_verified', 'openrouter_no_cost_verified', 'guest_verification', 'order_lookup', 'kb_auto_scope_approved', 'ai_claim_verifier', 'ai_claim_verifier_contract_approved' ) as $k ) {
 			$s[ $k ] = ! empty( $v[ $k ] );
 		}
 		foreach ( array( 'name', 'greeting', 'wa_message' ) as $k ) {
@@ -124,7 +126,8 @@ final class SANRO_AI_Settings {
 			$kb = implode( ',', array_map( 'absint', array_slice( $kb, 0, 60 ) ) );
 		}
 		$s['kb_pages']          = implode( ',', SANRO_AI_Knowledge::ids( is_string( $kb ) ? $kb : '' ) );
-		$auto_types=$v['kb_auto_types']??array();if(is_string($auto_types)){$auto_types=preg_split('/[\s,]+/',$auto_types,-1,PREG_SPLIT_NO_EMPTY);}if(!is_array($auto_types)){$auto_types=array();}$s['kb_auto_types']=array_values(array_intersect(array('page','post','product'),array_unique(array_map('sanitize_key',array_filter($auto_types,'is_string')))));
+		$auto_types=$v['kb_auto_types']??array();if(is_string($auto_types)){$auto_types=preg_split('/[\s,]+/',$auto_types,-1,PREG_SPLIT_NO_EMPTY);}if(!is_array($auto_types)){$auto_types=array();}$sanitize_type=static function($type){return function_exists('sanitize_key')?sanitize_key($type):preg_replace('/[^a-z0-9_-]/','',strtolower($type));};$s['kb_auto_types']=array_values(array_intersect(array('page','post','product'),array_unique(array_map($sanitize_type,array_filter($auto_types,'is_string')))));
+		$s['kb_auto_policy_version']=is_string($v['kb_auto_policy_version']??null)&&preg_match('/\A[0-9]{1,3}\z/D',$v['kb_auto_policy_version'])?$v['kb_auto_policy_version']:'';
 		$s['size_source'] = is_scalar( $v['size_source'] ?? 0 ) ? absint( $v['size_source'] ?? 0 ) : 0;
 		$s['size_rules'] = is_string( $v['size_rules'] ?? null ) && strlen( $v['size_rules'] ) <= 16000 ? $v['size_rules'] : '';
 		$s['size_hash'] = is_string( $v['size_hash'] ?? null ) && preg_match( '/\A[a-f0-9]{64}\z/D', $v['size_hash'] ) ? $v['size_hash'] : '';
@@ -243,9 +246,14 @@ final class SANRO_AI_Settings {
 		);
 		$available = array_values( array_unique( array_filter( array_map( 'absint', (array) $available ) ) ) );
 		$rows      = array_values( array_unique( array_merge( $selected, $available ) ) );
-		echo '<fieldset class="sa-kb-auto-picker"><legend>Temukan konten baru secara otomatis</legend><p class="description">Pilih jenis konten publik yang boleh menjadi sumber. Konten privat, transaksi, cart, checkout dan akun dikecualikan. Harga dan stok produk selalu dibaca dari WooCommerce.</p><input type="hidden" name="' . esc_attr( $option ) . '[kb_auto_types]" value="">';
+		$policy_version=class_exists('SANRO_AI_RAG')?SANRO_AI_RAG::AUTO_POLICY_VERSION:'1';
+		$auto_count=class_exists('SANRO_AI_RAG')?count(SANRO_AI_RAG::auto_ids()):0;
+		$policy_ready=class_exists('SANRO_AI_RAG')&&!empty($settings['kb_auto_scope_approved'])&&($settings['kb_auto_policy_version']??'')===$policy_version;
+		echo '<fieldset class="sa-kb-auto-picker"><legend>Temukan konten baru secara otomatis</legend><p class="description">Pilih jenis konten publik yang boleh menjadi sumber. Konten privat, transaksi, cart, checkout dan akun dikecualikan. Harga dan stok produk selalu dibaca dari WooCommerce.</p><input type="hidden" name="' . esc_attr( $option ) . '[kb_auto_types]" value=""><input type="hidden" name="' . esc_attr( $option ) . '[kb_auto_policy_version]" value="' . esc_attr( $policy_version ) . '"><input type="hidden" name="' . esc_attr( $option ) . '[kb_auto_scope_approved]" value="0">';
 		foreach(array('page'=>'Halaman (Pages)','post'=>'Artikel (Posts)','product'=>'Deskripsi produk (Product)') as $type=>$label){echo '<label><input type="checkbox" name="' . esc_attr( $option ) . '[kb_auto_types][]" value="' . esc_attr($type) . '" ' . checked(in_array($type,(array)($settings['kb_auto_types']??array()),true),true,false) . '> ' . esc_html($label) . '</label> ';}
-		echo '<p class="description">Sumber yang disetujui akan disegarkan saat diterbitkan, diubah atau dihapus. Sitemap Index WordPress/Rank Math membantu menemukan konten pada sinkronisasi awal.</p></fieldset><fieldset class="sa-kb-page-picker"><legend>Sumber pilihan manual (opsional, maks. 30)</legend><p class="description">Pilih atau tambahkan URL publik tertentu. Hanya konten publik tanpa proteksi sandi yang dipakai sebagai sumber.</p><label for="sa-kb-page-search">Cari judul konten publik</label><br><input id="sa-kb-page-search" type="search" autocomplete="off" maxlength="160"><span id="sa-kb-page-search-status" role="status" aria-live="polite"></span><select id="sa-setting-kb-pages" name="' . esc_attr( $option ) . '[kb_pages][]" multiple size="8" aria-label="Pilih halaman Knowledge Base">';
+		echo '<p class="description">Sumber yang disetujui akan disegarkan saat diterbitkan, diubah atau dihapus. Sitemap Index WordPress/Rank Math membantu menemukan konten pada sinkronisasi awal.</p><label><input type="checkbox" name="' . esc_attr( $option ) . '[kb_auto_scope_approved]" value="1" ' . checked( ! empty( $settings['kb_auto_scope_approved'] ) && ( $settings['kb_auto_policy_version'] ?? '' ) === $policy_version, true, false ) . '> Saya menyetujui sinkronisasi otomatis hanya untuk kategori sumber terpilih dengan aturan privasi di atas (kebijakan v' . esc_html( $policy_version ) . '). Perubahan kategori memerlukan persetujuan ini.</label>';
+		$scope_ready=$policy_ready;
+		echo '<p class="description">Status kebijakan: <strong>' . ( $scope_ready ? 'Disetujui' : 'Perlu tinjauan ulang setelah pembaruan kebijakan' ) . '</strong>; sumber otomatis aktif: ' . (int)$auto_count . '.</p></fieldset><fieldset class="sa-kb-page-picker"><legend>Sumber pilihan manual (opsional, maks. 30)</legend><p class="description">Pilih atau tambahkan URL publik tertentu. Hanya konten publik tanpa proteksi sandi yang dipakai sebagai sumber.</p><label for="sa-kb-page-search">Cari judul konten publik</label><br><input id="sa-kb-page-search" type="search" autocomplete="off" maxlength="160"><span id="sa-kb-page-search-status" role="status" aria-live="polite"></span><select id="sa-setting-kb-pages" name="' . esc_attr( $option ) . '[kb_pages][]" multiple size="8" aria-label="Pilih halaman Knowledge Base">';
 		foreach ( array_slice( $rows, 0, 130 ) as $id ) {
 			$title = function_exists( 'get_the_title' ) ? get_the_title( $id ) : '';
 			$label = is_string( $title ) && $title !== '' ? self::field_text( $title, 120 ) : 'Halaman ID ' . $id . ' (tidak tersedia atau tidak publik)';
