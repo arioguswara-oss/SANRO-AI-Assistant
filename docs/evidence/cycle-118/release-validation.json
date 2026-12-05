@@ -1,0 +1,92 @@
+{
+  "version": "0.11.18-dev",
+  "zip_sha256": "cb69d380d59c0ce694dfdb31d3a58f8bfcd0886a49adc15f626b1c884acb28e9",
+  "files": 54,
+  "checks": [
+    {
+      "check": "QA and Personal Use RC8 ZIP byte-identical",
+      "pass": true
+    },
+    {
+      "check": "deterministic rebuild SHA256 identical",
+      "pass": true
+    },
+    {
+      "check": "54 exact plugin files, no tests/docs/secrets",
+      "pass": true
+    },
+    {
+      "check": "ZIP matches every current source byte",
+      "pass": true
+    },
+    {
+      "check": "ZIP CRC integrity",
+      "pass": true
+    },
+    {
+      "check": "safe archive paths",
+      "pass": true
+    },
+    {
+      "check": "no archive symlinks",
+      "pass": true
+    },
+    {
+      "check": "locked/preserved style: widget.css",
+      "pass": true
+    },
+    {
+      "check": "locked/preserved style: private-chat.css",
+      "pass": true
+    },
+    {
+      "check": "locked/preserved style: admin-ui.css",
+      "pass": true
+    },
+    {
+      "check": "prior accepted authoritative/security source unchanged: customer.php",
+      "pass": true
+    },
+    {
+      "check": "prior accepted authoritative/security source unchanged: customer-session.php",
+      "pass": true
+    },
+    {
+      "check": "prior accepted authoritative/security source unchanged: credential-vault.php",
+      "pass": true
+    },
+    {
+      "check": "prior accepted authoritative/security source unchanged: agenwebsite-tracking.php",
+      "pass": true
+    },
+    {
+      "check": "prior accepted authoritative/security source unchanged: tracking-cache.php",
+      "pass": true
+    },
+    {
+      "check": "prior accepted authoritative/security source unchanged: tracking-engine.php",
+      "pass": true
+    },
+    {
+      "check": "prior accepted authoritative/security source unchanged: woocommerce.php",
+      "pass": true
+    },
+    {
+      "check": "prior accepted authoritative/security source unchanged: sizing.php",
+      "pass": true
+    },
+    {
+      "check": "prior accepted authoritative/security source unchanged: widget.php",
+      "pass": true
+    },
+    {
+      "check": "prior accepted authoritative/security source unchanged: actions.php",
+      "pass": true
+    },
+    {
+      "check": "git diff whitespace/error check",
+      "pass": true
+    }
+  ],
+  "actual_provider_requests": 0
+}

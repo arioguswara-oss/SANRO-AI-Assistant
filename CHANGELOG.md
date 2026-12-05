@@ -1,5 +1,12 @@
 # Changelog
 
+## Personal Use RC8 — Cycle118 / source0.11.18-dev
+- Add local approved-content RAG with paragraph/table facts, public article/product-description eligibility, content fingerprints and immediate current-source validation.
+- Add separately gated Groq grounded composition from reviewed public spans and server intent only; preserve native facts/ownership and fail closed on unsupported claims.
+- Add scoped Instruksi & Perilaku AI controls, safe instruction compiler, ephemeral topic follow-ups across typed/button/quick-action FAQ, unknown/clarification policy.
+- Centralize atomic request/token admission and explicit verified Groq operational preset; preserve existing accounting and grants, conservative usage reconciliation, anti-spam and 429/reset-header pauses, no retry or paid fallback.
+- Validate synthetic provider/runtime/concurrency/mobile/forms/rollback; ship deterministic RC8 without real inference, quota reset or LIVE install.
+
 ## Personal Use RC7 — Cycle116 / source0.11.17-dev
 - Show escaped buyer/Sandra bubbles, request typing state, guarded duplicate submits and cancellation of stale responses; retain locked widget geometry and standard WhatsApp URL.
 - Add source-configured, validated local garment tables/adult-regular calculator with provenance, units/ranges/fit, category separation and scoped admin controls; no site hardcode or page-JS execution.

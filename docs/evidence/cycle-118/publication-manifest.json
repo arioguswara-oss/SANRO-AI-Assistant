@@ -1,0 +1,474 @@
+{
+  "baseline": "c0aa4950f13aef11e319d01ef009c5fe014c3e2a",
+  "files": [
+    {
+      "path": ".github/workflows/native-smoke.yml",
+      "bytes": 2962,
+      "sha256": "b57780ec1d8b67816865e11249f8781d889e06a26bb4bb8b42c521ebd53360a5",
+      "git_blob": "d0ac1cb82313aafca3f7853d93dfa5aa199c6a83"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 30083,
+      "sha256": "2a0ab07391cca8ba8c8ccf298bfb34aa5d133fef6fc4c3f11124bd33fa657c1a",
+      "git_blob": "4e9ca6393e643807c01cdc9bdf71dc78b4bd0bf6"
+    },
+    {
+      "path": "dist/SHA256SUMS",
+      "bytes": 9839,
+      "sha256": "77ce484fdbc119616ab3c9665449338fc178676d51598947c76867e5408fa15d",
+      "git_blob": "89108e6cfe13dd8c209e2e906e3bcca9a9a7d06d"
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.11.18-dev-personal-use-rc8.zip",
+      "bytes": 127402,
+      "sha256": "cb69d380d59c0ce694dfdb31d3a58f8bfcd0886a49adc15f626b1c884acb28e9",
+      "git_blob": "96cb38f49ecbc505113fed5d0fe5068c4ab6923e"
+    },
+    {
+      "path": "dist/sanro-ai-assistant-0.11.18-dev-qa.zip",
+      "bytes": 127402,
+      "sha256": "cb69d380d59c0ce694dfdb31d3a58f8bfcd0886a49adc15f626b1c884acb28e9",
+      "git_blob": "96cb38f49ecbc505113fed5d0fe5068c4ab6923e"
+    },
+    {
+      "path": "docs/checkpoints/native-cycle-118.md",
+      "bytes": 5838,
+      "sha256": "0a84115d6d9d3dd49ade2c925f078c5c794f4896b08c536351c7f7656a18e819",
+      "git_blob": "71ffca5ebd301beb7282d885eadeb09daea7d589"
+    },
+    {
+      "path": "docs/configuration-agent-intelligence.md",
+      "bytes": 6750,
+      "sha256": "ee17070c4e67b1c1cc52a2f26cfd87918b18e4c567e3c7c2a81e7573e8dd2abb",
+      "git_blob": "a62cab74352ec2611cb364e273d9b8375135ebc1"
+    },
+    {
+      "path": "docs/evidence/cycle-118/README.md",
+      "bytes": 4812,
+      "sha256": "f072eeab20ab650e9b579fd955f8967ed87bb357d243833abf38078d90d6a201",
+      "git_blob": "f459f002b49cf64513686bdb47b08dd3cfc945a0"
+    },
+    {
+      "path": "docs/evidence/cycle-118/admin-behavior-1280.png",
+      "bytes": 240783,
+      "sha256": "78c1a6a13c44bdae694641fc62cc738335eb0a1bcd151fc264badce6fe213d4b",
+      "git_blob": "99675c22ac0d20a17a9c500156687e541f12b91e"
+    },
+    {
+      "path": "docs/evidence/cycle-118/admin-behavior-390.png",
+      "bytes": 180645,
+      "sha256": "1c04fb9caeed9838130beeac66c9a63698cf9be41eaad46f8bc8542740331647",
+      "git_blob": "23074d1fd4ce6a56c606a7d44c32d0865c90167f"
+    },
+    {
+      "path": "docs/evidence/cycle-118/admin-quota-390.png",
+      "bytes": 442580,
+      "sha256": "90ce7f6b12072d4dd3ef31c387915b2837323b3cc6a8d5a0f6aa9f980bb8b787",
+      "git_blob": "6d10dbd3640569dc97bec63a064ba67c15a251e1"
+    },
+    {
+      "path": "docs/evidence/cycle-118/browser-context.json",
+      "bytes": 4471,
+      "sha256": "5dc755850bb4945ef96a98922e62bccddf3c167c6a430f7416c62060835f840b",
+      "git_blob": "5bb6c4aca730d9071058a6e664f9b62e50b5a038"
+    },
+    {
+      "path": "docs/evidence/cycle-118/browser-reuse-provenance.json",
+      "bytes": 1568,
+      "sha256": "64660472d8ebadf256a9399f0bd089a3f98eed7cc79f685639c301f6b19ccf7b",
+      "git_blob": "cea0c5e2fae3e27aa513ea527469882041e30fde"
+    },
+    {
+      "path": "docs/evidence/cycle-118/browser.json",
+      "bytes": 7059,
+      "sha256": "d9fe1d5ac4e615c791f1bb3f268a85c6495f16fbae8fb2576e268f686c28788b",
+      "git_blob": "ae9f358b1417e82e7b8fbe9c912844b97a5cf5ed"
+    },
+    {
+      "path": "docs/evidence/cycle-118/buyer-context-1280.png",
+      "bytes": 88363,
+      "sha256": "cbb717572046faf3fcdbc630a26cfa6952fff79eeb9377b0f944f4f74773581b",
+      "git_blob": "006161f0f3b9461ae6255fc09fbb1ba3bce58817"
+    },
+    {
+      "path": "docs/evidence/cycle-118/buyer-context-320.png",
+      "bytes": 43106,
+      "sha256": "ea3ecc59cddfa1ce78df3b85885daedc502a4eb1e528b4eada10709a30210d38",
+      "git_blob": "01e2b34c0de89af5a22f365c48d618ad2b499102"
+    },
+    {
+      "path": "docs/evidence/cycle-118/buyer-context-360.png",
+      "bytes": 44406,
+      "sha256": "b8c4265c8e20fc7528bc3fb387db0dd6fa01691d10e42775edc91b13b74f0567",
+      "git_blob": "155ca79eeb2f16adf54f6c0cc014ebe5057c05ff"
+    },
+    {
+      "path": "docs/evidence/cycle-118/buyer-context-390.png",
+      "bytes": 44444,
+      "sha256": "bfa7468954ca5e7f1a4a47eb87862caa2c2c5fdfa4c41b29c0fc376f76d32472",
+      "git_blob": "c8f2c231869bd60e1d0f4a408742d9b8a3b1b42f"
+    },
+    {
+      "path": "docs/evidence/cycle-118/buyer-conversation-1280.png",
+      "bytes": 88149,
+      "sha256": "5d2aa1cefc9a0fcd4d3ed2c79095dc9caf054a246bb631c980ad5f173d5efc03",
+      "git_blob": "dc97810dd9818968bad1d295eb6e55b79cbd4d66"
+    },
+    {
+      "path": "docs/evidence/cycle-118/buyer-conversation-320.png",
+      "bytes": 43106,
+      "sha256": "ea3ecc59cddfa1ce78df3b85885daedc502a4eb1e528b4eada10709a30210d38",
+      "git_blob": "01e2b34c0de89af5a22f365c48d618ad2b499102"
+    },
+    {
+      "path": "docs/evidence/cycle-118/buyer-conversation-360.png",
+      "bytes": 44406,
+      "sha256": "b8c4265c8e20fc7528bc3fb387db0dd6fa01691d10e42775edc91b13b74f0567",
+      "git_blob": "155ca79eeb2f16adf54f6c0cc014ebe5057c05ff"
+    },
+    {
+      "path": "docs/evidence/cycle-118/buyer-conversation-390.png",
+      "bytes": 44444,
+      "sha256": "bfa7468954ca5e7f1a4a47eb87862caa2c2c5fdfa4c41b29c0fc376f76d32472",
+      "git_blob": "c8f2c231869bd60e1d0f4a408742d9b8a3b1b42f"
+    },
+    {
+      "path": "docs/evidence/cycle-118/final-runtime.json",
+      "bytes": 2801,
+      "sha256": "bc65451dcf56c4045316ccf33d4fe0530ab1a6e69a8e49f5168dfcdcd0c246e3",
+      "git_blob": "67838d1071f90bbb62199f96ffa130e3c0fe3f30"
+    },
+    {
+      "path": "docs/evidence/cycle-118/lint.json",
+      "bytes": 4791,
+      "sha256": "6a6e369f8e3c115dbc6752c33549b5e0efa20b9dc64c334bba511211110324a9",
+      "git_blob": "40a9d07ff324febe3a27a910b248d525f0fb491d"
+    },
+    {
+      "path": "docs/evidence/cycle-118/orchestrator.json",
+      "bytes": 1277,
+      "sha256": "59341d15c4fe2cc92f758b6474a1460ccc51792fef92535354a913de247c3528",
+      "git_blob": "78e64ae40153fd04e144046dd564c6cc79d65e43"
+    },
+    {
+      "path": "docs/evidence/cycle-118/quota-limits.json",
+      "bytes": 3745,
+      "sha256": "942a5139b22db9ca6fc8fc74587e502038626c8bca87ebef47c9a64565cab3d5",
+      "git_blob": "3b15c9d18c460d717ce586cc146f9878e70c3aac"
+    },
+    {
+      "path": "docs/evidence/cycle-118/release-validation.json",
+      "bytes": 2327,
+      "sha256": "37d1c87d539c33aeaaac903fad1cc78fa3e3c160a5da2e18046de67fbc21e0b2",
+      "git_blob": "2ae9cbd0f9f6f855bb87f4757e370a9cee2f6b13"
+    },
+    {
+      "path": "docs/evidence/cycle-118/report-after-browser.json",
+      "bytes": 728,
+      "sha256": "32f8238beaec477b8d6fada4982b95a3b684cbb2c1f81242676b23173b170236",
+      "git_blob": "83e5d8d3954fdd9bbba8befeb50da64bad205ac9"
+    },
+    {
+      "path": "docs/evidence/cycle-118/report-baseline.json",
+      "bytes": 464,
+      "sha256": "7bb922dbb89139c921cacbe4e2d5f079b20fc89acec926bfa83971158a8979e4",
+      "git_blob": "d6561b24cac81b20931ce1806dd1faae19c99912"
+    },
+    {
+      "path": "docs/evidence/cycle-118/report-candidate.json",
+      "bytes": 10988,
+      "sha256": "3a570cdb29411b729cb32ed826a5d0bd3d829139668f38b64e044525c463d4d2",
+      "git_blob": "8a1dcba6ddb76b792238c92b8b5362ef3704cf44"
+    },
+    {
+      "path": "docs/evidence/cycle-118/report-cleanup.json",
+      "bytes": 711,
+      "sha256": "7d9e5b7296c5c4d043143a7df5f74376b9fa0dbf63b17d36a2e2db7356f737d0",
+      "git_blob": "532d566c72f08f6d0e5bc1f5deb9b06272d2b13d"
+    },
+    {
+      "path": "docs/evidence/cycle-118/report-concurrency-result.json",
+      "bytes": 784,
+      "sha256": "44c8bbb87b5c765babdbcab8f7dc8471d05235f09f4d96e9c2359c5fe17aa06b",
+      "git_blob": "ddb2a36b7e0b0a5693fe24d0645048a248618417"
+    },
+    {
+      "path": "docs/evidence/cycle-118/report-failure.json",
+      "bytes": 1171,
+      "sha256": "3596511276c4ee7fe1d0e5929ecf85a596cee6e226a805448b0531a87d18e5a1",
+      "git_blob": "27578df8dc4fe6ddcabf929cb1765118975b2be4"
+    },
+    {
+      "path": "docs/evidence/cycle-118/report-fixtures.json",
+      "bytes": 1088,
+      "sha256": "f3948f306baf36b03d03c84fff591dccf325f129c5a174290d985467bec12eff",
+      "git_blob": "4fce71f0d9a85ebb074138186fe8f7872cf6fc2b"
+    },
+    {
+      "path": "docs/evidence/cycle-118/report-restored.json",
+      "bytes": 1009,
+      "sha256": "4a53ec36dcfbc1d6f2ce29566c88bcda1330a3e63c5d538ac88ecbf9b7671fb8",
+      "git_blob": "de3891190aa74cd3550952b75a2c01c94fcf03ee"
+    },
+    {
+      "path": "docs/evidence/cycle-118/report-rollback.json",
+      "bytes": 821,
+      "sha256": "e8c3a09e7684f1be9509025ed5cbbf0a4eccc141866a69e98f04d0c2f6ea7ea9",
+      "git_blob": "ab43222c719882a224a67586163660803f79dd77"
+    },
+    {
+      "path": "docs/evidence/cycle-118/screenshots.json",
+      "bytes": 1071,
+      "sha256": "0ed3a582726ec3b47051efd0051e5da7c0c98a7561dc895e996156ec87e34cfe",
+      "git_blob": "95bbbaa6bec1a1331ab4ef9ae74b09f748967274"
+    },
+    {
+      "path": "docs/evidence/cycle-118/sync.json",
+      "bytes": 208,
+      "sha256": "100ed79ecc30d1149786d40d68a512c3b22aef9563e86fcd4243b0dcd2af93b3",
+      "git_blob": "55817612d051c93cfd1c3853cd4831596ee609d5"
+    },
+    {
+      "path": "docs/evidence/cycle-118/targeted-tests.json",
+      "bytes": 4062,
+      "sha256": "c9e394b75043eca17bf2693469ddb038adc5a05f790629fcc751f0b69d00ff3e",
+      "git_blob": "7f0efb66118d2be42665ef62a5d2b8bda20dbcb4"
+    },
+    {
+      "path": "docs/evidence/cycle-118/transport.json",
+      "bytes": 314,
+      "sha256": "6097f1a1de8820986e7698a7c8debe7486b76de7aacd6beb854f65b04f5ca58d",
+      "git_blob": "9d97dcc80c2e39463fd85d81dfbd3a2236275f09"
+    },
+    {
+      "path": "docs/feature-matrix-v1.md",
+      "bytes": 33803,
+      "sha256": "fd19ad8a531961056143ef4310d7b8c703b35c554b4113cc25d540256b64f406",
+      "git_blob": "322ed3d1efdb69fc821797ac3701842987077133"
+    },
+    {
+      "path": "docs/releases/personal-use-rc8-rollback.md",
+      "bytes": 2089,
+      "sha256": "fa4fab0d5f25d5589389c2c4b5ca96282a7bc72232a67984c874ea234c02f85b",
+      "git_blob": "13bd717d3c2acae162dc7b63760d2d19d6bba1b9"
+    },
+    {
+      "path": "docs/releases/personal-use-rc8.md",
+      "bytes": 3814,
+      "sha256": "0927187f16e51e917b0de8903d3130bd36ab5747ec7e36a83aac7e1ee854d9fe",
+      "git_blob": "507aaae1e32025ee01af69b0826a64e89a219578"
+    },
+    {
+      "path": "sanro-ai-assistant/assets/private-chat.js",
+      "bytes": 4143,
+      "sha256": "245697c3fd56ff5806ee21d4adb8730883273bcb68a7a15b07102f5269e53d2d",
+      "git_blob": "2d5622537b09c4a2b0c36a6337f0e3a5aec6dd9d"
+    },
+    {
+      "path": "sanro-ai-assistant/assets/widget.js",
+      "bytes": 23868,
+      "sha256": "8e38fad146cfc75d178893e8093eb6121d15e3a9acc51b3be00ac93df07ee09b",
+      "git_blob": "87b831931df8131b4f5ab73f7f66f40b308eecb3"
+    },
+    {
+      "path": "sanro-ai-assistant/includes/admin-ui.php",
+      "bytes": 37703,
+      "sha256": "23224e30d4d571e77e128993fd69d76df70065de5ee66e96de10063dc974f9b5",
+      "git_blob": "2ee80699ae5bfe9b04cd587696eb11faeb755940"
+    },
+    {
+      "path": "sanro-ai-assistant/includes/chat.php",
+      "bytes": 13600,
+      "sha256": "1bb814b8a91bcdedfb3c204adc229ec0b0455c9e86dea6feade367b14e047d5e",
+      "git_blob": "1671cb6ddad857026873ff6add9d2a41db5e0e35"
+    },
+    {
+      "path": "sanro-ai-assistant/includes/gemini.php",
+      "bytes": 4572,
+      "sha256": "6752dc535039a4f372af6833eedfbbf7562c34dfb99f15add22c652109a1e372",
+      "git_blob": "760f6bfe89e2518eeb25189a15d3d91462958bfc"
+    },
+    {
+      "path": "sanro-ai-assistant/includes/groq-knowledge.php",
+      "bytes": 11512,
+      "sha256": "d073c64afdbdb28f6f084acd8fb26cc43494390f6098fd9e3835078f8df38225",
+      "git_blob": "733b3dc116757676df9d021d9fe2166ac09d3536"
+    },
+    {
+      "path": "sanro-ai-assistant/includes/intelligence.php",
+      "bytes": 6485,
+      "sha256": "2ed4d2090f2cc5b275e59ccb568891d0e884dcaf70ad74bc309ecbeba571be9a",
+      "git_blob": "cc3cd870a2624bfe9e05baf45d84582f8edbeea0"
+    },
+    {
+      "path": "sanro-ai-assistant/includes/knowledge-url.php",
+      "bytes": 2168,
+      "sha256": "f8b03fb29230e62bd4f514ff01ec6dc6ae4c81f497ac2cf04c9f86512253ca7b",
+      "git_blob": "1d89f5e02132b242735973bf364ecb98f84c4db2"
+    },
+    {
+      "path": "sanro-ai-assistant/includes/knowledge.php",
+      "bytes": 6964,
+      "sha256": "7bc662606edf8b9acf3c317384208a476e12b225a86a193bd1b5f4a5d5935658",
+      "git_blob": "467b35bf009a40dffa4be4ae802eb661c78e5382"
+    },
+    {
+      "path": "sanro-ai-assistant/includes/private-chat.php",
+      "bytes": 6380,
+      "sha256": "af09939c5d28e0732733bf7920da76a8c1b325be9c68d74f86349ae9e02bde18",
+      "git_blob": "6920d0557d343f3dd5f230846ede030a9a1ecc69"
+    },
+    {
+      "path": "sanro-ai-assistant/includes/provider-plan.php",
+      "bytes": 5902,
+      "sha256": "9ce1cbe8615f95c461adeab05e96acb0ee0ff5240f4a3b2a9eb6bdc6bc8afa5d",
+      "git_blob": "c977639359b85ed102f5981bd0f613cac87291af"
+    },
+    {
+      "path": "sanro-ai-assistant/includes/providers.php",
+      "bytes": 12883,
+      "sha256": "5282758d0e14390969902049045f67ea378c95dcd947050b3720db403e9583fe",
+      "git_blob": "2f538e15671640b422c2f3e94c1dc911447827e8"
+    },
+    {
+      "path": "sanro-ai-assistant/includes/quota.php",
+      "bytes": 8126,
+      "sha256": "a6b0b3b938dca4c28ccdd064f5e8e7763fb8b237b8d8887cd5fa1d6aead5a0b1",
+      "git_blob": "8650003b5e2f3d5a29246932967ac60520c761a0"
+    },
+    {
+      "path": "sanro-ai-assistant/includes/rag.php",
+      "bytes": 6311,
+      "sha256": "2c424c72545153f49c9d71c41a07835f8e377b4e509979ed8559d81bc6efae25",
+      "git_blob": "ea16cc0f5b009de113792f1f42d0430c8e74fd49"
+    },
+    {
+      "path": "sanro-ai-assistant/includes/router.php",
+      "bytes": 2089,
+      "sha256": "c5af1b65a1c1e2d1e6a2f5be639adcb19bc8c67b0a3e5cd1cdca5eebaa46d747",
+      "git_blob": "a00cc1d9def69b914d1dc3ac446f1cc5a5240287"
+    },
+    {
+      "path": "sanro-ai-assistant/includes/settings.php",
+      "bytes": 30479,
+      "sha256": "e23ceb7ebfcd6556f669f94c7a7de9fa4ebef365545a76986f2a7b79c03d0882",
+      "git_blob": "242e350794dbddb6bcdcbd22bfd33f694dae7ba5"
+    },
+    {
+      "path": "sanro-ai-assistant/includes/standalone.php",
+      "bytes": 4629,
+      "sha256": "5bb9047e3d966b276f9852080be86ca81390f60b993d4c266ee20f67aa0943cd",
+      "git_blob": "f01b59578c8773563181b637f8072c0efdb983bb"
+    },
+    {
+      "path": "sanro-ai-assistant/includes/usage.php",
+      "bytes": 3297,
+      "sha256": "35dca197c78661832a62dcad2f5ab52deb0c5284b82142ed22ebbd0fdf56ce02",
+      "git_blob": "2a93737f36d0fd947cc1470dbe3ad501d7b76954"
+    },
+    {
+      "path": "sanro-ai-assistant/includes/writer-providers.php",
+      "bytes": 5314,
+      "sha256": "02f2d2684445af2355c062106071a06ab6e85769b41784f11ceb6c3b25f4d853",
+      "git_blob": "5712f40a86f03b0f53952dc3020fd40c6aca60c4"
+    },
+    {
+      "path": "sanro-ai-assistant/sanro-ai-assistant.php",
+      "bytes": 5421,
+      "sha256": "9a17ddbab73060380872c791ce201e78738f8bfce5647d6057785ee1da789031",
+      "git_blob": "689e547616686622154f41eae77d6da770c50552"
+    },
+    {
+      "path": "scripts/qa-cycle-118-browser.cjs",
+      "bytes": 7936,
+      "sha256": "5aee72c8d52c6e74c0cbfa45ab73d5f2e840cd98fb411547a9b49fa1f5aa3c29",
+      "git_blob": "67a1d73ff3a1fb28af05c2011022ae2815b0be6a"
+    },
+    {
+      "path": "scripts/qa-cycle-118-final.php",
+      "bytes": 1493,
+      "sha256": "3c1ad132eb9df655e027ca967743fc92a59e74db2e9eb4ef149223312c3eadeb",
+      "git_blob": "7900254aef538705972131469a4abb33a7e21311"
+    },
+    {
+      "path": "scripts/qa-cycle-118-final.py",
+      "bytes": 3466,
+      "sha256": "b2641f09bf46e8b674abbd73838a8855899e78852a3381677dda29f5dd9117cc",
+      "git_blob": "ac173fb1265b432260944ef9a306de75e79eab69"
+    },
+    {
+      "path": "scripts/qa-cycle-118-guard.php",
+      "bytes": 3277,
+      "sha256": "7c4c764ae99302f2abfc3bc48cf3464a2b839577bc6e1873c7e34afc985259fa",
+      "git_blob": "ee6474cd388eb85f3358760da912f5c42cbf4c73"
+    },
+    {
+      "path": "scripts/qa-cycle-118-quota.php",
+      "bytes": 3706,
+      "sha256": "c7c8d79a9f800c3c0919074769be73179bee410739162baa5434a92908048b34",
+      "git_blob": "a1c4c42db88acdbe74f918b77e2f5131bde0504f"
+    },
+    {
+      "path": "scripts/qa-cycle-118-router.php",
+      "bytes": 1065,
+      "sha256": "1ab0b1457b622e254bdce72060f56b7b1ddb96dfdb2b727cb96e32359df0fd73",
+      "git_blob": "1715cde10b77865d6fbb8b8c031fb8d8b3e084c2"
+    },
+    {
+      "path": "scripts/qa-cycle-118-runtime.php",
+      "bytes": 18753,
+      "sha256": "3abf152af5f29952485ebfa783b0b91ff82ac0ff5a53e899e648cb3ec325924b",
+      "git_blob": "64e1da4d395da2d194cdb5754746c33b80b61e4b"
+    },
+    {
+      "path": "scripts/qa-cycle-118.py",
+      "bytes": 10335,
+      "sha256": "95b20bb9666fd23f9c515af24e36c7b0ae4a8a28ed3bc7e58390bd43ea008205",
+      "git_blob": "4754d2535f6900b3c009aa213ae05d715570a567"
+    },
+    {
+      "path": "tests/agent-intelligence-smoke.php",
+      "bytes": 6489,
+      "sha256": "22cad551e74edd842ac6d2cfabd57ae8fafa97b9abf56b3806ecf933020ca845",
+      "git_blob": "0544354908837c7ec3e417de65a830809f99e2bf"
+    },
+    {
+      "path": "tests/groq-admin-test-smoke.php",
+      "bytes": 2935,
+      "sha256": "c89d443a8d127e6f94af8bae946c79d43b66280722d334eb191c1f5ccd05b515",
+      "git_blob": "89afc2ef9f5c192ae36c7785e7c56ea593f2772e"
+    },
+    {
+      "path": "tests/groq-knowledge-smoke.php",
+      "bytes": 14201,
+      "sha256": "29961bc1e0428f0c8bca60d6e7b3d87ce1909915d0ccbde7ae9fe2314a8e4340",
+      "git_blob": "58cbdbacc4052c4ba77f50a636641c80f5ca41f6"
+    },
+    {
+      "path": "tests/private-chat-smoke.php",
+      "bytes": 12165,
+      "sha256": "30a5195bc490141a3fa19a54383cb041f3f4d92c58161d9d6a336bdbb1ced19e",
+      "git_blob": "636687ebf7cf0ae9451bf77cf808f9a0b45b8d3f"
+    },
+    {
+      "path": "tests/quota-policy-smoke.php",
+      "bytes": 2399,
+      "sha256": "52452c08035c3532de7ace1f6d3dbfc8294b37df5fae6bc3b6126897c1cc52d8",
+      "git_blob": "fbe95031176747b91ff3e021cdc8f00126151d43"
+    },
+    {
+      "path": "tests/selector-quota-fixture.php",
+      "bytes": 377,
+      "sha256": "6dc09d780e4f30860d7172542db91237e54fe1f556483b6397ffeeb10665388d",
+      "git_blob": "c3b7177e0463c96aa47b73d6271fd9ca251d8fbe"
+    },
+    {
+      "path": "tests/usage-smoke.php",
+      "bytes": 2589,
+      "sha256": "ca17973c977133232098252f666bcc788f493a154ef63c92d2283f92e4f1eb5d",
+      "git_blob": "524251ea671072a7de0c8f22448d313f175af1f5"
+    }
+  ],
+  "real_credentials_included": false
+}

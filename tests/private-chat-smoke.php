@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/selector-quota-fixture.php';
 function wp_unslash($value){return is_string($value)?stripslashes($value):$value;}
 // Real native KB/response/router/Groq selector, synthetic WP/SQL-budget/HTTP fixtures only.
 define('ABSPATH',__DIR__);$calls=[];$circuits=[];$reservations=0;$budget=true;$rate=true;$admin=true;$tls=true;$response=null;
@@ -15,7 +16,7 @@ class SANRO_AI_Settings {static function get(){return $GLOBALS['settings'];}stat
 class SANRO_AI_Credential_Vault {static function get($provider){return $GLOBALS['vault_keys'][$provider]??'';}}
 class SANRO_AI_Knowledge_URL {static function approved(){return [];}static function origin($p){return ($p['scheme']??'').'://'.($p['host']??'').':'.($p['port']??443);}}
 class SANRO_AI_Catalog {static function public_url($v){return str_starts_with($v,'https://shop.example/')?$v:'';}}
-class SANRO_AI_Usage {static function count($p){return $GLOBALS['used'][$p]??0;}static function reserve($s){$GLOBALS['reservations']++;if(!empty($GLOBALS['simulate_increment'])&&$GLOBALS['budget']){$GLOBALS['used']['day']=($GLOBALS['used']['day']??0)+1;$GLOBALS['used']['month']=($GLOBALS['used']['month']??0)+1;}return $GLOBALS['budget'];}static function circuit($id){return $id;}static function free_model($m){return is_string($m)&&preg_match('~\A[a-z0-9._-]+/[a-z0-9._-]+:free\z~D',$m)===1;}}
+class SANRO_AI_Usage {static function count($p){return $GLOBALS['used'][$p]??0;}static function reserve($s){if(!$GLOBALS['rate'])return false;$GLOBALS['reservations']++;if(!empty($GLOBALS['simulate_increment'])&&$GLOBALS['budget']){$GLOBALS['used']['day']=($GLOBALS['used']['day']??0)+1;$GLOBALS['used']['month']=($GLOBALS['used']['month']??0)+1;}return $GLOBALS['budget'];}static function circuit($id){return $id;}static function free_model($m){return is_string($m)&&preg_match('~\A[a-z0-9._-]+/[a-z0-9._-]+:free\z~D',$m)===1;}}
 class SANRO_AI_Actions {static function products($q){return ['products'=>[['name'=>'Synthetic shirt','price'=>'Rp 12.345','stock'=>'instock']]];}static function rate(...$args){$GLOBALS['rate_calls'][]=$args;return $GLOBALS['rate'];}}
 class SANRO_AI_Metrics {static function record($e){}}
 foreach(['input','providers','grounding','retrieval','response','router','feature-qa','knowledge','groq-knowledge'] as $name)require __DIR__.'/../sanro-ai-assistant/includes/'.$name.'.php';
@@ -50,7 +51,7 @@ reset_private();$r=SANRO_AI_Private_Chat::reply('panduan ukuran',false);check($r
 foreach(['ai_private_enabled','groq_privacy_verified','groq_no_cost_verified'] as $k){reset_private();$settings[$k]=false;$r=SANRO_AI_Private_Chat::reply('panduan ukuran',true);check($r['mode']==='native'&&$groq_public_calls===[]&&$reservations===0,'private inference denies missing '.$k);$settings[$k]=true;}
 reset_private();$used['day']=3;$r=SANRO_AI_Private_Chat::reply('panduan ukuran',true);check($r['reason']==='budget'&&$groq_public_calls===[]&&$reservations===0,'current exhausted daily budget stops before reservation');
 reset_private();$budget=false;$r=SANRO_AI_Private_Chat::reply('panduan ukuran',true);check($r['reason']==='budget'&&$groq_public_calls===[],'atomic reservation refusal stays native');
-reset_private();$rate=false;$r=SANRO_AI_Private_Chat::reply('panduan ukuran',true);check($r['reason']==='rate'&&$reservations===0&&$groq_public_calls===[],'shared rate precedes provider budget');
+reset_private();$rate=false;$r=SANRO_AI_Private_Chat::reply('panduan ukuran',true);check($r['reason']==='budget'&&$reservations===0&&$groq_public_calls===[],'shared rate precedes provider budget');
 reset_private();$circuits['groq:openai/gpt-oss-20b']=true;$r=SANRO_AI_Private_Chat::reply('panduan ukuran',true);check($r['reason']==='circuit'&&$reservations===0,'shared circuit prevents private request');
 reset_private();$public_primary_response=completion('0');$r=SANRO_AI_Private_Chat::reply('panduan ukuran',true);check($r['reason']==='abstain'&&$r['mode']==='native'&&count($groq_public_calls)===1&&!$circuits,'explicit abstention returns WhatsApp without retry/circuit failure');
 reset_private();$public_primary_response=completion('2 invented discount');$r=SANRO_AI_Private_Chat::reply('panduan ukuran',true);check($r['mode']==='native'&&$r['reason']==='failed'&&count($groq_public_calls)===1&&$circuits,'invented response prose cannot become an answer and opens shared circuit');

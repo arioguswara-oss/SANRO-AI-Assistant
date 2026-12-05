@@ -1,0 +1,212 @@
+[
+  {
+    "test": "tests/usage-smoke.php",
+    "passed": true,
+    "assertions": 8,
+    "error": null
+  },
+  {
+    "test": "tests/private-chat-smoke.php",
+    "passed": true,
+    "assertions": 48,
+    "error": null
+  },
+  {
+    "test": "tests/customer-intelligence-smoke.php",
+    "passed": true,
+    "assertions": 61,
+    "error": null
+  },
+  {
+    "test": "tests/groq-public-smoke.php",
+    "passed": true,
+    "assertions": 66,
+    "error": null
+  },
+  {
+    "test": "tests/groq-knowledge-smoke.php",
+    "passed": true,
+    "assertions": 83,
+    "error": null
+  },
+  {
+    "test": "tests/groq-admin-test-smoke.php",
+    "passed": true,
+    "assertions": 5,
+    "error": null
+  },
+  {
+    "test": "tests/groq-wordpress-smoke.php",
+    "passed": true,
+    "assertions": 39,
+    "error": null
+  },
+  {
+    "test": "tests/admin-settings-sections-smoke.php",
+    "passed": true,
+    "assertions": 19,
+    "error": null
+  },
+  {
+    "test": "tests/admin-provider-binding-smoke.php",
+    "passed": true,
+    "assertions": 17,
+    "error": null
+  },
+  {
+    "test": "tests/standalone-auth-smoke.php",
+    "passed": true,
+    "assertions": 3,
+    "error": null
+  },
+  {
+    "test": "tests/knowledge-source-smoke.php",
+    "passed": true,
+    "assertions": 15,
+    "error": null
+  },
+  {
+    "test": "tests/knowledge-grounding-smoke.php",
+    "passed": true,
+    "assertions": 20,
+    "error": null
+  },
+  {
+    "test": "tests/knowledge-ai-consent-smoke.php",
+    "passed": true,
+    "assertions": 66,
+    "error": null
+  },
+  {
+    "test": "tests/retrieval-response-smoke.php",
+    "passed": true,
+    "assertions": 15,
+    "error": null
+  },
+  {
+    "test": "tests/provider-router-smoke.php",
+    "passed": true,
+    "assertions": 16,
+    "error": null
+  },
+  {
+    "test": "tests/provider-plan-smoke.php",
+    "passed": true,
+    "assertions": 18,
+    "error": null
+  },
+  {
+    "test": "tests/provider-preview-config-smoke.php",
+    "passed": true,
+    "assertions": 2,
+    "error": null
+  },
+  {
+    "test": "tests/feature-qa-smoke.php",
+    "passed": true,
+    "assertions": 26,
+    "error": null
+  },
+  {
+    "test": "tests/openai-compatible-smoke.php",
+    "passed": true,
+    "assertions": 15,
+    "error": null
+  },
+  {
+    "test": "tests/sizing-smoke.php",
+    "passed": true,
+    "assertions": 42,
+    "error": null
+  },
+  {
+    "test": "tests/admin-preview-smoke.cjs",
+    "passed": true,
+    "assertions": 1,
+    "error": null
+  },
+  {
+    "test": "tests/quota-policy-smoke.php",
+    "passed": true,
+    "assertions": 16,
+    "error": null
+  },
+  {
+    "test": "tests/settings-kb-picker-smoke.php",
+    "passed": true,
+    "assertions": 4,
+    "error": null
+  },
+  {
+    "test": "tests/settings-kb-search-smoke.php",
+    "passed": true,
+    "assertions": 4,
+    "error": null
+  },
+  {
+    "test": "tests/admin-assets-smoke.php",
+    "passed": true,
+    "assertions": 6,
+    "error": null
+  },
+  {
+    "test": "tests/admin-schema-readiness-smoke.php",
+    "passed": true,
+    "assertions": 4,
+    "error": null
+  },
+  {
+    "test": "tests/conversation-session-router-smoke.php",
+    "passed": true,
+    "assertions": 28,
+    "error": null
+  },
+  {
+    "test": "tests/experience-smoke.php",
+    "passed": true,
+    "assertions": 15,
+    "error": null
+  },
+  {
+    "test": "tests/provider-default-gates-smoke.php",
+    "passed": true,
+    "assertions": 3,
+    "error": null
+  },
+  {
+    "test": "tests/session-origin-smoke.php",
+    "passed": true,
+    "assertions": 21,
+    "error": null
+  },
+  {
+    "test": "tests/smoke.php",
+    "passed": true,
+    "assertions": 23,
+    "error": null
+  },
+  {
+    "test": "tests/whatsapp-safety-smoke.php",
+    "passed": true,
+    "assertions": 4,
+    "error": null
+  },
+  {
+    "test": "tests/widget-visibility-smoke.php",
+    "passed": true,
+    "assertions": 10,
+    "error": null
+  },
+  {
+    "test": "tests/agent-intelligence-smoke.php",
+    "passed": true,
+    "assertions": 85,
+    "error": null
+  },
+  {
+    "test": "tests/widget-faq-smoke.cjs",
+    "passed": true,
+    "assertions": 1,
+    "error": null
+  }
+]

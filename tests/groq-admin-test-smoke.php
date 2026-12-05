@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__.'/selector-quota-fixture.php';
 define( 'ABSPATH', __DIR__ );
 function current_user_can( $cap ) { return $cap === 'manage_options'; }
 function is_ssl() { return true; }

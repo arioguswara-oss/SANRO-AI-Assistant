@@ -1,0 +1,28 @@
+{
+    "cycle": 118,
+    "phase": "concurrency-result",
+    "checks": [
+        {
+            "check": "external deny unchanged; no provider host allowed",
+            "pass": true
+        },
+        {
+            "check": "fixture circuit SQL namespace uses isolated process caches; persistent external cache absent",
+            "pass": true
+        },
+        {
+            "check": "four independent WordPress processes: exactly one last slot admitted",
+            "pass": true
+        },
+        {
+            "check": "rejected concurrent reservations rollback all request/token counters; unknown usage retains envelope",
+            "pass": true
+        }
+    ],
+    "error": null,
+    "actual_provider_requests": 0,
+    "usage": {
+        "day": 2,
+        "month": 2
+    }
+}

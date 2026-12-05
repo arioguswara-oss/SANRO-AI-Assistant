@@ -1,0 +1,195 @@
+{
+  "cycle": 118,
+  "completed": true,
+  "checks": [
+    {
+      "check": "no buyer operational AI checkbox 1280",
+      "pass": true
+    },
+    {
+      "check": "one buyer bubble: Bisa pesan kaos satuan?",
+      "pass": true
+    },
+    {
+      "check": "one Sandra answer: Bisa pesan kaos satuan?",
+      "pass": true
+    },
+    {
+      "check": "single-piece native FAQ 1280",
+      "pass": true
+    },
+    {
+      "check": "one buyer bubble: Bagaimana caranya, Kak?",
+      "pass": true
+    },
+    {
+      "check": "one Sandra answer: Bagaimana caranya, Kak?",
+      "pass": true
+    },
+    {
+      "check": "actual FAQ shortcut keeps ephemeral topic for official order-method follow-up 1280",
+      "pass": true
+    },
+    {
+      "check": "no document horizontal overflow 1280",
+      "pass": true
+    },
+    {
+      "check": "no panel horizontal overflow 1280",
+      "pass": true
+    },
+    {
+      "check": "locked send control remains usable 1280",
+      "pass": true
+    },
+    {
+      "check": "context/transcript not persisted 1280",
+      "pass": true
+    },
+    {
+      "check": "clear/reload cannot leak previous buyer transcript 1280",
+      "pass": true
+    },
+    {
+      "check": "no buyer operational AI checkbox 320",
+      "pass": true
+    },
+    {
+      "check": "FAQ button seeds ephemeral topic",
+      "pass": true
+    },
+    {
+      "check": "one buyer bubble: Bagaimana caranya, Kak?",
+      "pass": true
+    },
+    {
+      "check": "one Sandra answer: Bagaimana caranya, Kak?",
+      "pass": true
+    },
+    {
+      "check": "actual FAQ shortcut keeps ephemeral topic for official order-method follow-up 320",
+      "pass": true
+    },
+    {
+      "check": "no document horizontal overflow 320",
+      "pass": true
+    },
+    {
+      "check": "no panel horizontal overflow 320",
+      "pass": true
+    },
+    {
+      "check": "locked send control remains usable 320",
+      "pass": true
+    },
+    {
+      "check": "context/transcript not persisted 320",
+      "pass": true
+    },
+    {
+      "check": "clear/reload cannot leak previous buyer transcript 320",
+      "pass": true
+    },
+    {
+      "check": "no buyer operational AI checkbox 360",
+      "pass": true
+    },
+    {
+      "check": "one buyer bubble: Bisa pesan kaos satuan?",
+      "pass": true
+    },
+    {
+      "check": "one Sandra answer: Bisa pesan kaos satuan?",
+      "pass": true
+    },
+    {
+      "check": "single-piece native FAQ 360",
+      "pass": true
+    },
+    {
+      "check": "one buyer bubble: Bagaimana caranya, Kak?",
+      "pass": true
+    },
+    {
+      "check": "one Sandra answer: Bagaimana caranya, Kak?",
+      "pass": true
+    },
+    {
+      "check": "actual FAQ shortcut keeps ephemeral topic for official order-method follow-up 360",
+      "pass": true
+    },
+    {
+      "check": "no document horizontal overflow 360",
+      "pass": true
+    },
+    {
+      "check": "no panel horizontal overflow 360",
+      "pass": true
+    },
+    {
+      "check": "locked send control remains usable 360",
+      "pass": true
+    },
+    {
+      "check": "context/transcript not persisted 360",
+      "pass": true
+    },
+    {
+      "check": "clear/reload cannot leak previous buyer transcript 360",
+      "pass": true
+    },
+    {
+      "check": "no buyer operational AI checkbox 390",
+      "pass": true
+    },
+    {
+      "check": "FAQ quick action seeds ephemeral topic",
+      "pass": true
+    },
+    {
+      "check": "one buyer bubble: Bagaimana caranya, Kak?",
+      "pass": true
+    },
+    {
+      "check": "one Sandra answer: Bagaimana caranya, Kak?",
+      "pass": true
+    },
+    {
+      "check": "actual FAQ shortcut keeps ephemeral topic for official order-method follow-up 390",
+      "pass": true
+    },
+    {
+      "check": "no document horizontal overflow 390",
+      "pass": true
+    },
+    {
+      "check": "no panel horizontal overflow 390",
+      "pass": true
+    },
+    {
+      "check": "locked send control remains usable 390",
+      "pass": true
+    },
+    {
+      "check": "context/transcript not persisted 390",
+      "pass": true
+    },
+    {
+      "check": "clear/reload cannot leak previous buyer transcript 390",
+      "pass": true
+    },
+    {
+      "check": "no browser JavaScript errors",
+      "pass": true
+    }
+  ],
+  "captures": [
+    "buyer-context-1280.png",
+    "buyer-context-320.png",
+    "buyer-context-360.png",
+    "buyer-context-390.png"
+  ],
+  "errors": [],
+  "external_blocked": [],
+  "actual_provider_requests": 0
+}

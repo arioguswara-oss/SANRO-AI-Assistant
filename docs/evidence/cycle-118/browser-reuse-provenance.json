@@ -1,0 +1,38 @@
+{
+  "main_full_browser_tested_zip_sha256": "a4d00e1eeea7d0afb4e64d6c6fa3afbfd45b47ff7e8996252f3bfcfaa781e738",
+  "final_exact_runtime_and_context_zip_sha256": "cb69d380d59c0ce694dfdb31d3a58f8bfcd0886a49adc15f626b1c884acb28e9",
+  "source_delta_from_main": [
+    {
+      "path": "includes/rag.php",
+      "main_sha256": "56bc02d99ad7c8cc61e66a0ebc97f543da8b0cd358d8b36a7d4ff7b0aaf1b54b",
+      "final_sha256": "2c424c72545153f49c9d71c41a07835f8e377b4e509979ed8559d81bc6efae25"
+    },
+    {
+      "path": "includes/groq-knowledge.php",
+      "main_sha256": "696a83c2fbcbad24dcc698be2ba66e93a89b3e48a37fa917611172defc1bd496",
+      "final_sha256": "d073c64afdbdb28f6f084acd8fb26cc43494390f6098fd9e3835078f8df38225"
+    },
+    {
+      "path": "assets/widget.js",
+      "main_sha256": "545e4b7189dbaa79f895f44d37e965f27f10a3d8790c3f66953f47274d7adce6",
+      "final_sha256": "8e38fad146cfc75d178893e8093eb6121d15e3a9acc51b3be00ac93df07ee09b"
+    }
+  ],
+  "changes": [
+    "remove two trailing PHP spaces",
+    "generic follow-up inherits validated session topic rather than always ordering",
+    "FAQ typed/button/quick-action share same ephemeral topic initializer"
+  ],
+  "main_browser_checks_reused": 72,
+  "final_scoped_buyer_checks": 45,
+  "final_actual_viewports": [
+    1280,
+    320,
+    360,
+    390
+  ],
+  "admin_styles_and_all_other_51_files": "byte-identical to main acceptance",
+  "quota_resource_tests": "32 real SQL checks reused; quota.php byte-identical to their candidate",
+  "no_security_or_rate_weakening": true,
+  "actual_model_quality_tested": false
+}

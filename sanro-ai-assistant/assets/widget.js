@@ -24,6 +24,7 @@
     if(Number.isFinite(value.height)&&value.height>=30&&value.height<=250)out.height=value.height;
     if(Number.isFinite(value.weight)&&value.weight>=2&&value.weight<=300)out.weight=value.weight;
     if(typeof value.catalog==='string'&&value.catalog.length<=80&&!/[@<>]/.test(value.catalog))out.catalog=value.catalog;
+    if(['ordering','materials','sizing','production','design','policy','catalog'].includes(value.topic))out.topic=value.topic;
     return out;};
   const buyerText=q=>/[@]|\b(?:otp|email|alamat|telepon|password|sandi|token|secret|rahasia|rekening|pesanan|order|resi)\b/i.test(q)||(q.match(/[0-9]/g)||[]).length>9||/\d{5,}/.test(q)?t('Pesan pribadi disembunyikan. Gunakan formulir verifikasi untuk data pesanan.','Private message hidden. Use the verification form for order details.'):q;
   const consent=root.querySelector('.sa-review-consent');
@@ -45,7 +46,8 @@
       history.forEach(x=>{const f=cfg.faqs[x.i];say(f.q,'user');say(f.a);});
     }
   }catch(_){}
-  const remember=(i,echo=true)=>{const f=cfg.faqs[i];if(!f)return;if(echo)say(f.q,'user');say(f.a);history.push({i,f:fingerprint(f)});history=history.slice(-10);try{sessionStorage.setItem(storageKey,JSON.stringify({time:Date.now(),items:history}));}catch(_){}};
+  const faqContext=q=>{const topic=[['ordering',/pesan|satuan|order/i],['materials',/bahan/i],['design',/desain/i],['production',/produksi/i],['policy',/retur|kebijakan/i]].find(x=>x[1].test(q));return topic?{topic:topic[0]}:{};};
+  const remember=(i,echo=true)=>{const f=cfg.faqs[i];if(!f)return;context=faqContext(f.q);if(echo)say(f.q,'user');say(f.a);history.push({i,f:fingerprint(f)});history=history.slice(-10);try{sessionStorage.setItem(storageKey,JSON.stringify({time:Date.now(),items:history}));}catch(_){}};
   root.querySelectorAll('[data-faq]').forEach(b=>b.addEventListener('click',()=>{if(!busy)remember(Number(b.dataset.faq));}));
   root.querySelectorAll('[data-faq-question]').forEach(b=>b.addEventListener('click',()=>{if(busy)return;const i=cfg.faqs.findIndex(f=>f.q.toLowerCase()===b.dataset.faqQuestion.toLowerCase());if(i>=0){searching=false;remember(i);}}));
   root.querySelector('.sa-forget').addEventListener('click',()=>{generation++;activeRequest?.abort();activeRequest=null;context={};busy=false;searching=false;submit.disabled=false;input.value='';setTyping(false);history=[];try{sessionStorage.removeItem(storageKey);}catch(_){}log.replaceChildren();say(t('Riwayat tampilan dan FAQ tersimpan telah dihapus.','Viewed FAQ history has been cleared.'));});
@@ -129,7 +131,7 @@
     e.preventDefault();if(busy)return;const q=input.value.trim();if(!q)return;input.value='';say(buyerText(q),'user');
     const reviewConsent=!!(consent&&consent.checked&&!searching);if(consent)consent.checked=false;
     const i=!searching?cfg.faqs.findIndex(x=>x.q.toLowerCase()===q.toLowerCase()):-1;
-    if(i>=0&&!reviewConsent){context={};remember(i,false);return;}
+    if(i>=0&&!reviewConsent){remember(i,false);return;}
     const catalog=searching;searching=false;busy=true;submit.disabled=true;setTyping(true);
     const epoch=++generation,controller=new AbortController();activeRequest=controller;
     try{

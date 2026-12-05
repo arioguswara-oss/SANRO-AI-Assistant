@@ -1,0 +1,135 @@
+{
+    "checks": [
+        {
+            "check": "create disposable transactional counter table",
+            "pass": true
+        },
+        {
+            "check": "first conservative token reservation admitted",
+            "pass": true
+        },
+        {
+            "check": "token minute guard alone rejects second request despite available request\/day\/month slots",
+            "pass": true
+        },
+        {
+            "check": "token-minute rejection rolls back all other attempted counters",
+            "pass": true
+        },
+        {
+            "check": "token day guard alone rejects insufficient remaining token envelope",
+            "pass": true
+        },
+        {
+            "check": "request minute guard alone rejects consumed slot",
+            "pass": true
+        },
+        {
+            "check": "daily request guard alone rejects consumed slot",
+            "pass": true
+        },
+        {
+            "check": "monthly request guard alone rejects consumed slot",
+            "pass": true
+        },
+        {
+            "check": "all resource denials retain exact original admitted accounting",
+            "pass": true
+        },
+        {
+            "check": "synthetic peer admission 2",
+            "pass": true
+        },
+        {
+            "check": "synthetic peer admission 3",
+            "pass": true
+        },
+        {
+            "check": "synthetic peer admission 4",
+            "pass": true
+        },
+        {
+            "check": "synthetic peer admission 5",
+            "pass": true
+        },
+        {
+            "check": "synthetic peer admission 6",
+            "pass": true
+        },
+        {
+            "check": "synthetic peer admission 7",
+            "pass": true
+        },
+        {
+            "check": "synthetic peer admission 8",
+            "pass": true
+        },
+        {
+            "check": "synthetic peer admission 9",
+            "pass": true
+        },
+        {
+            "check": "synthetic peer admission 10",
+            "pass": true
+        },
+        {
+            "check": "per-peer anti-spam limit rejects eleventh request while global quota remains",
+            "pass": true
+        },
+        {
+            "check": "synthetic second peer admission 1",
+            "pass": true
+        },
+        {
+            "check": "synthetic second peer admission 2",
+            "pass": true
+        },
+        {
+            "check": "synthetic second peer admission 3",
+            "pass": true
+        },
+        {
+            "check": "synthetic second peer admission 4",
+            "pass": true
+        },
+        {
+            "check": "synthetic second peer admission 5",
+            "pass": true
+        },
+        {
+            "check": "synthetic second peer admission 6",
+            "pass": true
+        },
+        {
+            "check": "synthetic second peer admission 7",
+            "pass": true
+        },
+        {
+            "check": "synthetic second peer admission 8",
+            "pass": true
+        },
+        {
+            "check": "synthetic second peer admission 9",
+            "pass": true
+        },
+        {
+            "check": "synthetic second peer admission 10",
+            "pass": true
+        },
+        {
+            "check": "global request-minute limit rejects twenty-first slot across peers",
+            "pass": true
+        },
+        {
+            "check": "shared admitted counts and unreconciled token estimates remain exact",
+            "pass": true
+        },
+        {
+            "check": "disposable quota table removed without modifying real counters",
+            "pass": true
+        }
+    ],
+    "actual_provider_requests": 0,
+    "settings_written": false,
+    "counter_reset": false
+}

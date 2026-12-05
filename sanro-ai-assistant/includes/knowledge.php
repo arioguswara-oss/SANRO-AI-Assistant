@@ -17,7 +17,7 @@ final class SANRO_AI_Knowledge {
 		}
 		$found  = get_posts(
 			array(
-				'post_type'              => 'page',
+				'post_type'              => array( 'page', 'post', 'product' ),
 				'post_status'            => 'publish',
 				'post__in'               => $ids,
 				'posts_per_page'         => count( $ids ),
@@ -111,7 +111,7 @@ final class SANRO_AI_Knowledge {
 		}
 		$posts   = get_posts(
 			array(
-				'post_type'              => 'page',
+				'post_type'              => array( 'page', 'post', 'product' ),
 				'post_status'            => 'publish',
 				'post__in'               => $ids,
 				'posts_per_page'         => count( $ids ),
@@ -125,14 +125,14 @@ final class SANRO_AI_Knowledge {
 		);
 		$sources = array();
 		foreach ( (array) $posts as $p ) {
-			if ( ! $p || ! isset( $p->ID ) || ( $p->post_type ?? null ) !== 'page' || ( $p->post_status ?? null ) !== 'publish' || ( $p->post_password ?? '' ) !== '' ) {
+			if ( ! $p || ! isset( $p->ID ) || ! in_array( $p->post_type ?? null, array( 'page', 'post' ), true ) || ( $p->post_status ?? null ) !== 'publish' || ( $p->post_password ?? '' ) !== '' ) {
 				continue;
 			}
 			$id = (int) $p->ID;
 			if ( ! in_array( $id, $ids, true ) ) {
 				continue;
 			}
-			$plain = trim( wp_strip_all_tags( strip_shortcodes( (string) $p->post_content ), false ) );
+			$plain = class_exists( 'SANRO_AI_RAG' ) ? SANRO_AI_RAG::plain( (string) $p->post_content ) : trim( wp_strip_all_tags( strip_shortcodes( (string) $p->post_content ), false ) );
 			if ( $plain === '' ) {
 				continue;
 			}

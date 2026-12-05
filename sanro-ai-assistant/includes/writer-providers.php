@@ -132,7 +132,7 @@ final class SANRO_AI_Writer_Providers {
 			if ( get_transient( $circuit ) ) {
 				continue;
 			}
-			if ( ! SANRO_AI_Usage::reserve( $s ) ) {
+			if ( ! SANRO_AI_Usage::reserve( array_replace( $s, array( 'ai_provider'=>$provider ) ) ) ) {
 				return 'provider_rate';
 			}
 			$attempted = true;

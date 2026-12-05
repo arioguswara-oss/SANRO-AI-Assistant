@@ -42,9 +42,7 @@ final class SANRO_AI_Usage {
 		return $wpdb->query( $wpdb->prepare( "UPDATE $table SET attempts=attempts+1 WHERE digest=%s AND attempts<%d", $key, $cap ) ) === 1;
 	}
 	public static function reserve( array $s ): bool {
-		// Conservative accounting: a daily reservation is not refunded if monthly cap rejects it.
-		return self::reserve_period( 'day', max( 1, min( 3, (int) ( $s['ai_daily'] ?? 3 ) ) ) )
-			&& self::reserve_period( 'month', max( 1, min( 30, (int) ( $s['ai_monthly'] ?? 30 ) ) ) );
+		return SANRO_AI_Quota::reserve( $s );
 	}
 	public static function count( string $period ): int {
 		if ( class_exists( 'SANRO_AI_Schema' ) && ! SANRO_AI_Schema::ready() ) {
@@ -67,7 +65,7 @@ final class SANRO_AI_Usage {
 			if ( get_transient( self::circuit( $model ) ) ) {
 				continue;
 			}
-			if ( ! self::reserve( $s ) ) {
+			if ( ! self::reserve( array_replace( $s, array( 'ai_provider'=>'openrouter' ) ) ) ) {
 				return 'provider_rate';
 			}
 			$attempted = true;

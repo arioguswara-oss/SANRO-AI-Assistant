@@ -1,0 +1,32 @@
+{
+    "cycle": 118,
+    "phase": "rollback",
+    "checks": [
+        {
+            "check": "external deny unchanged; no provider host allowed",
+            "pass": true
+        },
+        {
+            "check": "fixture circuit SQL namespace uses isolated process caches; persistent external cache absent",
+            "pass": true
+        },
+        {
+            "check": "RC7 package rollback loaded",
+            "pass": true
+        },
+        {
+            "check": "package rollback preserves every raw setting and vault ciphertext",
+            "pass": true
+        },
+        {
+            "check": "rollback does not reset consumed old-format counters",
+            "pass": true
+        }
+    ],
+    "error": null,
+    "actual_provider_requests": 0,
+    "usage": {
+        "day": 3,
+        "month": 3
+    }
+}

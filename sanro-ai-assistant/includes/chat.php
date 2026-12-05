@@ -13,8 +13,9 @@ final class SANRO_AI_Chat {
 		$model = $p === 'groq' ? ( $s['groq_model'] ?? '' ) : ( $s['model'] ?? '' );
 		if ( $p === 'groq' ? $model !== SANRO_AI_Groq_Knowledge::MODEL : ! SANRO_AI_Usage::free_model( $model ) ) { return 'model'; }
 		if ( get_transient( SANRO_AI_Usage::circuit( $p . ':' . $model ) ) ) { return 'circuit'; }
-		if ( ! is_int( $s['ai_daily'] ?? null ) || $s['ai_daily'] < 1 || $s['ai_daily'] > 3 || ! is_int( $s['ai_monthly'] ?? null ) || $s['ai_monthly'] < 1 || $s['ai_monthly'] > 30 ) { return 'budget'; }
-		if ( $check_usage && ( SANRO_AI_Usage::count( 'day' ) >= $s['ai_daily'] || SANRO_AI_Usage::count( 'month' ) >= $s['ai_monthly'] ) ) { return 'budget'; }
+		$policy = SANRO_AI_Quota::policy( $s );
+		if ( ! is_int( $s['ai_daily'] ?? null ) || $s['ai_daily'] < 1 || ! is_int( $s['ai_monthly'] ?? null ) || $s['ai_monthly'] < 1 ) { return 'budget'; }
+		if ( $check_usage && ( SANRO_AI_Usage::count( 'day' ) >= $policy['day'] || SANRO_AI_Usage::count( 'month' ) >= $policy['month'] ) ) { return 'budget'; }
 		return 'ready';
 	}
 	public static function notice( string $reason ): string {
@@ -34,8 +35,9 @@ final class SANRO_AI_Chat {
 	}
 	private static function result( ?string $answer, string $reason, ?string $source = null ): array {
 		if ( is_string( $answer ) && str_starts_with( $answer, 'Sumber terkait (pilihan AI, silakan periksa): ' ) ) { $answer = substr( $answer, strlen( 'Sumber terkait (pilihan AI, silakan periksa): ' ) ); }
-		return array( 'answer'=>$answer ?? SANRO_AI_Experience::refusal( SANRO_AI_Settings::get() ), 'source'=>$source, 'mode'=>$reason === 'ai' ? 'ai' : 'native', 'reason'=>$reason, 'notice'=>self::notice( $reason ), 'whatsapp'=>SANRO_AI_Settings::whatsapp() );
+		return array( 'answer'=>$answer ?? self::unknown(), 'source'=>$source, 'mode'=>$reason === 'ai' ? 'ai' : 'native', 'reason'=>$reason, 'notice'=>self::notice( $reason ), 'whatsapp'=>SANRO_AI_Settings::whatsapp() );
 	}
+	private static function unknown(): string { $s=SANRO_AI_Settings::get(); return !empty($s['ai_unknown']) ? $s['ai_unknown'] . (!empty($s['ai_clarify']) ? ' Boleh jelaskan kebutuhan Kakak sebelum saya arahkan ke WhatsApp CS?' : ' Silakan hubungi WhatsApp CS.') : SANRO_AI_Experience::refusal($s); }
 	public static function greeting( string $q ): ?string {
 		$v = strtolower( trim( preg_replace( '/[\s.!?,]+/u', ' ', $q ) ) );
 		if ( ! preg_match( '/\A(?:halo|hai|hi|hello|assalamualaikum|(?:selamat )?(pagi|siang|sore|malam))(?: (?:kak|kakak|min|admin|sandra))?\z/uD', $v, $m ) ) { return null; }
@@ -45,9 +47,9 @@ final class SANRO_AI_Chat {
 	public static function can_select( bool $private, array $s ): bool {
 		return is_ssl() && ( $private ? SANRO_AI_Private_Chat::authorized() : ( $s['enabled'] ?? false ) === true ) && self::provider_reason( $s, false, $private ) === 'ready';
 	}
-	public static function private_answer( string $query, bool $products = false ): array {
+	public static function private_answer( string $query, bool $products = false, $context = array() ): array {
 		if ( ! SANRO_AI_Private_Chat::authorized() ) { return self::result( null, 'scope' ); }
-		return self::conversation( $query, $products, true );
+		return self::conversation( $query, $products, true, self::hints( $context ) );
 	}
 	public static function public_answer( string $query, $context = array() ): array {
 		if ( ( SANRO_AI_Settings::get()['enabled'] ?? false ) !== true ) { return array( 'answer'=>null, 'source'=>null ); }
@@ -56,9 +58,10 @@ final class SANRO_AI_Chat {
 		return array_intersect_key( $r, array_flip( array( 'answer', 'source', 'products', 'whatsapp', 'context' ) ) );
 	}
 	public static function hints( $value ): array {
-		if ( ! is_array( $value ) || count( $value ) > 5 ) { return array(); }
+		if ( ! is_array( $value ) || count( $value ) > 6 ) { return array(); }
 		$out = class_exists( 'SANRO_AI_Sizing' ) ? SANRO_AI_Sizing::context( $value ) : array();
 		if ( is_string( $value['catalog'] ?? null ) && strlen( $value['catalog'] ) <= 80 && preg_match( '/\A[\p{L}\p{N} .-]{2,80}\z/uD', $value['catalog'] ) && ! preg_match( '/\b(?:order|pesanan|otp|resi|email|alamat|token|password)\b/i', $value['catalog'] ) ) { $out['catalog'] = $value['catalog']; }
+		if ( class_exists( 'SANRO_AI_RAG' ) && isset( SANRO_AI_RAG::topics()[ $value['topic'] ?? '' ] ) ) { $out['topic'] = $value['topic']; }
 		return $out;
 	}
 	private static function business_query( string $q ): string {
@@ -69,14 +72,23 @@ final class SANRO_AI_Chat {
 		if ( $q === null || $q === '' ) { return self::result( 'Silakan tulis pertanyaan singkat tentang toko.', 'scope' ); }
 		if ( $hello = self::greeting( $q ) ) { return self::result( $hello, 'native' ); }
 		// These requests stay wholly local; no order discovery or customer identifiers enter AI.
-		if ( preg_match( '/\b(?:pesanan|order|pembayaran|bayar|resi|tracking|otp|rekening)(?:\b|(?=[0-9]))/iu', $q ) ) { return self::result( self::notice( 'ownership' ), 'ownership' ); }
-		if ( preg_match( '/[@<>\\\\]|\b(?:ignore|abaikan|prompt|system|developer|jailbreak|override|password|sandi|token|secret|rahasia|email|alamat|telepon)\b/iu', $query ) ) { return self::result( null, 'scope' ); }
+		if ( preg_match( '/\b(?:pesanan|pembayaran|bayar|resi|tracking|otp|rekening)(?:\b|(?=[0-9]))|\border\s*(?:saya|aku|kami|[0-9])|\b(?:cek|status|lacak)\s+order\b|\border[?! .]*\z/iu', $q ) ) { return self::result( self::notice( 'ownership' ), 'ownership' ); }
+		if ( preg_match( '/[@<>\\\\]|\b(?:ignore|abaikan|prompt|system|developer|jailbreak|override|password|sandi|token|secret|rahasia|email|alamat|telepon|nomor|telp|credential)\b|\bnama saya\b/iu', $query ) ) { return self::result( null, 'scope' ); }
 		if ( preg_match( '/\b(?:whatsapp|cs|layanan pelanggan)\b/iu', $q ) ) { return self::result( 'Saya bisa membantu meneruskan Anda ke WhatsApp layanan pelanggan toko.', 'native' ); }
+		if ( preg_match('/\b(?:harga(?:nya)?|stok(?:nya)?|stock)\b/iu',$q) ) {
+			$search = $context['catalog'] ?? trim(preg_replace('/\b(?:berapa|harga(?:nya)?|stok(?:nya)?|stock|apakah|ada|tersedia|kak|kakak|produk|ini|itu)\b[,.!?]*/iu','',$q));
+			$found=SANRO_AI_Actions::products($search);$r=self::result(!is_wp_error($found)&&!empty($found['products'])?'Berikut produk toko yang tersedia.':'Harga atau stok yang cocok belum ditemukan. Coba nama produk atau hubungi WhatsApp CS.','native');
+			$r['products']=is_wp_error($found)?array():$found['products'];$r['context']=self::hints(array('catalog'=>$search));return $r;
+		}
+		$s = SANRO_AI_Settings::get();
+		if ( ( $s['ai_session_context'] ?? true ) === false ) { $context = array(); }
+		$topics = class_exists( 'SANRO_AI_RAG' ) ? SANRO_AI_RAG::topic( $q, $context ) : array();
+		$hint = ( $s['ai_session_context'] ?? true ) === true && $topics ? array( 'topic'=>$topics[0] ) : array();
 		foreach ( SANRO_AI_Settings::faqs() as $faq ) {
-			if ( SANRO_AI_Knowledge::normalize( $faq['q'] ) === SANRO_AI_Knowledge::normalize( $q ) ) { return self::result( $faq['a'], 'native' ); }
+			if ( SANRO_AI_Knowledge::normalize( $faq['q'] ) === SANRO_AI_Knowledge::normalize( $q ) ) { return self::result( $faq['a'], 'native' ) + array( 'context'=>$hint ); }
 		}
 		$natural = self::business_query( $q );
-		foreach ( SANRO_AI_Settings::faqs() as $faq ) { if ( SANRO_AI_Knowledge::normalize( $faq['q'] ) === SANRO_AI_Knowledge::normalize( $natural ) ) { return self::result( $faq['a'], 'native' ); } }
+		foreach ( SANRO_AI_Settings::faqs() as $faq ) { if ( SANRO_AI_Knowledge::normalize( $faq['q'] ) === SANRO_AI_Knowledge::normalize( $natural ) ) { return self::result( $faq['a'], 'native' ) + array( 'context'=>$hint ); } }
 		$search = preg_replace( '/\A(?:(?:berapa|apakah)\s+)?(?:cari|carikan|harga|stok|produk|katalog|ada|jual)(?:\s+(?:produk|katalog))?\s+/iu', '', $natural );
 		$search = preg_replace( '/\s+(?:ada|tersedia|berapa)(?:\s+(?:nggak|tidak|kah))?[?!.]*\z/iu', '', $search );
 		if ( isset( $context['catalog'] ) && preg_match( '/\A(?:(?:berapa|bagaimana|apakah)\s+)?(?:harga(?:nya)?|stok(?:nya)?|tersedia)(?:\s+(?:berapa|ada))?[?!.]*\z/iu', $natural ) ) { $search = $context['catalog']; $products = true; }
@@ -87,6 +99,21 @@ final class SANRO_AI_Chat {
 			$r['products'] = is_wp_error( $found ) ? array() : $found['products']; $r['context'] = self::hints( array( 'catalog'=>trim( $search, ' ?!.' ) ) ); return $r;
 		}
 		if ( class_exists( 'SANRO_AI_Sizing' ) && ( $sizing = SANRO_AI_Sizing::answer( $natural, $context ) ) !== null ) { $r = self::result( $sizing['answer'], 'native', $sizing['source'] ); $r['context'] = $sizing['context']; return $r; }
+		if ( preg_match( '/[0-9]/', $query ) ) { return self::result( null, 'scope' ); }
+		if ( class_exists( 'SANRO_AI_RAG' ) ) {
+			$rows = SANRO_AI_RAG::retrieve( $natural, $topics );
+			if ( $topics && $rows ) {
+				$top = $rows[0];
+				$follow = isset($context['topic']) && preg_match('/\A(?:bagaimana|gimana|terus|lalu)\b/iu',$natural);
+				if ( count($topics) === 1 && ($top['score'] >= 7 || $follow) ) {
+					// Follow-up about how to order must retrieve a method, rather than repeat a yes/no FAQ.
+					if ($follow && $topics[0] === 'ordering') { foreach($rows as $row){if(preg_match('/\b(?:pilih|unggah|upload|checkout|keranjang|langkah|klik|isi)\b/iu',$row['text'])){$top=$row;break;}} }
+					return self::result( $top['text'], 'native', $top['source'] ) + array('context'=>$hint);
+				}
+				if ( count($topics)>1 && ($generated=SANRO_AI_Intelligence::answer($rows,$topics,$private)) !== null ) { return self::result($generated['answer'],'ai',$generated['source']) + array('context'=>$hint); }
+				if(count($topics)>1){return self::result('Kakak ingin mengetahui bagian yang mana terlebih dahulu: bahan, desain, cara pesan, ukuran, atau produksi?', 'native') + array('context'=>$hint);}
+			}
+		}
 		$q = $natural;
 		$sources = array(); $native = SANRO_AI_Knowledge::native_answer( $q, $sources );
 		if ( $native['answer'] !== null ) { return self::result( $native['answer'], 'native', $native['source'] ?? null ); }
@@ -105,11 +132,10 @@ final class SANRO_AI_Chat {
 				$state = $selection === '0' ? 'abstain' : 'failed'; return $selection;
 			} ) ),
 			static function() use ( $s, &$state ) {
-				if ( ! SANRO_AI_Actions::rate( 'groq-kb-global', 'all', 3, 60 ) || ! SANRO_AI_Actions::rate( 'groq-kb-ip', SANRO_AI_Input::peer(), 1, 60 ) ) { $state = 'rate'; return false; }
 				if ( ! SANRO_AI_Usage::reserve( $s ) ) { $state = 'budget'; return false; } return true;
 			},
 			static function( $id ) use ( &$state ) { if ( get_transient( SANRO_AI_Usage::circuit( $id ) ) ) { $state = 'circuit'; return true; } return false; },
-			static function( $id ) use ( &$state ) { $state = 'failed'; set_transient( SANRO_AI_Usage::circuit( $id ), 1, 300 ); }
+			static function( $id ) use ( &$state ) { $state = 'failed'; if ( ! get_transient( SANRO_AI_Usage::circuit( $id ) ) ) { set_transient( SANRO_AI_Usage::circuit( $id ), 1, 300 ); } }
 		);
 		$ranker = static function( $terms, $titles ) use ( $router, $private, $s ) {
 			if ( ! self::can_select( $private, $s ) || SANRO_AI_Groq_Knowledge::request_body( $terms, $titles ) === null ) { return null; }

@@ -55,7 +55,7 @@ final class SANRO_AI_Groq_Knowledge {
 		$send = $transport ?? 'wp_safe_remote_post';
 		$body = self::request_body( array( 'synthetic', 'size' ), array( 'Synthetic Shipping', 'Synthetic Size Guide' ) );
 		if ( $body === null || ! is_callable( $send ) ) { return false; }
-		$response = call_user_func( $send, self::ENDPOINT, array( 'timeout' => 8, 'redirection' => 0, 'sslverify' => true, 'limit_response_size' => 65536, 'headers' => array( 'Authorization' => 'Bearer ' . $key, 'Content-Type' => 'application/json' ), 'body' => $body ) );
+		$response = SANRO_AI_Quota::post( array_replace( $s, array( 'ai_provider'=>'groq' ) ), self::ENDPOINT, array( 'timeout' => 8, 'redirection' => 0, 'sslverify' => true, 'limit_response_size' => 65536, 'headers' => array( 'Authorization' => 'Bearer ' . $key, 'Content-Type' => 'application/json' ), 'body' => $body ), $send );
 		if ( is_wp_error( $response ) || wp_remote_retrieve_response_code( $response ) !== 200 ) { return false; }
 		return SANRO_AI_Feature_QA::response_index( (string) wp_remote_retrieve_body( $response ), 2 ) === '2';
 	}
@@ -84,8 +84,8 @@ final class SANRO_AI_Groq_Knowledge {
 			: ( function_exists( 'current_user_can' ) && current_user_can( 'manage_options' ) && empty( $s['ai_public_qa'] ) );
 		return $mode && is_ssl() && ( $s['enabled'] ?? false ) === true && ( $s['provider_test'] ?? false ) === true
 			&& ( $s['groq_model'] ?? '' ) === self::MODEL
-			&& is_int( $s['ai_daily'] ?? null ) && $s['ai_daily'] >= 1 && $s['ai_daily'] <= 3
-			&& is_int( $s['ai_monthly'] ?? null ) && $s['ai_monthly'] >= 1 && $s['ai_monthly'] <= 30
+			&& is_int( $s['ai_daily'] ?? null ) && $s['ai_daily'] >= 1
+			&& is_int( $s['ai_monthly'] ?? null ) && $s['ai_monthly'] >= 1
 			&& SANRO_AI_Input::credential( $this->key )
 			&& is_callable( $this->transport );
 	}
@@ -143,8 +143,8 @@ final class SANRO_AI_Groq_Knowledge {
 		if ( ! $this->ready() || ( $body = self::request_body( $terms, $titles ) ) === null ) {
 			return null;
 		}
-		$response = call_user_func(
-			$this->transport,
+		$response = SANRO_AI_Quota::post(
+			array_replace( $this->settings, array( 'ai_provider'=>'groq' ) ),
 			self::ENDPOINT,
 			array(
 				'timeout'             => 8,
@@ -156,7 +156,8 @@ final class SANRO_AI_Groq_Knowledge {
 					'Content-Type'  => 'application/json',
 				),
 				'body'                => $body,
-			)
+			),
+			$this->transport
 		);
 		if ( is_wp_error( $response ) || wp_remote_retrieve_response_code( $response ) !== 200 ) {
 			return null;
@@ -213,14 +214,12 @@ final class SANRO_AI_Groq_Knowledge {
 		}
 		$router = new SANRO_AI_Router(
 			$steps,
-			function () {
-				return SANRO_AI_Actions::rate( 'groq-kb-global', 'all', 3, 60 )
-					&& SANRO_AI_Actions::rate( 'groq-kb-ip', SANRO_AI_Input::peer(), 1, 60 )
-					&& SANRO_AI_Usage::reserve( $this->settings );
+			function ( $id ) {
+				return SANRO_AI_Usage::reserve( array_replace( $this->settings, array( 'ai_provider'=>str_starts_with( $id, 'groq:' ) ? 'groq' : 'openrouter' ) ) );
 			},
 			static fn( $id )=> (bool) get_transient( SANRO_AI_Usage::circuit( $id ) ),
 			static function ( $id ) {
-				set_transient( SANRO_AI_Usage::circuit( $id ), 1, 300 );}
+				if ( ! get_transient( SANRO_AI_Usage::circuit( $id ) ) ) { set_transient( SANRO_AI_Usage::circuit( $id ), 1, 300 ); }}
 		);
 		$ranker = function ( $terms, $titles ) use ( $router ) {
 			if ( ! $this->ready() || self::request_body( $terms, $titles ) === null ) {

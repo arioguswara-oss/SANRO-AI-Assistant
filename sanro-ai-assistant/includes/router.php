@@ -36,7 +36,7 @@ final class SANRO_AI_Router {
 				if ( call_user_func( $this->is_open, $step['id'] ) ) {
 					continue;
 				}
-				if ( call_user_func( $this->reserve ) !== true ) {
+				if ( call_user_func( $this->reserve, $step['id'] ) !== true ) {
 					return null;
 				}
 				$selection = call_user_func( $step['select'], $terms, $titles );

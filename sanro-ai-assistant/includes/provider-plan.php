@@ -98,7 +98,7 @@ final class SANRO_AI_Provider_Plan {
 			if ( get_transient( $c ) ) {
 				continue;
 			}
-			if ( ! SANRO_AI_Usage::reserve( $s ) ) {
+			if ( ! SANRO_AI_Usage::reserve( array_replace( $s, array( 'ai_provider'=>$p['provider'] ) ) ) ) {
 				return 'provider_rate';
 			}
 			$attempted = true;

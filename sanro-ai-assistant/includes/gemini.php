@@ -89,7 +89,7 @@ final class SANRO_AI_Gemini implements SANRO_AI_Provider {
 		$model = (string) $s['gemini_model'];
 		if ( ! self::test_ready( $s, $key ) ) {
 			$event = 'provider_denied';
-		} elseif ( ! SANRO_AI_Usage::reserve( $s ) ) {
+		} elseif ( ! SANRO_AI_Usage::reserve( array_replace( $s, array( 'ai_provider'=>'gemini' ) ) ) ) {
 			$event = 'provider_rate';
 		} else {
 			$event = ( new self( $model, $key ) )->test_connection() ? 'gemini_ok' : 'gemini_failed';

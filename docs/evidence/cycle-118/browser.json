@@ -1,0 +1,306 @@
+{
+  "cycle": 118,
+  "completed": true,
+  "checks": [
+    {
+      "check": "no buyer operational AI checkbox 1280",
+      "pass": true
+    },
+    {
+      "check": "one buyer bubble: Bisa pesan kaos satuan?",
+      "pass": true
+    },
+    {
+      "check": "one Sandra answer: Bisa pesan kaos satuan?",
+      "pass": true
+    },
+    {
+      "check": "single-piece native FAQ 1280",
+      "pass": true
+    },
+    {
+      "check": "one buyer bubble: Bagaimana caranya, Kak?",
+      "pass": true
+    },
+    {
+      "check": "one Sandra answer: Bagaimana caranya, Kak?",
+      "pass": true
+    },
+    {
+      "check": "actual FAQ shortcut keeps ephemeral topic for official order-method follow-up 1280",
+      "pass": true
+    },
+    {
+      "check": "one buyer bubble: bahan kaos",
+      "pass": true
+    },
+    {
+      "check": "one Sandra answer: bahan kaos",
+      "pass": true
+    },
+    {
+      "check": "content retrieval uses approved paragraph",
+      "pass": true
+    },
+    {
+      "check": "one buyer bubble: cari Kaos Sandra Sintetis",
+      "pass": true
+    },
+    {
+      "check": "one Sandra answer: cari Kaos Sandra Sintetis",
+      "pass": true
+    },
+    {
+      "check": "native WooCommerce products still render",
+      "pass": true
+    },
+    {
+      "check": "one buyer bubble: berapa harganya?",
+      "pass": true
+    },
+    {
+      "check": "one Sandra answer: berapa harganya?",
+      "pass": true
+    },
+    {
+      "check": "price follow-up reads WC",
+      "pass": true
+    },
+    {
+      "check": "actual WC current price shown",
+      "pass": true
+    },
+    {
+      "check": "no document horizontal overflow 1280",
+      "pass": true
+    },
+    {
+      "check": "no panel horizontal overflow 1280",
+      "pass": true
+    },
+    {
+      "check": "locked send control remains usable 1280",
+      "pass": true
+    },
+    {
+      "check": "context/transcript not persisted 1280",
+      "pass": true
+    },
+    {
+      "check": "clear/reload cannot leak previous buyer transcript 1280",
+      "pass": true
+    },
+    {
+      "check": "no buyer operational AI checkbox 320",
+      "pass": true
+    },
+    {
+      "check": "one buyer bubble: Bisa pesan kaos satuan?",
+      "pass": true
+    },
+    {
+      "check": "one Sandra answer: Bisa pesan kaos satuan?",
+      "pass": true
+    },
+    {
+      "check": "single-piece native FAQ 320",
+      "pass": true
+    },
+    {
+      "check": "one buyer bubble: Bagaimana caranya, Kak?",
+      "pass": true
+    },
+    {
+      "check": "one Sandra answer: Bagaimana caranya, Kak?",
+      "pass": true
+    },
+    {
+      "check": "actual FAQ shortcut keeps ephemeral topic for official order-method follow-up 320",
+      "pass": true
+    },
+    {
+      "check": "no document horizontal overflow 320",
+      "pass": true
+    },
+    {
+      "check": "no panel horizontal overflow 320",
+      "pass": true
+    },
+    {
+      "check": "locked send control remains usable 320",
+      "pass": true
+    },
+    {
+      "check": "context/transcript not persisted 320",
+      "pass": true
+    },
+    {
+      "check": "clear/reload cannot leak previous buyer transcript 320",
+      "pass": true
+    },
+    {
+      "check": "no buyer operational AI checkbox 360",
+      "pass": true
+    },
+    {
+      "check": "one buyer bubble: Bisa pesan kaos satuan?",
+      "pass": true
+    },
+    {
+      "check": "one Sandra answer: Bisa pesan kaos satuan?",
+      "pass": true
+    },
+    {
+      "check": "single-piece native FAQ 360",
+      "pass": true
+    },
+    {
+      "check": "one buyer bubble: Bagaimana caranya, Kak?",
+      "pass": true
+    },
+    {
+      "check": "one Sandra answer: Bagaimana caranya, Kak?",
+      "pass": true
+    },
+    {
+      "check": "actual FAQ shortcut keeps ephemeral topic for official order-method follow-up 360",
+      "pass": true
+    },
+    {
+      "check": "no document horizontal overflow 360",
+      "pass": true
+    },
+    {
+      "check": "no panel horizontal overflow 360",
+      "pass": true
+    },
+    {
+      "check": "locked send control remains usable 360",
+      "pass": true
+    },
+    {
+      "check": "context/transcript not persisted 360",
+      "pass": true
+    },
+    {
+      "check": "clear/reload cannot leak previous buyer transcript 360",
+      "pass": true
+    },
+    {
+      "check": "no buyer operational AI checkbox 390",
+      "pass": true
+    },
+    {
+      "check": "one buyer bubble: Bisa pesan kaos satuan?",
+      "pass": true
+    },
+    {
+      "check": "one Sandra answer: Bisa pesan kaos satuan?",
+      "pass": true
+    },
+    {
+      "check": "single-piece native FAQ 390",
+      "pass": true
+    },
+    {
+      "check": "one buyer bubble: Bagaimana caranya, Kak?",
+      "pass": true
+    },
+    {
+      "check": "one Sandra answer: Bagaimana caranya, Kak?",
+      "pass": true
+    },
+    {
+      "check": "actual FAQ shortcut keeps ephemeral topic for official order-method follow-up 390",
+      "pass": true
+    },
+    {
+      "check": "no document horizontal overflow 390",
+      "pass": true
+    },
+    {
+      "check": "no panel horizontal overflow 390",
+      "pass": true
+    },
+    {
+      "check": "locked send control remains usable 390",
+      "pass": true
+    },
+    {
+      "check": "context/transcript not persisted 390",
+      "pass": true
+    },
+    {
+      "check": "clear/reload cannot leak previous buyer transcript 390",
+      "pass": true
+    },
+    {
+      "check": "authenticated administrator behavior menu 1280",
+      "pass": true
+    },
+    {
+      "check": "decimal temperature input valid 1280",
+      "pass": true
+    },
+    {
+      "check": "behavior form browser validation accepts existing settings 1280",
+      "pass": true
+    },
+    {
+      "check": "no admin horizontal overflow 1280",
+      "pass": true
+    },
+    {
+      "check": "authenticated administrator behavior menu 390",
+      "pass": true
+    },
+    {
+      "check": "decimal temperature input valid 390",
+      "pass": true
+    },
+    {
+      "check": "behavior form browser validation accepts existing settings 390",
+      "pass": true
+    },
+    {
+      "check": "no admin horizontal overflow 390",
+      "pass": true
+    },
+    {
+      "check": "actual nonce-protected scoped behavior form saves without losing instructions",
+      "pass": true
+    },
+    {
+      "check": "authenticated save without nonce denied",
+      "pass": true
+    },
+    {
+      "check": "actual operational request/token indicators render",
+      "pass": true
+    },
+    {
+      "check": "credential never returned in admin HTML",
+      "pass": true
+    },
+    {
+      "check": "unauthenticated administrator menu requires login",
+      "pass": true
+    },
+    {
+      "check": "no browser JavaScript errors",
+      "pass": true
+    }
+  ],
+  "captures": [
+    "buyer-conversation-1280.png",
+    "buyer-conversation-320.png",
+    "buyer-conversation-360.png",
+    "buyer-conversation-390.png",
+    "admin-behavior-1280.png",
+    "admin-behavior-390.png",
+    "admin-quota-390.png"
+  ],
+  "errors": [],
+  "external_blocked": [],
+  "actual_provider_requests": 0
+}

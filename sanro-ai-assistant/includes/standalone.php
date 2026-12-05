@@ -46,9 +46,9 @@ final class SANRO_AI_Standalone {
 		$url = $provider === 'groq' ? SANRO_AI_Groq_Knowledge::ENDPOINT : 'https://openrouter.ai/api/v1/chat/completions';
 		if ( class_exists( 'WP_Http' ) && ( new WP_Http() )->block_request( $url ) ) { return 'outbound'; }
 		if ( ! SANRO_AI_Actions::rate( 'private-provider-test', (string) get_current_user_id(), 1, 60 ) ) { return 'rate'; }
-		if ( ! SANRO_AI_Usage::reserve( $s ) ) { return 'budget'; }
+		if ( ! SANRO_AI_Usage::reserve( array_replace( $s, array( 'ai_provider'=>$provider ) ) ) ) { return 'budget'; }
 		$ok = $provider === 'groq' ? SANRO_AI_Groq_Knowledge::admin_test( $key ) : ( new SANRO_AI_OpenRouter( $model, $key ) )->test_connection();
-		if ( ! $ok ) { set_transient( SANRO_AI_Usage::circuit( $provider . ':' . $model ), 1, 300 ); }
+		if ( ! $ok && ! get_transient( SANRO_AI_Usage::circuit( $provider . ':' . $model ) ) ) { set_transient( SANRO_AI_Usage::circuit( $provider . ':' . $model ), 1, 300 ); }
 		return $ok ? 'passed' : 'failed';
 	}
 	public static function pilot_page(): void { SANRO_AI_Private_Chat::page(); }

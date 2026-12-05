@@ -1,5 +1,17 @@
 # SANRO AI Assistant V1 feature matrix
 
+Current Cycle118: **Personal Use RC8 READY** (0.11.18-dev) for Owner buyer functional proof after separately authorized install. Approved-content RAG, reviewed-source Groq composition, ephemeral business-topic context and scoped behavior controls; explicit verified operational quota with atomic request/token accounting and conservative usage reconciliation. Native WooCommerce/ownership/OTP/tracking and locked Sandra visuals retained. Actual model quality/LIVE UAT pending, no actual inference request. Existing real day0/month3/circuit preserved; LIVE remains Owner-reported RC7. [Release](releases/personal-use-rc8.md), [evidence](evidence/cycle-118/README.md), [checkpoint](checkpoints/native-cycle-118.md). Historical89.15% commercial estimate unchanged; license DEFERRED.
+
+| Cycle118 scope | Acceptance | Boundary |
+| --- | --- | --- |
+| Local RAG | Approved page/article/FAQ/product descriptions; paragraphs/tables, relevance, update/unpublish invalidation | Bounded local lexical/topic retrieval; no paid vector service or automatic source approval |
+| Groq composition | Real generator path with synthetic structured facts; source/claim/privacy validation | Default OFF, separate reviewed-excerpt contract; no free paraphrase or actual model-quality claim |
+| Conversation/admin | Native FAQ→method, design-aware follow-up, behavior form/nonce, desktop/mobile | Session memory only; safe style compiler, no raw instructions/history outbound |
+| Quotas | Four-process last-slot concurrency, independent resource limits, usage reconciliation, 429/circuit | Explicit verified preset; no old counter reset; conservative5.500-token envelope limits actual throughput |
+| Release | ZIP/hash, package rollback, raw settings/vault preservation, original QA restored | Owner install/activation/LIVE buyer acceptance remains separate |
+
+The following Cycle116 and earlier entries are historical snapshots.
+
 Current Cycle116: **Personal Use RC7 READY** (0.11.17-dev) for Owner buyer review after separately authorized upgrade. Two-way bubbles/typing, official source sizing and bounded native-first context; WooCommerce facts/ownership/privacy/budget/circuit preserved.10 PHP programs/354 assertions +1 Node,30 lint/identity,51 actual QA runtime+5 orchestration+1 independent cleanup,129 main+11 final scoped Chromium checks and4 actual screenshots PASS. Source-only provenance and reuse explicit. Original quota3/3 and circuits unchanged; LIVE remains RC6. [Release](releases/personal-use-rc7.md),[evidence](evidence/cycle-116/README.md),[checkpoint](checkpoints/native-cycle-116.md). Historical89.15% commercial estimate unchanged; license DEFERRED.
 
 The following Cycle114 and earlier entries are historical snapshots.

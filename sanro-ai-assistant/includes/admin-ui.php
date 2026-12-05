@@ -7,6 +7,8 @@ final class SANRO_AI_Admin_UI {
 		return array(
 			'appearance' => array( 'name', 'greeting', 'side', 'size', 'radius', 'offset', 'mobile_offset', 'mobile_side_offset', 'color', 'avatar', 'language', 'tone' ),
 			'ai' => array( 'ai_provider', 'ai_fallback', 'provider_test', 'ai_private_enabled', 'ai_public_qa', 'ai_customer_consent_required', 'ai_daily', 'ai_monthly' ),
+			'behavior' => array( 'ai_generate','ai_instructions','ai_role','ai_style','ai_temperature','ai_max_chars','ai_session_context','ai_unknown','ai_clarify' ),
+			'quota' => array( 'ai_quota_verified','ai_account_rpm','ai_account_rpd','ai_account_tpm','ai_account_tpd','ai_rpm','ai_daily','ai_monthly','ai_tpm','ai_tpd' ),
 			'groq' => array( 'groq_model', 'groq_privacy_verified', 'groq_no_cost_verified' ),
 			'openrouter' => array( 'model', 'fallback_model', 'openrouter_privacy_verified', 'openrouter_no_cost_verified' ),
 			'knowledge' => array( 'faq', 'kb_pages', 'show_faq_buttons', 'refusal' ),
@@ -19,7 +21,7 @@ final class SANRO_AI_Admin_UI {
 		);
 	}
 	public static function pages(): array {
-		return array( 'sanro-ai' => 'Dashboard', 'sanro-ai-settings' => 'Tampilan', 'sanro-ai-providers' => 'AI Provider', 'sanro-ai-knowledge' => 'Knowledge Base dan FAQ', 'sanro-ai-actions' => 'Quick Actions', 'sanro-ai-orders' => 'Pesanan & Tracking', 'sanro-ai-whatsapp' => 'WhatsApp', 'sanro-ai-review' => 'Percakapan', 'sanro-ai-advanced' => 'Pengaturan Lanjutan' );
+		return array( 'sanro-ai' => 'Dashboard', 'sanro-ai-settings' => 'Tampilan', 'sanro-ai-providers' => 'AI Provider', 'sanro-ai-behavior' => 'Instruksi & Perilaku AI', 'sanro-ai-knowledge' => 'Knowledge Base dan FAQ', 'sanro-ai-actions' => 'Quick Actions', 'sanro-ai-orders' => 'Pesanan & Tracking', 'sanro-ai-whatsapp' => 'WhatsApp', 'sanro-ai-review' => 'Percakapan', 'sanro-ai-advanced' => 'Pengaturan Lanjutan' );
 	}
 	public static function menu(): void {
 		add_menu_page( 'SANRO AI Assistant', 'SANRO AI', 'manage_options', 'sanro-ai', array( self::class, 'page' ), 'dashicons-format-chat' );
@@ -60,7 +62,14 @@ final class SANRO_AI_Admin_UI {
 				$candidate[ $key ] = $input[ $key ];
 			}
 		}
+		if ( $section === 'quota' && ( $input['apply_preset'] ?? '' ) === '1' ) {
+			if ( ($candidate['ai_provider']??'') !== 'groq' || empty($candidate['ai_quota_verified']) || empty($candidate['groq_privacy_verified']) || empty($candidate['groq_no_cost_verified']) ) { throw new InvalidArgumentException('Verifikasi akun dan akses gratis diperlukan.'); }
+			foreach(array('ai_account_rpm'=>20,'ai_account_rpd'=>800,'ai_account_tpm'=>6000,'ai_account_tpd'=>160000) as $key=>$min){if((int)$candidate[$key]<$min){throw new InvalidArgumentException('Kuota akun belum mencukupi preset.');}}
+			$candidate=array_replace($candidate,array('ai_rpm'=>20,'ai_daily'=>800,'ai_monthly'=>24000,'ai_tpm'=>6000,'ai_tpd'=>160000));
+		}
 		$clean = SANRO_AI_Settings::clean( $candidate );
+		if ( $section === 'behavior' && ( $input['review_excerpts'] ?? '' ) === '1' ) { $latest['ai_excerpt_review'] = SANRO_AI_Intelligence::review(); }
+
 		if ( $section === 'sizing' ) {
 			if ( ! is_string( $input['size_rules'] ?? '' ) || strlen( $input['size_rules'] ?? '' ) > 16000 ) { throw new InvalidArgumentException( 'Data ukuran terlalu panjang.' ); }
 			$clean = SANRO_AI_Sizing::configuration( $clean );
@@ -90,7 +99,7 @@ final class SANRO_AI_Admin_UI {
 			}
 			SANRO_AI_Settings::persist_section( $merged );
 		} finally { $wpdb->get_var( $wpdb->prepare( 'SELECT RELEASE_LOCK(%s)', $lock ) ); }
-		$slug = array( 'appearance'=>'sanro-ai-settings', 'ai'=>'sanro-ai-providers', 'groq'=>'sanro-ai-providers', 'openrouter'=>'sanro-ai-providers', 'knowledge'=>'sanro-ai-knowledge', 'sizing'=>'sanro-ai-knowledge', 'actions'=>'sanro-ai-actions', 'orders'=>'sanro-ai-orders', 'whatsapp'=>'sanro-ai-whatsapp', 'review'=>'sanro-ai-review', 'advanced'=>'sanro-ai-advanced' )[ $section ];
+		$slug = array( 'behavior'=>'sanro-ai-behavior', 'quota'=>'sanro-ai-providers', 'appearance'=>'sanro-ai-settings', 'ai'=>'sanro-ai-providers', 'groq'=>'sanro-ai-providers', 'openrouter'=>'sanro-ai-providers', 'knowledge'=>'sanro-ai-knowledge', 'sizing'=>'sanro-ai-knowledge', 'actions'=>'sanro-ai-actions', 'orders'=>'sanro-ai-orders', 'whatsapp'=>'sanro-ai-whatsapp', 'review'=>'sanro-ai-review', 'advanced'=>'sanro-ai-advanced' )[ $section ];
 		wp_safe_redirect( admin_url( 'admin.php?page=' . $slug . '&saved=1' ) ); exit;
 	}
 	public static function fingerprint( string $provider, array $s ): string {
@@ -123,7 +132,7 @@ final class SANRO_AI_Admin_UI {
 	private static function field( array $s, string $key, string $label, string $type = 'text', string $help = '' ): void {
 		echo '<div class="sa-field"><label for="sa-' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label>';
 		if ( $type === 'textarea' ) { echo '<textarea id="sa-' . esc_attr( $key ) . '" name="settings[' . esc_attr( $key ) . ']" rows="6">' . esc_textarea( (string) $s[ $key ] ) . '</textarea>'; }
-		else { echo '<input id="sa-' . esc_attr( $key ) . '" type="' . esc_attr( $type ) . '" name="settings[' . esc_attr( $key ) . ']" value="' . esc_attr( (string) $s[ $key ] ) . '">'; }
+		else { echo '<input id="sa-' . esc_attr( $key ) . '" type="' . esc_attr( $type ) . '"' . ( $key === 'ai_temperature' ? ' step="0.1" min="0" max="0.5"' : '' ) . ' name="settings[' . esc_attr( $key ) . ']" value="' . esc_attr( (string) $s[ $key ] ) . '">'; }
 		if ( $help !== '' ) { echo '<p class="sa-help">' . esc_html( $help ) . '</p>'; }
 		echo '</div>';
 	}
@@ -171,6 +180,24 @@ final class SANRO_AI_Admin_UI {
 		echo '<button class="button" type="submit">Test Connection ' . esc_html( $name ) . '</button></form><form action="' . esc_url( admin_url( 'admin-post.php' ) ) . '" method="post"><input type="hidden" name="action" value="sanro_ai_credential"><input type="hidden" name="provider" value="' . esc_attr( $provider ) . '"><input type="hidden" name="operation" value="delete">'; wp_nonce_field( 'sanro_ai_credential_' . $provider );
 		echo '<button class="button sa-danger" type="submit">Hapus API key ' . esc_html( $name ) . '</button></form></div><p class="sa-help">Tes memakai satu request sintetis setelah semua proteksi lulus. Tidak ada retry otomatis. Penghapusan hanya berlaku untuk provider ini.</p></section>';
 	}
+	private static function quota( array $s ): void {
+		echo '<section class="sa-card"><h2>Kuota operasional AI</h2><p>Batas efektif mengikuti nilai terkecil dari request, token dan akun provider. Kuota organisasi juga dipakai aplikasi lain. Paket gratis bukan jaminan kapasitas atau biaya; verifikasi akun Anda. Batas lama dipertahankan saat upgrade.</p>';
+		$policy=SANRO_AI_Quota::policy($s); echo '<p>Request hari ini: '.(int)SANRO_AI_Usage::count('day').' / '.(int)$policy['day'].' · bulan ini: '.(int)SANRO_AI_Usage::count('month').' / '.(int)$policy['month'].'. Token aktual hari ini: '.(int)SANRO_AI_Quota::count('actual-day').'; total dibebankan (aktual + reservasi belum terkonfirmasi): '.(int)SANRO_AI_Quota::count('token-day').' / '.(int)$policy['token-day'].'.</p>';
+		echo '<p>Sisa lokal: '.max(0,$policy['day']-SANRO_AI_Usage::count('day')).' request hari ini · '.max(0,$policy['month']-SANRO_AI_Usage::count('month')).' bulan ini · '.max(0,$policy['minute']-SANRO_AI_Quota::count('minute')).' menit ini. Sisa token dibebankan: '.max(0,$policy['token-day']-SANRO_AI_Quota::count('token-day')).' hari ini · '.max(0,$policy['token-minute']-SANRO_AI_Quota::count('token-minute')).' menit ini. Angka ini hanya pemakaian SANRO, bukan seluruh organisasi provider.</p>';
+		self::form('quota');self::toggle($s,'ai_quota_verified','Saya telah memverifikasi kuota organisasi Groq, Free Plan dan privasi akun ini');
+		foreach(array('ai_account_rpm'=>'Kuota akun: request per menit','ai_account_rpd'=>'Kuota akun: request per hari','ai_account_tpm'=>'Kuota akun: token per menit','ai_account_tpd'=>'Kuota akun: token per hari','ai_rpm'=>'Batas SANRO: request per menit','ai_daily'=>'Batas SANRO: request per hari','ai_monthly'=>'Batas SANRO: request per bulan (lokal)','ai_tpm'=>'Batas SANRO: token per menit','ai_tpd'=>'Batas SANRO: token per hari') as $key=>$label){self::field($s,$key,$label,'number');}
+		echo '<button class="button" type="submit" name="settings[apply_preset]" value="1">Setujui & terapkan preset Groq Free Plan</button><p class="sa-help">20 request/menit · 800/hari · 24.000/bulan · 6.000 token/menit · 160.000 token/hari. Memerlukan kuota akun yang cukup. Tidak mengaktifkan AI, tidak mereset penghitung, tanpa fallback berbayar atau retry. Reservasi konservatif 5.500 token per request dapat membatasi frekuensi sebelum rekonsiliasi. Pada 1.000 token/turn, 160.000 token berarti sekitar 160 turn/hari.</p>';self::endform('Simpan batas terverifikasi');echo '</section>';
+	}
+	private static function behavior( array $s ): void {
+		echo '<section class="sa-card"><h2>Instruksi & Perilaku AI</h2><p>Harga, stok, ukuran dan transaksi tetap mengikuti sumber native. Instruksi tidak dapat mengubah privasi, keamanan atau otorisasi. Persistent Context: OFF. Konteks topik hanya hidup dalam memori tab sesi ini.</p>';self::form('behavior');
+		self::field($s,'ai_instructions','Instruksi utama asisten','textarea','Disimpan lokal; arahan formal, ringkas/singkat dan ramah dikompilasi menjadi gaya yang aman. Teks mentah tidak dikirim kepada provider. Kebijakan dan fakta toko harus berasal dari Knowledge Base, bukan instruksi.');
+		self::select($s,'ai_role','Peran',array('service'=>'Customer Service','service-sales'=>'Customer Service dan Sales Assistant'));self::select($s,'ai_style','Gaya respons',array('warm'=>'Ramah','formal'=>'Formal','concise'=>'Ringkas'));
+		self::field($s,'ai_temperature','Temperature (0–0,5)','number','Usulan 0,2.');self::field($s,'ai_max_chars','Panjang respons (300–2.000 karakter)','number');self::toggle($s,'ai_session_context','Gunakan konteks topik pada satu sesi');self::toggle($s,'ai_clarify','Klarifikasi sebelum meneruskan ke WhatsApp');self::field($s,'ai_unknown','Jawaban jika informasi belum ditemukan','textarea');
+		self::toggle($s,'ai_generate','Izinkan komposisi jawaban Groq dari cuplikan publik yang ditinjau (izin privat/publik tetap terpisah)');
+		echo '<details><summary>Tinjau cuplikan publik untuk kontrak generatif</summary><p>Hanya cuplikan ini yang dapat dibagikan: sumber publik yang disetujui, relevan dengan bisnis, tanpa angka, harga, stok atau indikator data pribadi. Tinjau sebelum menyetujui. Perubahan isi atau daftar sumber membatalkan fingerprint persetujuan. Pertanyaan dan riwayat mentah tidak dikirim.</p>';
+		foreach(SANRO_AI_RAG::index() as $row){if(SANRO_AI_Intelligence::shareable($row)){echo '<p><strong>'.esc_html($row['title']).'</strong><br>'.esc_html($row['text']).'</p>';}} echo '</details><label class="sa-check"><input type="checkbox" name="settings[review_excerpts]" value="1"><span>Saya telah meninjau cuplikan publik di atas dan menyetujui kontrak data ini</span></label>';
+		echo '<p class="sa-help">Komposisi hanya menerima fakta yang sama persis dengan cuplikan dan referensi yang valid. Jawaban baru, klaim tanpa sumber dan instruksi dari konten ditolak. Status tinjauan: '.(hash_equals(SANRO_AI_Intelligence::review(),$s['ai_excerpt_review']??'')?'Sesuai sumber saat ini':'Perlu tinjauan').'.</p>';self::endform('Simpan perilaku AI');echo '</section>';
+	}
 	public static function page(): void {
 		if ( ! current_user_can( 'manage_options' ) ) { wp_die( 'Akses ditolak.', '', array( 'response'=>403 ) ); }
 		if ( ! headers_sent() ) { nocache_headers(); header( 'Cache-Control: private, no-store, no-cache, must-revalidate, max-age=0' ); }
@@ -184,13 +211,14 @@ final class SANRO_AI_Admin_UI {
 		if ( $page === 'sanro-ai' ) { self::dashboard( $s ); }
 		elseif ( $page === 'sanro-ai-providers' ) {
 			echo '<section class="sa-card"><h2>Pilihan AI</h2><p>Groq diprioritaskan dengan prinsip Free First. FAQ dan katalog tetap dapat digunakan tanpa AI. Menyimpan API key tidak mengaktifkan koneksi atau widget publik.</p>';
-			self::form( 'ai' ); self::select( $s, 'ai_provider', 'Provider utama', array( 'groq'=>'Groq — prioritas Free First', 'openrouter'=>'OpenRouter — hanya akses gratis terverifikasi' ) ); self::select( $s, 'ai_fallback', 'Provider cadangan', array( 'none'=>'Nonaktif (disarankan)', 'openrouter-free'=>'OpenRouter gratis terverifikasi' ) ); self::toggle( $s, 'provider_test', 'Izinkan tes koneksi oleh administrator (tetap dibatasi penggunaan)' ); self::toggle( $s, 'ai_private_enabled', 'Izinkan AI otomatis pada Chat Privat administrator' ); self::toggle( $s, 'ai_public_qa', 'Izinkan AI otomatis untuk pelanggan (widget publik diaktifkan terpisah)' ); self::toggle( $s, 'ai_customer_consent_required', 'Situs mewajibkan persetujuan pemrosesan data pelanggan sebelum AI publik' ); echo '<p class="sa-help">Izin operasional AI ditentukan administrator. Persetujuan pelanggan untuk data pribadi tetap terpisah. Jika diwajibkan, AI publik menunggu bukti persetujuan dari integrasi privasi server situs; default menolak tanpa bukti. Riwayat dan ringkasan WhatsApp tetap memerlukan persetujuan tersendiri.</p>'; self::field( $s, 'ai_daily', 'Batas request harian (maksimal 3)', 'number' ); self::field( $s, 'ai_monthly', 'Batas request bulanan (maksimal 30)', 'number' ); self::endform( 'Simpan pilihan AI' ); echo '</section>'; self::provider( 'groq', $s ); self::provider( 'openrouter', $s );
+			self::form( 'ai' ); self::select( $s, 'ai_provider', 'Provider utama', array( 'groq'=>'Groq — prioritas Free First', 'openrouter'=>'OpenRouter — hanya akses gratis terverifikasi' ) ); self::select( $s, 'ai_fallback', 'Provider cadangan', array( 'none'=>'Nonaktif (disarankan)', 'openrouter-free'=>'OpenRouter gratis terverifikasi' ) ); self::toggle( $s, 'provider_test', 'Izinkan tes koneksi oleh administrator (tetap dibatasi penggunaan)' ); self::toggle( $s, 'ai_private_enabled', 'Izinkan AI otomatis pada Chat Privat administrator' ); self::toggle( $s, 'ai_public_qa', 'Izinkan AI otomatis untuk pelanggan (widget publik diaktifkan terpisah)' ); self::toggle( $s, 'ai_customer_consent_required', 'Situs mewajibkan persetujuan pemrosesan data pelanggan sebelum AI publik' ); echo '<p class="sa-help">Izin operasional AI ditentukan administrator. Persetujuan pelanggan untuk data pribadi tetap terpisah. Jika diwajibkan, AI publik menunggu bukti persetujuan dari integrasi privasi server situs; default menolak tanpa bukti. Riwayat dan ringkasan WhatsApp tetap memerlukan persetujuan tersendiri.</p>'; self::field( $s, 'ai_daily', 'Batas request harian (mengikuti profil terverifikasi)', 'number' ); self::field( $s, 'ai_monthly', 'Batas request bulanan (kebijakan lokal)', 'number' ); self::endform( 'Simpan pilihan AI' ); echo '</section>'; self::quota( $s ); self::provider( 'groq', $s ); self::provider( 'openrouter', $s );
 		} elseif ( $page === 'sanro-ai-settings' ) {
 			echo '<section class="sa-card"><h2>Identitas & tampilan asisten</h2><p>Visual Sandra tetap menjadi baseline yang disetujui. Perubahan hanya diterapkan jika Anda menyimpan bagian ini.</p>'; self::form( 'appearance' );
 			foreach ( array( 'name'=>'Nama asisten', 'greeting'=>'Salam pembuka' ) as $k=>$label ) { self::field( $s, $k, $label ); }
 			self::select( $s, 'language', 'Bahasa', array( 'id'=>'Indonesia', 'en'=>'English', 'auto'=>'Ikuti bahasa browser' ) ); self::select( $s, 'tone', 'Gaya bahasa', array( 'neutral'=>'Netral', 'friendly'=>'Ramah', 'formal'=>'Formal' ) );
 			echo '<details><summary>Detail tampilan tersimpan</summary>'; self::field( $s, 'color', 'Warna utama', 'color' ); self::select( $s, 'side', 'Posisi launcher', array( 'right'=>'Kanan', 'left'=>'Kiri' ) );
 			foreach ( array( 'avatar'=>'ID media logo yang disetujui', 'size'=>'Ukuran launcher (px)', 'radius'=>'Sudut launcher (px)', 'offset'=>'Jarak bawah desktop (px)', 'mobile_offset'=>'Jarak bawah mobile (px)', 'mobile_side_offset'=>'Jarak samping mobile (px)' ) as $k=>$label ) { self::field( $s, $k, $label, 'number' ); } echo '</details>'; self::endform( 'Simpan tampilan' ); echo '</section>';
+		} elseif ( $page === 'sanro-ai-behavior' ) { self::behavior( $s );
 		} elseif ( $page === 'sanro-ai-knowledge' ) {
 			echo '<section class="sa-card"><h2>Pengetahuan toko</h2><p>Jawaban berasal dari FAQ dan halaman publik yang Anda pilih. Konten privat tidak dipakai.</p>'; self::form( 'knowledge' ); self::field( $s, 'faq', 'FAQ toko', 'textarea', 'Satu baris per FAQ: Pertanyaan | Jawaban. Isi yang sudah tersimpan tetap ditampilkan.' ); echo '<input type="hidden" name="settings[kb_pages]" value="">'; SANRO_AI_Settings::render_kb_pages( 'settings', $s ); self::toggle( $s, 'show_faq_buttons', 'Tampilkan pilihan FAQ pada widget' ); self::field( $s, 'refusal', 'Jawaban jika informasi belum tersedia', 'textarea' ); self::endform( 'Simpan pengetahuan' ); echo '</section><details class="sa-card"><summary>Kelola sumber lewat URL dan lihat cuplikan</summary>'; SANRO_AI_Dashboard::knowledge( true ); echo '</details>';
 

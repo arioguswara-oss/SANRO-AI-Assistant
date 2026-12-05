@@ -38,6 +38,8 @@ jobs:
       - run: php tests/catalog-smoke.php
       - run: php tests/catalog-action-smoke.php
       - run: php tests/usage-smoke.php
+      - run: php tests/quota-policy-smoke.php
+      - run: php tests/agent-intelligence-smoke.php
       - run: php tests/admin-schema-readiness-smoke.php
       - run: php tests/review-retention-gate-smoke.php
       - run: php tests/knowledge-grounding-smoke.php

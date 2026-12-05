@@ -5,7 +5,7 @@ interface SANRO_AI_Provider {
 }
 /** Shared fail-closed parser for OpenAI Chat Completions-compatible adapters. */
 final class SANRO_AI_Chat_Completion {
-	public static function content( string $raw ): ?string {
+	public static function content( string $raw, int $limit = 128 ): ?string {
 		if ( strlen( $raw ) > 65536 ) {
 			return null;
 		}
@@ -22,7 +22,7 @@ final class SANRO_AI_Chat_Completion {
 			return null;
 		}
 		$text = $message['content'] ?? null;
-		return is_string( $text ) && strlen( $text ) <= 128 ? trim( $text ) : null;
+		return is_string( $text ) && strlen( $text ) <= max( 1, min( 8192, $limit ) ) ? trim( $text ) : null;
 	}
 	public static function response_selection( string $raw, array $sources ): ?array {
 		if ( count( $sources ) < 2 || count( $sources ) > 3 ) {

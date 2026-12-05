@@ -2,13 +2,13 @@
 /**
  * Plugin Name: SANRO AI Assistant
  * Description: Native storefront assistant, deterministic actions and WhatsApp.
- * Version: 0.11.17-dev
+ * Version: 0.11.18-dev
  * Requires PHP: 8.0
  * Author: SANRO
  */
 defined( 'ABSPATH' ) || exit;
 define( 'SANRO_AI_FILE', __FILE__ );
-define( 'SANRO_AI_VERSION', '0.11.17-dev' );
+define( 'SANRO_AI_VERSION', '0.11.18-dev' );
 require_once __DIR__ . '/includes/settings.php';
 require_once __DIR__ . '/includes/sizing.php';
 require_once __DIR__ . '/includes/credential-vault.php';
@@ -19,6 +19,9 @@ require_once __DIR__ . '/includes/catalog.php';
 require_once __DIR__ . '/includes/providers.php';
 require_once __DIR__ . '/includes/router.php';
 require_once __DIR__ . '/includes/usage.php';
+require_once __DIR__ . '/includes/quota.php';
+require_once __DIR__ . '/includes/rag.php';
+require_once __DIR__ . '/includes/intelligence.php';
 require_once __DIR__ . '/includes/customer.php';
 require_once __DIR__ . '/includes/knowledge.php';
 require_once __DIR__ . '/includes/knowledge-url.php';
@@ -84,3 +87,6 @@ add_action( 'rest_api_init', array( SANRO_AI_Knowledge::class, 'routes' ) );
 add_action( 'wp_enqueue_scripts', array( SANRO_AI_Widget::class, 'assets' ) );
 add_action( 'wp_footer', array( SANRO_AI_Widget::class, 'render' ) );
 add_filter( 'rest_post_dispatch', array( SANRO_AI_Actions::class, 'no_cache' ), 10, 3 );
+
+add_action( 'save_post', array( SANRO_AI_RAG::class, 'invalidate' ) );
+add_action( 'before_delete_post', array( SANRO_AI_RAG::class, 'invalidate' ) );

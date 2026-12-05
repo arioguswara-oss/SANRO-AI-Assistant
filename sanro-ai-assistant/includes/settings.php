@@ -1,6 +1,8 @@
 <?php
 defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/icons.php';
+require_once __DIR__ . '/quota.php';
+require_once __DIR__ . '/intelligence.php';
 final class SANRO_AI_Settings {
 	const OPTION = 'sanro_ai_settings_v1';
 	private static $section_update = false;
@@ -56,12 +58,12 @@ final class SANRO_AI_Settings {
 			'shipment_url_host'  => '',
 			'conversation_qa'    => false,
 			'qa_provider_order'  => 'openrouter',
-		) + ( class_exists( 'SANRO_AI_Experience' ) ? SANRO_AI_Experience::defaults() : array() );
+		) + SANRO_AI_Quota::defaults() + SANRO_AI_Intelligence::defaults() + ( class_exists( 'SANRO_AI_Experience' ) ? SANRO_AI_Experience::defaults() : array() );
 	}
 	public static function get(): array {
 		$s = array_replace( self::defaults(), (array) get_option( self::OPTION, array() ) );
-		$s['ai_daily'] = max( 1, min( 3, (int) $s['ai_daily'] ) );
-		$s['ai_monthly'] = max( 1, min( 30, (int) $s['ai_monthly'] ) );
+		$s['ai_daily'] = max( 1, min( 1000000, (int) $s['ai_daily'] ) );
+		$s['ai_monthly'] = max( 1, min( 1000000, (int) $s['ai_monthly'] ) );
 		return $s; }
 	public static function phone( string $value ): string {
 		$v = preg_replace( '/[\s()+.-]/', '', trim( $value ) );
@@ -119,8 +121,8 @@ final class SANRO_AI_Settings {
 		$s['size_source'] = is_scalar( $v['size_source'] ?? 0 ) ? absint( $v['size_source'] ?? 0 ) : 0;
 		$s['size_rules'] = is_string( $v['size_rules'] ?? null ) && strlen( $v['size_rules'] ) <= 16000 ? $v['size_rules'] : '';
 		$s['size_hash'] = is_string( $v['size_hash'] ?? null ) && preg_match( '/\A[a-f0-9]{64}\z/D', $v['size_hash'] ) ? $v['size_hash'] : '';
-		$s['ai_daily']          = max( 1, min( 3, (int) ( $v['ai_daily'] ?? 3 ) ) );
-		$s['ai_monthly']        = max( 1, min( 30, (int) ( $v['ai_monthly'] ?? 30 ) ) );
+		$s['ai_daily']          = max( 1, min( 1000000, (int) ( $v['ai_daily'] ?? 3 ) ) );
+		$s['ai_monthly']        = max( 1, min( 1000000, (int) ( $v['ai_monthly'] ?? 30 ) ) );
 		$s['fallback_model']    = SANRO_AI_Usage::free_model( $v['fallback_model'] ?? null ) ? trim( $v['fallback_model'] ) : '';
 		$s['model']             = preg_match( '~\A[a-z0-9._-]+/[a-z0-9._-]+:free\z~D', $model ) ? $model : '';
 		$gm                     = is_string( $v['gemini_model'] ?? null ) ? trim( $v['gemini_model'] ) : '';
@@ -137,7 +139,8 @@ final class SANRO_AI_Settings {
 		$s['shipment_url_host'] = SANRO_AI_Tracking_Link::host( $v['shipment_url_host'] ?? null );
 		$order                  = $v['qa_provider_order'] ?? '';
 		$s['qa_provider_order'] = in_array( $order, array( 'openrouter_gemini', 'openrouter_openai', 'writer_free' ), true ) ? $order : 'openrouter';
-		return array_replace( $s, SANRO_AI_Experience::clean( $v ) );
+		foreach ( SANRO_AI_Quota::defaults() as $key=>$default ) { $s[$key] = is_bool($default) ? !empty($v[$key]) : max(0,min(10000000,(int)($v[$key]??$default))); }
+		return array_replace( $s, SANRO_AI_Experience::clean( $v ), SANRO_AI_Intelligence::clean( $v ) );
 	}
 	public static function register(): void {
 		register_setting(
@@ -180,7 +183,7 @@ final class SANRO_AI_Settings {
 		}
 		$ids   = get_posts(
 			array(
-				'post_type'              => 'page',
+				'post_type'              => array( 'page', 'post', 'product' ),
 				'post_status'            => 'publish',
 				'has_password'           => false,
 				's'                      => $query,
@@ -217,7 +220,7 @@ final class SANRO_AI_Settings {
 		$selected  = SANRO_AI_Knowledge::ids( (string) ( $settings['kb_pages'] ?? '' ) );
 		$available = get_posts(
 			array(
-				'post_type'              => 'page',
+				'post_type'              => array( 'page', 'post', 'product' ),
 				'post_status'            => 'publish',
 				'has_password'           => false,
 				'posts_per_page'         => 100,

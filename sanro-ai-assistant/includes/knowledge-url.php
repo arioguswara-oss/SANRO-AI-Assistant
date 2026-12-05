@@ -22,7 +22,7 @@ final class SANRO_AI_Knowledge_URL {
 		// Native URL resolution only: no outbound HTTP, no redirect following.
 		$id   = (int) url_to_postid( $url );
 		$post = $id ? get_post( $id ) : null;
-		if ( ! $post || $post->post_type !== 'page' || $post->post_status !== 'publish' || $post->post_password !== '' ) {
+		if ( ! $post || ! in_array( $post->post_type, array( 'page', 'post', 'product' ), true ) || $post->post_status !== 'publish' || $post->post_password !== '' ) {
 			return 0;
 		}
 		$canonical = wp_parse_url( get_permalink( $id ) );

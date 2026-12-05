@@ -15,14 +15,14 @@ final class SANRO_AI_Private_Chat {
 	public static function provider_reason( array $s, bool $check_usage = true ): string { return SANRO_AI_Chat::provider_reason( $s, $check_usage, true ); }
 	public static function notice( string $reason ): string { return SANRO_AI_Chat::notice( $reason ); }
 	public static function greeting( string $q ): ?string { return SANRO_AI_Chat::greeting( $q ); }
-	public static function reply( string $query, bool $obsolete_consent = false, bool $products = false ): array { return SANRO_AI_Chat::private_answer( $query, $products ); }
+	public static function reply( string $query, bool $obsolete_consent = false, bool $products = false, $context = array() ): array { return SANRO_AI_Chat::private_answer( $query, $products, $context ); }
 	public static function ajax(): void {
 		nocache_headers(); header( 'Cache-Control: private, no-store, no-cache, must-revalidate, max-age=0' );
 		if ( ! self::authorized() ) { wp_send_json_error( array( 'message'=>'Chat privat memerlukan administrator, HTTPS, asal website yang sama dan sesi yang valid. Muat ulang halaman.' ), 403 ); }
 		if ( ! SANRO_AI_Actions::rate( 'private-chat', (string) get_current_user_id(), 30, 60 ) ) { wp_send_json_error( array( 'message'=>'Terlalu banyak pesan. Tunggu sebentar.' ), 429 ); }
 		$raw = isset( $_POST['query'] ) && is_string( $_POST['query'] ) ? wp_unslash( $_POST['query'] ) : null;
 		if ( $raw === null || SANRO_AI_Input::text( $raw ) === null ) { wp_send_json_error( array( 'message'=>'Pertanyaan tidak valid; gunakan maksimal 160 karakter.' ), 400 ); }
-		wp_send_json_success( self::reply( $raw, false, ( $_POST['products'] ?? '' ) === '1' ) );
+		wp_send_json_success( self::reply( $raw, false, ( $_POST['products'] ?? '' ) === '1', isset($_POST['context']) && is_string($_POST['context']) ? json_decode(wp_unslash($_POST['context']),true) : array() ) );
 	}
 	public static function assets(): void {
 		if ( ! current_user_can( 'manage_options' ) || ( $_GET['page'] ?? '' ) !== 'sanro-ai-private-pilot' || ! is_ssl() ) { return; }
