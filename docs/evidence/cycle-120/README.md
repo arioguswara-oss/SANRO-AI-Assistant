@@ -30,3 +30,7 @@ Two initial attempts are retained under attempt-1/attempt-2 as **non-final**: an
 RC9 immutable agent/native/widget/ownership/tracking/vault assets and their valid evidence are reused. The five Owner scenarios and paraphrases are synthetic transport checks; the [actual comparison procedure](../../uat/groq-model-comparison-rc10.md) remains pending new authorization. Actual120B account access/free eligibility, model quality, latency and production-device/cache compatibility are unverified. No new completion percentage is inferred, and hosted CI is recorded separately after publication.
 
 Published implementation: `32c057f8b3c401a457776c30d34863a9b520c05a`;70 paths verified. [Publication](publication.json) · [Hosted CI](github-ci.json). Hosted CI failed before execution (runner_id0, empty steps); cause unverified. No hosted PASS claim or retry.
+
+## Hermes Local CI integration
+
+The existing SANRO Local CI pattern ran all51 `run:` commands from the pinned `native-smoke.yml` in a dedicated detached worktree. Final result: PASS, exit0,12,806ms, actual AI requests0. See the [receipt and full log](local-ci/README.md). One earlier adapter attempt used the wrong working directory and is retained as invalid/non-acceptance evidence; it was corrected before the final pass.
