@@ -23,7 +23,7 @@ foreach(['input','providers','grounding','retrieval','response','router','featur
 
 $ajax=true;$nonce=true;$used=[];$vault_keys=['groq'=>'synthetic-groq'];$groq_public_calls=[];$rate_calls=[];
 $_SERVER=['HTTPS'=>'on','REQUEST_METHOD'=>'POST','HTTP_ORIGIN'=>'https://shop.example','REMOTE_ADDR'=>'192.0.2.110'];$_POST=['_ajax_nonce'=>'synthetic-nonce'];
-function wp_doing_ajax(){return $GLOBALS['ajax'];}function wp_verify_nonce($n,$a){return $GLOBALS['nonce']&&$n==='synthetic-nonce'&&$a==='sanro_ai_private_pilot';}function wp_parse_url($u){return parse_url($u);}function home_url($p=''){return 'https://shop.example'.$p;}function get_current_user_id(){return 55;}function apply_filters($name,$default){return $GLOBALS['data_consent']??false;}
+function wp_doing_ajax(){return $GLOBALS['ajax'];}function wp_verify_nonce($n,$a){return $GLOBALS['nonce']&&$n==='synthetic-nonce'&&$a==='sanro_ai_private_pilot';}function wp_parse_url($u,$component=-1){return parse_url($u,$component);}function home_url($p=''){return 'https://shop.example'.$p;}function get_current_user_id(){return 55;}function apply_filters($name,$default){return $GLOBALS['data_consent']??false;}
 class SANRO_AI_Experience{static function refusal($s){return 'Informasi belum tersedia di sumber toko. Hubungi WhatsApp CS.';}}
 class SANRO_AI_Admin_UI{static function messages(){return ['budget'=>'Batas penggunaan tercapai.'];}}
 require __DIR__.'/../sanro-ai-assistant/includes/chat.php';

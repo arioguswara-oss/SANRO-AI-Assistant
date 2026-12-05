@@ -33,6 +33,7 @@ final class SANRO_AI_Settings {
 			'wa_message'         => 'Halo, saya membutuhkan bantuan.',
 			'faq'                => '',
 			'kb_pages'           => '',
+			'kb_auto_types'      => array(),
 			'size_source'        => 0,
 			'size_rules'         => '',
 			'size_hash'          => '',
@@ -123,6 +124,7 @@ final class SANRO_AI_Settings {
 			$kb = implode( ',', array_map( 'absint', array_slice( $kb, 0, 60 ) ) );
 		}
 		$s['kb_pages']          = implode( ',', SANRO_AI_Knowledge::ids( is_string( $kb ) ? $kb : '' ) );
+		$auto_types=$v['kb_auto_types']??array();if(is_string($auto_types)){$auto_types=preg_split('/[\s,]+/',$auto_types,-1,PREG_SPLIT_NO_EMPTY);}if(!is_array($auto_types)){$auto_types=array();}$s['kb_auto_types']=array_values(array_intersect(array('page','post','product'),array_unique(array_map('sanitize_key',array_filter($auto_types,'is_string')))));
 		$s['size_source'] = is_scalar( $v['size_source'] ?? 0 ) ? absint( $v['size_source'] ?? 0 ) : 0;
 		$s['size_rules'] = is_string( $v['size_rules'] ?? null ) && strlen( $v['size_rules'] ) <= 16000 ? $v['size_rules'] : '';
 		$s['size_hash'] = is_string( $v['size_hash'] ?? null ) && preg_match( '/\A[a-f0-9]{64}\z/D', $v['size_hash'] ) ? $v['size_hash'] : '';
@@ -241,7 +243,9 @@ final class SANRO_AI_Settings {
 		);
 		$available = array_values( array_unique( array_filter( array_map( 'absint', (array) $available ) ) ) );
 		$rows      = array_values( array_unique( array_merge( $selected, $available ) ) );
-		echo '<fieldset class="sa-kb-page-picker"><legend>Halaman publik Knowledge Base (maks. 30 dipilih)</legend><p class="description">Pilih halaman publik yang telah ditinjau. Hanya halaman publik tanpa proteksi sandi yang dipakai sebagai sumber.</p><label for="sa-kb-page-search">Cari judul halaman publik</label><br><input id="sa-kb-page-search" type="search" autocomplete="off" maxlength="160"><span id="sa-kb-page-search-status" role="status" aria-live="polite"></span><select id="sa-setting-kb-pages" name="' . esc_attr( $option ) . '[kb_pages][]" multiple size="8" aria-label="Pilih halaman Knowledge Base">';
+		echo '<fieldset class="sa-kb-auto-picker"><legend>Temukan konten baru secara otomatis</legend><p class="description">Pilih jenis konten publik yang boleh menjadi sumber. Konten privat, transaksi, cart, checkout dan akun dikecualikan. Harga dan stok produk selalu dibaca dari WooCommerce.</p><input type="hidden" name="' . esc_attr( $option ) . '[kb_auto_types]" value="">';
+		foreach(array('page'=>'Halaman (Pages)','post'=>'Artikel (Posts)','product'=>'Deskripsi produk (Product)') as $type=>$label){echo '<label><input type="checkbox" name="' . esc_attr( $option ) . '[kb_auto_types][]" value="' . esc_attr($type) . '" ' . checked(in_array($type,(array)($settings['kb_auto_types']??array()),true),true,false) . '> ' . esc_html($label) . '</label> ';}
+		echo '<p class="description">Sumber yang disetujui akan disegarkan saat diterbitkan, diubah atau dihapus. Sitemap Index WordPress/Rank Math membantu menemukan konten pada sinkronisasi awal.</p></fieldset><fieldset class="sa-kb-page-picker"><legend>Sumber pilihan manual (opsional, maks. 30)</legend><p class="description">Pilih atau tambahkan URL publik tertentu. Hanya konten publik tanpa proteksi sandi yang dipakai sebagai sumber.</p><label for="sa-kb-page-search">Cari judul konten publik</label><br><input id="sa-kb-page-search" type="search" autocomplete="off" maxlength="160"><span id="sa-kb-page-search-status" role="status" aria-live="polite"></span><select id="sa-setting-kb-pages" name="' . esc_attr( $option ) . '[kb_pages][]" multiple size="8" aria-label="Pilih halaman Knowledge Base">';
 		foreach ( array_slice( $rows, 0, 130 ) as $id ) {
 			$title = function_exists( 'get_the_title' ) ? get_the_title( $id ) : '';
 			$label = is_string( $title ) && $title !== '' ? self::field_text( $title, 120 ) : 'Halaman ID ' . $id . ' (tidak tersedia atau tidak publik)';

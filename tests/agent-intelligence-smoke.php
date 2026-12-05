@@ -26,7 +26,7 @@ foreach(['materials','design'] as $topic){foreach($rows as $row){if(in_array($to
 reset_private();$public_primary_response=completion(json_encode(['parts'=>$parts,'closing'=>'clarify']));
 $r=SANRO_AI_Knowledge::answer('bagaimana bahan dan desainnya');check(stripos($r['answer'],'katun')!==false&&stripos($r['answer'],'desain')!==false&&count($groq_public_calls)===1,'Groq composes official facts through real shared chat path with synthetic completion');
 $sent=$groq_public_calls[0][1][0]['body'];$request=json_decode($sent,true);$payload=json_decode($request['messages'][1]['content'],true);
-check(array_keys($payload)===['question','intent','tasks','focus_terms','style','role','facts']&&!str_contains($sent,'PRIVATE-INSTRUCTION')&&!str_contains($sent,'bagaimana bahan')&&str_contains($payload['question'],'business_terms'),'provider receives server-owned intent and reviewed public facts only, no raw buyer/admin text');
+check(array_keys($payload)===['question','intent','tasks','focus_terms','style','role','facts']&&!str_contains($sent,'PRIVATE-INSTRUCTION')&&!str_contains($sent,'bagaimana bahan')&&str_contains($payload['question'],'business_terms')&&isset($payload['facts'][0]['section']),'provider receives sanitized intent and title/section-labeled facts, no raw buyer/admin text');
 check($request['temperature']===0.2&&$request['max_completion_tokens']===768&&!isset($request['tools']),'bounded generation contract separates char cap from token cap');
 $id=array_key_first($facts);$valid=['parts'=>[['id'=>$id,'text'=>$facts[$id]['text']]],'closing'=>'none'];
 check(SANRO_AI_Intelligence::validate($valid,$facts,$settings)!==null,'exact factual span validates');

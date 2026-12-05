@@ -11,7 +11,7 @@ final class SANRO_AI_Admin_UI {
 			'quota' => array( 'ai_quota_verified','ai_account_rpm','ai_account_rpd','ai_account_tpm','ai_account_tpd','ai_rpm','ai_daily','ai_monthly','ai_tpm','ai_tpd' ),
 			'groq' => array( 'groq_model', 'groq_privacy_verified', 'groq_no_cost_verified' ),
 			'openrouter' => array( 'model', 'fallback_model', 'openrouter_privacy_verified', 'openrouter_no_cost_verified' ),
-			'knowledge' => array( 'faq', 'kb_pages', 'show_faq_buttons', 'refusal' ),
+			'knowledge' => array( 'faq', 'kb_pages', 'kb_auto_types', 'show_faq_buttons', 'refusal' ),
 			'sizing' => array( 'size_source', 'size_rules', 'size_hash' ),
 			'actions' => array( 'quick_actions' ),
 			'orders' => array( 'guest_verification', 'order_lookup' ),
@@ -36,6 +36,10 @@ final class SANRO_AI_Admin_UI {
 		if ( current_user_can( 'manage_options' ) && ( isset( self::pages()[ $page ] ) || $page === 'sanro-ai-private-pilot' ) ) {
 			wp_enqueue_style( 'sanro-ai-admin', plugins_url( 'assets/admin-ui.css', SANRO_AI_FILE ), array(), SANRO_AI_VERSION );
 			wp_enqueue_script( 'sanro-ai-admin', plugins_url( 'assets/admin-ui.js', SANRO_AI_FILE ), array(), SANRO_AI_VERSION, true );
+			if ( $page === 'sanro-ai-settings' ) {
+				wp_enqueue_media();
+				wp_enqueue_script( 'sanro-ai-media-picker', plugins_url( 'assets/admin-media-picker.js', SANRO_AI_FILE ), array( 'media-editor' ), SANRO_AI_VERSION, true );
+			}
 			if ( $page === 'sanro-ai-knowledge' ) {
 				wp_enqueue_script( 'sanro-ai-kb-picker', plugins_url( 'assets/admin-kb-picker.js', SANRO_AI_FILE ), array(), SANRO_AI_VERSION, true );
 				wp_localize_script( 'sanro-ai-kb-picker', 'SANRO_AI_KB_PICKER', array( 'ajaxUrl'=>admin_url( 'admin-ajax.php' ), 'nonce'=>wp_create_nonce( 'sanro_ai_kb_search' ) ) );
@@ -58,7 +62,8 @@ final class SANRO_AI_Admin_UI {
 		foreach ( $fields as $key ) {
 			if ( is_bool( SANRO_AI_Settings::defaults()[ $key ] ) ) { $candidate[ $key ] = isset( $input[ $key ] ) && $input[ $key ] === '1'; }
 			elseif ( array_key_exists( $key, $input ) ) {
-				if ( ! is_scalar( $input[ $key ] ) && ! ( $key === 'kb_pages' && is_array( $input[ $key ] ) && count( array_filter( $input[ $key ], 'is_scalar' ) ) === count( $input[ $key ] ) ) ) { throw new InvalidArgumentException( 'Nilai kolom ' . $key . ' harus berupa teks atau angka tunggal.' ); }
+				if($key==='kb_auto_types'){$values=is_array($input[$key])?$input[$key]:(is_string($input[$key])&&$input[$key]===''?array():array($input[$key]));if(count(array_filter($values,'is_string'))!==count($values)){throw new InvalidArgumentException('Jenis konten Knowledge Base tidak valid.');}$candidate[$key]=array_values(array_intersect(array('page','post','product'),array_unique(array_map('sanitize_key',$values))));continue;}
+			if ( ! is_scalar( $input[ $key ] ) && ! ( $key === 'kb_pages' && is_array( $input[ $key ] ) && count( array_filter( $input[ $key ], 'is_scalar' ) ) === count( $input[ $key ] ) ) ) { throw new InvalidArgumentException( 'Nilai kolom ' . $key . ' harus berupa teks atau angka tunggal.' ); }
 				$candidate[ $key ] = $input[ $key ];
 			}
 		}
@@ -171,6 +176,11 @@ final class SANRO_AI_Admin_UI {
 		if ( $help !== '' ) { echo '<p class="sa-help">' . esc_html( $help ) . '</p>'; }
 		echo '</div>';
 	}
+	private static function avatar_picker( array $s ): void {
+		$id = absint( $s['avatar'] ?? 0 );
+		$url = $id ? wp_get_attachment_image_url( $id, 'thumbnail' ) : '';
+		echo '<div class="sa-field sa-avatar-picker"><label>Logo asisten</label><input id="sa-setting-avatar" type="hidden" name="settings[avatar]" value="' . (int) $id . '"><div id="sa-avatar-preview" aria-live="polite">' . ( $url ? '<img src="' . esc_url( $url ) . '" alt="Pratinjau logo">' : '<span>Ikon bawaan SANRO</span>' ) . '</div><button type="button" class="button" data-sa-avatar-select>Pilih atau unggah gambar</button> <button type="button" class="button" data-sa-avatar-reset>Gunakan ikon bawaan</button><p class="sa-help">Media ID tersimpan: ' . (int) $id . '. Perubahan hanya disimpan setelah Anda menekan Simpan tampilan.</p></div>';
+	}
 	private static function select( array $s, string $key, string $label, array $choices ): void {
 		echo '<div class="sa-field"><label for="sa-' . esc_attr( $key ) . '">' . esc_html( $label ) . '</label><select id="sa-' . esc_attr( $key ) . '" name="settings[' . esc_attr( $key ) . ']">';
 		foreach ( $choices as $v=>$text ) { echo '<option value="' . esc_attr( $v ) . '" ' . selected( $s[ $key ], $v, false ) . '>' . esc_html( $text ) . '</option>'; } echo '</select></div>';
@@ -219,8 +229,8 @@ final class SANRO_AI_Admin_UI {
 	}
 	private static function routing(): void {
 		$s=SANRO_AI_Settings::get();echo '<section class="sa-card"><p><strong>Model Groq aktif:</strong> '.esc_html(SANRO_AI_Groq_Models::selected($s)?:'Tidak valid').' · <strong>Koneksi konfigurasi ini:</strong> '.(self::connected('groq',$s)?'Berhasil pada tes terakhir':'Belum terverifikasi').'</p></section>';
-		echo '<section class="sa-card"><h2>Diagnosis routing Sandra</h2><p>Tanpa pertanyaan, riwayat, identitas pelanggan atau credential. Token adalah total aktual hari ini, bukan estimasi kualitas model. not_needed: native tersedia; source_review: tinjau ulang sumber; generation_disabled: komposisi belum diizinkan; disabled: izin privat/publik belum aktif; budget/circuit: proteksi membatasi penggunaan.</p><ul>';
-		foreach(array_reverse((array)get_option('sanro_ai_routing_v1',array())) as $row){if(!is_array($row)){continue;}echo '<li>'.esc_html(($row['time']??'').' · '.($row['source']??'').' · '.($row['route']??'').' · Groq: '.($row['groq']??'').' · model aktif saat routing: '.($row['active_model']??'Belum tercatat').' · model request: '.($row['request_model']??'Tidak ada / belum tercatat').' · status request: '.($row['request_status']??'Belum tercatat').' · token request aktual: '.(isset($row['actual_tokens'])?(string)$row['actual_tokens']:'Belum tersedia').' · token aktual hari ini: '.($row['actual_tokens_today']??0)).'</li>';}
+		echo '<section class="sa-card"><h2>Diagnosis routing Sandra</h2><p>Tanpa pertanyaan, riwayat, identitas pelanggan atau credential. Token adalah total aktual hari ini, bukan estimasi kualitas model. Penolakan dirinci sebagai response_format (bentuk provider tidak terbaca), response_json/schema, evidence_reference/mismatch, claim_grounding (klaim tak lolos pemeriksaan), relevance (topik sumber tidak cocok), coverage (bagian pertanyaan belum didukung), atau response_length. Kode ini menjelaskan pemeriksaan lokal, bukan menilai kualitas asli model.</p><ul>';
+		foreach(array_reverse((array)get_option('sanro_ai_routing_v1',array())) as $row){if(!is_array($row)){continue;}echo '<li>'.esc_html(($row['time']??'').' · runtime '.($row['runtime_version']??'lama').' · '.($row['source']??'').' · '.($row['route']??'').' · ID sumber terpilih: '.implode(', ',array_map('sanitize_text_field',(array)($row['source_ids']??array()))).' · Groq: '.($row['groq']??'').' · alasan validasi: '.($row['validation']??'Tidak tercatat pada versi lama').' · model aktif saat routing: '.($row['active_model']??'Belum tercatat').' · model request: '.($row['request_model']??'Tidak ada / belum tercatat').' · status request: '.($row['request_status']??'Belum tercatat').' · token request aktual: '.(isset($row['actual_tokens'])?(string)$row['actual_tokens']:'Belum tersedia').' · token aktual hari ini: '.($row['actual_tokens_today']??0)).'</li>';}
 		echo '</ul></section>';
 	}
 	private static function quota( array $s ): void {
@@ -262,7 +272,7 @@ final class SANRO_AI_Admin_UI {
 			foreach ( array( 'name'=>'Nama asisten', 'greeting'=>'Salam pembuka' ) as $k=>$label ) { self::field( $s, $k, $label ); }
 			self::select( $s, 'language', 'Bahasa', array( 'id'=>'Indonesia', 'en'=>'English', 'auto'=>'Ikuti bahasa browser' ) ); self::select( $s, 'tone', 'Gaya bahasa', array( 'neutral'=>'Netral', 'friendly'=>'Ramah', 'formal'=>'Formal' ) );
 			echo '<details><summary>Detail tampilan tersimpan</summary>'; self::field( $s, 'color', 'Warna utama', 'color' ); self::select( $s, 'side', 'Posisi launcher', array( 'right'=>'Kanan', 'left'=>'Kiri' ) );
-			foreach ( array( 'avatar'=>'ID media logo yang disetujui', 'size'=>'Ukuran launcher (px)', 'radius'=>'Sudut launcher (px)', 'offset'=>'Jarak bawah desktop (px)', 'mobile_offset'=>'Jarak bawah mobile (px)', 'mobile_side_offset'=>'Jarak samping mobile (px)' ) as $k=>$label ) { self::field( $s, $k, $label, 'number' ); } echo '</details>'; self::endform( 'Simpan tampilan' ); echo '</section>';
+			self::avatar_picker( $s ); foreach ( array( 'size'=>'Ukuran launcher (px)', 'radius'=>'Sudut launcher (px)', 'offset'=>'Jarak bawah desktop (px)', 'mobile_offset'=>'Jarak bawah mobile (px)', 'mobile_side_offset'=>'Jarak samping mobile (px)' ) as $k=>$label ) { self::field( $s, $k, $label, 'number' ); } echo '</details>'; self::endform( 'Simpan tampilan' ); echo '</section>';
 		} elseif ( $page === 'sanro-ai-behavior' ) { self::behavior( $s );
 		} elseif ( $page === 'sanro-ai-knowledge' ) {
 			echo '<section class="sa-card"><h2>Pengetahuan toko</h2><p>Jawaban berasal dari FAQ dan halaman publik yang Anda pilih. Konten privat tidak dipakai.</p>'; self::form( 'knowledge' ); self::field( $s, 'faq', 'FAQ toko', 'textarea', 'Satu baris per FAQ: Pertanyaan | Jawaban. Isi yang sudah tersimpan tetap ditampilkan.' ); echo '<input type="hidden" name="settings[kb_pages]" value="">'; SANRO_AI_Settings::render_kb_pages( 'settings', $s ); self::toggle( $s, 'show_faq_buttons', 'Tampilkan pilihan FAQ pada widget' ); self::field( $s, 'refusal', 'Jawaban jika informasi belum tersedia', 'textarea' ); self::endform( 'Simpan pengetahuan' ); echo '</section><details class="sa-card"><summary>Kelola sumber lewat URL dan lihat cuplikan</summary>'; SANRO_AI_Dashboard::knowledge( true ); echo '</details>';

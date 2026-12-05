@@ -8,7 +8,9 @@ final class SANRO_AI_Knowledge {
 		return array_slice( array_values( array_unique( array_filter( array_map( 'absint', preg_split( '/[\s,]+/', trim( $value ) ) ) ) ) ), 0, 30 );
 	}
 	public static function configured_ids(): array {
-		return array_slice( array_values( array_unique( array_merge( self::ids( SANRO_AI_Settings::get()['kb_pages'] ?? '' ), SANRO_AI_Knowledge_URL::approved() ) ) ), 0, 60 );
+		$s=SANRO_AI_Settings::get();
+		$automatic=class_exists('SANRO_AI_RAG')?SANRO_AI_RAG::auto_ids():array();
+		return array_values( array_unique( array_merge( self::ids( $s['kb_pages'] ?? '' ), SANRO_AI_Knowledge_URL::approved(), $automatic ) ) );
 	}
 	public static function public_page_ids(): array {
 		$ids = self::configured_ids();
@@ -34,7 +36,18 @@ final class SANRO_AI_Knowledge {
 		if ( ! class_exists( 'SANRO_AI_Catalog' ) ) {
 			return array();
 		}
-		return array_values( array_filter( $public, static fn( $id )=>SANRO_AI_Catalog::public_url( get_permalink( $id ) ) !== '' ) );
+		$unique = array();
+		$canonical = array();
+		foreach ( $public as $id ) {
+			$url = function_exists( 'wp_get_canonical_url' ) ? wp_get_canonical_url( $id ) : get_permalink( $id );
+			$url = SANRO_AI_Catalog::public_url( $url ?: get_permalink( $id ) );
+			if ( $url === '' || isset( $canonical[ $url ] ) ) {
+				continue;
+			}
+			$canonical[ $url ] = true;
+			$unique[] = $id;
+		}
+		return $unique;
 	}
 	public static function normalize( string $value ): string {
 		return strtolower( trim( preg_replace( '/\s+/', ' ', $value ) ) );

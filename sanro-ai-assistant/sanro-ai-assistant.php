@@ -2,13 +2,13 @@
 /**
  * Plugin Name: SANRO AI Assistant
  * Description: Native storefront assistant, deterministic actions and WhatsApp.
- * Version: 0.11.21-dev
+ * Version: 0.11.22-dev
  * Requires PHP: 8.0
  * Author: SANRO
  */
 defined( 'ABSPATH' ) || exit;
 define( 'SANRO_AI_FILE', __FILE__ );
-define( 'SANRO_AI_VERSION', '0.11.21-dev' );
+define( 'SANRO_AI_VERSION', '0.11.22-dev' );
 require_once __DIR__ . '/includes/settings.php';
 require_once __DIR__ . '/includes/sizing.php';
 require_once __DIR__ . '/includes/credential-vault.php';
@@ -52,6 +52,7 @@ register_deactivation_hook(
 	__FILE__,
 	static function () {
 		wp_clear_scheduled_hook( SANRO_AI_Conversation::CRON );
+		wp_clear_scheduled_hook( SANRO_AI_RAG::SITEMAP_CRON );
 	}
 );
 add_action( 'admin_init', array( SANRO_AI_Schema::class, 'setup' ) );
@@ -90,4 +91,6 @@ add_action( 'wp_footer', array( SANRO_AI_Widget::class, 'render' ) );
 add_filter( 'rest_post_dispatch', array( SANRO_AI_Actions::class, 'no_cache' ), 10, 3 );
 
 add_action( 'save_post', array( SANRO_AI_RAG::class, 'invalidate' ) );
-add_action( 'before_delete_post', array( SANRO_AI_RAG::class, 'invalidate' ) );
+add_action( 'before_delete_post', array( SANRO_AI_RAG::class, 'deleted' ) );
+add_action( 'update_option_' . SANRO_AI_Settings::OPTION, array( SANRO_AI_RAG::class, 'settings_updated' ), 20, 2 );
+add_action( 'sanro_ai_sitemap_discovery', array( SANRO_AI_RAG::class, 'sitemap_discovery' ) );
