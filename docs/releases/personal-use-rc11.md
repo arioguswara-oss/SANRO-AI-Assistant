@@ -1,23 +1,29 @@
-# SANRO AI Assistant Personal Use RC11
+# Cycle121 RC11 evidence
 
-**Version:** V0.11.21-dev  
-**Branch:** develop  
-**Baseline:** RC10 V0.11.20-dev, owner baseline SHA `dcc7c2a0813b0314cae6f54b943406f3b6406648`
+## Candidate
 
-RC11 passes normalized business intent and a bounded set of relevant public source excerpts to the generator only after an administrator explicitly approves the new outbound-query contract. The provider receives a structured topic/intent/business-term frame rather than the buyer's original sentence or session transcript. Requests containing numeric identifiers, contact details, order/payment data, OTP or suspicious instructions fail closed. Existing native FAQ, WooCommerce, sizing and WhatsApp paths remain available.
+- Version: V0.11.21-dev Personal Use RC11.
+- Baseline develop: `dcc7c2a0813b0314cae6f54b943406f3b6406648`.
+- Source commit SHA tested by Hermes Local CI: deff1d810cc174d54ac82cb0eb97346c4af5f161 (documentation follow-up may advance develop without changing candidate code).
+- Package: `dist/sanro-ai-assistant-0.11.21-dev-personal-use-rc11.zip`.
+- Package SHA-256: `8c877be4bcffe78b0bd6ccda8a4b6fed5de4933456b2575be74eaf753ec59b13`.
+- ZIP integrity: `unzip -t` PASS; 55 plugin files; deterministic timestamp build.
 
-Retrieval now gives stronger weight to intent/facet coverage and informative content. Answer validation checks cited source identity, relevance, requested intent coverage, negation, critical terms and response bounds. These local checks cannot prove semantic equivalence or actual model quality. Freeform admin behavior is separated from facts and immutable security; routine mentions of price, stock and payment are allowed as behavior guidance.
+## Validation performed
 
-The five-stage setup remains resumable. A local quota recommendation button fills only SANRO limits for review; it does not verify account limits, save by itself, reset counters, change account caps or enable AI. Connection testing remains available with public inference active; it still requires administrator authorization and its existing provider/rate/budget gates.
+- Existing `native-smoke.yml` run locally from the pinned candidate tree: **51/51 steps PASS**, exit code 0, duration 8,517ms. Full captured output: [compressed native-smoke log](native-smoke.log.gz).
+- Offline static/synthetic suite: **175 checks, 0 failures, 1,639 assertions PASS** in [static-summary.json](static-summary.json); the full local report hash is retained there.
+- Owner UAT regression fixtures include three previously failing categories—DTF/care, design consultation/single item, and order/payment QRIS—with paraphrase variants. They assert retrieval intent coverage, source evidence, no raw buyer sentence in payload, no numeric or transaction data outbound, and unchanged envelope bounds (maximum six facts, 2,400 source bytes, 5,500-byte request envelope).
+- Native sizing regression reuses height/weight and loose-fit cases; measurements remain local and provider call count stays zero.
+- Synthetic local provider tests verify both Groq models, single call, quotas and routing. No actual provider requests were made by this cycle.
+- Local configuration simulation is explicit and makes zero HTTP calls, quota reservations or rate-counter changes. Actual Test Connection remains separately labeled and guarded, and no longer requires disabling public inference.
 
-## Acceptance status
+## Interpretation
 
-Synthetic provider contracts and regression fixtures PASS, including varied versions of the three previously failing RC10 buyer scenarios and reuse of the two sizing/context scenarios. Transport counters show zero real AI requests during development. Existing 20B/120B shared quota, circuit, authentication, WooCommerce read-only, OTP ownership, tracking and WhatsApp regressions are retained.
+These checks establish code routing, sanitization, grounding contract and fallback only. The synthetic completion returns fixture-backed source facts; it does not represent actual model output. **Actual inference and actual answer quality are pending Owner approval and UAT.** `ai_query_sharing_approved` defaults OFF and remains OFF for this release. No cost, API key, production configuration or existing usage/circuit state was touched.
 
-Synthetic acceptance establishes routing, payload minimization, retrieval coverage and fallback behavior only. **Actual inference quality is not tested or claimed.** The new outbound-query approval defaults OFF and remains OFF in this build. Owner UAT must review the data contract and explicitly enable it before buyer questions can be sent to a provider.
+The full `native-smoke.yml` and static report source are retained as compressed/local artifacts. The committed summary records hashes so the evidence can be checked without storing expanded verbose logs.
 
-See [checkpoint](../checkpoints/native-cycle-121.md), [rollback](personal-use-rc11-rollback.md) and [evidence](../evidence/cycle-121/README.md).
+## Hermes Local CI
 
-## Build artifact
-
-Personal Use ZIP SHA-256: `8c877be4bcffe78b0bd6ccda8a4b6fed5de4933456b2575be74eaf753ec59b13`. The same deterministic archive passes integrity validation; the repository checksum manifest carries the release path.
+Existing isolated Hermes Local CI validated source commit deff1d810cc174d54ac82cb0eb97346c4af5f161: 51/51 PASS, exit 0, 10,514 ms, actual AI requests 0. No workflow rerun on GitHub Actions was requested or performed.
