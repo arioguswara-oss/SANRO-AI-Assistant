@@ -9,4 +9,4 @@
 - Scope: no RAG, model, prompt, quota, provider, or feature changes.
 - Package: `dist/sanro-ai-assistant-0.11.24-dev-personal-use-rc13.1.zip`; SHA-256 recorded in `docs/evidence/cycle-123.1/README.md` and `dist/SHA256SUMS`.
 - Rollback: reinstall retained RC13 package only. Do not roll back counters, circuits, credentials, approvals, or other database state.
-- GitHub handoff: official `develop` head verified at `439837fa97b9cb278bdcaf359444288ebaa71758`, with direct parent `948821175bafb4017d4d7006b9c159bd48647a09`. Changes are prepared against that ancestry; the remote ref update must use this head as its expected SHA and remain fast-forward only.
+- GitHub handoff: official `develop` head was verified at `439837fa97b9cb278bdcaf359444288ebaa71758`, whose direct parent is RC13 baseline `948821175bafb4017d4d7006b9c159bd48647a09`. Hotfix commit `676f091a784478a482de1bc54ab01fefb0d4b132` was pushed with an expected-head check and `force=false`; fast-forward succeeded.

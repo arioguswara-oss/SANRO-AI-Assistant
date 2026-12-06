@@ -8,4 +8,4 @@
 - ZIP integrity: PASS, 56 plugin files.
 - ZIP SHA-256: `74a543f31abd9d5180cae4d548440466cc408fdc5c80591678d4e2b00df5e96c`.
 - Actual AI requests: 0. No LIVE access, deployment, quota/circuit reset, Local CI rerun, or broad audit.
-- GitHub ancestry verified: official `develop` head `439837fa97b9cb278bdcaf359444288ebaa71758` is a direct child of RC13 baseline `948821175bafb4017d4d7006b9c159bd48647a09`. Remote handoff is a normal fast-forward update guarded by that expected head SHA.
+- GitHub ancestry verified: official `develop` head `439837fa97b9cb278bdcaf359444288ebaa71758` is a direct child of RC13 baseline `948821175bafb4017d4d7006b9c159bd48647a09`. Hotfix commit `676f091a784478a482de1bc54ab01fefb0d4b132` was pushed with an expected-head check and `force=false`; fast-forward succeeded.
