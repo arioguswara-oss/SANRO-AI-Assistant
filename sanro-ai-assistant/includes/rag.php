@@ -2,7 +2,7 @@
 defined( 'ABSPATH' ) || exit;
 /** Content retrieval over explicitly approved, public sources. No vector service or transcript. */
 final class SANRO_AI_RAG {
-	const VERSION = 4;
+	const VERSION = 5;
 	const AUTO_IDS = 'sanro_ai_auto_ids_v1';
 	const SITEMAP_CRON = 'sanro_ai_sitemap_discovery';
 	const AUTO_POLICY_VERSION = '1';
@@ -83,6 +83,7 @@ final class SANRO_AI_RAG {
 				// Oversized tables are divided by complete rows; plain() has retained their header mapping.
 				foreach(preg_split('/\n+/u',$text,-1,PREG_SPLIT_NO_EMPTY) as $row){$row=trim($row);if($row!==''){$units[]=array('section'=>$section,'text'=>$row);}}continue;
 			}
+			if($tag==='p'){$flush();$units[]=array('section'=>$section,'text'=>$text);continue;}
 			if($paragraphs&&strlen(implode("\n",$paragraphs))+strlen($text)+1>1100){$flush();}$paragraphs[]=$text;
 		}
 		$flush();if(!$units){$fallback=self::plain($html);if($fallback!==''){$units[]=array('section'=>'','text'=>SANRO_AI_Knowledge::prefix($fallback,1800));}}
@@ -120,7 +121,7 @@ final class SANRO_AI_RAG {
 			'design_process'=>array('desain','design','gambar','logo','motif','ilustrasi','unggah','upload'),
 			'single_item'=>array('satuan','sebiji','ecer','minimum','minimal'),
 			'order_steps'=>array('caranya','memesan','pemesanan','order','checkout','keranjang','langkah'),
-			'payment_methods'=>array('bayar','bayarnya','pembayaran','qris','membayar','transfer','payment'),
+			'payment_methods'=>array('bayar','bayarnya','pembayaran','qris','membayar','payment'),
 			'material_choice'=>array('bahan','material','katun','cotton','combed','kain'),
 			'production_time'=>array('produksi','pengerjaan','durasi'),
 			'size_guidance'=>array('ukuran','size','tinggi','berat','longgar','fit','tb','bb'),
@@ -138,7 +139,7 @@ final class SANRO_AI_RAG {
 			'design_assistance'=>'/\b(?:belum (?:punya|ada) desain|tanpa desain|dibantu (?:buat|bikin|desain)|bantu(?:kan)? desain)\b/iu',
 			'single_item'=>'/\b(?:satu dulu|hanya satu|cuma satu|pesan satu|satuan|eceran)\b/iu',
 			'order_steps'=>'/\b(?:cara (?:order|pesan|memesan)|setelah desain|langkah pembelian|proses pemesanan)\b/iu',
-			'payment_methods'=>'/\b(?:cara bayar|metode pembayaran|pembayaran digital|bayar pakai|bisa (?:qris|transfer))\b/iu',
+			'payment_methods'=>'/\b(?:cara bayar|metode pembayaran|pembayaran digital|bayar pakai|bisa qris|(?:boleh|bisa)\s+transfer|transfer\s+(?:bank|pembayaran|dana))\b/iu',
 		);
 		foreach($phrases as $id=>$pattern){if(preg_match($pattern,$text)){$out[]=$id;}}
 		if(preg_match('/\btransfer\s+panas\b/iu',$text)){$out=array_values(array_diff($out,array('payment_methods')));}
@@ -147,7 +148,7 @@ final class SANRO_AI_RAG {
 		if(!preg_match('/\b(?:desain|design|gambar|logo|motif|ilustrasi|komunitas)\b/iu',$text)){$out=array_values(array_diff($out,array('design_assistance')));}
 		if(preg_match('/\bcara\s+(?:pesan|memesan)\b/iu',$text)){$out[]='order_steps';}
 		if(in_array('order_steps',$out,true)&&!preg_match('/\b(?:pilih|unggah|upload|masukkan|klik|isi|langkah|memesan|pemesanan|order|keranjang|caranya)\b|\bcara\s+(?:pesan|memesan)\b/iu',$text)){$out=array_values(array_diff($out,array('order_steps')));}
-		if(in_array('payment_methods',$out,true)&&preg_match('/\b(?:selesai|siap)\s+desain|\bdesain(?:nya)?\s+(?:sudah\s+)?(?:selesai|siap)\b/iu',$text)){$out=array_values(array_diff($out,array('design_process')));}
+		if(preg_match('/\b(?:selesai|siap)\s+desain|\bdesain(?:nya)?\s+(?:sudah\s+)?(?:selesai|siap)\b/iu',$text)){$out=array_values(array_diff($out,array('design_process')));}
 		return array_values(array_unique($out));
 	}
 	/** Reject facet matches that are only incidental. A complaint about a damaged parcel is not garment-care advice. */
@@ -159,26 +160,23 @@ final class SANRO_AI_RAG {
 		// Transaction workflow passages are a hard negative for hypothetical product-care consultations.
 		if($transactional&&!$transaction_query&&in_array('care_durability',$qfacets,true)){return false;}
 		// Relevance is a blended evidence signal; facets are not an answer-acceptance whitelist.
-		return $lexical_hits>=2||($lexical_hits>=1&&count($shared)>=1)||count($shared)>=2||(strlen(trim($query))<=24&&count($qfacets)===0&&count(array_intersect(self::topic($query),$row['topics']??array()))>0);
+		// A recognized domain facet can be stronger than a token match: suffixes and
+		// natural paraphrases may share the same intent while having no identical token.
+		return count($shared)>=1||$lexical_hits>=2||(strlen(trim($query))<=24&&count($qfacets)===0&&count(array_intersect(self::topic($query),$row['topics']??array()))>0);
 	}
 	/** Minimal diverse evidence set, one fact may cover several requested tasks. */
-	public static function focused(array $rows,array $tasks,string $query=''): array {
+	public static function focused(array $rows,array $tasks,string $query='',array $context=array()): array {
 		if(!$rows){return array();}
-		// Rerank only the already retrieved, approved candidates. First cover distinct buyer
-		// needs, then use score and source diversity for remaining context. Never collapse a
-		// multi-part question to its single highest-scoring passage.
+		// Select evidence per question clause before filling any remaining intent gaps. A
+		// multi-question turn can need distinct sources even when its top passage mentions both.
 		usort($rows,static fn($a,$b)=>(($b['score']??0)<=>($a['score']??0)) ?: strcmp((string)$a['id'],(string)$b['id']));
-		$needed=array_values(array_unique(array_merge($tasks,self::facets($query))));
 		$selected=array();$covered=array();$sourceCount=array();$bytes=0;
-		foreach($needed as $task){
-			if(in_array($task,$covered,true)){continue;}
-			foreach($rows as $row){
-				$id=(string)($row['id']??'');$source=(string)($row['source']??'FAQ');$text=(string)($row['text']??'');
-				$facets=self::facets(($row['section']??'').' '.$text);
-				if($id===''||isset($selected[$id])||!in_array($task,$facets,true)||($query&&!self::relevant($query,$row))||strlen($text)>1800||$bytes+strlen($text)>3600||($sourceCount[$source]??0)>=3){continue;}
-				$selected[$id]=$row;$covered=array_merge($covered,$facets);$bytes+=strlen($text);$sourceCount[$source]=($sourceCount[$source]??0)+1;break;
-			}
-		}
+		$add=static function(array $row)use(&$selected,&$covered,&$sourceCount,&$bytes):bool{$id=(string)($row['id']??'');$source=(string)($row['source']??'FAQ');$text=(string)($row['text']??'');$facets=self::facets(($row['section']??'').' '.$text);if($id===''||isset($selected[$id])||$text===''||strlen($text)>1800||count($selected)>=5||$bytes+strlen($text)>2000||($sourceCount[$source]??0)>=3){return false;}$selected[$id]=$row;$covered=array_merge($covered,$facets);$bytes+=strlen($text);$sourceCount[$source]=($sourceCount[$source]??0)+1;return true;};
+		$matches=static function(array $row,string $clause)use($query,$context):bool{$row_facets=self::facets(($row['section']??'').' '.($row['text']??''));$clause_facets=self::facets($clause);if(array_intersect($clause_facets,$row_facets)||self::relevant($clause,$row)){return true;}$active=self::topic($query,$context);return strlen(trim($query))<=24&&$active&&array_intersect($active,$row['topics']??array())&&array_intersect($clause_facets,$row_facets);};
+		$clauses=preg_split('/[?;.!]+/u',$query,-1,PREG_SPLIT_NO_EMPTY);$clauses=array_slice(array_values(array_filter(array_map('trim',$clauses?:array()))),0,6);
+		foreach($clauses as $clause){$clause_facets=self::facets($clause);if(!$clause_facets){continue;}$matches_for_clause=array_values(array_filter($rows,static function($row)use($clause,$clause_facets,$matches){return array_intersect($clause_facets,self::facets(($row['section']??'').' '.($row['text']??'')))&&$matches($row,$clause);}));$fresh=array_values(array_filter($matches_for_clause,static fn($row)=>!isset($selected[(string)($row['id']??'')])&&!isset($sourceCount[(string)($row['source']??'FAQ')])));if($fresh){$matches_for_clause=$fresh;}$clause_tokens=SANRO_AI_Retrieval::tokens($clause);usort($matches_for_clause,static function($a,$b)use($clause_tokens){$at=SANRO_AI_Retrieval::tokens(($a['title']??'').' '.($a['section']??'').' '.($a['text']??''));$bt=SANRO_AI_Retrieval::tokens(($b['title']??'').' '.($b['section']??'').' '.($b['text']??''));$ah=count(array_intersect($clause_tokens,$at));$bh=count(array_intersect($clause_tokens,$bt));return $bh<=>$ah ?: (($b['score']??0)<=>($a['score']??0)) ?: strcmp((string)$a['id'],(string)$b['id']);});$added=0;foreach($matches_for_clause as $row){if($add($row)&&++$added>=2){break;}}}
+		$needed=array_values(array_unique(array_merge($tasks,self::facets($query))));
+		foreach($needed as $task){if(in_array($task,$covered,true)){continue;}foreach($rows as $row){$facets=self::facets(($row['section']??'').' '.($row['text']??''));if(!in_array($task,$facets,true)||($query&&!$matches($row,$query))){continue;}if($add($row)){break;}}}
 		// Do not pad the envelope with adjacent passages after all detected needs have
 		// evidence. Smaller, intent-complete context is more useful and costs fewer tokens.
 		if(!$selected){foreach($rows as $row){if((!$query||self::relevant($query,$row))&&strlen((string)($row['text']??''))<=1800){$selected[$row['id']]=$row;break;}}}
@@ -224,14 +222,14 @@ final class SANRO_AI_RAG {
 		return $rows;
 	}
 	public static function retrieve( string $q, array $topics ): array {
-		$tokens=array_values(array_unique(SANRO_AI_Retrieval::tokens($q)));$facets=self::facets($q);$index=self::index();$candidates=array();$df=array();
+		$tokens=array_values(array_unique(SANRO_AI_Retrieval::tokens($q)));$facets=self::facets($q);$clauses=preg_split('/[?;.!]+/u',$q,-1,PREG_SPLIT_NO_EMPTY);$clauses=array_slice(array_values(array_filter(array_map('trim',$clauses?:array()))),0,6);$index=self::index();$candidates=array();$df=array();
 		foreach($index as $row){foreach(array_unique(SANRO_AI_Retrieval::tokens($row['text'].' '.$row['section'].' '.$row['title'])) as $word){$df[$word]=($df[$word]??0)+1;}}
 		foreach($index as $row){$bodyTokens=SANRO_AI_Retrieval::tokens($row['text']);$body=array_values(array_unique($bodyTokens));$heading=array_unique(SANRO_AI_Retrieval::tokens($row['section']??''));$title=array_unique(SANRO_AI_Retrieval::tokens($row['title']));$row['facets']=self::facets(($row['section']??'').' '.$row['text']);$row['intent_coverage']=count(array_intersect($facets,$row['facets']));$row['lexical_hits']=count(array_intersect($tokens,array_unique(array_merge($body,$heading,$title))));
 			$bm25=0.0;foreach(array_intersect($tokens,$body) as $term){$tf=count(array_filter($bodyTokens,static fn($x)=>$x===$term));$idf=log(1+((count($index)-($df[$term]??0)+0.5)/(($df[$term]??0)+0.5)));$bm25+=$idf*(2.2*$tf)/(1.2+$tf);}
 			$bm25+=0.7*count(array_intersect($tokens,$heading))+0.25*count(array_intersect($tokens,$title));$row['lexical_score']=$bm25;
 			$bodyCoverage=count(array_intersect($tokens,$body));$row['context_score']=1.5*$row['intent_coverage']+0.35*$bodyCoverage+0.65*count(array_intersect($topics,$row['topics']));
 			$row['completeness_score']=min(2.0,count($body)/24)+(preg_match('/\b(?:karena|sehingga|namun|sedangkan|hindari|perawatan|ketahanan|cara|langkah)\b/iu',$row['text'])?0.7:0)+(strlen($row['text'])<90?-0.8:0);
-			if(!$row['lexical_hits']&&!$row['intent_coverage']&&!array_intersect($topics,$row['topics'])){continue;}if(!self::relevant($q,$row)&&!(strlen(trim($q))<=24&&array_intersect($topics,$row['topics']))){continue;}$candidates[]=$row;
+			if(!$row['lexical_hits']&&!$row['intent_coverage']&&!array_intersect($topics,$row['topics'])){continue;}$clause_match=false;foreach($clauses as $clause){if(array_intersect(self::facets($clause),$row['facets'])&&self::relevant($clause,$row)){$clause_match=true;break;}}if(!self::relevant($q,$row)&&!$clause_match&&!(strlen(trim($q))<=24&&array_intersect($topics,$row['topics']))){continue;}$candidates[]=$row;
 		}
 		if(!$candidates){self::$last_retrieval=array('candidate_count'=>0,'top_score'=>0.0,'source_ids'=>array(),'confidence'=>'none');return array();}
 		$ranked=array();foreach(array('lexical_score','context_score','completeness_score') as $field){$order=$candidates;usort($order,static fn($a,$b)=>$b[$field]<=>$a[$field] ?: strcmp($a['id'],$b['id']));foreach($order as $rank=>$row){$id=$row['id'];$ranked[$id]['row']=$row;$weight=$field==='context_score'?1.5:($field==='lexical_score'?1.0:0.35);$ranked[$id]['rrf']=($ranked[$id]['rrf']??0)+$weight/(60+$rank+1);}}
@@ -239,6 +237,9 @@ final class SANRO_AI_RAG {
 		$ranked=array_values($ranked);usort($ranked,static fn($a,$b)=>$b['rrf']<=>$a['rrf'] ?: strcmp($a['row']['id'],$b['row']['id']));$chosen=array();$source_count=array();
 		// Intent coverage selects evidence across tasks; RRF and a per-source cap retain diversity.
 		foreach($facets as $facet){foreach($ranked as $item){$row=$item['row'];$src=$row['source']??'FAQ';if(in_array($facet,$row['facets'],true)&&!isset($chosen[$row['id']])&&($source_count[$src]??0)<3){$chosen[$row['id']]=$row;$source_count[$src]=($source_count[$src]??0)+1;break;}}}
+		// Preserve clause-specific evidence as well: a source selected for one clause
+		// should not crowd out a second approved source for another clause.
+		foreach($clauses as $clause){$clause_facets=self::facets($clause);if(!$clause_facets){continue;}$matches=array_values(array_filter($ranked,static fn($item)=>array_intersect($clause_facets,$item['row']['facets'])&&self::relevant($clause,$item['row'])));$fresh=array_values(array_filter($matches,static fn($item)=>!isset($source_count[$item['row']['source']??'FAQ'])&&!isset($chosen[$item['row']['id']])));if($fresh){$matches=$fresh;}foreach($matches as $item){$row=$item['row'];$src=$row['source']??'FAQ';if(isset($chosen[$row['id']])||($source_count[$src]??0)>=3){continue;}$chosen[$row['id']]=$row;$source_count[$src]=($source_count[$src]??0)+1;break;}}
 		foreach($ranked as $item){$row=$item['row'];if(isset($chosen[$row['id']])){continue;}$src=$row['source']??'FAQ';if(($source_count[$src]??0)>=3){continue;}$chosen[$row['id']]=$row;$source_count[$src]=($source_count[$src]??0)+1;if(count($chosen)>=12){break;}}
 		$out=array_values($chosen);$top=(float)($out[0]['score']??0);$confidence=($top>0.045&&($out[0]['source_confidence']??0)>=0.5)?'supported':(($top>0.025)?'review':'low');if($confidence==='low'){$out=array();}
 		self::$last_retrieval=array('candidate_count'=>count($candidates),'top_score'=>round($top,6),'source_ids'=>array_slice(array_column($out,'id'),0,12),'confidence'=>$confidence);return $out;

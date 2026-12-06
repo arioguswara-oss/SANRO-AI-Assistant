@@ -74,3 +74,12 @@ Cycle121 candidate commit deff1d810cc174d54ac82cb0eb97346c4af5f161 passed existi
 - Reused Local CI evidence from Cycle 143: 52/52 PASS; no CI rerun and no AI request. Existing release ZIP was not used because its UI files predated Cycle 143.
 - Bridge RC8 code contract preserved; runtime compatibility remains for Owner Human UAT. No install or LIVE deployment; runtime acceptance remains pending.
 - Handoff and rollback: `docs/releases/cycle-143-uat-handoff.md`, `docs/releases/cycle-143-uat-rollback.md`.
+
+
+## Cycle 144 — Intelligent Response Fix (2026-12-06)
+
+- Baseline `eea1dae1a61196e932b3409ca671d159461f7e6f`; Core `0.11.25-dev`; Bridge RC9 unchanged.
+- Aligned response prompt and exact validator schema; diagnostics now distinguish response-shape failures without logging provider prose. Reduced evidence envelope and added clause-specific multi-intent retrieval. Current query is authoritative over stale topic hints; fallback is relevance-filtered for payment/order questions.
+- PHP lint PASS. `agent-intelligence-smoke.php` 85 PASS; `sales-agent-smoke.php` 181 PASS including agent suite. Mocked provider only, zero actual AI calls. Actual answer quality and runtime acceptance remain pending Owner UAT.
+- Candidate UAT ZIP: `dist/sanro-ai-assistant-0.11.25-dev-cycle144-uat.zip`; SHA-256 `e2cc61963b8b9e851c126030f680d77583f8b410d00021dec2e16bf1a146ae82`.
+- Evidence: `docs/evidence/cycle-144/`; checkpoint `docs/checkpoints/native-cycle-144.md`; handoff and rollback in `docs/releases/cycle-144-uat-*.md`.

@@ -128,10 +128,7 @@ final class SANRO_AI_Chat {
 				$consult=SANRO_AI_RAG::consult($q,$context);
 				if($consult && ($generated=SANRO_AI_Intelligence::answer($rows,$topics,$private,SANRO_AI_RAG::facets($natural),SANRO_AI_Retrieval::tokens($natural),$natural))!==null){return self::result($generated['answer'],'ai',$generated['source'])+array('context'=>$hint);}
 				// Native fallback covers each intent, rather than asking which part to answer.
-				$selected=array_column(SANRO_AI_RAG::focused($rows,SANRO_AI_RAG::facets($natural),$natural),null,'id');
-				if(isset($context['topic']) && preg_match('/\A(?:bagaimana|gimana|terus|lalu)\b/iu',$natural) && ($topics[0]??'')==='ordering'){
-					foreach($rows as $row){if(preg_match('/\b(?:pilih|unggah|upload|checkout|keranjang|langkah|klik|isi)\b/iu',$row['text'])){$selected=array($row['id']=>$row);break;}}
-				}
+				$selected=array_column(SANRO_AI_RAG::focused($rows,SANRO_AI_RAG::facets($natural),$natural,$context),null,'id');
 				$selected=array_slice(array_values($selected),0,4);
 				// An AI rejection cannot authorize an arbitrary top-ranked article as a fallback.
 				$selected=array_values(array_filter($selected,static fn($row)=>SANRO_AI_RAG::relevant($natural,$row)||(isset($context['topic'])&&strlen(trim($natural))<=24&&array_intersect($topics,$row['topics']??array()))));
