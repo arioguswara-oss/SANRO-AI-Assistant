@@ -83,3 +83,12 @@ Cycle121 candidate commit deff1d810cc174d54ac82cb0eb97346c4af5f161 passed existi
 - PHP lint PASS. `agent-intelligence-smoke.php` 85 PASS; `sales-agent-smoke.php` 181 PASS including agent suite. Mocked provider only, zero actual AI calls. Actual answer quality and runtime acceptance remain pending Owner UAT.
 - Candidate UAT ZIP: `dist/sanro-ai-assistant-0.11.25-dev-cycle144-uat.zip`; SHA-256 `e2cc61963b8b9e851c126030f680d77583f8b410d00021dec2e16bf1a146ae82`.
 - Evidence: `docs/evidence/cycle-144/`; checkpoint `docs/checkpoints/native-cycle-144.md`; handoff and rollback in `docs/releases/cycle-144-uat-*.md`.
+
+
+## Cycle 145 — AI Engine Simplification (2026-12-06)
+
+- Baseline `95dcd507ded0bf5ee7f393e76ff755f3d9d8492e`; tested implementation `8bf62fcbdc7ec10f921c38742bccf6f146812add`; Core `0.11.25-dev`; Bridge RC10 unchanged.
+- Intent-first multi-clause retrieval, one exact final-request envelope calculation, safer paraphrase/negation claim validation, and bounded relevance-aware native fallback.
+- Targeted regression 10 scripts PASS (800 PASS assertions); synthetic only, 0 actual provider requests. Actual answer quality remains for Owner UAT.
+- Candidate `dist/sanro-ai-assistant-0.11.25-dev-cycle145-uat.zip`; SHA-256 `d631b295667c0b85e673c82f02df4a5621f80b0b962b31fa428971ff192e7d16`; ZIP/source comparison PASS.
+- Evidence/checkpoint/handoff/rollback: `docs/evidence/cycle-145/`, `docs/checkpoints/native-cycle-145.md`, `docs/releases/cycle-145-uat-*.md`.
