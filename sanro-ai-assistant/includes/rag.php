@@ -163,10 +163,26 @@ final class SANRO_AI_RAG {
 	}
 	/** Minimal diverse evidence set, one fact may cover several requested tasks. */
 	public static function focused(array $rows,array $tasks,string $query=''): array {
-		if(!$tasks){return array_slice($rows,0,2);}
-		$selected=array();$covered=array();
-		foreach($tasks as $task){if(in_array($task,$covered,true)){continue;}foreach($rows as $row){$facets=self::facets(($row['section']??'').' '.$row['text']);if(in_array($task,$facets,true)&&(!$query||self::relevant($query,$row))){$selected[$row['id']]=$row;$covered=array_merge($covered,$facets);break;}}}
-		return array_slice(array_values($selected),0,6);
+		if(!$rows){return array();}
+		// Rerank only the already retrieved, approved candidates. First cover distinct buyer
+		// needs, then use score and source diversity for remaining context. Never collapse a
+		// multi-part question to its single highest-scoring passage.
+		usort($rows,static fn($a,$b)=>(($b['score']??0)<=>($a['score']??0)) ?: strcmp((string)$a['id'],(string)$b['id']));
+		$needed=array_values(array_unique(array_merge($tasks,self::facets($query))));
+		$selected=array();$covered=array();$sourceCount=array();$bytes=0;
+		foreach($needed as $task){
+			if(in_array($task,$covered,true)){continue;}
+			foreach($rows as $row){
+				$id=(string)($row['id']??'');$source=(string)($row['source']??'FAQ');$text=(string)($row['text']??'');
+				$facets=self::facets(($row['section']??'').' '.$text);
+				if($id===''||isset($selected[$id])||!in_array($task,$facets,true)||($query&&!self::relevant($query,$row))||strlen($text)>1800||$bytes+strlen($text)>3600||($sourceCount[$source]??0)>=3){continue;}
+				$selected[$id]=$row;$covered=array_merge($covered,$facets);$bytes+=strlen($text);$sourceCount[$source]=($sourceCount[$source]??0)+1;break;
+			}
+		}
+		// Do not pad the envelope with adjacent passages after all detected needs have
+		// evidence. Smaller, intent-complete context is more useful and costs fewer tokens.
+		if(!$selected){foreach($rows as $row){if((!$query||self::relevant($query,$row))&&strlen((string)($row['text']??''))<=1800){$selected[$row['id']]=$row;break;}}}
+		return array_values($selected);
 	}
 	public static function consult(string $q,array $context=array()): bool {
 		// Native FAQ/product/size routes run first. Any substantive question with retrieved
@@ -223,8 +239,8 @@ final class SANRO_AI_RAG {
 		$ranked=array_values($ranked);usort($ranked,static fn($a,$b)=>$b['rrf']<=>$a['rrf'] ?: strcmp($a['row']['id'],$b['row']['id']));$chosen=array();$source_count=array();
 		// Intent coverage selects evidence across tasks; RRF and a per-source cap retain diversity.
 		foreach($facets as $facet){foreach($ranked as $item){$row=$item['row'];$src=$row['source']??'FAQ';if(in_array($facet,$row['facets'],true)&&!isset($chosen[$row['id']])&&($source_count[$src]??0)<3){$chosen[$row['id']]=$row;$source_count[$src]=($source_count[$src]??0)+1;break;}}}
-		foreach($ranked as $item){$row=$item['row'];if(isset($chosen[$row['id']])){continue;}$src=$row['source']??'FAQ';if(($source_count[$src]??0)>=3){continue;}$chosen[$row['id']]=$row;$source_count[$src]=($source_count[$src]??0)+1;if(count($chosen)>=10){break;}}
+		foreach($ranked as $item){$row=$item['row'];if(isset($chosen[$row['id']])){continue;}$src=$row['source']??'FAQ';if(($source_count[$src]??0)>=3){continue;}$chosen[$row['id']]=$row;$source_count[$src]=($source_count[$src]??0)+1;if(count($chosen)>=12){break;}}
 		$out=array_values($chosen);$top=(float)($out[0]['score']??0);$confidence=($top>0.045&&($out[0]['source_confidence']??0)>=0.5)?'supported':(($top>0.025)?'review':'low');if($confidence==='low'){$out=array();}
-		self::$last_retrieval=array('candidate_count'=>count($candidates),'top_score'=>round($top,6),'source_ids'=>array_slice(array_column($out,'id'),0,8),'confidence'=>$confidence);return $out;
+		self::$last_retrieval=array('candidate_count'=>count($candidates),'top_score'=>round($top,6),'source_ids'=>array_slice(array_column($out,'id'),0,12),'confidence'=>$confidence);return $out;
 	}
 }

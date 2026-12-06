@@ -44,3 +44,14 @@ Cycle121 candidate commit deff1d810cc174d54ac82cb0eb97346c4af5f161 passed existi
 - Safety: verifier and new source-scope approval default OFF; transport circuit no longer trips on quality rejection; existing quota/credential/ownership/HPOS controls retained.
 - Acceptance: synthetic retrieval/agent tests pending complete Local CI. Actual provider inference/model quality not run and requires explicit Owner authorization.
 - Release: `0.11.23-dev` RC13 ZIP, 56 plugin files, SHA-256 `bf9d753efd39fd5b57aa5b912775c49af2e80185d96b38ba00cacd4c3fbf0b43`. Candidate code commit `948821175bafb4017d4d7006b9c159bd48647a09`; Hermes CI 51/51 PASS, exit 0, 16,546 ms, 0 actual AI requests. Evidence/receipt hashes: `docs/evidence/cycle-123/README.md`. Actual model answer quality remains a material UAT blocker; no provider request was authorized.
+
+
+## Cycle 124 — RC14 candidate (2026-12-06)
+
+- Baseline: official remote develop `496166772a4144decb81f83ad928f6e5bd048afa`, verified before editing.
+- RAG: compact evidence coverage selection, preserve whole passages, do not pad after needs are covered; encoded context reduction preserves required facets or exits before reservation.
+- Generation: clearer low-risk natural synthesis prompt, one bounded call by default; no automatic verifier, no external embeddings; native critical-fact routes unchanged.
+- Admin: six primary groups; historic routes preserved; AI quota/routing and verifier settings moved into progressive disclosures; setup checklist language simplified.
+- Safety: existing query contract, excerpt fingerprint, credential vault, budget, rate, circuit, ownership and consent gates remain. Changed eligible excerpts invalidate the old fingerprint and must be re-reviewed.
+- Validation: final local native-smoke equivalent and Hermes Local CI state in `docs/evidence/cycle-124/README.md`. No live/provider request. No QA screenshots due unavailable WordPress database.
+- Release ZIP and SHA: `dist/sanro-ai-assistant-0.11.25-dev-personal-use-rc14.zip`; see `dist/SHA256SUMS`.

@@ -1,5 +1,14 @@
 # Changelog
 
+## Personal Use RC14 — Cycle 124 / 0.11.25-dev
+
+- Retrieval now selects the smallest approved context that covers distinct buyer needs before adding anything else, retaining source headings and whole passages. Encoded envelopes are fitted without cutting a passage; missing coverage stops before provider reservation.
+- Natural consultation uses one bounded generation call by default. The optional claim verifier remains OFF unless explicitly authorized; transactional and critical facts remain with native tools. Qualification/negation preservation and source references remain enforced.
+- Admin navigation is grouped into Dashboard, Tampilan, Hubungkan AI, Pengetahuan & Pelatihan, Integrasi Toko, and Pengaturan Lanjutan. Historical page URLs and per-section persistence remain available. Technical quota/diagnostics and claim verification use progressive disclosure.
+- Source-sharing fingerprint changes when newly eligible excerpts enter review; existing approval is not carried forward. The admin copy separates local indexing, outbound excerpts, and customer privacy consent.
+- Synthetic/local acceptance only. No provider request, LIVE access, deployment, quota reset, paid fallback, or external embedding service.
+- Hermes Local CI and WordPress visual screenshots require the isolated host QA path; record their verified status in Cycle 124 evidence before release readiness is claimed.
+
 ## Personal Use RC13.1 Hotfix — 0.11.24-dev
 
 - Preserve the administrator's `ai_claim_verifier` and `ai_claim_verifier_contract_approved` values through settings sanitization and save/reload.
