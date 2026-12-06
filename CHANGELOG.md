@@ -7,7 +7,7 @@
 - Admin navigation is grouped into Dashboard, Tampilan, Hubungkan AI, Pengetahuan & Pelatihan, Integrasi Toko, and Pengaturan Lanjutan. Historical page URLs and per-section persistence remain available. Technical quota/diagnostics and claim verification use progressive disclosure.
 - Source-sharing fingerprint changes when newly eligible excerpts enter review; existing approval is not carried forward. The admin copy separates local indexing, outbound excerpts, and customer privacy consent.
 - Synthetic/local acceptance only. No provider request, LIVE access, deployment, quota reset, paid fallback, or external embedding service.
-- Hermes Local CI and WordPress visual screenshots require the isolated host QA path; record their verified status in Cycle 124 evidence before release readiness is claimed.
+- Hermes Local CI passed 51/51. Actual model answer quality and WordPress browser screenshots remain pending the authorized inference and available isolated WordPress QA runtime.
 
 ## Personal Use RC13.1 Hotfix — 0.11.24-dev
 

@@ -53,5 +53,5 @@ Cycle121 candidate commit deff1d810cc174d54ac82cb0eb97346c4af5f161 passed existi
 - Generation: clearer low-risk natural synthesis prompt, one bounded call by default; no automatic verifier, no external embeddings; native critical-fact routes unchanged.
 - Admin: six primary groups; historic routes preserved; AI quota/routing and verifier settings moved into progressive disclosures; setup checklist language simplified.
 - Safety: existing query contract, excerpt fingerprint, credential vault, budget, rate, circuit, ownership and consent gates remain. Changed eligible excerpts invalidate the old fingerprint and must be re-reviewed.
-- Validation: final local native-smoke equivalent and Hermes Local CI state in `docs/evidence/cycle-124/README.md`. No live/provider request. No QA screenshots due unavailable WordPress database.
+- Validation: local native-smoke equivalent 52/52 PASS including admin navigation; Hermes Local CI 51/51 PASS, exit 0, 14,209ms, zero AI requests on `16d280d7a2452bfc1f2caad22109616c2d9d6b87`. Receipt/log in `docs/evidence/cycle-124/`. No live/provider request. No QA screenshots due unavailable WordPress database.
 - Release ZIP and SHA: `dist/sanro-ai-assistant-0.11.25-dev-personal-use-rc14.zip`; see `dist/SHA256SUMS`.

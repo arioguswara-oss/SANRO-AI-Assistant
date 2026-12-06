@@ -9,7 +9,7 @@
 - Approval: enlarging eligible reviewed excerpts changes their fingerprint. Previous approval is not silently reused. Query-summary contract remains existing administrator-controlled gate.
 - Regression: result in `docs/evidence/cycle-124/README.md`.
 - Runtime/browser: WordPress QA DB unavailable for this cycle. No screenshots or live browser proof claimed.
-- Hermes Local CI: pending/blocked until the existing isolated runner can fetch and run the RC14 SHA; no runner was created and Studio CI was not modified.
+- Hermes Local CI: PASS on existing isolated adapter; commit `16d280d7a2452bfc1f2caad22109616c2d9d6b87`, 51/51, exit 0, 14,209 ms, 0 actual AI requests. Receipt and compressed log are in `docs/evidence/cycle-124/`. The adapter artifact prefix is inherited `rc10-` but the target SHA matches RC14. Studio service and lock were untouched.
 - Actual inference/model quality: not run; requires separate Owner authorization and valid isolated QA provider configuration.
-- ZIP SHA-256: `b43a308ea2e3d93c279b83a7dc0f268bb4185ee943581fd63c385ff503e3eaee`. Source commit and Hermes CI result are appended after handoff.
+- ZIP SHA-256: `b43a308ea2e3d93c279b83a7dc0f268bb4185ee943581fd63c385ff503e3eaee`. Code/package commit: `16d280d7a2452bfc1f2caad22109616c2d9d6b87`; final evidence receipt is committed in the following docs-only fast-forward.
 - No production merge, LIVE deployment, provider request, quota reset, circuit reset or credential access.

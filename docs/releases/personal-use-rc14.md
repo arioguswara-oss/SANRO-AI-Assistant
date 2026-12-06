@@ -17,6 +17,6 @@ Admin navigation now presents six primary groups. Legacy route slugs and indepen
 - Local native-smoke equivalent: 52/52 PASS; see `docs/evidence/cycle-124/README.md`.
 - Real provider inference and real answer quality: not tested; no provider request was authorized.
 - WordPress mobile screenshots and live QA DB: blocked by unavailable isolated QA runtime.
-- Hermes Local CI: status and receipt are recorded only after the existing host job is reachable.
+- Hermes Local CI: PASS 51/51, exit 0, 14,209 ms, 0 AI requests on source commit `16d280d7a2452bfc1f2caad22109616c2d9d6b87`; see receipt and log in `docs/evidence/cycle-124/`.
 
 This package is a review candidate, not a claim of actual-model-quality PASS.
