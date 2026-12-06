@@ -1,5 +1,12 @@
 # Changelog
 
+## Personal Use RC13.1 Hotfix — 0.11.24-dev
+
+- Preserve the administrator's `ai_claim_verifier` and `ai_claim_verifier_contract_approved` values through settings sanitization and save/reload.
+- Keep both controls OFF by default. Verifier authorization still requires both saved controls and the existing explicit outbound query-sharing approval.
+- No changes to RAG, model, prompt, quota, provider, or verifier behavior beyond restoring the intended saved authorization state.
+- Targeted settings persistence and authorization regression tests pass. No actual AI request was made.
+
 ## Personal Use RC12 — Cycle122 / 0.11.22-dev
 
 - Correct topic retrieval and fallback relevance: source titles no longer make unrelated paragraphs appear relevant; transactional complaint content is excluded from product-care answers. Rejected AI output records a bounded reason code and uses only query-relevant source evidence or a specific clarification.

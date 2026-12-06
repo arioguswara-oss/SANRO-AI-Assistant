@@ -1,6 +1,9 @@
 <?php
 // Settings input fixture for the bounded Knowledge Base page picker.
 define('ABSPATH',__DIR__);
+$GLOBALS['options']=[];
+function get_option($key,$default=[]){return $GLOBALS['options'][$key]??$default;}
+function update_option($key,$value,$autoload=null){$GLOBALS['options'][$key]=$value;return true;}
 class SANRO_AI_Experience {static function defaults(){return [];}static function clean($v){return [];}}
 class SANRO_AI_Usage {static function free_model($v){return false;}}
 class SANRO_AI_Gemini {static function valid_model($v){return false;}}
@@ -19,3 +22,12 @@ $legacy=SANRO_AI_Settings::clean(['kb_pages'=>'12, 14,12']);
 check($legacy['kb_pages']==='12,14','legacy comma-separated page IDs remain supported');
 $mobile=SANRO_AI_Settings::clean(['mobile_side_offset'=>200]);check($mobile['mobile_side_offset']===80,'mobile side offset is capped at safe maximum');
 $mobile=SANRO_AI_Settings::clean(['mobile_side_offset'=>0]);check($mobile['mobile_side_offset']===8,'mobile side offset clamps to safe minimum');
+$defaults=SANRO_AI_Settings::clean([]);check(!$defaults['ai_claim_verifier']&&!$defaults['ai_claim_verifier_contract_approved'],'claim verifier and contract approval default off');
+$submitted=SANRO_AI_Settings::clean(['ai_claim_verifier'=>'1','ai_claim_verifier_contract_approved'=>'1']);
+check($submitted['ai_claim_verifier']&&$submitted['ai_claim_verifier_contract_approved'],'settings sanitizer retains explicitly checked verifier controls');
+update_option(SANRO_AI_Settings::OPTION,$submitted,false);$reloaded=SANRO_AI_Settings::get();
+check($reloaded['ai_claim_verifier']&&$reloaded['ai_claim_verifier_contract_approved'],'verifier controls survive settings save and reload');
+check(!SANRO_AI_Intelligence::verifier_authorized($reloaded),'verifier remains unauthorized without outbound query-sharing approval');
+$reloaded['ai_query_sharing_approved']=true;check(SANRO_AI_Intelligence::verifier_authorized($reloaded),'verifier authorization requires and accepts both saved administrator controls plus existing outbound approval');
+$reloaded['ai_claim_verifier_contract_approved']=false;check(!SANRO_AI_Intelligence::verifier_authorized($reloaded),'verifier contract approval is independently required');
+$reloaded['ai_claim_verifier_contract_approved']=true;$reloaded['ai_claim_verifier']=false;check(!SANRO_AI_Intelligence::verifier_authorized($reloaded),'verifier activation is independently required');

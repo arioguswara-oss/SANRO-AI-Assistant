@@ -41,7 +41,7 @@ final class SANRO_AI_Intelligence {
 	}
 	public static function clean( array $v ): array {
 		$d=self::defaults();$s=$d;
-		foreach(array('ai_generate','ai_query_sharing_approved','ai_session_context','ai_clarify') as $k){$s[$k]=!empty($v[$k]);}
+		foreach(array('ai_generate','ai_query_sharing_approved','ai_claim_verifier','ai_claim_verifier_contract_approved','ai_session_context','ai_clarify') as $k){$s[$k]=!empty($v[$k]);}
 		foreach(array('ai_instructions'=>1000,'ai_unknown'=>300) as $k=>$max){$s[$k]=is_string($v[$k]??null)?SANRO_AI_Knowledge::prefix(sanitize_textarea_field($v[$k]),$max):$d[$k];}
 		$s['ai_role']=in_array($v['ai_role']??'',array('service','service-sales'),true)?$v['ai_role']:$d['ai_role'];
 		$s['ai_style']=in_array($v['ai_style']??'',array('warm','formal','concise'),true)?$v['ai_style']:$d['ai_style'];
@@ -50,6 +50,10 @@ final class SANRO_AI_Intelligence {
 		$s['ai_excerpt_review']=is_string($v['ai_excerpt_review']??null)&&preg_match('/\A[a-f0-9]{64}\z/D',$v['ai_excerpt_review'])?$v['ai_excerpt_review']:'';
 		$s['ai_instruction_review']=is_string($v['ai_instruction_review']??null)&&preg_match('/\A[a-f0-9]{64}\z/D',$v['ai_instruction_review'])?$v['ai_instruction_review']:'';
 		return $s;
+	}
+	/** The optional verifier requires both administrator switches and the existing outbound contract. */
+	public static function verifier_authorized( array $s ): bool {
+		return ! empty( $s['ai_claim_verifier'] ) && ! empty( $s['ai_claim_verifier_contract_approved'] ) && ! empty( $s['ai_query_sharing_approved'] );
 	}
 	/** Arbitrary admin text stays local. Compile only a fixed style vocabulary, never raw instructions. */
 	public static function style( array $s ): string {
@@ -92,7 +96,7 @@ final class SANRO_AI_Intelligence {
 		if(empty($first['ok'])){self::$reason=$first['reason'];return null;}
 		$detail=self::validate_detailed($first['data'],$facts,$s,$buyer_query);self::$validation_reason=$detail['reason'];$claims=$detail['claims'];
 		$review=array_values(array_filter($claims,static fn($claim)=>!empty($claim['needs_review'])));$safe=array_values(array_filter($claims,static fn($claim)=>empty($claim['needs_review'])));
-		if($review){if(!empty($s['ai_claim_verifier'])&&!empty($s['ai_claim_verifier_contract_approved'])&&!empty($s['ai_query_sharing_approved'])){$verified=self::verify_claims($s,$review,$facts);$safe=array_merge($safe,$verified);}else{self::$validation_reason='claim_review_required';}}
+		if($review){if(self::verifier_authorized($s)){$verified=self::verify_claims($s,$review,$facts);$safe=array_merge($safe,$verified);}else{self::$validation_reason='claim_review_required';}}
 		if(!$safe){self::$reason='grounding_rejected';return null;}
 		$covered=array();foreach($safe as $claim){foreach($claim['source_ids'] as $sid){$covered=array_merge($covered,SANRO_AI_RAG::facets(($facts[$sid]['section']??'').' '.$facts[$sid]['text']));}}
 		$required=array_intersect($tasks,SANRO_AI_RAG::facets($buyer_query));if(array_diff($required,array_unique($covered))){self::$validation_reason='coverage';self::$reason='grounding_rejected';return null;}
