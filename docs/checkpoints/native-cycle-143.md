@@ -1,14 +1,21 @@
 # Cycle 143 — Beginner admin navigation candidate
-Baseline develop: d0f4012687ef5eed66f7db362dff38b0aa00dd47 (core RC14 0.11.25-dev). LIVE core 0.11.24-dev; Bridge RC8 LIVE verified in Cycle 142 (read/diagnose/verify 1135–1137, configuration score 100% on 12 assessed of 15 checks, runtime unknown). No LIVE changes in this cycle.
+
+Baseline code: `5a15a2d8ed2cae4a5d68d80a90219f1fe63e3817` (RC14 core `0.11.25-dev`). Current develop before this evidence update: `c55b7d5a006746c2119c43eafcebdd702cf4adf4`. No LIVE changes.
+
 - Five primary navigation groups: Dashboard, Asisten Saya, Pengetahuan Toko, Percakapan, Pengaturan.
-- Six secondary pages registered as hidden submenus with manage_options; native URLs retained.
+- Six secondary pages registered as hidden submenus with `manage_options`; native URLs retained.
 - Setup guide collapsed by default; direct links from primary groups; two-column narrow-screen navigation.
-- Existing sections, assets, capability checks, nonce, save, locks, provider and quota methods unchanged (exact source comparison).
-- Targeted PHP registration fixture and static CSS assertions added to existing smoke workflow. CI and WordPress/browser runtime evidence pending; no release ZIP or deployment approved.
-- Core dev version retained to avoid claiming a release. RC8 bridge contract remains unchanged; actual integration runtime verification pending. No API calls.
-- Remaining: runtime/admin mobile UAT, setup wizard refinement, non-admin Bridge UAT, receipt retention and source preservation of Bridge RC1–RC8.
+- Existing sections, assets, capability checks, nonce, save, locks, provider and quota methods remain unchanged in the Cycle 143 code diff.
+- Targeted lint: PHP syntax PASS for `includes/admin-ui.php` and `tests/admin-navigation-rc14-smoke.php`.
+- Targeted regression: `tests/admin-navigation-rc14-smoke.php` PASS; verifies primary navigation, hidden routes, capability registration, setup progressive disclosure, and static mobile safeguards.
+- Bridge RC8 contract files are unchanged by code commit `5a15a2d` (no matching Bridge file diff).
+- Existing Hermes Local CI adapter, one run against source `c55b7d5a006746c2119c43eafcebdd702cf4adf4`: **52/52 steps PASS**, 0 failures, exit 0, 14,365 ms; actual AI requests 0. Workflow SHA-256 `8ca7c229a90f8c3fd690eece76e6267722d085917e3dbcbd3be98baee0d45667`; raw log SHA-256 `a4ebffaa0e65249cb45d962014da7343ad88838339d4a4cd2bf755e586adc8f1`. Receipt/log: [Cycle 143 evidence](../evidence/cycle-143/README.md).
+- Evidence log is compressed and archived at `docs/evidence/cycle-143/native-smoke.log.gz`; its SHA-256 is recorded in the receipt. No GitHub Actions run was requested or used for validation.
+- Status: code lint and static/native smoke acceptance PASS. Browser/admin runtime UAT, mobile screenshots, wizard refinement, non-admin Bridge runtime UAT and end-to-end WordPress validation remain unverified. Therefore this is **not runtime-acceptance complete** and no release ZIP or deployment is approved.
+- No AI provider call, LIVE deployment, production merge, or API request was performed.
 
 ## Verification receipt
-- Code commit: `5a15a2d8ed2cae4a5d68d80a90219f1fe63e3817`.
-- GitHub Actions push run `47621903577`, job `145994653247`: completed/failure. Job steps empty; logs returned HTTP 404 BlobNotFound. Root cause unverified. Do not classify as infrastructure-only or code-only failure.
-- Release status: NO-GO pending successful PHP lint and targeted smoke evidence, followed by runtime/admin UAT. No LIVE deployment, core upgrade, merge, or AI request performed.
+- Targeted regression and lint outcomes: PASS.
+- Hermes Local CI: PASS, 52/52, exit 0, 14,365 ms.
+- Bridge RC8 code contract diff: none.
+- Candidate readiness: targeted code/CI checks PASS; runtime and browser UAT PENDING.

@@ -55,3 +55,13 @@ Cycle121 candidate commit deff1d810cc174d54ac82cb0eb97346c4af5f161 passed existi
 - Safety: existing query contract, excerpt fingerprint, credential vault, budget, rate, circuit, ownership and consent gates remain. Changed eligible excerpts invalidate the old fingerprint and must be re-reviewed.
 - Validation: local native-smoke equivalent 52/52 PASS including admin navigation; Hermes Local CI 51/51 PASS, exit 0, 14,209ms, zero AI requests on `16d280d7a2452bfc1f2caad22109616c2d9d6b87`. Receipt/log in `docs/evidence/cycle-124/`. No live/provider request. No QA screenshots due unavailable WordPress database.
 - Release ZIP and SHA: `dist/sanro-ai-assistant-0.11.25-dev-personal-use-rc14.zip`; see `dist/SHA256SUMS`.
+
+
+## Cycle 143 — Beginner admin navigation CI (2026-12-06)
+
+- Source commit: `5a15a2d8ed2cae4a5d68d80a90219f1fe63e3817`; tested remote develop checkpoint `c55b7d5a006746c2119c43eafcebdd702cf4adf4`.
+- PHP lint: targeted changed admin UI and regression fixture PASS; Local CI all PHP lint PASS.
+- Targeted regression `admin-navigation-rc14-smoke.php`: PASS, five primary navigation groups, hidden route registration/capabilities, legacy paths, progressive setup disclosure, mobile CSS safeguards.
+- Existing Hermes Local CI: **52/52 PASS**, exit 0, 14,365 ms; actual AI requests 0. Workflow SHA-256 `8ca7c229a90f8c3fd690eece76e6267722d085917e3dbcbd3be98baee0d45667`; compressed log and receipt: `docs/evidence/cycle-143/`.
+- Bridge RC8 code contract unchanged in Cycle 143 commit. This does not constitute Bridge runtime verification.
+- Candidate status: code lint/static/native smoke PASS. Browser/mobile admin UAT and runtime Bridge checks remain pending; not release/runtime-ready. No GitHub Actions validation run, provider request, LIVE deployment, or production merge.
