@@ -21,16 +21,21 @@ final class SANRO_AI_Admin_UI {
 		);
 	}
 	public static function navigation(): array {
-		return array( 'sanro-ai'=>'Dashboard', 'sanro-ai-settings'=>'Tampilan', 'sanro-ai-providers'=>'Hubungkan AI', 'sanro-ai-knowledge'=>'Pengetahuan & Pelatihan', 'sanro-ai-integrations'=>'Integrasi Toko', 'sanro-ai-advanced'=>'Pengaturan Lanjutan' );
+		return array( 'sanro-ai'=>'Dashboard', 'sanro-ai-settings'=>'Asisten Saya', 'sanro-ai-knowledge'=>'Pengetahuan Toko', 'sanro-ai-review'=>'Percakapan', 'sanro-ai-advanced'=>'Pengaturan' );
 	}
 	public static function pages(): array {
 		// Keep every historical page slug working for bookmarks and saved admin URLs.
-		return self::navigation() + array( 'sanro-ai-behavior'=>'Instruksi & Perilaku AI', 'sanro-ai-actions'=>'Quick Actions', 'sanro-ai-orders'=>'Pesanan & Tracking', 'sanro-ai-whatsapp'=>'WhatsApp', 'sanro-ai-review'=>'Percakapan' );
+		return self::navigation() + array( 'sanro-ai-providers'=>'Hubungkan AI', 'sanro-ai-integrations'=>'Integrasi Toko', 'sanro-ai-behavior'=>'Instruksi & Perilaku AI', 'sanro-ai-actions'=>'Quick Actions', 'sanro-ai-orders'=>'Pesanan & Tracking', 'sanro-ai-whatsapp'=>'WhatsApp' );
+	}
+	public static function active_group( string $page ): string {
+		if ( isset( self::navigation()[ $page ] ) ) { return $page; }
+		return array( 'sanro-ai-behavior'=>'sanro-ai-settings', 'sanro-ai-whatsapp'=>'sanro-ai-settings', 'sanro-ai-actions'=>'sanro-ai-knowledge', 'sanro-ai-providers'=>'sanro-ai-advanced', 'sanro-ai-integrations'=>'sanro-ai-advanced', 'sanro-ai-orders'=>'sanro-ai-advanced' )[ $page ] ?? 'sanro-ai';
 	}
 	public static function menu(): void {
 		add_menu_page( 'SANRO AI Assistant', 'SANRO AI', 'manage_options', 'sanro-ai', array( self::class, 'page' ), 'dashicons-format-chat' );
 		foreach ( self::navigation() as $slug => $label ) { add_submenu_page( 'sanro-ai', $label, $label, 'manage_options', $slug, array( self::class, 'page' ) ); }
-		// Legacy links remain authorized and available from Advanced; absent from everyday navigation.
+		// Register every secondary page without adding another visible submenu.
+		foreach ( array_diff_key( self::pages(), self::navigation() ) as $slug => $label ) { add_submenu_page( null, $label, $label, 'manage_options', $slug, array( self::class, 'page' ) ); }
 		add_submenu_page( null, 'Uji Privat', 'Uji Privat', 'manage_options', 'sanro-ai-private-pilot', array( SANRO_AI_Standalone::class, 'pilot_page' ) );
 		add_submenu_page( null, 'Statistik', 'Statistik', 'manage_options', 'sanro-ai-analytics', array( SANRO_AI_Dashboard::class, 'analytics' ) );
 		add_submenu_page( null, 'Lisensi ditunda', 'Lisensi ditunda', 'manage_options', 'sanro-ai-license', array( SANRO_AI_License::class, 'page' ) );
@@ -208,9 +213,9 @@ final class SANRO_AI_Admin_UI {
 		$r = SANRO_AI_Dashboard::readiness();
 		echo '<div class="sa-stats">';
 		foreach ( array( 'FAQ tersimpan'=>(string) $r['faq_count'], 'Sumber KB terkonfigurasi'=>(string) $r['configured_kb_pages'], 'Halaman KB tersedia'=>(string) $r['approved_kb_pages'] ) as $label=>$value ) { echo '<div class="sa-stat"><strong>' . esc_html( $value ) . '</strong><span>' . esc_html( $label ) . '</span></div>'; }
-		echo '</div><section class="sa-card"><h2>Setup asisten</h2><p>Setup 5 langkah: Identitas asisten → Hubungkan AI → Pengetahuan & pelatihan → Integrasi WhatsApp → Uji dan aktifkan. Progres dibaca dari konfigurasi yang tersimpan dan bisa dilanjutkan kapan saja. Aktivasi publik selalu tindakan terpisah dari administrator.</p><ol class="sa-steps">';
+		echo '</div><section class="sa-card"><h2>Kelola asisten toko</h2><p>Mulai dari kebutuhan bisnis Anda. Pengaturan teknis tetap tersedia saat diperlukan.</p><div class="sa-buttons">'; self::link('sanro-ai-settings','Asisten Saya'); self::link('sanro-ai-knowledge','Pengetahuan Toko'); self::link('sanro-ai-review','Percakapan'); self::link('sanro-ai-advanced','Pengaturan'); echo '</div></section><details class="sa-card"><summary>Panduan setup asisten (5 langkah)</summary><p>Setup 5 langkah: Identitas asisten → Hubungkan AI → Pengetahuan & pelatihan → Integrasi WhatsApp → Uji dan aktifkan. Progres dibaca dari konfigurasi yang tersimpan dan bisa dilanjutkan kapan saja. Aktivasi publik selalu tindakan terpisah dari administrator.</p><ol class="sa-steps">';
 		foreach ( self::readiness( $s ) as $i=>$step ) { echo '<li><div><h3>' . esc_html( $step[0] ) . '</h3><span class="sa-pill">' . ( $i === 4 ? 'Uji sebelum aktivasi' : ( $step[1] ? 'Siap' : 'Belum lengkap' ) ) . '</span><p>' . esc_html( $step[3] ) . '</p>'; self::link( $step[2], $i === 4 ? 'Buka uji privat' : 'Lanjutkan tahap ' . ( $i + 1 ) ); echo '</div></li>'; }
-		echo '</ol></section><section class="sa-card"><h2>Status kesiapan AI</h2><p>' . esc_html(self::ai_status($s)) . '</p>';self::link('sanro-ai-providers','Periksa pengaturan AI');echo '</section><section class="sa-card"><h2>WooCommerce lebih dahulu</h2><p>FAQ, pengetahuan toko dan katalog menjawab sebelum AI. Harga, stok, pembayaran dan resi mengikuti data WooCommerce yang terverifikasi.</p><p>Penggunaan pribadi · Lisensi komersial ditunda · Tidak ada fallback berbayar.</p></section>';
+		echo '</ol></details><section class="sa-card"><h2>Status kesiapan AI</h2><p>' . esc_html(self::ai_status($s)) . '</p>';self::link('sanro-ai-providers','Periksa pengaturan AI');echo '</section><section class="sa-card"><h2>WooCommerce lebih dahulu</h2><p>FAQ, pengetahuan toko dan katalog menjawab sebelum AI. Harga, stok, pembayaran dan resi mengikuti data WooCommerce yang terverifikasi.</p><p>Penggunaan pribadi · Lisensi komersial ditunda · Tidak ada fallback berbayar.</p></section>';
 	}
 	private static function provider( string $provider, array $s ): void {
 		$name = $provider === 'groq' ? 'Groq' : 'OpenRouter';
@@ -267,7 +272,7 @@ final class SANRO_AI_Admin_UI {
 		$page = isset( $_GET['page'] ) && is_string( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : 'sanro-ai';
 		$s = SANRO_AI_Settings::get(); $title = self::pages()[ $page ] ?? 'Dashboard';
 		echo '<div class="wrap sa-admin"><header class="sa-heading"><p class="sa-eyebrow">SANRO AI · Penggunaan pribadi</p><h1>' . esc_html( $title ) . '</h1><p>Kelola asisten toko Anda, satu langkah setiap kali.</p><div class="sa-badges"><span class="sa-pill">Widget publik: ' . ( $s['enabled'] ? 'Aktif' : 'Nonaktif' ) . '</span><span class="sa-pill">Inference publik: ' . ( $s['ai_public_qa'] ? 'Gate diizinkan; proteksi lain tetap berlaku' : 'Nonaktif' ) . '</span></div></header><nav class="sa-nav" aria-label="Menu SANRO AI">';
-		foreach ( self::navigation() as $slug=>$label ) { $active=$slug===$page||($slug==='sanro-ai-knowledge'&&$page==='sanro-ai-behavior')||($slug==='sanro-ai-integrations'&&in_array($page,array('sanro-ai-actions','sanro-ai-orders','sanro-ai-whatsapp','sanro-ai-review'),true)); echo '<a ' . ( $active ? 'aria-current="page" ' : '' ) . 'href="' . esc_url( admin_url( 'admin.php?page=' . $slug ) ) . '">' . esc_html( $label ) . '</a>'; } echo '</nav>';
+		foreach ( self::navigation() as $slug=>$label ) { $active = $slug === self::active_group( $page ); echo '<a ' . ( $active ? 'aria-current="page" ' : '' ) . 'href="' . esc_url( admin_url( 'admin.php?page=' . $slug ) ) . '">' . esc_html( $label ) . '</a>'; } echo '</nav>';
 		if ( ! is_ssl() ) { echo '<p class="sa-feedback">Gunakan HTTPS untuk menyimpan pengaturan dan mengelola API key.</p>'; }
 		if ( isset( $_GET['saved'] ) ) { echo '<p class="sa-feedback" role="status">Bagian ini sudah disimpan.</p>'; }
 		if ( isset( $_GET['credential'] ) ) { echo '<p class="sa-feedback" role="status">Perubahan API key selesai. Status koneksi perlu ditinjau kembali.</p>'; }
@@ -280,13 +285,13 @@ final class SANRO_AI_Admin_UI {
 			foreach ( array( 'name'=>'Nama asisten', 'greeting'=>'Salam pembuka' ) as $k=>$label ) { self::field( $s, $k, $label ); }
 			self::select( $s, 'language', 'Bahasa', array( 'id'=>'Indonesia', 'en'=>'English', 'auto'=>'Ikuti bahasa browser' ) ); self::select( $s, 'tone', 'Gaya bahasa', array( 'neutral'=>'Netral', 'friendly'=>'Ramah', 'formal'=>'Formal' ) );
 			echo '<details><summary>Detail tampilan tersimpan</summary>'; self::field( $s, 'color', 'Warna utama', 'color' ); self::select( $s, 'side', 'Posisi launcher', array( 'right'=>'Kanan', 'left'=>'Kiri' ) );
-			self::avatar_picker( $s ); foreach ( array( 'size'=>'Ukuran launcher (px)', 'radius'=>'Sudut launcher (px)', 'offset'=>'Jarak bawah desktop (px)', 'mobile_offset'=>'Jarak bawah mobile (px)', 'mobile_side_offset'=>'Jarak samping mobile (px)' ) as $k=>$label ) { self::field( $s, $k, $label, 'number' ); } echo '</details>'; self::endform( 'Simpan tampilan' ); echo '</section>';
+			self::avatar_picker( $s ); foreach ( array( 'size'=>'Ukuran launcher (px)', 'radius'=>'Sudut launcher (px)', 'offset'=>'Jarak bawah desktop (px)', 'mobile_offset'=>'Jarak bawah mobile (px)', 'mobile_side_offset'=>'Jarak samping mobile (px)' ) as $k=>$label ) { self::field( $s, $k, $label, 'number' ); } echo '</details>'; self::endform( 'Simpan tampilan' ); echo '</section><section class="sa-card"><h2>Pelayanan pelanggan</h2><p>Atur gaya jawaban, instruksi dan jalur bantuan WhatsApp.</p><div class="sa-buttons">'; self::link('sanro-ai-behavior','Perilaku asisten'); self::link('sanro-ai-whatsapp','WhatsApp'); echo '</div></section>';
 		} elseif ( $page === 'sanro-ai-integrations' ) { echo '<section class="sa-card"><h2>Integrasi Toko</h2><p>Hubungkan layanan toko tanpa mengubah sumber data WooCommerce atau pengaturan plugin lain.</p><div class="sa-buttons">'; self::link('sanro-ai-orders','Pesanan & tracking'); self::link('sanro-ai-whatsapp','WhatsApp'); self::link('sanro-ai-actions','Quick Actions'); self::link('sanro-ai-review','Percakapan'); echo '</div></section>';
 		} elseif ( $page === 'sanro-ai-behavior' ) { self::behavior( $s );
 		} elseif ( $page === 'sanro-ai-knowledge' ) {
 			echo '<section class="sa-card"><h2>Pengetahuan toko</h2><p>Konten publik yang dipilih dapat diindeks secara lokal. Persetujuan ini tidak mengizinkan pengiriman ke AI provider; berbagi pertanyaan dan cuplikan memerlukan persetujuan terpisah. Draft, privat, terlindungi kata sandi, checkout, akun, dan data transaksi dikecualikan.</p>'; self::form( 'knowledge' ); self::field( $s, 'faq', 'FAQ toko', 'textarea', 'Satu baris per FAQ: Pertanyaan | Jawaban. Isi yang sudah tersimpan tetap ditampilkan.' ); echo '<input type="hidden" name="settings[kb_pages]" value="">'; SANRO_AI_Settings::render_kb_pages( 'settings', $s ); self::toggle( $s, 'show_faq_buttons', 'Tampilkan pilihan FAQ pada widget' ); self::field( $s, 'refusal', 'Jawaban jika informasi belum tersedia', 'textarea' ); self::endform( 'Simpan pengetahuan' ); echo '</section><details class="sa-card"><summary>Kelola sumber dan lihat perubahan</summary>'; SANRO_AI_Dashboard::knowledge( true ); echo '</details>'; echo '<p class="sa-help">Perubahan sumber membatalkan fingerprint cuplikan yang disetujui. Periksa ringkasan sumber dan tinjau ulang sebelum AI mengirim cuplikan baru; persetujuan lama tidak diperluas otomatis.</p>';
 
-			echo '<section class="sa-card"><h2>Latih perilaku Sandra</h2><p>Atur peran, instruksi utama, gaya respons, dan jawaban saat sumber belum cukup.</p>'; self::link('sanro-ai-behavior','Atur perilaku Sandra'); echo '</section>';
+			echo '<section class="sa-card"><h2>Jalan pintas pelanggan</h2><p>Atur pilihan FAQ, pertanyaan atau tautan menuju halaman toko.</p>'; self::link('sanro-ai-actions','Atur Quick Actions'); echo '</section>';
 			echo '<section class="sa-card"><h2>Panduan & kalkulator ukuran</h2><p>Gunakan halaman publik yang telah disetujui di Knowledge Base. Mode otomatis membaca tabel dan format kalkulator yang dikenali; kode halaman tidak dijalankan. Jika sumber ambigu atau berubah, jawaban ukuran dibatasi.</p>'; self::form( 'sizing' );
 			$choices = array( 0=>'Otomatis: satu sumber ukuran yang dapat diverifikasi' ); foreach ( SANRO_AI_Knowledge::public_page_ids() as $id ) { $choices[ $id ] = get_the_title( $id ); } self::select( $s, 'size_source', 'Sumber panduan ukuran', $choices );
 			$source = SANRO_AI_Sizing::source(); echo '<p class="sa-help">' . esc_html( $source ? 'Sumber terverifikasi #' . $source['id'] . ' · ' . substr( $source['hash'], 0, 12 ) : 'Sumber ukuran belum siap. Pilih halaman atau periksa format data.' ) . '</p>';
@@ -303,6 +308,7 @@ final class SANRO_AI_Admin_UI {
 		echo '<footer class="sa-footer">SANRO AI ' . esc_html( SANRO_AI_VERSION ) . ' · Pengaturan server-side existing tetap kompatibel.</footer></div>';
 	}
 	private static function advanced( array $s ): void {
+		echo '<section class="sa-card"><h2>Pengaturan teknis</h2><p>Kelola AI, model, kuota serta integrasi toko. Setiap perubahan tetap memerlukan penyimpanan oleh administrator.</p><div class="sa-buttons">'; self::link('sanro-ai-providers','Provider, model & kuota'); self::link('sanro-ai-integrations','Integrasi toko'); self::link('sanro-ai-orders','Pesanan & tracking'); echo '</div></section>';
 		echo '<section class="sa-card"><h2>Aktivasi publik & proteksi</h2><p>Pengaturan ini bersifat teknis. Aktivasi harus dilakukan secara sadar setelah tinjauan hasil uji. Panduan tidak pernah mengaktifkannya otomatis.</p>'; self::form( 'advanced' );
 		foreach ( array( 'enabled'=>'Aktifkan widget publik', 'metrics_enabled'=>'Aktifkan metrik agregat', 'conversation_qa'=>'Izinkan gate riwayat QA (consent dan retensi tetap wajib)' ) as $k=>$label ) { self::toggle( $s, $k, $label ); }
 				self::select( $s, 'visibility', 'Visibilitas widget', array( 'all'=>'Semua halaman yang aman', 'selected'=>'Hanya halaman terpilih' ) ); self::field( $s, 'visible_pages', 'ID halaman visibilitas (koma)' );

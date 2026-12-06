@@ -68,3 +68,4 @@ jobs:
       - run: php tests/sales-agent-smoke.php
       - run: php tests/groq-model-policy-smoke.php
       - run: php tests/groq-multimodel-smoke.php
+      - run: php tests/admin-navigation-rc14-smoke.php
