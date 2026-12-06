@@ -65,3 +65,12 @@ Cycle121 candidate commit deff1d810cc174d54ac82cb0eb97346c4af5f161 passed existi
 - Existing Hermes Local CI: **52/52 PASS**, exit 0, 14,365 ms; actual AI requests 0. Workflow SHA-256 `8ca7c229a90f8c3fd690eece76e6267722d085917e3dbcbd3be98baee0d45667`; compressed log and receipt: `docs/evidence/cycle-143/`.
 - Bridge RC8 code contract unchanged in Cycle 143 commit. This does not constitute Bridge runtime verification.
 - Candidate status: code lint/static/native smoke PASS. Browser/mobile admin UAT and runtime Bridge checks remain pending; not release/runtime-ready. No GitHub Actions validation run, provider request, LIVE deployment, or production merge.
+
+
+## Cycle 143 Core package handoff (2026-12-06)
+
+- Built UAT-only ZIP `dist/sanro-ai-assistant-0.11.25-dev-cycle143-uat.zip` from the tested code (version 0.11.25-dev, 56 plugin files); deterministic archive validation PASS and packaged admin UI files match source.
+- SHA-256: `025989a68429eed2e370166ddbf946f164f0feba737cbcaa8cb5d8c83675905c` (148,658 bytes). Added checksum manifest entry.
+- Reused Local CI evidence from Cycle 143: 52/52 PASS; no CI rerun and no AI request. Existing release ZIP was not used because its UI files predated Cycle 143.
+- Bridge RC8 code contract preserved; runtime compatibility remains for Owner Human UAT. No install or LIVE deployment; runtime acceptance remains pending.
+- Handoff and rollback: `docs/releases/cycle-143-uat-handoff.md`, `docs/releases/cycle-143-uat-rollback.md`.
