@@ -134,9 +134,13 @@ final class SANRO_AI_Chat {
 				$selected=array_values(array_filter($selected,static fn($row)=>SANRO_AI_RAG::relevant($natural,$row)||(isset($context['topic'])&&strlen(trim($natural))<=24&&array_intersect($topics,$row['topics']??array()))));
 				$covered=array();foreach($selected as $row){$covered=array_merge($covered,SANRO_AI_RAG::facets(($row['section']??'').' '.$row['text']));}
 				$required=SANRO_AI_RAG::facets($natural);
-				if(!$selected||array_diff($required,array_unique($covered))){return self::result(SANRO_AI_RAG::clarification($required).' Jika perlu, saya bisa sambungkan ke WhatsApp CS.','native',null,'Fallback relevansi/coverage rendah');}
-				$answer=implode("\n\n",array_column($selected,'text'));
-				return self::result($answer,'native',$selected[0]['source'])+array('context'=>$hint);
+				if(!$selected||array_diff($required,array_unique($covered))){return self::result(SANRO_AI_RAG::clarification($required,$natural).' Jika perlu, saya bisa sambungkan ke WhatsApp CS.','native',null,'Fallback relevansi/coverage rendah')+array('context'=>$hint);}
+				// When native synthesis is needed, use at most one concise approved
+				// fact for each uncovered intent. Never paste complete article blocks.
+				$remaining=array_values(array_unique($required));$brief=array();$sources=array();$bytes=0;
+				foreach($selected as $row){$facets=SANRO_AI_RAG::facets(($row['section']??'').' '.$row['text']);$covers=array_values(array_intersect($remaining,$facets));$text=trim((string)$row['text']);if(!$covers||$text===''||strlen($text)>280||count($brief)>=3||$bytes+strlen($text)>720){continue;}$brief[]=$text;$sources[]=$row['source']??null;$bytes+=strlen($text);$remaining=array_values(array_diff($remaining,$covers));if(!$remaining){break;}}
+				if(!$remaining&&$brief){$answer=count($brief)===1?$brief[0]:"Dari panduan toko:\n• ".implode("\n• ",$brief);return self::result($answer,'native',$sources[0]??null,'Knowledge Base fallback')+array('context'=>$hint);}
+				return self::result(SANRO_AI_RAG::clarification($required,$natural).' Saya bisa menghubungkan Kakak ke WhatsApp CS bila ingin dibantu langsung.','native',null,'Fallback perlu klarifikasi')+array('context'=>$hint);
 			}
 		}
 

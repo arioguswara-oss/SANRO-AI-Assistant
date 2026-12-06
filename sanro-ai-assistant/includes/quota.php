@@ -6,6 +6,14 @@ final class SANRO_AI_Quota {
 	const ENVELOPE = 5500;
 	private static ?array $pending = null;
 	public static ?array $last_request=null;
+	/** Conservative token reservation derived from the exact serialized API request. */
+	public static function body_envelope( $body ): ?int {
+		if(!is_string($body)||$body===''){return null;}$payload=json_decode($body,true);if(!is_array($payload)||!is_int($payload['max_completion_tokens']??null)||$payload['max_completion_tokens']<1){return null;}
+		return strlen($body)+$payload['max_completion_tokens']+512;
+	}
+	public static function payload_envelope( array $payload ): ?int {
+		$body=wp_json_encode($payload);return is_string($body)?self::body_envelope($body):null;
+	}
 	public static function defaults(): array {
 		return array( 'groq_profile_model'=>'', 'ai_quota_verified'=>false, 'ai_rpm'=>3, 'ai_tpm'=>6000, 'ai_tpd'=>160000, 'ai_account_rpm'=>0, 'ai_account_rpd'=>0, 'ai_account_tpm'=>0, 'ai_account_tpd'=>0 );
 	}
@@ -76,10 +84,9 @@ final class SANRO_AI_Quota {
 		self::$last_request=null;$model=SANRO_AI_Groq_Models::selected($s);
 		$body = json_decode( $args['body'] ?? '', true );
 		if(!$model||!is_array($body)||($body['model']??'')!==$model||!SANRO_AI_Groq_Models::allowed($s)){return new WP_Error('sanro_model_profile','Model atau profil Groq belum terverifikasi.');}
-		if ( ! is_array( $body ) || strlen( $args['body'] ) + (int) ( $body['max_completion_tokens'] ?? 99999 ) + 512 > self::ENVELOPE ) { return new WP_Error( 'sanro_envelope', 'Konteks terlalu panjang.' ); }
+		$required=self::body_envelope($args['body']??null);if($required===null||$required>self::ENVELOPE){return new WP_Error('sanro_envelope','Konteks terlalu panjang.');}
 		if ( SANRO_AI_Groq_Models::blocked() ) { return new WP_Error( 'sanro_circuit', 'Provider dijeda.' ); }
 		// UTF-8 bytes conservatively bound input tokens; include completion/reasoning and framing margin.
-		$required=strlen($args['body'])+(int)$body['max_completion_tokens']+512;
 		if ( self::$pending === null && ! self::reserve( $s, $required ) ) { return new WP_Error( 'sanro_budget', 'Batas penggunaan tercapai.' ); }
 		$receipt = self::$pending; self::$pending = null;
 		if(($receipt['model']??'')!==$model){return new WP_Error('sanro_model_receipt','Reservasi tidak sesuai model.');}
