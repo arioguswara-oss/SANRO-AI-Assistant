@@ -126,7 +126,7 @@ final class SANRO_AI_Intelligence {
 		return is_array($decoded)?array('ok'=>true,'data'=>$decoded):array('ok'=>false,'reason'=>is_string($content)?'response_json':'response_format');
 	}
 	private static function critical_claim(string $text): bool {
-		return (bool)preg_match('/\d|\b(?:harga|biaya|murah|mahal|ekonomis|stok|stock|qris|pembayaran|bayar|order|pesanan|resi|tracking|ukuran|retur|refund|garansi|dijamin|selalu|pasti|tidak pernah|gratis|diskon|bonus|promo)\b/iu',$text);
+		return (bool)preg_match('/\b(?:harga|biaya|murah|mahal|ekonomis|stok|stock|qris|pembayaran|bayar|order|pesanan|resi|tracking|ukuran|retur|refund|garansi|dijamin|selalu|pasti|tidak pernah|gratis|diskon|bonus|promo)\b|\b(?:rp|idr|rupiah)\s*[0-9]/iu',$text);
 	}
 	/** Compare negation only where the claim and evidence share a local factual anchor. */
 	private static function material_negation_conflict(string $claim,string $evidence): bool {

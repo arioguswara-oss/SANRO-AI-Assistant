@@ -1,5 +1,12 @@
 # Changelog
 
+## Cycle 146 — Targeted AI Fix / 0.11.26-dev
+
+- Rank approved source passages against explicit query intent and penalize intent-mismatched passages plus generic internal-link boilerplate. No benchmark-specific answer or source ID is hardcoded.
+- Distinguish low-risk technical advice from critical commercial facts in claim review. Supported advice can be answered without optional verifier; prices/currency, official sizes, orders, payments, stock and policies remain review/native gated.
+- Reviewed Cycle 145 quota reservation, exact payload envelope, atomic buckets, reconciliation and existing denial tests. No accounting defect was reproduced; no quota, counter or circuit was modified. Receipt 1164 lacks bucket-level counters, so the historical budget denial cannot be attributed to a specific bucket.
+- Targeted synthetic regression only; actual Groq calls 0. Cycle 145 unaffected evidence reused; no Local CI, Bridge, UI, provider, configuration or LIVE change.
+
 ## Personal Use RC14 — Cycle 124 / 0.11.25-dev
 
 - Retrieval now selects the smallest approved context that covers distinct buyer needs before adding anything else, retaining source headings and whole passages. Encoded envelopes are fitted without cutting a passage; missing coverage stops before provider reservation.
