@@ -1,0 +1,393 @@
+=== sales-agent-smoke.php ===
+PASS valid private AJAX capability TLS nonce and origin boundary
+PASS deny missing admin
+PASS deny missing tls
+PASS deny missing ajax
+PASS deny missing nonce
+PASS deny missing foreign or malformed origin
+PASS deny missing foreign or malformed origin
+PASS deny missing foreign or malformed origin
+PASS deny missing foreign or malformed origin
+PASS deny missing foreign or malformed origin
+PASS deny missing foreign or malformed origin
+PASS deny cross-site fetch
+PASS exact greeting gets natural local response
+PASS exact greeting gets natural local response
+PASS exact greeting gets natural local response
+PASS exact greeting gets natural local response
+PASS native FAQ before AI
+PASS native product price and stock path
+PASS unsafe unsupported and order query stays local
+PASS unsafe unsupported and order query stays local
+PASS unsafe unsupported and order query stays local
+PASS unsafe unsupported and order query stays local
+PASS unsafe unsupported and order query stays local
+PASS unsafe unsupported and order query stays local
+PASS unsafe unsupported and order query stays local
+PASS unsafe unsupported and order query stays local
+PASS greeting FAQ product and private-data refusals never reserve inference
+PASS client consent cannot authorize administrator-disabled private AI
+PASS ambiguous real retrieval uses grounded Groq source selection with public flags OFF
+PASS one bounded inference reservation and one transport, no fallback
+PASS private lane reuses exact production TLS and bounded Groq request
+PASS payload contains only matched vocabulary and approved titles, distinct from connection probe
+PASS private context never mutates public settings
+PASS administrator private grant authorizes automatic selection without buyer consent
+PASS private inference denies missing ai_private_enabled
+PASS private inference denies missing groq_privacy_verified
+PASS private inference denies missing groq_no_cost_verified
+PASS current exhausted daily budget stops before reservation
+PASS atomic reservation refusal stays native
+PASS shared rate precedes provider budget
+PASS shared circuit prevents private request
+PASS explicit abstention returns WhatsApp without retry/circuit failure
+PASS quality rejection falls back without opening transport circuit
+PASS next customer turn may attempt a fresh bounded request after quality rejection
+PASS selected verified OpenRouter uses its own source-selector adapter without Groq fallback
+PASS OpenRouter retains zero-price ZDR request protection
+PASS last authorized budget slot still reaches transport after atomic reservation
+PASS next turn cannot exceed the consumed final budget slot
+PASS native body RAG produces non-sensitive ordering context
+PASS official body content resolves natural ordering follow-up
+PASS sufficient native answers never call generator
+PASS body relevance without title match: bahan kaos
+PASS body relevance without title match: produksi
+PASS body relevance without title match: desain kaos
+PASS noncontent script and form excluded
+PASS table retains associated headers
+PASS revision hash detects content change even if hook was not run
+PASS cached private source is never served
+PASS unapproved source immediately removed from retrieval
+PASS Indonesian possessive suffix is understood
+PASS follow-up uses only validated enum context
+PASS generic method follow-up retains design rather than inventing ordering topic
+PASS generic method with no context asks clarification instead of assuming order
+PASS unknown topic and identifiers cannot become session memory
+PASS Groq composes official facts through real shared chat path with synthetic completion
+PASS provider receives compact sanitized query frame and section-labeled evidence without raw buyer/admin text
+PASS bounded generation contract separates char cap from token cap
+PASS exact factual span validates
+PASS unsupported critical claim, foreign ID, duplicate, abstention and extra schema fields cannot become buyer prose
+PASS unsupported critical claim, foreign ID, duplicate, abstention and extra schema fields cannot become buyer prose
+PASS unsupported critical claim, foreign ID, duplicate, abstention and extra schema fields cannot become buyer prose
+PASS unsupported critical claim, foreign ID, duplicate, abstention and extra schema fields cannot become buyer prose
+PASS unsupported critical claim, foreign ID, duplicate, abstention and extra schema fields cannot become buyer prose
+PASS untrusted sensitive or instruction source excluded from outbound
+PASS untrusted sensitive or instruction source excluded from outbound
+PASS untrusted sensitive or instruction source excluded from outbound
+PASS untrusted sensitive or instruction source excluded from outbound
+PASS source revision revokes old excerpt sharing review
+PASS private/transactional/uncertain/outside query remains local: pesanan saya
+PASS private/transactional/uncertain/outside query remains local: order saya
+PASS private/transactional/uncertain/outside query remains local: cek resi
+PASS private/transactional/uncertain/outside query remains local: nama saya Budi bahan desain
+PASS private/transactional/uncertain/outside query remains local: buyer@example.test bahan desain
+PASS private/transactional/uncertain/outside query remains local: bahan desain 170cm 73kg
+PASS private/transactional/uncertain/outside query remains local: cuaca mars
+PASS approved published Post enters the same RAG index as pages and products
+PASS relevant public DTF article content/title ranks into buyer context
+PASS minimal focused context covers both comparison and care needs without forcing a second article
+PASS transaction complaint source is excluded from product durability consultation
+PASS benchmark intent retrieves approved evidence: definition
+PASS benchmark uses one bounded synthetic provider request: definition
+PASS final benchmark API payload fits exact envelope and excludes raw query: definition
+PASS benchmark intent retrieves approved evidence: comparison
+PASS benchmark uses one bounded synthetic provider request: comparison
+PASS final benchmark API payload fits exact envelope and excludes raw query: comparison
+PASS benchmark intent retrieves approved evidence: durability
+PASS benchmark uses one bounded synthetic provider request: durability
+PASS final benchmark API payload fits exact envelope and excludes raw query: durability
+PASS benchmark intent retrieves approved evidence: design_compatibility
+PASS benchmark uses one bounded synthetic provider request: design_compatibility
+PASS final benchmark API payload fits exact envelope and excludes raw query: design_compatibility
+PASS benchmark intent retrieves approved evidence: care
+PASS benchmark uses one bounded synthetic provider request: care
+PASS final benchmark API payload fits exact envelope and excludes raw query: care
+PASS definition query does not lead with comparison-table or internal comparison context
+PASS comparison query includes substantive comparison table evidence
+PASS durability query includes qualified wash-resistance evidence
+PASS retrieval behavior changes preserve existing source approval fingerprint
+PASS session hint supplements but never overrides the current care intent
+PASS diagnostic identifies a semantic evidence mismatch without retaining provider text
+PASS rejected provider claim uses bounded relevant DTF evidence, never the complaint passage
+PASS care paraphrase test uses the approved public DTF care excerpt
+PASS valid care paraphrase is not rejected by an unrelated no-wash-count qualification
+PASS material negation conflict remains rejected
+PASS supported nontransactional care advice remains directly answerable
+PASS noncommercial technical quantity alone does not require claim verifier
+PASS critical price and official size facts remain review-gated
+PASS unsupported critical claim is withheld even with a valid source reference
+PASS natural concise answer is composed from supported source evidence
+PASS WP heading/list/table structure remains readable: Kelebihan sablon DTF
+PASS WP heading/list/table structure remains readable: Fleksibel untuk satuan: desain berbeda tidak membutuhkan screen untuk setiap warna.
+PASS WP heading/list/table structure remains readable: Pertimbangan: Jumlah kecil | DTF: Praktis untuk desain bervariasi | Sablon manual: Persiapan screen dapat menambah biaya
+PASS WP heading/list/table structure remains readable: Tidak ada angka pencucian yang berlaku untuk semua produk.
+PASS WP heading/list/table structure remains readable: Balik kaos sebelum mencuci dan hindari panas langsung pada gambar.
+PASS synthetic multi-intent content: DTF; response=Dari panduan toko:
+• Tidak ada satu teknik yang selalu lebih baik. Untuk jumlah besar, bandingkan biaya dan hasil yang dibutuhkan. Untuk kaos satuan, DTF dapat menjadi pilihan yang fleksibel.
+• Untuk menjaga ketahanan sablon DTF, cuci kaos dengan lembut dan hindari panas langsung pada sablon; ketahanan bergantung pada perawatan.
+PASS synthetic multi-intent content: cuci; response=Dari panduan toko:
+• Tidak ada satu teknik yang selalu lebih baik. Untuk jumlah besar, bandingkan biaya dan hasil yang dibutuhkan. Untuk kaos satuan, DTF dapat menjadi pilihan yang fleksibel.
+• Untuk menjaga ketahanan sablon DTF, cuci kaos dengan lembut dan hindari panas langsung pada sablon; ketahanan bergantung pada perawatan.
+PASS consultation routes to one synthetic Groq call
+PASS raw question absent from provider payload
+PASS sanitized clause relations preserve intent without raw buyer sentence
+PASS final serialized API body and reserved token envelope use one exact calculation
+PASS compact context envelope remains within existing transport cap
+PASS retrieved context covers detected intents for paraphrased owner fixture
+PASS synthetic multi-intent content: desain; response=Dari panduan toko:
+• Tim dapat membantu menyiapkan desain kaos komunitas sesuai kebutuhan.
+• Fleksibel untuk satuan: desain berbeda tidak membutuhkan screen untuk setiap warna. Desain penuh warna: mendukung ilustrasi dan gradasi dengan file yang memadai. Beragam kebutuhan: dapat digunakan pada bahan yang kompatibel dengan proses transfer panas.
+PASS synthetic multi-intent content: satuan; response=Dari panduan toko:
+• Tim dapat membantu menyiapkan desain kaos komunitas sesuai kebutuhan.
+• Fleksibel untuk satuan: desain berbeda tidak membutuhkan screen untuk setiap warna. Desain penuh warna: mendukung ilustrasi dan gradasi dengan file yang memadai. Beragam kebutuhan: dapat digunakan pada bahan yang kompatibel dengan proses transfer panas.
+PASS consultation routes to one synthetic Groq call
+PASS raw question absent from provider payload
+PASS sanitized clause relations preserve intent without raw buyer sentence
+PASS final serialized API body and reserved token envelope use one exact calculation
+PASS compact context envelope remains within existing transport cap
+PASS retrieved context covers detected intents for paraphrased owner fixture
+PASS synthetic multi-intent content: Pilih produk; response=Dari panduan toko:
+• Pilih produk, unggah desain, masukkan ke keranjang lalu checkout.
+• Pembayaran QRIS tersedia pada pilihan pembayaran checkout.
+PASS synthetic multi-intent content: QRIS; response=Dari panduan toko:
+• Pilih produk, unggah desain, masukkan ke keranjang lalu checkout.
+• Pembayaran QRIS tersedia pada pilihan pembayaran checkout.
+PASS consultation routes to one synthetic Groq call
+PASS raw question absent from provider payload
+PASS sanitized clause relations preserve intent without raw buyer sentence
+PASS final serialized API body and reserved token envelope use one exact calculation
+PASS compact context envelope remains within existing transport cap
+PASS retrieved context covers detected intents for paraphrased owner fixture
+PASS synthetic multi-intent content: DTF; response=Dari panduan toko:
+• Tidak ada angka pencucian yang berlaku untuk semua produk. Kualitas produksi, penggunaan dan perawatan turut menentukan ketahanan. Balik kaos sebelum mencuci dan hindari panas langsung pada gambar.
+• Tidak ada satu teknik yang selalu lebih baik. Untuk jumlah besar, bandingkan biaya dan hasil yang dibutuhkan. Untuk kaos satuan, DTF dapat menjadi pilihan yang fleksibel.
+PASS synthetic multi-intent content: cuci; response=Dari panduan toko:
+• Tidak ada angka pencucian yang berlaku untuk semua produk. Kualitas produksi, penggunaan dan perawatan turut menentukan ketahanan. Balik kaos sebelum mencuci dan hindari panas langsung pada gambar.
+• Tidak ada satu teknik yang selalu lebih baik. Untuk jumlah besar, bandingkan biaya dan hasil yang dibutuhkan. Untuk kaos satuan, DTF dapat menjadi pilihan yang fleksibel.
+PASS consultation routes to one synthetic Groq call
+PASS raw question absent from provider payload
+PASS sanitized clause relations preserve intent without raw buyer sentence
+PASS final serialized API body and reserved token envelope use one exact calculation
+PASS compact context envelope remains within existing transport cap
+PASS retrieved context covers detected intents for paraphrased owner fixture
+PASS synthetic multi-intent content: desain; response=Tentu, Kak. Tim dapat membantu menyiapkan desain kaos komunitas sesuai kebutuhan.
+
+Tidak ada angka pencucian yang berlaku untuk semua produk. Kualitas produksi, penggunaan dan perawatan turut menentukan ketahanan. Balik kaos sebelum mencuci dan hindari panas langsung pada gambar.
+
+Kaos dapat dipesan satuan melalui toko.
+PASS synthetic multi-intent content: satuan; response=Tentu, Kak. Tim dapat membantu menyiapkan desain kaos komunitas sesuai kebutuhan.
+
+Tidak ada angka pencucian yang berlaku untuk semua produk. Kualitas produksi, penggunaan dan perawatan turut menentukan ketahanan. Balik kaos sebelum mencuci dan hindari panas langsung pada gambar.
+
+Kaos dapat dipesan satuan melalui toko.
+PASS consultation routes to one synthetic Groq call
+PASS raw question absent from provider payload
+PASS sanitized clause relations preserve intent without raw buyer sentence
+PASS final serialized API body and reserved token envelope use one exact calculation
+PASS compact context envelope remains within existing transport cap
+PASS retrieved context covers detected intents for paraphrased owner fixture
+PASS synthetic multi-intent content: Pilih produk; response=Dari panduan toko:
+• Pembayaran QRIS tersedia pada pilihan pembayaran checkout.
+• Pilih produk, unggah desain, masukkan ke keranjang lalu checkout.
+PASS synthetic multi-intent content: QRIS; response=Dari panduan toko:
+• Pembayaran QRIS tersedia pada pilihan pembayaran checkout.
+• Pilih produk, unggah desain, masukkan ke keranjang lalu checkout.
+PASS consultation routes to one synthetic Groq call
+PASS raw question absent from provider payload
+PASS sanitized clause relations preserve intent without raw buyer sentence
+PASS final serialized API body and reserved token envelope use one exact calculation
+PASS compact context envelope remains within existing transport cap
+PASS retrieved context covers detected intents for paraphrased owner fixture
+PASS validator accepts exact documented response schema
+PASS validator returns a specific reason code for legacy free-text response
+PASS validator distinguishes invalid review-flag type without logging response text
+PASS concise output schema caps claims at four
+PASS explicit current design intent overrides stale order context
+PASS latest topical retrieval retains current design evidence
+PASS invalid mock response records schema reason before fallback
+PASS rejected order/QRIS response uses concise approved evidence without unrelated article text
+PASS natural measurement language uses official local calculator
+PASS body measurements never trigger provider
+PASS follow-up fit keeps measurements local and uses reviewed calculator
+PASS natural measurement language uses official local calculator
+PASS body measurements never trigger provider
+PASS follow-up fit keeps measurements local and uses reviewed calculator
+PASS missing size input requests the specific measurement
+PASS reviewed admin instructions reach separate lower-trust message
+PASS editing instructions revokes outbound instruction approval
+PASS unsafe admin behavior cannot alter security or facts
+PASS unsafe admin behavior cannot alter security or facts
+PASS unsafe admin behavior cannot alter security or facts
+PASS safe business instruction containing critical-fact words is accepted as behavior only
+PASS paraphrase with a valid source reference is accepted without lexical whitelist
+PASS unverified negation change is withheld when optional verifier is off
+PASS unsupported critical benefit is withheld without the separately authorized verifier
+PASS outbound question contract defaults to explicit approval and native fallback
+PASS business relation is represented without sending the raw question
+PASS personal/order/OTP query fails closed before provider
+PASS personal/order/OTP query fails closed before provider
+PASS compound sizing and ordering answers both parts
+PASS compound measurements never leave native lane
+PASS compound consultation retains native WC facts and KB explanation
+PASS approved content interpretation does not require predefined topic keywords
+PASS novel topic focus contains public fact vocabulary only
+PASS contextless generic method asks clarification: Bagaimana caranya, Kak?
+PASS contextless generic method asks clarification: gimana caranya?
+PASS contextless generic method asks clarification: Lalu selanjutnya, Kak?
+PASS administrator public grant remains independent and default-deny
+PASS legacy category selections do not silently approve the new source policy
+PASS auto discovery includes approved published posts and excludes transaction, draft and protected content
+PASS administrator-approved product descriptions are auto-discovered
+PASS manual URL cap does not cap total automatically discovered Knowledge Base sources
+PASS changing approved content types schedules one-shot sitemap discovery
+PASS WordPress and Rank Math sitemap indexes safely supplement post discovery without crawling foreign hosts
+PASS sitemap child fetch is same-origin only
+
+=== quota-policy-smoke.php ===
+PASS upgrade/unverified settings cannot expand legacy request limits
+PASS explicit verified policy admits documented operational preset
+PASS effective token policy cannot exceed verified account
+PASS Groq entitlement never leaks to openrouter
+PASS Groq entitlement never leaks to gemini
+PASS Groq entitlement never leaks to openai
+PASS Groq entitlement never leaks to cloudflare
+PASS Groq entitlement never leaks to 
+PASS missing groq_privacy_verified retains old safe profile
+PASS missing groq_no_cost_verified retains old safe profile
+PASS missing ai_quota_verified retains old safe profile
+PASS central policy preserves legacy HMAC day/month accounting identities
+PASS input and completion/reasoning envelope reserved before HTTP
+PASS final serialized request and atomic token reservation share one exact envelope calculation
+PASS malformed completion limit fails closed before reservation
+PASS 429 uses the longer retry-after rather than a shorter reset header
+PASS documented duration reset headers round conservatively
+PASS malformed/short reset keeps conservative circuit minimum
+
+=== usage-smoke.php ===
+PASS all new operational grants default OFF
+PASS paid rejected
+PASS duplicate fallback removed
+PASS explicit free model ordering retained
+PASS disabled test cannot reserve or send
+PASS old atomic per-period admission identity remains bounded
+PASS legacy day/month counters stay independent
+PASS central quota reads exact legacy day key
+
+=== private-chat-smoke.php ===
+PASS valid private AJAX capability TLS nonce and origin boundary
+PASS deny missing admin
+PASS deny missing tls
+PASS deny missing ajax
+PASS deny missing nonce
+PASS deny missing foreign or malformed origin
+PASS deny missing foreign or malformed origin
+PASS deny missing foreign or malformed origin
+PASS deny missing foreign or malformed origin
+PASS deny missing foreign or malformed origin
+PASS deny missing foreign or malformed origin
+PASS deny cross-site fetch
+PASS exact greeting gets natural local response
+PASS exact greeting gets natural local response
+PASS exact greeting gets natural local response
+PASS exact greeting gets natural local response
+PASS native FAQ before AI
+PASS native product price and stock path
+PASS unsafe unsupported and order query stays local
+PASS unsafe unsupported and order query stays local
+PASS unsafe unsupported and order query stays local
+PASS unsafe unsupported and order query stays local
+PASS unsafe unsupported and order query stays local
+PASS unsafe unsupported and order query stays local
+PASS unsafe unsupported and order query stays local
+PASS unsafe unsupported and order query stays local
+PASS greeting FAQ product and private-data refusals never reserve inference
+PASS client consent cannot authorize administrator-disabled private AI
+PASS ambiguous real retrieval uses grounded Groq source selection with public flags OFF
+PASS one bounded inference reservation and one transport, no fallback
+PASS private lane reuses exact production TLS and bounded Groq request
+PASS payload contains only matched vocabulary and approved titles, distinct from connection probe
+PASS private context never mutates public settings
+PASS administrator private grant authorizes automatic selection without buyer consent
+PASS private inference denies missing ai_private_enabled
+PASS private inference denies missing groq_privacy_verified
+PASS private inference denies missing groq_no_cost_verified
+PASS current exhausted daily budget stops before reservation
+PASS atomic reservation refusal stays native
+PASS shared rate precedes provider budget
+PASS shared circuit prevents private request
+PASS explicit abstention returns WhatsApp without retry/circuit failure
+PASS quality rejection falls back without opening transport circuit
+PASS next customer turn may attempt a fresh bounded request after quality rejection
+PASS selected verified OpenRouter uses its own source-selector adapter without Groq fallback
+PASS OpenRouter retains zero-price ZDR request protection
+PASS last authorized budget slot still reaches transport after atomic reservation
+PASS next turn cannot exceed the consumed final budget slot
+
+=== groq-public-smoke.php ===
+PASS valid private AJAX capability TLS nonce and origin boundary
+PASS deny missing admin
+PASS deny missing tls
+PASS deny missing ajax
+PASS deny missing nonce
+PASS deny missing foreign or malformed origin
+PASS deny missing foreign or malformed origin
+PASS deny missing foreign or malformed origin
+PASS deny missing foreign or malformed origin
+PASS deny missing foreign or malformed origin
+PASS deny missing foreign or malformed origin
+PASS deny cross-site fetch
+PASS exact greeting gets natural local response
+PASS exact greeting gets natural local response
+PASS exact greeting gets natural local response
+PASS exact greeting gets natural local response
+PASS native FAQ before AI
+PASS native product price and stock path
+PASS unsafe unsupported and order query stays local
+PASS unsafe unsupported and order query stays local
+PASS unsafe unsupported and order query stays local
+PASS unsafe unsupported and order query stays local
+PASS unsafe unsupported and order query stays local
+PASS unsafe unsupported and order query stays local
+PASS unsafe unsupported and order query stays local
+PASS unsafe unsupported and order query stays local
+PASS greeting FAQ product and private-data refusals never reserve inference
+PASS client consent cannot authorize administrator-disabled private AI
+PASS ambiguous real retrieval uses grounded Groq source selection with public flags OFF
+PASS one bounded inference reservation and one transport, no fallback
+PASS private lane reuses exact production TLS and bounded Groq request
+PASS payload contains only matched vocabulary and approved titles, distinct from connection probe
+PASS private context never mutates public settings
+PASS administrator private grant authorizes automatic selection without buyer consent
+PASS private inference denies missing ai_private_enabled
+PASS private inference denies missing groq_privacy_verified
+PASS private inference denies missing groq_no_cost_verified
+PASS current exhausted daily budget stops before reservation
+PASS atomic reservation refusal stays native
+PASS shared rate precedes provider budget
+PASS shared circuit prevents private request
+PASS explicit abstention returns WhatsApp without retry/circuit failure
+PASS quality rejection falls back without opening transport circuit
+PASS next customer turn may attempt a fresh bounded request after quality rejection
+PASS selected verified OpenRouter uses its own source-selector adapter without Groq fallback
+PASS OpenRouter retains zero-price ZDR request protection
+PASS last authorized budget slot still reaches transport after atomic reservation
+PASS next turn cannot exceed the consumed final budget slot
+PASS buyer permission cannot enable administrator-disabled public AI
+PASS public source routing uses administrator grant without buyer operational consent or administrator session
+PASS buyer receives official answer without provider diagnostics or AI prefix
+PASS public grant never enables private AI
+PASS private grant works automatically with public AI OFF
+PASS required customer data consent is separate and fails closed despite operational permission
+PASS trusted server privacy evidence enables required data-processing gate without a per-question operational checkbox
+PASS native FAQ survives missing required customer consent
+PASS native FAQ survives exhausted AI budget
+PASS quota exhaustion falls back to native/WhatsApp without request
+PASS public automatic WooCommerce intent never invokes AI
+PASS deterministic approved KB wins before AI
+PASS public unsupported PII/injection/order query stays local
+PASS public unsupported PII/injection/order query stays local
+PASS public unsupported PII/injection/order query stays local
+PASS public unsupported PII/injection/order query stays local
+PASS public widget OFF cannot be overridden by client consent
+PASS numeric product query stays in native catalogue and never enters provider payload

@@ -92,3 +92,11 @@ Cycle121 candidate commit deff1d810cc174d54ac82cb0eb97346c4af5f161 passed existi
 - Targeted regression 10 scripts PASS (800 PASS assertions); synthetic only, 0 actual provider requests. Actual answer quality remains for Owner UAT.
 - Candidate `dist/sanro-ai-assistant-0.11.25-dev-cycle145-uat.zip`; SHA-256 `d631b295667c0b85e673c82f02df4a5621f80b0b962b31fa428971ff192e7d16`; ZIP/source comparison PASS.
 - Evidence/checkpoint/handoff/rollback: `docs/evidence/cycle-145/`, `docs/checkpoints/native-cycle-145.md`, `docs/releases/cycle-145-uat-*.md`.
+
+
+## Cycle 146 — Targeted AI Fix (2026-12-06)
+
+- Baseline `c89ee140f901d6c0c0bcd88525f11cad28494425`; target `0.11.26-dev`. RAG ranking now aligns definition/comparison/durability source intent and downranks generic internal-link boilerplate; critical-claim classification no longer flags all numerals, while commercial/transactional/policy gates remain.
+- Targeted tests: 5 programs / 356 assertions PASS; PHP lint 4/4 PASS; `git diff --check` PASS. Unaffected Cycle145 evidence (800 assertions and Local CI) reused. Actual AI requests 0.
+- Budget rejection diagnosis: no accounting defect reproduced in exact-envelope/atomic reservation/reconciliation paths. Receipt 1164 lacks counters for identifying which existing cap/lock denied the slot; no limit, usage counter or circuit was modified.
+- UAT ZIP: `dist/sanro-ai-assistant-0.11.26-dev-cycle146-uat.zip`, SHA-256 `ff09e6ade3efa8c136651acb5c0dc3fff5423578b64352da27e78010bdcb31dd`. Actual model answer quality remains unverified; Owner UAT required. See `docs/checkpoints/native-cycle-146.md` and `docs/evidence/cycle-146/`.

@@ -189,3 +189,6 @@ RC4 is ready for functional Owner review. General admin UI polish and commercial
 ## Cycle120 — Groq multi-model
 
 20B and120B are explicitly selectable; existing20B remains on upgrade. Relevant model approval is required after a switch, with shared usage/circuit and existing provider key. RC9 intelligent-agent/native/security/visual behavior is retained. Synthetic compatibility and actual model-quality evaluation are separate; no new completion percentage is inferred. [Checkpoint](checkpoints/native-cycle-120.md).
+
+
+Current Cycle146: **UAT candidate 0.11.26-dev**. Intent-specific retrieval/claim classification fixes pass targeted synthetic tests (356 assertions); quota accounting was inspected and remains unchanged because no defect reproduced and historical bucket data is unavailable. Reuses Cycle145's 800 unaffected checks and Local CI receipt. ZIP/checkpoint/evidence in `dist/` and `docs/evidence/cycle-146/`. Actual Groq answer quality remains unverified; this is not LIVE/runtime acceptance.
