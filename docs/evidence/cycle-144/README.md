@@ -1,6 +1,7 @@
 # Cycle 144 targeted evidence
 
 Baseline `eea1dae1a61196e932b3409ca671d159461f7e6f`; code version `0.11.25-dev`.
+Tested source/package commit: `086859e`.
 
 | Check | Result | Scope |
 |---|---|---|

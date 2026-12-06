@@ -3,6 +3,7 @@
 - Date: 2026-12-06
 - Branch: `develop`
 - Baseline: `eea1dae1a61196e932b3409ca671d159461f7e6f`
+- Tested source/package commit: `086859e` (Cycle 144 changes and UAT artifact)
 - Core version: `0.11.25-dev`
 - Bridge: RC9 code was not modified; this is not a new Bridge runtime acceptance.
 - Owner routing evidence referenced: receipt `1142`.
