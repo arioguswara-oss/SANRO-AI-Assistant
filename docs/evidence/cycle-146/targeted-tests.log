@@ -114,6 +114,7 @@ PASS care paraphrase test uses the approved public DTF care excerpt
 PASS valid care paraphrase is not rejected by an unrelated no-wash-count qualification
 PASS material negation conflict remains rejected
 PASS supported nontransactional care advice remains directly answerable
+PASS unsupported numeric technical claim is rejected rather than promoted by token overlap
 PASS noncommercial technical quantity alone does not require claim verifier
 PASS critical price and official size facts remain review-gated
 PASS unsupported critical claim is withheld even with a valid source reference
